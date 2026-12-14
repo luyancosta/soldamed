@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { medicamentos, prescricaoEnfermariaExemplo, SISTEMAS, type Medicamento } from '../data/medicamentos'
+import { condicoes } from '../data/condicoes'
+import { daCondicao, medicamentos, modelosEnfermaria, SISTEMAS, type Medicamento } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
@@ -24,9 +25,16 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
       {atual
         ? atual.condicoes.map((c) => (
             <div key={c} style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#1F4D3A', marginTop: 6 }}>{c}</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#1F4D3A' }}>{c}</span>
+                {condicoes.filter((d) => d.catalogo === c).map((d) => (
+                  <Link key={d.id} to={`/doencas/${d.id}`} style={{ fontSize: 12, color: '#1F4D3A', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
+                    {condicoes.filter((x) => x.catalogo === c).length > 1 ? d.nome.split(' (')[0] : 'Resumo de manejo'}
+                  </Link>
+                ))}
+              </div>
               {medicamentos
-                .filter((m) => m.categoria === c)
+                .filter((m) => daCondicao(m, c))
                 .map((m) => {
                   const ja = naReceita.has(m.id)
                   return (
@@ -90,11 +98,13 @@ export function Prescricao() {
   const [cab, setCab] = useState({ estabelecimento: '', nome: '', crm: '' })
   const [especial, setEspecial] = useState(false)
   const [copiado, setCopiado] = useState(false)
+  const [modeloId, setModeloId] = useState(modelosEnfermaria[0].id)
+  const modelo = modelosEnfermaria.find((m) => m.id === modeloId) ?? modelosEnfermaria[0]
 
   const alertas = useMemo(() => verificarPrescricao(itens), [itens])
   const termo = busca.trim().toLowerCase()
   const sugestoes = termo
-    ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || m.categoria.toLowerCase().includes(termo))
+    ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || [m.categoria, ...(m.outras ?? [])].some((c) => c.toLowerCase().includes(termo)))
     : []
   const naReceita = useMemo(() => new Set(itens.map((m) => m.id)), [itens])
 
@@ -181,9 +191,14 @@ export function Prescricao() {
           </>
         ) : (
           <>
-            <div style={{ fontSize: 13, color: '#5E584D' }}>{prescricaoEnfermariaExemplo.titulo}</div>
+            <div className="chips" role="group" aria-label="Modelos de enfermaria">
+              {modelosEnfermaria.map((m) => (
+                <button key={m.id} className="chip" aria-pressed={m.id === modelo.id} onClick={() => setModeloId(m.id)}>{m.nome}</button>
+              ))}
+            </div>
+            <div style={{ fontSize: 13, color: '#5E584D' }}>{modelo.titulo}</div>
             <div className="cartao" style={{ padding: '6px 16px', gap: 0 }}>
-              {prescricaoEnfermariaExemplo.itens.map((it, i) => (
+              {modelo.itens.map((it, i) => (
                 <div key={it.item} className="lista-linha">
                   <b style={{ width: 22, color: '#1F4D3A' }}>{i + 1}</b>
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -194,7 +209,7 @@ export function Prescricao() {
                 </div>
               ))}
             </div>
-            <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, antibiótico, profilaxia de TEV e sintomáticos.</div></div>
+            <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos e plano de alta.</div></div>
           </>
         )}
       </main>

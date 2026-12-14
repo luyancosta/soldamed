@@ -8,7 +8,8 @@
     "doi": "10.36660/abc.20250624",
     "url": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0624_Diretriz_Hipertensao_2025_port.x66747.pdf",
     "verificadoEm": "2026-12-13",
-    "observacao": "Substitui as Diretrizes de 2020. Meta geral <130/80 mmHg; pré-hipertensão 120–139/80–89."
+    "observacao": "Substitui as Diretrizes de 2020. Meta geral <130/80 mmHg; pré-hipertensão 120–139/80–89.",
+    "area": "Cardiologia"
   },
   {
     "id": "sbd-cad",
@@ -19,7 +20,8 @@
     "doi": "10.29327/5238993.2023-6",
     "url": "https://diretriz.diabetes.org.br/diagnostico-e-tratamento-da-cetoacidose-diabetica/",
     "verificadoEm": "2026-12-13",
-    "observacao": "Critérios SBD: glicemia >200 mg/dL; pH venoso <7,3 e/ou HCO3 <15 mEq/L; cetonemia ≥3 mmol/L ou cetonúria ≥2+. O consenso internacional de 2024 usa HCO3 <18: acompanhar se a SBD atualizar. Tratamento (R5–R16): SF 0,9% 15–20 mL/kg na 1ª hora; insulina regular IV 0,1 U/kg/h sem bolus se K ≥ 3,3; KCl 10–30 mEq/h se K < 5,2 com diurese; SG 5% e insulina 0,02–0,05 U/kg/h ao atingir 200–250 mg/dL; bicarbonato só se pH < 6,9."
+    "observacao": "Critérios SBD: glicemia >200 mg/dL; pH venoso <7,3 e/ou HCO3 <15 mEq/L; cetonemia ≥3 mmol/L ou cetonúria ≥2+. O consenso internacional de 2024 usa HCO3 <18: acompanhar se a SBD atualizar. Tratamento (R5–R16): SF 0,9% 15–20 mL/kg na 1ª hora; insulina regular IV 0,1 U/kg/h sem bolus se K ≥ 3,3; KCl 10–30 mEq/h se K < 5,2 com diurese; SG 5% e insulina 0,02–0,05 U/kg/h ao atingir 200–250 mg/dL; bicarbonato só se pH < 6,9.",
+    "area": "Endocrinologia"
   },
   {
     "id": "sbpt-pac-2018",
@@ -30,7 +32,8 @@
     "doi": "10.1590/S1806-37562018000000130",
     "url": "https://jornaldepneumologia.com.br/details/2853/en-US",
     "verificadoEm": "2026-12-13",
-    "observacao": "Documento brasileiro mais recente da SBPT para PAC em adultos (verificado em 12/2026). Acompanhar nova edição."
+    "observacao": "Documento brasileiro mais recente da SBPT para PAC em adultos (verificado em 12/2026). Acompanhar nova edição.",
+    "area": "Pneumologia"
   },
   {
     "id": "sbacv-tev",
@@ -53,7 +56,8 @@
     "doi": "",
     "url": "https://ilas.org.br/wp-content/uploads/2022/05/roteiro-de-implementacao-isbn-1.pdf",
     "verificadoEm": "2026-12-13",
-    "observacao": "Critérios de disfunção orgânica e pacote de 1 hora do ILAS. A NT CONASS 02/2026 mantém os critérios de disfunção 'conforme ILAS' para adultos."
+    "observacao": "Critérios de disfunção orgânica e pacote de 1 hora do ILAS. A NT CONASS 02/2026 mantém os critérios de disfunção 'conforme ILAS' para adultos.",
+    "area": "Infectologia"
   },
   {
     "id": "conass-sepse-2026",
@@ -64,7 +68,8 @@
     "doi": "",
     "url": "https://www.conass.org.br/biblioteca/wp-content/uploads/2026/08/NT_Sepse_ver3-0816.pdf",
     "verificadoEm": "2026-12-13",
-    "observacao": "Triagem por NEWS2 (adultos) e MEOWS (gestantes). O texto traz limiares inconsistentes (NEWS2 ≥4 e ≥5 em trechos diferentes): conferir versão oficial antes de usar o NEWS2 como gatilho."
+    "observacao": "Triagem por NEWS2 (adultos) e MEOWS (gestantes). O texto traz limiares inconsistentes (NEWS2 ≥4 e ≥5 em trechos diferentes): conferir versão oficial antes de usar o NEWS2 como gatilho.",
+    "area": "Infectologia"
   },
   {
     "id": "cfm-2381-2024",
@@ -86,7 +91,8 @@
     "doi": "10.36660/abc.20250620",
     "url": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0620_Diretriz_Dor_Toracica_2025_port.x66747.pdf",
     "verificadoEm": "2026-12-13",
-    "observacao": "Substitui a de 2021. Incorpora padrões de ECG de oclusão coronariana além do supra de ST. Para reperfusão no IAMCSST, a diretriz específica da SBC ainda é a V Diretriz (2015)."
+    "observacao": "Substitui a de 2021. Incorpora padrões de ECG de oclusão coronariana além do supra de ST. Para reperfusão no IAMCSST, a diretriz específica da SBC ainda é a V Diretriz (2015).",
+    "area": "Cardiologia"
   },
   {
     "id": "pcdt-avci-2023",
@@ -97,7 +103,8 @@
     "doi": "",
     "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/a/acidente-vascular-cerebral-isquemico-agudo",
     "verificadoEm": "2026-12-13",
-    "observacao": "No SUS, o PCDT preconiza alteplase. A tenecteplase teve aprovação da Anvisa para AVC informada em dez/2025 e a AHA/ASA 2026 a coloca como opção equivalente: acompanhar atualização do PCDT."
+    "observacao": "No SUS, o PCDT preconiza alteplase. A tenecteplase teve aprovação da Anvisa para AVC informada em dez/2025 e a AHA/ASA 2026 a coloca como opção equivalente: acompanhar atualização do PCDT.",
+    "area": "Neurologia"
   },
   {
     "id": "sbn-tfg-2024",
@@ -108,7 +115,8 @@
     "doi": "",
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11996086/",
     "verificadoEm": "2026-12-13",
-    "observacao": "Recomenda CKD-EPI 2021 sem correção por raça. A errata corrige o sinal do expoente (−1,200)."
+    "observacao": "Recomenda CKD-EPI 2021 sem correção por raça. A errata corrige o sinal do expoente (−1,200).",
+    "area": "Nefrologia"
   },
   {
     "id": "glasgow",
@@ -130,7 +138,8 @@
     "doi": "",
     "url": "https://diabetes.org.br/wp-content/uploads/2023/09/Orientacoes_Hipoglicemia_SBD.pdf",
     "verificadoEm": "2026-12-14",
-    "observacao": "Regra dos 15: nível 1 = 15 g de carboidrato rápido; nível 2 (< 54 mg/dL) = 30 g; reavaliar em 15 min."
+    "observacao": "Regra dos 15: nível 1 = 15 g de carboidrato rápido; nível 2 (< 54 mg/dL) = 30 g; reavaliar em 15 min.",
+    "area": "Endocrinologia"
   },
   {
     "id": "sbd-insulina-tecnica",
@@ -222,7 +231,8 @@
     "doi": "",
     "url": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf",
     "verificadoEm": "2026-12-14",
-    "observacao": "Transição da VPC10 para VPC20 (2 m VPC20, 4 m VPC10, reforço 12 m VPC20). O calendário muda ao longo do ano: conferir a cada atualização do app."
+    "observacao": "Transição da VPC10 para VPC20 (2 m VPC20, 4 m VPC10, reforço 12 m VPC20). O calendário muda ao longo do ano: conferir a cada atualização do app.",
+    "area": "Pediatria"
   },
   {
     "id": "caderneta-gestante-2026",
@@ -233,7 +243,8 @@
     "doi": "",
     "url": "https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-gestante.pdf",
     "verificadoEm": "2026-12-14",
-    "observacao": "Mínimo de 7 consultas (Rede Alyne); exames por trimestre; vacinas da gestante (dTpa ≥ 20 sem; VSR ≥ 28 sem)."
+    "observacao": "Mínimo de 7 consultas (Rede Alyne); exames por trimestre; vacinas da gestante (dTpa ≥ 20 sem; VSR ≥ 28 sem).",
+    "area": "Ginecologia e obstetrícia"
   },
   {
     "id": "gad7",
@@ -255,7 +266,8 @@
     "doi": "",
     "url": "https://diretriz.diabetes.org.br/tratamento-do-dm2-no-sus/",
     "verificadoEm": "2026-12-14",
-    "observacao": "Metformina 500 e 850 mg no SUS, até 2 g/dia; tratamento de escolha inicial. Glibenclamida 5 mg: 2,5–20 mg/dia. Gliclazida 30 e 60 mg: 30–120 mg/dia (SBD sugere preferir a gliclazida MR). O MS atualizou o PCDT de DM2 (Portaria SCTIE/MS nº 13, de 21/02/2026)."
+    "observacao": "Metformina 500 e 850 mg no SUS, até 2 g/dia; tratamento de escolha inicial. Glibenclamida 5 mg: 2,5–20 mg/dia. Gliclazida 30 e 60 mg: 30–120 mg/dia (SBD sugere preferir a gliclazida MR). O MS atualizou o PCDT de DM2 (Portaria SCTIE/MS nº 13, de 21/02/2026).",
+    "area": "Endocrinologia"
   },
   {
     "id": "bula-paracetamol",
@@ -289,7 +301,8 @@
     "url": "https://www.scielo.br/j/abc/a/tRJrwGzKX6C4GvMqdJpZcGk/",
     "verificadoEm": "2026-12-14",
     "observacao": "Metas de LDL: risco baixo <115, intermediário <100, alto <70, muito alto <50, extremo <40 mg/dL. Intensidade: moderada (redução 30–50%) sinvastatina 20–40, atorvastatina 10–20, rosuvastatina 5–10 mg; alta (≥50%) atorvastatina 40–80, rosuvastatina 20–40 mg. PCDT de Dislipidemia do MS em consulta pública (CP 94/2026).",
-    "pendente": "A tabela de intensidade foi conferida na Diretriz de Prevenção Cardiovascular da SBC (2019); conferir a tabela equivalente no PDF da diretriz de 2025 e o PCDT final do MS."
+    "pendente": "A tabela de intensidade foi conferida na Diretriz de Prevenção Cardiovascular da SBC (2019); conferir a tabela equivalente no PDF da diretriz de 2025 e o PCDT final do MS.",
+    "area": "Cardiologia"
   },
   {
     "id": "pcdt-asma-2026",
@@ -300,7 +313,8 @@
     "doi": "",
     "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-da-asma",
     "verificadoEm": "2026-12-14",
-    "observacao": "Budesonida-formoterol 6/200: etapas 1–2, 1 inalação se necessário; etapa 3, 1 inalação 1–2x/dia + 1 se necessário; etapas 4–5, 2 inalações 2x/dia + 1 se necessário; máximo 12/dia. Crise leve/moderada: salbutamol 100 mcg 4–10 jatos a cada 20 min na 1ª hora, com espaçador."
+    "observacao": "Budesonida-formoterol 6/200: etapas 1–2, 1 inalação se necessário; etapa 3, 1 inalação 1–2x/dia + 1 se necessário; etapas 4–5, 2 inalações 2x/dia + 1 se necessário; máximo 12/dia. Crise leve/moderada: salbutamol 100 mcg 4–10 jatos a cada 20 min na 1ª hora, com espaçador.",
+    "area": "Pneumologia"
   },
   {
     "id": "febrasgo-itu",
@@ -312,6 +326,94 @@
     "url": "https://www.febrasgo.org.br/",
     "verificadoEm": "2026-12-14",
     "observacao": "Cistite não complicada: fosfomicina 3 g dose única; nitrofurantoína 100 mg 4x/dia por 7 dias. Fluoroquinolonas não são primeira escolha; betalactâmicos não de rotina.",
-    "pendente": "Protocolo de 2018: procurar versão mais recente da FEBRASGO ou o consenso SBI/FEBRASGO/SBU e conferir a resistência local."
+    "pendente": "Protocolo de 2018: procurar versão mais recente da FEBRASGO ou o consenso SBI/FEBRASGO/SBU e conferir a resistência local.",
+    "area": "Infectologia"
+  },
+  {
+    "id": "sbc-ic-2026",
+    "titulo": "Diretriz Brasileira de Insuficiência Cardíaca – 2026",
+    "orgao": "SBC (DEIC)",
+    "ano": 2026,
+    "citacao": "Simões MV, Moura LZ, Alves SMM, et al. Arq Bras Cardiol. 2026;123(10):e20260830",
+    "doi": "10.36660/abc.20260830",
+    "url": "https://abccardiol.org/wp-content/uploads/articles_xml/0066-782x-abc-123-10-e20260830/0066-782x-abc-123-10-e20260830.pdf",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Substitui a diretriz de 2018 e a atualização de 2021. ICFEr = FEVE <50%; ICFEp ≥50%. Quatro pilares (IECA/BRA/INRA, betabloqueador, ARM, iSGLT2) com doses-alvo em até 8 semanas (Quadro 6.1). ICD: furosemida IV 20–40 mg (virgem) ou 1–2x a dose oral; meta de diurese >100–150 mL/h em 6 h; acetazolamida 500 mg/dia.",
+    "area": "Cardiologia"
+  },
+  {
+    "id": "sbc-fa-2025",
+    "titulo": "Diretriz Brasileira de Fibrilação Atrial – 2025",
+    "orgao": "SOBRAC / SBC",
+    "ano": 2025,
+    "citacao": "Cintra FD, Pisani CF, Rezende AGS, et al. Arq Bras Cardiol. 2025;122(9):e20250618",
+    "doi": "10.36660/abc.20250618",
+    "url": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0618_Diretriz-de-Fibrilacao-Atrial_port.x66747.pdf",
+    "verificadoEm": "2026-12-14",
+    "observacao": "CHA2DS2-VA: ≥2 anticoagular; 1 individualizar; 0 não. Apixabana 5 mg 2x (2,5 mg se 2 de 3: ≥80 anos, ≤60 kg, Cr ≥1,5); rivaroxabana 20 mg (15 mg se ClCr 15–49); dabigatrana 150 mg 2x (110 mg); edoxabana 60 mg (30 mg). Varfarina INR 2–3. FC alvo <80 bpm (até <110 se assintomático). Cardioversão: <24 h com anticoagulação; ≥24 h ETE ou 3 semanas; manter ≥4 semanas depois.",
+    "area": "Cardiologia"
+  },
+  {
+    "id": "pcdt-dm2-2026",
+    "titulo": "PCDT do Diabete Melito Tipo 2",
+    "orgao": "Ministério da Saúde / Conitec",
+    "ano": 2026,
+    "citacao": "Portaria SCTIE/MS nº 13, de 21/02/2026",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Atualiza o PCDT de 2024 e inclui análogos de insulina para DM2 no SUS.",
+    "pendente": "Conferir no texto do PCDT 2026 os critérios de iSGLT2 e de análogos de insulina.",
+    "area": "Endocrinologia"
+  },
+  {
+    "id": "telessaude-insulina-dm2",
+    "titulo": "Uso de insulina no diabetes tipo 2",
+    "orgao": "Telessaúde HC-UFMG (UNA-SUS)",
+    "ano": 2020,
+    "citacao": "E-book para profissionais da APS",
+    "doi": "",
+    "url": "https://ares.unasus.gov.br/acervo/html/ARES/3259/1/Insulina%20no%20Diabetes%20tipo%202.pdf",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Início: insulina basal ao deitar, 10 UI ou 0,1–0,2 UI/kg/dia; manter metformina; ajustar 2–4 UI a cada 3–7 dias até glicemia de jejum 80–130 mg/dL.",
+    "pendente": "Material de apoio da APS: trocar pelo capítulo de insulinoterapia da SBD quando o site abrir."
+  },
+  {
+    "id": "amb-hipotireoidismo",
+    "titulo": "Hipotireoidismo: tratamento",
+    "orgao": "AMB / SBEM (Projeto Diretrizes)",
+    "ano": 0,
+    "citacao": "Projeto Diretrizes AMB, Sociedade Brasileira de Endocrinologia e Metabologia",
+    "doi": "",
+    "url": "https://amb.org.br/files/ans/hipotireoidismo-tratamento.pdf",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Levotiroxina: adulto jovem 1,2–1,7 mcg/kg/dia (média ~112 mcg/dia); idosos 1–1,5 mcg/kg/dia, começando com dose baixa. Manter a mesma marca. TSH 6–8 semanas após ajuste. Subclínico: tratar se TSH >10 (Consenso SBEM 2013).",
+    "pendente": "Documento do Projeto Diretrizes sem data clara: procurar posicionamento mais recente da SBEM sobre hipotireoidismo.",
+    "area": "Endocrinologia"
+  },
+  {
+    "id": "sbem-hipertireoidismo-2013",
+    "titulo": "Consenso brasileiro para o diagnóstico e tratamento do hipertireoidismo",
+    "orgao": "SBEM (Departamento de Tireoide)",
+    "ano": 2013,
+    "citacao": "Arq Bras Endocrinol Metab. 2013;57(3):205 e seguintes",
+    "doi": "",
+    "url": "https://www.scielo.br/j/abem/a/k5s3N3nf4gs8DxDsnPWBQ3r/",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Metimazol é a droga de escolha fora do 1º trimestre: 10 mg/dia em casos leves e 20–30 mg/dia nos mais graves (TelessaúdeRS). PTU 200–400 mg/dia em 3 tomadas no 1º trimestre (FEBRASGO/SBEM 2022).",
+    "pendente": "Consenso de 2013: procurar atualização da SBEM.",
+    "area": "Endocrinologia"
+  },
+  {
+    "id": "pcdt-drc-2024",
+    "titulo": "PCDT das Estratégias para Atenuar a Progressão da Doença Renal Crônica",
+    "orgao": "Ministério da Saúde / Conitec",
+    "ano": 2024,
+    "citacao": "Portaria Conjunta SAES/SECTICS nº 11, de 16/09/2024",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-de-estrategias-para-atenuar-a-progressao-da-doenca-renal-cronica",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Dapagliflozina 10 mg 1x/dia no SUS: TFG 25–75 mL/min/1,73 m², em uso de IECA ou BRA, e diabetes ou RAC >300 mg/g; suspender ao iniciar diálise ou transplante. Novo PCDT unificado do cuidado na DRC em consulta pública (CP 56/2026).",
+    "area": "Nefrologia"
   }
 ]

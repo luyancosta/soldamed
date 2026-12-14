@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { medicamentos, SISTEMAS, principioAtivo } from '../data/medicamentos'
+import { daCondicao, medicamentos, SISTEMAS, principioAtivo } from '../data/medicamentos'
 import { verificarPrescricao } from './verificador'
 import referencias from '../data/referencias.json'
 
@@ -8,12 +8,12 @@ const por = (id: string) => medicamentos.find((m) => m.id === id)!
 describe('catálogo por sistema', () => {
   it('todo medicamento aparece em alguma condição de algum sistema', () => {
     const condicoes = new Set(SISTEMAS.flatMap((s) => s.condicoes))
-    for (const m of medicamentos) expect(condicoes.has(m.categoria), m.id).toBe(true)
+    for (const m of medicamentos) for (const c of [m.categoria, ...(m.outras ?? [])]) expect(condicoes.has(c), `${m.id}: ${c}`).toBe(true)
   })
 
   it('toda condição listada tem pelo menos um medicamento', () => {
     for (const s of SISTEMAS)
-      for (const c of s.condicoes) expect(medicamentos.some((m) => m.categoria === c), c).toBe(true)
+      for (const c of s.condicoes) expect(medicamentos.some((m) => daCondicao(m, c)), c).toBe(true)
   })
 
   it('ids únicos e referência existente', () => {

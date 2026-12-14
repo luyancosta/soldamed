@@ -2,6 +2,8 @@ import { medicamentos } from '../data/medicamentos'
 import { modelos } from '../data/documentos'
 import { flashcards } from '../data/flashcards'
 import { folhetos } from '../data/folhetos'
+import { condicoes } from '../data/condicoes'
+import { referencias } from './referencias'
 
 export type ResultadoBusca = { titulo: string; tipo: string; rota: string; termos: string }
 
@@ -33,12 +35,15 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Logbook de casos e procedimentos', tipo: 'Estudo', rota: '/estudo/logbook', termos: 'logbook portfolio casos procedimentos registro' },
   { titulo: 'Questões por tema', tipo: 'Estudo', rota: '/estudo/questoes', termos: 'questoes residencia prova simulado' },
   { titulo: 'Conta e meus dados', tipo: 'Conta', rota: '/conta', termos: 'login conta sincronizar exportar apagar dados privacidade lgpd' },
+  { titulo: 'Diretrizes brasileiras (PDF oficial)', tipo: 'Diretrizes', rota: '/diretrizes', termos: 'diretriz protocolo pcdt pdf consenso sociedade ministerio' },
   { titulo: 'Referências do app', tipo: 'Referências', rota: '/referencias', termos: 'diretriz fonte referencia' },
 ]
 
 export const INDICE: ResultadoBusca[] = [
   ...ITENS_FIXOS,
-  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${m.porque.classe}` })),
+  ...condicoes.map((c) => ({ titulo: c.nome, tipo: 'Doença · resumo de manejo', rota: `/doencas/${c.id}`, termos: `${c.resumo} ${c.secoes.map((x) => x.titulo).join(' ')}` })),
+  ...referencias.filter((r) => r.area).map((r) => ({ titulo: r.titulo, tipo: `Diretriz · ${r.area}`, rota: '/diretrizes', termos: `${r.orgao} ${r.ano} diretriz` })),
+  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe}` })),
   ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: d.descricao })),
   ...folhetos.map((f) => ({ titulo: f.titulo, tipo: 'Paciente', rota: `/paciente/${f.id}`, termos: f.subtitulo + ' orientacao paciente folheto' })),
   ...flashcards.map((f) => ({ titulo: f.pergunta, tipo: `Cartão · ${f.tema}`, rota: '/estudo', termos: f.tema })),

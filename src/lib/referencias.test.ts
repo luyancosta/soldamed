@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { diasDesdeVerificacao, PRAZO_REVISAO_DIAS, precisaRevisar, referencias } from './referencias'
-import { medicamentos, prescricaoEnfermariaExemplo } from '../data/medicamentos'
+import { medicamentos, modelosEnfermaria } from '../data/medicamentos'
+import { condicoes } from '../data/condicoes'
 import { flashcards } from '../data/flashcards'
 import { modelos } from '../data/documentos'
 import { folhetos } from '../data/folhetos'
@@ -15,7 +16,8 @@ describe('referências', () => {
     for (const q of questoes) expect(ids, q.id).toContain(q.referencia)
     for (const f of folhetos) expect(ids, f.id).toContain(f.referencia)
     for (const d of modelos) if (d.referencia) expect(ids, d.id).toContain(d.referencia)
-    for (const it of prescricaoEnfermariaExemplo.itens) if (it.referencia) expect(ids, it.item).toContain(it.referencia)
+    for (const mod of modelosEnfermaria) for (const it of mod.itens) if (it.referencia) expect(ids, it.item).toContain(it.referencia)
+    for (const c of condicoes) for (const r of c.referencias) expect(ids, c.id).toContain(r)
   })
 
   it('questões bem formadas', () => {

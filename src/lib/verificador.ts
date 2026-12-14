@@ -4,13 +4,16 @@ export type Alerta = { nivel: 'grave' | 'atencao'; texto: string }
 
 const IECA = new Set(['enalapril-10'])
 const BRA = new Set(['losartana-50'])
+const INRA = new Set(['sacubitril-valsartana-50'])
 /** Classes em que dois itens juntos costumam ser duplicidade terapêutica. */
 const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'duas estatinas', ids: new Set(['sinvastatina-40', 'atorvastatina-40']) },
   { nome: 'duas sulfonilureias', ids: new Set(['gliclazida-mr-30', 'glibenclamida-5']) },
+  { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20']) },
+  { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25']) },
   { nome: 'dois antibióticos para cistite', ids: new Set(['fosfomicina-3g', 'nitrofurantoina-100']) },
 ]
-const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25'])
+const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25', 'espironolactona-25', 'sacubitril-valsartana-50'])
 
 /** Regras simples de checagem. Cada regra nova precisa de referência e revisão médica. */
 export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
@@ -20,6 +23,11 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
   const temBra = [...ids].some((id) => BRA.has(id))
   if (temIeca && temBra)
     alertas.push({ nivel: 'grave', texto: 'IECA + BRA juntos: associação não recomendada (risco de hipercalemia e lesão renal).' })
+  const temInra = [...ids].some((id) => INRA.has(id))
+  if (temInra && (temIeca || temBra))
+    alertas.push({ nivel: 'grave', texto: 'Sacubitril-valsartana não se associa a IECA nem a BRA. Na troca, suspender o IECA 36 horas antes.' })
+  if (ids.has('espironolactona-25') && (temIeca || temBra || temInra))
+    alertas.push({ nivel: 'atencao', texto: 'Espironolactona com IECA/BRA/INRA: risco de hipercalemia. Pedir potássio e creatinina antes e depois de iniciar.' })
   const repetidos = itens.filter((m, i) => itens.findIndex((x) => x.id === m.id) !== i)
   if (repetidos.length) alertas.push({ nivel: 'grave', texto: `Medicamento repetido: ${repetidos[0].nome}.` })
   else {

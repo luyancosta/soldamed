@@ -90,12 +90,22 @@ function SePrecisar() {
   )
 }
 
+function Seringa() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M27 6l7 7M30.5 9.5L13 27l-4-4L26.5 5.5" stroke="#1A1A17" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M11 25l-6 6M17 17l3 3M21 13l3 3" stroke="#1A1A17" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 const UNIDADE = {
   comprimido: ['comprimido', 'comprimidos', Comprimido],
   'cápsula': ['cápsula', 'cápsulas', Capsula],
   jato: ['jato', 'jatos', Bombinha],
   'inalação': ['inalação', 'inalações', Bombinha],
   'sachê': ['sachê', 'sachês', Sache],
+  'unidade de insulina': ['unidade', 'unidades', Seringa],
 } as const
 
 /** "1 comprimido", "4 jatos"… */

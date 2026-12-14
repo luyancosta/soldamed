@@ -139,6 +139,8 @@ export function Inicio() {
           <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
           <Link to="/documentos" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Documentos</b><small>Admissão, SOAP, SBAR, alta, atestado</small></Link>
           <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
+          <Link to="/doencas" className="atalho"><IconeLivro cor="#1F4D3A" /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
+          <Link to="/diretrizes" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
         </div>
 
         <Link to="/guias" className="faixa" style={{ background: '#E3EDE6', color: '#1F4D3A', padding: '14px 16px', borderRadius: 18 }}>

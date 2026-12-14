@@ -7,13 +7,15 @@ export type Medicamento = {
   id: string
   nome: string
   categoria: string
+  /** Outras condições do catálogo em que o mesmo remédio aparece. */
+  outras?: string[]
   quantidade: string
   posologia: string
   periodos: Periodo[]
   comprimidos: number
   continuo: boolean
   /** Forma da unidade nos pictogramas (padrão: comprimido). */
-  unidade?: 'comprimido' | 'cápsula' | 'jato' | 'sachê' | 'inalação'
+  unidade?: 'comprimido' | 'cápsula' | 'jato' | 'sachê' | 'inalação' | 'unidade de insulina'
   /** Uso "se precisar" (dor, febre, falta de ar). */
   seNecessario?: boolean
   /** Intervalo entre doses, em horas (pictograma do relógio). */
@@ -33,6 +35,7 @@ export const medicamentos: Medicamento[] = [
     id: 'losartana-50',
     nome: 'Losartana 50 mg',
     categoria: 'Hipertensão',
+    outras: ['Doença renal crônica'],
     quantidade: '30 comp/mês',
     posologia: 'Tomar 1 comprimido pela manhã, todos os dias (uso contínuo).',
     periodos: ['manha'],
@@ -81,6 +84,7 @@ export const medicamentos: Medicamento[] = [
     id: 'enalapril-10',
     nome: 'Enalapril 10 mg',
     categoria: 'Hipertensão',
+    outras: ['Doença renal crônica'],
     quantidade: '60 comp/mês',
     posologia: 'Tomar 1 comprimido de manhã e 1 à noite, todos os dias (uso contínuo).',
     periodos: ['manha', 'noite'],
@@ -339,23 +343,198 @@ export const medicamentos: Medicamento[] = [
     },
     referencia: 'febrasgo-itu',
   },
+  // ---------- Insuficiência cardíaca (ICFEr: quatro pilares) ----------
+  {
+    id: 'carvedilol-3125',
+    nome: 'Carvedilol 3,125 mg',
+    categoria: 'Insuficiência cardíaca',
+    quantidade: '60 comp/mês',
+    posologia: 'Tomar 1 comprimido de manhã e 1 à noite, todos os dias (uso contínuo). Não parar por conta própria.',
+    periodos: ['manha', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Betabloqueador (um dos quatro pilares da ICFEr).',
+      doseUsual: 'Início 3,125 mg 2x/dia; aumentar aos poucos, se tolerado, até o alvo de 50 mg 2x/dia (alvos em até 8 semanas).',
+      atencao: 'Começar com o paciente compensado (sem congestão importante). Tontura, FC <50 ou piora da falta de ar: reavaliar.',
+    },
+    referencia: 'sbc-ic-2026',
+  },
+  {
+    id: 'espironolactona-25',
+    nome: 'Espironolactona 25 mg',
+    categoria: 'Insuficiência cardíaca',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido pela manhã, todos os dias (uso contínuo).',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Antagonista mineralocorticoide (pilar da ICFEr; também na ICFEp sintomática).',
+      doseUsual: 'Início 25 mg/dia; alvo 25–50 mg/dia.',
+      atencao: 'Pedir potássio e creatinina antes e após iniciar. Na ICFEp, usar se TFG >25 e K <5,0. Evitar suplemento de potássio junto.',
+    },
+    referencia: 'sbc-ic-2026',
+  },
+  {
+    id: 'dapagliflozina-10',
+    nome: 'Dapagliflozina 10 mg',
+    categoria: 'Insuficiência cardíaca',
+    outras: ['Diabetes', 'Doença renal crônica'],
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido pela manhã, todos os dias (uso contínuo).',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Inibidor de SGLT2 (pilar da ICFEr e ICFEp; protege o rim na DRC).',
+      doseUsual: '10 mg 1x/dia (dose inicial = dose-alvo). No SUS para DRC: TFG 25–75, com IECA/BRA, e diabetes ou RAC >300 mg/g.',
+      atencao: 'Orientar higiene íntima (infecção genital). Suspender em jejum prolongado, cirurgia ou doença aguda grave (risco de cetoacidose).',
+    },
+    referencia: 'sbc-ic-2026',
+  },
+  {
+    id: 'sacubitril-valsartana-50',
+    nome: 'Sacubitril-valsartana 50 mg (24/26 mg)',
+    categoria: 'Insuficiência cardíaca',
+    quantidade: '60 comp/mês',
+    posologia: 'Tomar 1 comprimido de manhã e 1 à noite, todos os dias (uso contínuo).',
+    periodos: ['manha', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Inibidor da neprilisina e do receptor de angiotensina (INRA).',
+      doseUsual: 'Início 50 mg (24/26) 2x/dia; alvo 200 mg (97/103) 2x/dia.',
+      atencao: 'Indicado para quem segue sintomático com IECA/BRA. Suspender o IECA 36 horas antes da 1ª dose. Não associar a IECA nem a BRA.',
+    },
+    referencia: 'sbc-ic-2026',
+  },
+  {
+    id: 'metoprolol-succinato-25',
+    nome: 'Succinato de metoprolol 25 mg',
+    categoria: 'Insuficiência cardíaca',
+    outras: ['Fibrilação atrial'],
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido por dia, sempre no mesmo horário (uso contínuo). Não partir nem mastigar.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Betabloqueador de liberação prolongada (ICFEr; controle de frequência na FA).',
+      doseUsual: 'IC: início 25 mg/dia, alvo 200 mg/dia. FA: 50–400 mg/dia (succinato), buscando FC <80 bpm.',
+      atencao: 'Não parar de repente. FC <50, tontura ou desmaio: reavaliar.',
+    },
+    referencia: 'sbc-ic-2026',
+  },
+  // ---------- Fibrilação atrial (anticoagulação) ----------
+  {
+    id: 'apixabana-5',
+    nome: 'Apixabana 5 mg',
+    categoria: 'Fibrilação atrial',
+    quantidade: '60 comp/mês',
+    posologia: 'Tomar 1 comprimido de manhã e 1 à noite, a cada 12 horas, todos os dias (uso contínuo). Não pular doses.',
+    periodos: ['manha', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Anticoagulante oral direto (inibidor do fator Xa).',
+      doseUsual: '5 mg 2x/dia; 2,5 mg 2x/dia se 2 de 3: idade ≥80 anos, peso ≤60 kg, creatinina ≥1,5 mg/dL.',
+      atencao: 'Anticoagular se CHA2DS2-VA ≥2 (1: individualizar). Avaliar sangramento, função renal e interações. Avisar antes de procedimentos.',
+    },
+    referencia: 'sbc-fa-2025',
+  },
+  {
+    id: 'rivaroxabana-20',
+    nome: 'Rivaroxabana 20 mg',
+    categoria: 'Fibrilação atrial',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido por dia, sempre no mesmo horário (uso contínuo). Não pular doses.',
+    periodos: ['noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Anticoagulante oral direto (inibidor do fator Xa).',
+      doseUsual: '20 mg 1x/dia; 15 mg 1x/dia se clearance de creatinina 15–49 mL/min.',
+      atencao: 'Anticoagular se CHA2DS2-VA ≥2 (1: individualizar). Conferir função renal ao menos 1x/ano. Sangramento: procurar atendimento.',
+    },
+    referencia: 'sbc-fa-2025',
+  },
+  // ---------- Diabetes (insulina) ----------
+  {
+    id: 'insulina-nph-10',
+    nome: 'Insulina NPH 100 UI/mL',
+    categoria: 'Diabetes',
+    quantidade: '1 frasco ou caneta',
+    posologia: 'Aplicar 10 unidades na barriga ou na coxa às 22 h, todos os dias. Medir a glicemia em jejum e trazer as anotações.',
+    periodos: ['noite'],
+    comprimidos: 10,
+    continuo: true,
+    unidade: 'unidade de insulina',
+    porque: {
+      classe: 'Insulina basal humana (início da insulinização no DM2).',
+      doseUsual: 'Início 10 UI ou 0,1–0,2 UI/kg ao deitar, mantendo a metformina. Ajustar 2–4 UI a cada 3–7 dias até glicemia de jejum 80–130 mg/dL.',
+      atencao: 'Ensinar técnica de aplicação, rodízio de locais e a regra dos 15 para hipoglicemia. Pode reduzir a sulfonilureia da noite.',
+    },
+    referencia: 'telessaude-insulina-dm2',
+  },
+  // ---------- Tireoide ----------
+  {
+    id: 'levotiroxina-50',
+    nome: 'Levotiroxina 50 mcg',
+    categoria: 'Tireoide',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido em jejum, só com água, 1 hora antes do café da manhã, todos os dias (uso contínuo). Usar sempre a mesma marca.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Hormônio tireoidiano (reposição no hipotireoidismo).',
+      doseUsual: 'Dose plena em adulto jovem ~1,2–1,7 mcg/kg/dia; idosos e cardiopatas começam baixo (ex.: 25–50 mcg) e sobem devagar. Dosar TSH 6–8 semanas após cada ajuste.',
+      atencao: 'Não tomar junto com cálcio, ferro ou antiácidos (separar horas). Palpitação ou dor no peito ao aumentar: reavaliar.',
+    },
+    referencia: 'amb-hipotireoidismo',
+  },
+  {
+    id: 'metimazol-10',
+    nome: 'Metimazol 10 mg',
+    categoria: 'Tireoide',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido por dia, sempre no mesmo horário.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Antitireoidiano (doença de Graves e bócio tóxico).',
+      doseUsual: '10 mg/dia nos casos leves; 20–30 mg/dia nos mais graves, reduzindo para a menor dose que mantenha o paciente eutireoideo.',
+      atencao: 'Febre ou dor de garganta: suspender e pedir hemograma na hora (agranulocitose). No 1º trimestre da gestação, preferir propiltiouracil.',
+    },
+    referencia: 'sbem-hipertireoidismo-2013',
+  },
 ]
 
 /** Sistemas e condições, na ordem em que aparecem no catálogo. */
 export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'dor', nome: 'Dor e febre', condicoes: ['Analgésicos e antitérmicos'] },
-  { id: 'cardio', nome: 'Cardiovascular', condicoes: ['Hipertensão', 'Colesterol'] },
-  { id: 'endocrino', nome: 'Endocrinologia', condicoes: ['Diabetes'] },
+  { id: 'cardio', nome: 'Cardiovascular', condicoes: ['Hipertensão', 'Insuficiência cardíaca', 'Fibrilação atrial', 'Colesterol'] },
+  { id: 'endocrino', nome: 'Endocrinologia', condicoes: ['Diabetes', 'Tireoide'] },
+  { id: 'nefro', nome: 'Rins', condicoes: ['Doença renal crônica'] },
   { id: 'respiratorio', nome: 'Respiratório', condicoes: ['Asma'] },
   { id: 'infeccoes', nome: 'Infecções', condicoes: ['Cistite não complicada (mulher)'] },
 ]
+
+/** O medicamento aparece nesta condição do catálogo? */
+export const daCondicao = (m: Medicamento, c: string) => m.categoria === c || !!m.outras?.includes(c)
 
 /** Princípio ativo (para o verificador achar duplicidade entre apresentações). */
 export const principioAtivo = (m: Medicamento) => m.nome.split(/ \d/)[0].replace(/ MR$/, '').trim().toLowerCase()
 
 export type ItemEnfermaria = { item: string; grupo: string; referencia?: string }
 
-export const prescricaoEnfermariaExemplo: { titulo: string; itens: ItemEnfermaria[] } = {
+export type ModeloEnfermaria = { id: string; nome: string; titulo: string; itens: ItemEnfermaria[] }
+
+export const prescricaoEnfermariaExemplo: ModeloEnfermaria = {
+  id: 'pac',
+  nome: 'Pneumonia',
   titulo: 'Exemplo: pneumonia comunitária, internação em enfermaria',
   itens: [
     { item: 'Dieta branda via oral', grupo: 'Dieta' },
@@ -366,3 +545,20 @@ export const prescricaoEnfermariaExemplo: { titulo: string; itens: ItemEnfermari
     { item: 'Sinais vitais e saturação 6/6h', grupo: 'Cuidados de enfermagem' },
   ],
 }
+
+export const modelosEnfermaria: ModeloEnfermaria[] = [
+  prescricaoEnfermariaExemplo,
+  {
+    id: 'icd',
+    nome: 'IC descompensada',
+    titulo: 'Exemplo: insuficiência cardíaca descompensada com congestão (quente e úmido)',
+    itens: [
+      { item: 'Dieta hipossódica; restrição hídrica de 2 L/24 h', grupo: 'Dieta', referencia: 'sbc-ic-2026' },
+      { item: 'Furosemida EV em bólus: 20–40 mg se não usava; se já usava, 1–2 vezes a dose oral diária. Reavaliar em 6 h: sem diurese >100–150 mL/h, dobrar a dose', grupo: 'Diurético', referencia: 'sbc-ic-2026' },
+      { item: 'Acetazolamida 500 mg VO 1x/dia, junto com a furosemida, se hipervolemia', grupo: 'Diurético', referencia: 'sbc-ic-2026' },
+      { item: 'Enoxaparina 40 mg SC 1x/dia', grupo: 'Profilaxia de TEV', referencia: 'sbacv-tev' },
+      { item: 'Peso diário em jejum, balanço hídrico e diurese (meta 3–4 L/24 h)', grupo: 'Cuidados de enfermagem', referencia: 'sbc-ic-2026' },
+      { item: 'Revisar os quatro pilares (IECA/BRA/INRA, betabloqueador, espironolactona, iSGLT2) e programar retorno em 7–14 dias após a alta', grupo: 'Antes da alta', referencia: 'sbc-ic-2026' },
+    ],
+  },
+]

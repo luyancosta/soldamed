@@ -13,6 +13,8 @@ export type Referencia = {
   observacao?: string
   /** Preenchido quando a referência ainda precisa ser confirmada por alguém. */
   pendente?: string
+  /** Área da aba Diretrizes (só para diretrizes e protocolos). */
+  area?: string
 }
 
 /** Depois deste prazo, a referência aparece com aviso "rever" no app e falha o teste. */

@@ -1,0 +1,322 @@
+// Resumos de manejo por doença. Texto escrito para o Soldamed; números e condutas vêm
+// das diretrizes brasileiras citadas. O Harrison serve só de roteiro (o que não pode faltar).
+// Todo resumo precisa de revisão médica antes de uso clínico real.
+
+export type Secao = { titulo: string; itens: string[] }
+
+export type Condicao = {
+  id: string
+  nome: string
+  /** id do sistema em SISTEMAS (medicamentos.ts) */
+  sistema: string
+  /** Nome da condição no catálogo de remédios, quando houver. */
+  catalogo?: string
+  resumo: string
+  secoes: Secao[]
+  referencias: string[]
+  /** Capítulo do Harrison (20ª ed.) usado como roteiro de estudo. */
+  harrison?: string
+}
+
+export const condicoes: Condicao[] = [
+  {
+    id: 'hipertensao',
+    nome: 'Hipertensão arterial',
+    sistema: 'cardio',
+    catalogo: 'Hipertensão',
+    resumo: 'Meta de PA abaixo de 130/80 mmHg para todos; a maioria começa com dois remédios em dose baixa.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'PA de consultório ≥140 e/ou ≥90 mmHg em duas ocasiões.',
+          'Confirmar e acompanhar com MAPA ou MRPA.',
+          'Pré-hipertensão: 120–139 e/ou 80–89 mmHg.',
+        ],
+      },
+      {
+        titulo: 'Avaliação inicial',
+        itens: [
+          'Pesquisar fatores de risco, lesão de órgão-alvo, doença cardiovascular e DRC no diagnóstico e pelo menos 1 vez por ano.',
+          'Estimar o risco cardiovascular com o escore PREVENT.',
+        ],
+      },
+      {
+        titulo: 'Quando tratar',
+        itens: [
+          'Mudança de estilo de vida para todos com PA ≥120/80 mmHg.',
+          'PA ≥140/90: começar remédio.',
+          'PA 130–139/80–89 com alto risco cardiovascular: remédio se não atingir a meta após 3 meses de medidas não medicamentosas.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Maioria: associação de dois remédios em dose baixa, de preferência num comprimido só.',
+          'Monoterapia: pré-hipertensão de alto risco, estágio 1 de baixo risco, frágeis, ≥80 anos ou hipotensão ortostática sintomática.',
+          'Classes preferenciais: tiazídico (ou similar), IECA ou BRA, e bloqueador de canal de cálcio.',
+          'Betabloqueador só com indicação própria (IC, FA, doença coronariana).',
+          'Nunca associar IECA com BRA.',
+        ],
+      },
+      { titulo: 'Metas', itens: ['PA <130/80 mmHg; se não tolerar, o menor valor tolerado.', 'Confirmar o controle com MAPA ou MRPA.'] },
+    ],
+    referencias: ['sbc-ha-2025'],
+    harrison: 'cap. 271 (Doença vascular hipertensiva)',
+  },
+  {
+    id: 'insuficiencia-cardiaca',
+    nome: 'Insuficiência cardíaca',
+    sistema: 'cardio',
+    catalogo: 'Insuficiência cardíaca',
+    resumo: 'Na ICFEr, quatro remédios juntos, chegando às doses-alvo em até 8 semanas. Na descompensação, furosemida venosa na primeira hora.',
+    secoes: [
+      {
+        titulo: 'Classificação (diretriz 2026)',
+        itens: [
+          'ICFEr: FEVE <50% (a antiga "levemente reduzida", 41–49%, agora é tratada como ICFEr).',
+          'ICFEp: FEVE ≥50%.',
+          'ICFEm (melhorada): FEVE basal <40% que sobe 10 pontos ou mais e fica ≥40%.',
+        ],
+      },
+      {
+        titulo: 'ICFEr: os quatro pilares',
+        itens: [
+          '1. IECA, BRA ou sacubitril-valsartana (INRA). IECA é a primeira escolha; INRA se seguir sintomático. Na troca de IECA por INRA, esperar 36 horas.',
+          '2. Betabloqueador: bisoprolol, carvedilol ou succinato de metoprolol.',
+          '3. Antagonista mineralocorticoide: espironolactona ou eplerenona.',
+          '4. iSGLT2: dapagliflozina ou empagliflozina, com ou sem diabetes.',
+          'Começar juntos ou em etapas rápidas; doses-alvo de preferência em até 8 semanas.',
+        ],
+      },
+      {
+        titulo: 'Doses iniciais → alvo',
+        itens: [
+          'Enalapril 2,5 mg 2x/dia → 10–20 mg 2x/dia.',
+          'Captopril 6,25 mg 3x/dia → 50 mg 3x/dia.',
+          'Losartana 25–50 mg/dia → 100–150 mg/dia.',
+          'Sacubitril-valsartana 50 mg 2x/dia → 200 mg 2x/dia.',
+          'Carvedilol 3,125 mg 2x/dia → 50 mg 2x/dia.',
+          'Bisoprolol 1,25 mg/dia → 10 mg/dia.',
+          'Succinato de metoprolol 25 mg/dia → 200 mg/dia.',
+          'Espironolactona 25 mg/dia → 25–50 mg/dia.',
+          'Dapagliflozina ou empagliflozina 10 mg/dia (dose única).',
+          'Opções: ivabradina 5 → 7,5 mg 2x/dia; hidralazina + isossorbida 25/20 → 100/40 mg 3x/dia.',
+        ],
+      },
+      {
+        titulo: 'ICFEp',
+        itens: [
+          'iSGLT2 nos sintomáticos.',
+          'Espironolactona ou finerenona se TFG >25 e potássio <5,0.',
+          'Diurético de alça para aliviar a congestão.',
+          'Obesidade (IMC ≥30): perda de peso, exercício e, se indicado, semaglutida ou tirzepatida.',
+        ],
+      },
+      {
+        titulo: 'IC descompensada (pronto-socorro)',
+        itens: [
+          'Avaliar na primeira hora e procurar o fator de piora: coronária, hipertensão, arritmia, problema mecânico, pulmonar, infecção, tamponamento.',
+          'Quente e úmido: furosemida IV na primeira hora (+ vasodilatador em casos selecionados).',
+          'Frio e úmido: diurético + nitroprussiato se PAS >90; dobutamina se PAS <90 ou choque.',
+          'Furosemida: 20–40 mg IV se nunca usou; se já usa, 1–2 vezes a dose oral diária em bólus.',
+          'Em 6 horas, esperar diurese >100–150 mL/h. Se não vier, dobrar a dose. Teto: 400–600 mg/dia.',
+          'Hipervolemia: associar acetazolamida 500 mg/dia já na admissão. Congestão refratária: hidroclorotiazida 50–100 mg/dia.',
+          'Meta na internação: diurese de 3–4 L/24 h, com restrição hídrica de 2 L/24 h.',
+        ],
+      },
+      {
+        titulo: 'Antes da alta',
+        itens: ['Iniciar e titular os quatro pilares.', 'Ferro IV se houver deficiência de ferro.', 'Retorno em 7 a 14 dias.'],
+      },
+    ],
+    referencias: ['sbc-ic-2026'],
+    harrison: 'caps. 252 e 253 (Insuficiência cardíaca)',
+  },
+  {
+    id: 'fibrilacao-atrial',
+    nome: 'Fibrilação atrial',
+    sistema: 'cardio',
+    catalogo: 'Fibrilação atrial',
+    resumo: 'Decidir a anticoagulação pelo CHA2DS2-VA e controlar a frequência abaixo de 80 bpm.',
+    secoes: [
+      {
+        titulo: 'Risco de AVC: CHA2DS2-VA',
+        itens: [
+          'IC (1), hipertensão (1), idade ≥75 (2), diabetes (1), AVC/AIT/embolia prévios (2), doença vascular (1), idade 65–74 (1). O sexo não pontua mais.',
+          '≥2 pontos: anticoagular. 1 ponto: decidir caso a caso. 0: não anticoagular.',
+        ],
+      },
+      {
+        titulo: 'Anticoagulantes',
+        itens: [
+          'Apixabana 5 mg 2x/dia; 2,5 mg 2x/dia se 2 de 3: ≥80 anos, ≤60 kg, creatinina ≥1,5 mg/dL.',
+          'Rivaroxabana 20 mg 1x/dia; 15 mg se clearance de creatinina 15–49 mL/min.',
+          'Dabigatrana 150 mg 2x/dia; 110 mg 2x/dia se ≥80 anos, uso de verapamil ou alto risco de sangramento.',
+          'Edoxabana 60 mg 1x/dia; 30 mg se TFG 15–50, peso ≤60 kg ou certos inibidores (dronedarona, ciclosporina, eritromicina, cetoconazol).',
+          'Varfarina: INR 2,0–3,0, com mais de 70% do tempo na faixa.',
+        ],
+      },
+      {
+        titulo: 'Controle de frequência',
+        itens: [
+          'Alvo: FC de repouso <80 bpm (até <110 bpm é aceitável se assintomático).',
+          'Opções orais: betabloqueador (metoprolol, bisoprolol, carvedilol, atenolol), diltiazem ou verapamil, digoxina 0,125–0,25 mg/dia; amiodarona em casos selecionados.',
+          'Agudo IV: metoprolol 2,5–5 mg em bólus (até 4 doses); amiodarona 300 mg em 30–60 min, depois 900–1.200 mg em 24 h.',
+        ],
+      },
+      {
+        titulo: 'Cardioversão',
+        itens: [
+          'FA com menos de 24 h: pode cardioverter com anticoagulação no momento (DOAC, enoxaparina 1 mg/kg ou heparina).',
+          '24 h ou mais (ou tempo desconhecido): ecocardiograma transesofágico ou 3 semanas de anticoagulação antes.',
+          'Depois: anticoagular por pelo menos 4 semanas; manter indefinidamente se CHA2DS2-VA ≥2.',
+        ],
+      },
+    ],
+    referencias: ['sbc-fa-2025'],
+    harrison: 'cap. 246 (Fibrilação atrial)',
+  },
+  {
+    id: 'dislipidemia',
+    nome: 'Dislipidemia',
+    sistema: 'cardio',
+    catalogo: 'Colesterol',
+    resumo: 'A meta de LDL depende do risco: de <115 (baixo) até <40 mg/dL (extremo).',
+    secoes: [
+      {
+        titulo: 'Exames',
+        itens: ['Perfil lipídico sem jejum; repetir em jejum só se triglicérides >440 mg/dL.', 'Estratificar o risco com o escore PREVENT.'],
+      },
+      {
+        titulo: 'Metas de LDL',
+        itens: ['Baixo risco: <115 mg/dL.', 'Intermediário: <100.', 'Alto: <70.', 'Muito alto: <50.', 'Extremo: <40.'],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Moderada intensidade (reduz LDL 30–50%): sinvastatina 20–40, atorvastatina 10–20, rosuvastatina 5–10 mg.',
+          'Alta intensidade (≥50%): atorvastatina 40–80, rosuvastatina 20–40 mg.',
+          'Quem precisa reduzir 50% ou mais já pode começar com estatina de alta intensidade ou estatina + ezetimiba.',
+          'Ezetimiba sozinha reduz o LDL em cerca de 18–20%.',
+        ],
+      },
+    ],
+    referencias: ['sbc-dislipidemia'],
+    harrison: 'cap. 400 (Distúrbios do metabolismo das lipoproteínas)',
+  },
+  {
+    id: 'diabetes-tipo-2',
+    nome: 'Diabetes tipo 2',
+    sistema: 'endocrino',
+    catalogo: 'Diabetes',
+    resumo: 'Metformina primeiro. Sulfonilureia, iSGLT2 e insulina conforme a necessidade; insulina basal começa com 10 unidades ao deitar.',
+    secoes: [
+      {
+        titulo: 'Tratamento oral',
+        itens: [
+          'Metformina é a escolha inicial: 500 ou 850 mg, até 2 g/dia no SUS.',
+          'Sulfonilureia associada: gliclazida (30–120 mg/dia, preferida) ou glibenclamida (2,5–20 mg/dia).',
+          'iSGLT2 (dapagliflozina 10 mg): benefício extra em IC e DRC.',
+        ],
+      },
+      {
+        titulo: 'Começando insulina',
+        itens: [
+          'Insulina basal ao deitar: 10 UI ou 0,1–0,2 UI/kg/dia.',
+          'Manter a metformina; a sulfonilureia da noite pode sair.',
+          'Ajustar 2–4 UI a cada 3–7 dias até a glicemia de jejum ficar entre 80 e 130 mg/dL.',
+        ],
+      },
+      {
+        titulo: 'Segurança',
+        itens: [
+          'Ensinar a regra dos 15 para hipoglicemia (ver folheto do paciente).',
+          'Cetoacidose: ver o protocolo de plantão.',
+        ],
+      },
+    ],
+    referencias: ['sbd-dm2-sus', 'telessaude-insulina-dm2', 'pcdt-dm2-2026'],
+    harrison: 'caps. 396–398 (Diabetes melito)',
+  },
+  {
+    id: 'hipotireoidismo',
+    nome: 'Hipotireoidismo',
+    sistema: 'endocrino',
+    catalogo: 'Tireoide',
+    resumo: 'Levotiroxina em jejum, mesma marca sempre, e TSH 6–8 semanas após cada ajuste.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Primário: TSH alto com T4 livre baixo.',
+          'Subclínico: TSH alto com T4 livre normal; repetir antes de decidir.',
+          'Central: TSH normal ou baixo com T4 livre baixo; acompanhar pelo T4 livre, não pelo TSH.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Dose plena em adulto jovem ≈1,2–1,7 mcg/kg/dia (média perto de 112 mcg).',
+          'Idosos e cardiopatas: começar baixo e subir devagar.',
+          'Tomar em jejum, só com água, longe de cálcio, ferro e antiácidos.',
+          'Subclínico: tratar quando o TSH persiste acima de 10 mU/L.',
+        ],
+      },
+      { titulo: 'Seguimento', itens: ['TSH 6–8 semanas após iniciar ou mudar a dose; depois, 1 vez por ano.'] },
+    ],
+    referencias: ['amb-hipotireoidismo'],
+    harrison: 'cap. 376 (Hipotireoidismo)',
+  },
+  {
+    id: 'hipertireoidismo',
+    nome: 'Hipertireoidismo (doença de Graves)',
+    sistema: 'endocrino',
+    catalogo: 'Tireoide',
+    resumo: 'Metimazol é a droga de escolha; propiltiouracil no 1º trimestre da gestação.',
+    secoes: [
+      {
+        titulo: 'Antitireoidianos',
+        itens: [
+          'Metimazol 10 mg/dia nos casos leves; 20–30 mg/dia nos mais graves. Depois, a menor dose que mantenha o paciente eutireoideo.',
+          'Gestação: propiltiouracil 200–400 mg/dia em 3 tomadas no 1º trimestre; metimazol no 2º e 3º trimestres e na amamentação.',
+        ],
+      },
+      {
+        titulo: 'Sinais de alarme',
+        itens: ['Febre ou dor de garganta em uso de antitireoidiano: suspender e pedir hemograma na hora (agranulocitose).'],
+      },
+    ],
+    referencias: ['sbem-hipertireoidismo-2013'],
+    harrison: 'cap. 377 (Hipertireoidismo)',
+  },
+  {
+    id: 'doenca-renal-cronica',
+    nome: 'Doença renal crônica',
+    sistema: 'nefro',
+    catalogo: 'Doença renal crônica',
+    resumo: 'Estadiar por TFG e albuminúria, bloquear o sistema renina-angiotensina e associar iSGLT2.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico e estadiamento',
+        itens: [
+          'TFG <60 mL/min/1,73 m² e/ou albuminúria (RAC) >30 mg/g por mais de 3 meses.',
+          'Calcular a TFG pela CKD-EPI 2021 (calculadora do app) e pedir a relação albumina/creatinina urinária.',
+        ],
+      },
+      {
+        titulo: 'Para frear a progressão',
+        itens: [
+          'IECA ou BRA (nunca os dois juntos).',
+          'Dapagliflozina 10 mg/dia: no SUS, TFG 25–75, já em uso de IECA ou BRA, e diabetes ou RAC >300 mg/g.',
+          'Suspender a dapagliflozina ao iniciar diálise ou após transplante.',
+          'Controlar a PA (meta <130/80) e ajustar a dose dos remédios pela TFG.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-drc-2024', 'sbn-tfg-2024', 'sbc-ha-2025'],
+    harrison: 'cap. 305 (Doença renal crônica)',
+  },
+]
+
+export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

@@ -11,6 +11,8 @@ import { Paciente } from './pages/Paciente'
 import { Guias } from './pages/Guias'
 import { Conta } from './pages/Conta'
 import { Privacidade } from './pages/Privacidade'
+import { Doencas } from './pages/Doencas'
+import { Diretrizes } from './pages/Diretrizes'
 import { IconeCasa, IconeLivro, IconePulso, IconeReceita } from './components/Icones'
 
 function Navegacao() {
@@ -41,6 +43,9 @@ export default function App() {
             <Route path="/conta" element={<Conta />} />
             <Route path="/privacidade" element={<Privacidade />} />
             <Route path="/referencias" element={<Referencias />} />
+            <Route path="/doencas" element={<Doencas />} />
+            <Route path="/doencas/:id" element={<Doencas />} />
+            <Route path="/diretrizes" element={<Diretrizes />} />
             <Route path="/documentos" element={<Documentos />} />
             <Route path="/calculadoras" element={<Calculadoras />} />
             <Route path="/paciente" element={<Paciente />} />
