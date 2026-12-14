@@ -15,6 +15,7 @@ const ABAS = [
   { id: 'cad', nome: 'CAD' },
   { id: 'dor-toracica', nome: 'Dor torácica' },
   { id: 'avc', nome: 'AVC' },
+  { id: 'pre-eclampsia', nome: 'Pré-eclâmpsia' },
 ]
 
 function Curb65() {
@@ -250,6 +251,53 @@ function Avc() {
   )
 }
 
+const GRAVIDADE_PE = [
+  'PA ≥160/110 mmHg persistente após 15 minutos',
+  'Cefaleia, escotomas ou visão turva',
+  'Dor epigástrica ou em hipocôndrio direito',
+  'Hiper-reflexia',
+  'Plaquetas <100.000 ou hemólise / enzimas hepáticas altas (HELLP)',
+  'Oligúria (<500 mL/24 h) ou creatinina ≥1,0 mg/dL',
+  'Dor torácica ou edema pulmonar',
+  'Convulsão (eclâmpsia)',
+]
+
+function PreEclampsia() {
+  const [marcados, alternar] = useConjunto()
+  const grave = marcados.size > 0
+  return (
+    <>
+      <h2 className="titulo-secao">Pré-eclâmpsia grave e eclâmpsia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Gestante ≥20 semanas ou puérpera com PA ≥140/90: pesquisar sinais de gravidade. Chamar o obstetra.</div></div>
+      <div className="rotulo">Sinais de gravidade presentes · {marcados.size}</div>
+      <Checklist itens={GRAVIDADE_PE} marcados={marcados} alternar={alternar} />
+      <div className={`resultado ${grave ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{grave ? 'Sinal de gravidade presente' : 'Nenhum sinal marcado'}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600 }}>{grave ? 'Sulfato de magnésio agora, controle da PA se ≥160/110 e avaliação para resolução da gestação.' : 'Sem gravidade: controle ambulatorial ou hospitalar conforme o caso; reavaliar PA, sintomas e exames.'}</div>
+      </div>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Sulfato de magnésio (MgSO4)</h2>
+        <div><b>Zuspan:</b> 4 g EV lento (15–20 min) + 1 g/h em bomba de infusão (2 g/h se seguir sintomática).</div>
+        <div><b>Pritchard:</b> 4 g EV + 10 g IM (5 g em cada glúteo), depois 5 g IM de 4/4h.</div>
+        <div>Na ampola a 50% (10 mL = 5 g), 4 g = 8 mL; diluir antes de infundir.</div>
+        <div><b>Antes de cada dose:</b> reflexo patelar presente, FR ≥16 irpm, diurese ≥25 mL/h. Creatinina ≥1,0: metade da manutenção.</div>
+        <div><b>Intoxicação:</b> gluconato de cálcio 10% 10 mL (1 g) EV lento.</div>
+        <div>Manter 24 h após o parto ou após a última convulsão. Nova convulsão: 2 g EV e manutenção de 2 g/h.</div>
+      </section>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Crise hipertensiva (≥160/110)</h2>
+        <div><b>Nifedipino</b> 10 mg VO (ação rápida, não retard), repetir a cada 20 min, máx. 30 mg.</div>
+        <div><b>Hidralazina</b> 5 mg EV, repetir a cada 20 min, máx. 30 mg.</div>
+        <div>Meta: queda de 15–25% (PAS 140–150 e PAD 90–100), sem quedas bruscas.</div>
+      </section>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/pre-eclampsia" className="botao-link">Resumo completo de pré-eclâmpsia →</Link>
+        <Fonte id="rbehg-pe-2023" />
+      </div>
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -270,7 +318,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

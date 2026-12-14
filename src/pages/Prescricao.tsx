@@ -16,7 +16,7 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
     <section className="cartao nao-imprimir" aria-label="Catálogo por sistema">
       <b style={{ fontSize: 15 }}>Escolher por sistema ou doença</b>
       <div className="chips" role="group" aria-label="Sistemas">
-        {SISTEMAS.map((s) => (
+        {SISTEMAS.filter((s) => s.condicoes.length).map((s) => (
           <button key={s.id} className="chip" aria-pressed={sistema === s.id} onClick={() => setSistema(sistema === s.id ? null : s.id)}>
             {s.nome}
           </button>

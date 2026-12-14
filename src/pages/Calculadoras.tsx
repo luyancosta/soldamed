@@ -8,6 +8,7 @@ import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
 import { useModo } from '../lib/modo'
 import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
 import { hidratacaoDengue } from '../lib/dengue'
+import { ANTIBIOTICOS_PED, calcularAntibiotico } from '../lib/antibioticosPed'
 import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao, classificarPhq9, formatarDataBR, formatarIG, hojeUTC, hollidaySegar, parseData } from '../lib/rodizios'
 
 const ABAS = [
@@ -17,6 +18,7 @@ const ABAS = [
   { id: 'gestacao', nome: 'Gestação' },
   { id: 'hidratacao', nome: 'Hidratação pediátrica' },
   { id: 'antitermicos', nome: 'Antitérmicos (criança)' },
+  { id: 'antibioticos', nome: 'Antibióticos (criança)' },
   { id: 'dengue', nome: 'Dengue (hidratação)' },
   { id: 'phq9', nome: 'PHQ-9' },
   { id: 'gad7', nome: 'GAD-7' },
@@ -283,6 +285,50 @@ function Antitermicos() {
   )
 }
 
+function Antibioticos() {
+  const [peso, setPeso] = useState('')
+  const [id, setId] = useState(ANTIBIOTICOS_PED[0].id)
+  const [conc, setConc] = useState('')
+  const a = ANTIBIOTICOS_PED.find((x) => x.id === id)!
+  const r = calcularAntibiotico(a, num(peso) ?? NaN, num(conc))
+  const faixa = a.mgKgDiaMin === a.mgKgDiaMax ? `${a.mgKgDiaMin}` : `${a.mgKgDiaMin}–${a.mgKgDiaMax}`
+  const doseTxt = (x: number, y: number, casas: number) => (Math.abs(x - y) < 0.005 ? fmt(x, casas) : `${fmt(x, casas)}–${fmt(y, casas)}`)
+  return (
+    <>
+      <h2 className="titulo-secao">Antibióticos orais em pediatria</h2>
+      <div className="aviso aviso-pequi">
+        <IconeAlerta cor="#8A5A00" />
+        <div>Confira a concentração no rótulo do frasco: a mesma amoxicilina existe em 250 mg/5 mL (50 mg/mL) e 400 mg/5 mL (80 mg/mL). Dose em mL, com seringa dosadora.</div>
+      </div>
+      <div className="abas" role="tablist" aria-label="Antibiótico">
+        {ANTIBIOTICOS_PED.map((x) => (
+          <button key={x.id} role="tab" aria-selected={id === x.id} onClick={() => { setId(x.id); setConc('') }}>{x.curto}</button>
+        ))}
+      </div>
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Concentração do rótulo" valor={conc} onChange={setConc} unidade="mg/mL" />
+      </div>
+      <div className="chips" role="group" aria-label="Concentrações comuns">
+        {a.concentracoes.map((c) => (
+          <button key={c} type="button" className="chip" aria-pressed={num(conc) === c} onClick={() => setConc(String(c))}>{c} mg/mL ({c * 5} mg/5 mL)</button>
+        ))}
+      </div>
+      <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{a.nome} · {faixa} mg/kg/dia, {a.intervalo}</div>
+        <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>{r ? `${doseTxt(r.mgDoseMin, r.mgDoseMax, 0)} mg por dose` : 'Informe o peso'}</div>
+        {r?.mlDoseMin !== undefined ? <div style={{ fontSize: 16, fontWeight: 700 }}>= {doseTxt(r.mlDoseMin, r.mlDoseMax!, 1)} mL por dose, {a.intervalo}</div> : r ? <div style={{ fontSize: 14 }}>Informe a concentração para ver em mL.</div> : null}
+        {r?.limitada ? <div style={{ fontSize: 14, fontWeight: 600 }}>Limitado à dose máxima ({a.maxPorDoseMg ? `${a.maxPorDoseMg} mg por dose` : `${a.maxPorDiaMg} mg por dia`}).</div> : null}
+      </div>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <div>{a.uso}</div>
+        <div>Não passar da dose de adulto. Confirmar alergias e ajustar na doença renal.</div>
+        <Fonte id="hcfmusp-antimicrobianos-aps-2024" />
+      </div>
+    </>
+  )
+}
+
 function Dengue() {
   const [peso, setPeso] = useState('')
   const [crianca, setCrianca] = useState(false)
@@ -376,7 +422,7 @@ export function Calculadoras() {
           <NavLink to="/plantao/dor-toracica" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>HEART ↗</NavLink>
         </nav>
       </header>
-      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : <Renal />}</main>
+      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
     </>
   )
 }

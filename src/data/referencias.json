@@ -563,5 +563,66 @@
     "area": "Gastroenterologia",
     "observacao": "Sinais de alarme que indicam endoscopia antes de tratar: perda de peso, sangramento, odinofagia, disfagia.",
     "pendente": "Diretriz diagnóstica de 2011: acompanhar atualização da FBG."
+  },
+  {
+    "id": "hcfmusp-antimicrobianos-aps-2024",
+    "titulo": "Antimicrobianos na prática clínica: guia para a Atenção Primária à Saúde",
+    "orgao": "HC-FMUSP / Anvisa",
+    "ano": 2024,
+    "citacao": "Hospital das Clínicas da FMUSP. 1ª ed. São Paulo: HC-FMUSP, 2024 (publicado pela Anvisa em 2025)",
+    "doi": "",
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/AntimicrobianosnaPrticaClnica_GuiaparaAPS.pdf",
+    "verificadoEm": "2026-12-14",
+    "area": "Infectologia",
+    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única."
+  },
+  {
+    "id": "sbp-diarreia-2023",
+    "titulo": "Diarreia aguda infecciosa – Guia Prático de Atualização nº 74",
+    "orgao": "Sociedade Brasileira de Pediatria (Dep. de Gastroenterologia)",
+    "ano": 2023,
+    "citacao": "SBP. Guia Prático de Atualização nº 74, 06/06/2023",
+    "doi": "",
+    "url": "https://www.sbp.com.br/fileadmin/user_upload/sbp/2023/junho/14/24048aPRESS-GPA-Diarreia_Aguda_Infecciosa-pSITE.pdf",
+    "verificadoEm": "2026-12-14",
+    "area": "Pediatria",
+    "observacao": "Plano A: SRO após cada evacuação (<1 ano 50–100 mL; 1–10 anos 100–200 mL); zinco 10 mg/dia (<6 m) ou 20 mg/dia (6 m–5 anos) por 10–14 dias. Plano B: SRO 50–100 mL/kg em 4–6 h. Plano C: SF/RL <1 ano 30 mL/kg em 1 h + 70 mL/kg em 5 h; >1 ano 30 mL/kg em 30 min + 70 mL/kg em 2,5 h. Ondansetrona VO: 6 m–2 a 2 mg; 2–10 a 4 mg; >10 a 8 mg. Antibiótico só na disenteria com comprometimento do estado geral ou cólera grave. Metoclopramida proibida <18 anos (Anvisa)."
+  },
+  {
+    "id": "rbehg-pe-2023",
+    "titulo": "Pré-eclâmpsia – Protocolo 2023",
+    "orgao": "Rede Brasileira de Estudos sobre Hipertensão na Gravidez (RBEHG)",
+    "ano": 2023,
+    "citacao": "Peraçoli JC et al. Pré-eclâmpsia – Protocolo 2023. RBEHG, 2023",
+    "doi": "",
+    "url": "https://cofen.gov.br/wp-content/uploads/2025/02/PROTOCOLO-2023-FINAL.pdf",
+    "verificadoEm": "2026-12-14",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "PA ≥140/90 após 20 sem com proteinúria (≥300 mg/24 h, P/C ≥0,3 ou ≥2+) ou disfunção de órgão-alvo. Grave: ≥160/110 persistente 15 min. MgSO4: Zuspan 4 g EV lento + 1 g/h (2 g/h se sintomática); Pritchard 4 g EV + 10 g IM, depois 5 g IM 4/4h; manter 24 h após parto/última crise; reflexo patelar, FR ≥16, diurese ≥25 mL/h; antídoto gluconato de cálcio 1 g EV lento. Crise: nifedipino 10 mg VO a cada 20 min (máx. 30 mg) ou hidralazina 5 mg EV a cada 20 min (máx. 30 mg); meta queda 15–25%. Manutenção: metildopa 750–2.000 mg/dia; nifedipino retard 20–120 mg/dia; anlodipino 5–20 mg/dia. Prevenção: AAS 100 mg à noite de 12 a 36 sem; cálcio (carbonato 1–2 g/dia)."
+  },
+  {
+    "id": "opas-dmg-2017",
+    "titulo": "Rastreamento e diagnóstico de diabetes mellitus gestacional no Brasil",
+    "orgao": "OPAS / Ministério da Saúde / FEBRASGO / SBD",
+    "ano": 2017,
+    "citacao": "OPAS. Brasília, DF: OPAS, 2017",
+    "doi": "",
+    "url": "https://portaldeboaspraticas.iff.fiocruz.br/biblioteca/rastreamento-e-diagnostico-de-diabetes-mellitus-gestacional-no-brasil-2016/",
+    "verificadoEm": "2026-12-14",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "Glicemia de jejum na 1ª consulta: ≥126 = DM prévio; 92–125 = DMG; <92 → TOTG 75 g entre 24 e 28 semanas (DMG se jejum ≥92, 1 h ≥180 ou 2 h ≥153). Início tardio (≥20 sem): TOTG o quanto antes."
+  },
+  {
+    "id": "sbd-dmg",
+    "titulo": "Diretriz SBD: tratamento farmacológico do diabetes na gestação",
+    "orgao": "Sociedade Brasileira de Diabetes",
+    "ano": 2024,
+    "citacao": "Diretriz Oficial da SBD (edição online)",
+    "doi": "",
+    "url": "https://diretriz.diabetes.org.br/tratamento-farmacologico-do-dm2-e-dmg-na-gestacao/",
+    "verificadoEm": "2026-12-14",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "Metas: jejum <95, 1 h pós-prandial <140, 2 h <120 mg/dL. Sem metas com dieta e atividade física: tratamento farmacológico, insulina como 1ª escolha (dose inicial em torno de 0,5 UI/kg/dia); metformina é alternativa. Reavaliar glicemia 6–8 semanas após o parto (TOTG 75 g).",
+    "pendente": "Conferir o ano da edição online vigente da Diretriz SBD."
   }
 ]

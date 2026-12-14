@@ -38,6 +38,7 @@ function Detalhe({ id }: { id: string }) {
   return (
     <>
       <div className="aviso aviso-verde leitura" style={{ fontSize: 15 }}><div><b>Em uma frase:</b> {c.resumo}</div></div>
+      {c.ferramenta ? <Link to={c.ferramenta.rota} className="botao botao-secundario" style={{ alignSelf: 'flex-start' }}>{c.ferramenta.nome} →</Link> : null}
       <div className="grade-cartoes">
       {c.secoes.map((s) => (
         <section key={s.titulo} className="cartao" style={{ gap: 6 }}>

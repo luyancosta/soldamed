@@ -16,6 +16,8 @@ export type Condicao = {
   referencias: string[]
   /** Capítulo do Harrison (20ª ed.) usado como roteiro de estudo. */
   harrison?: string
+  /** Calculadora ou protocolo do app ligado a esta doença. */
+  ferramenta?: { rota: string; nome: string }
 }
 
 export const condicoes: Condicao[] = [
@@ -836,6 +838,218 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['telessauders-ansiedade'],
     harrison: 'cap. 444 (Transtornos psiquiátricos)',
+  },
+  // ───────── Área 4: pediatria e GO clínica ─────────
+  {
+    id: 'otite-media-aguda',
+    nome: 'Otite média aguda (criança)',
+    sistema: 'pediatria',
+    resumo: 'O diagnóstico é pela otoscopia, e o abaulamento da membrana timpânica é o sinal mais confiável. Antibiótico sempre abaixo de 6 meses; acima disso, só com critérios de gravidade. Nos demais casos, analgesia e reavaliação em 48–72 h.',
+    secoes: [
+      {
+        titulo: 'Quando dar antibiótico',
+        itens: [
+          'Menor de 6 meses: sempre.',
+          '6 a 24 meses: otorreia, otalgia intensa (>48 h ou de início rápido), doença bilateral, mau estado geral, toxemia, condição predisponente ou temperatura axilar >39 °C.',
+          'Acima de 24 meses: os mesmos critérios, exceto a febre.',
+          'Sem critério: analgésico, antitérmico e lavagem nasal com soro, e reavaliar em 48–72 h (observação vigiada).',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          '1ª escolha: amoxicilina 50–90 mg/kg/dia, de 8/8h (máx. 500 mg/dose pelo guia).',
+          'Alternativa: amoxicilina-clavulanato 50–90 mg/kg/dia (de amoxicilina), de 8/8h, se falha ou uso recente de amoxicilina.',
+          'Alergia a betalactâmico: azitromicina 12 mg/kg/dia, 1x/dia, por 5 dias (máx. 500 mg/dia).',
+          'Dor: tratar sempre, com paracetamol, dipirona ou ibuprofeno na dose por peso (calculadora de antitérmicos).',
+        ],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024'],
+    ferramenta: { rota: '/calculadoras/antibioticos', nome: 'Calcular antibiótico por peso' },
+  },
+  {
+    id: 'faringoamigdalite',
+    nome: 'Faringoamigdalite aguda',
+    sistema: 'pediatria',
+    resumo: 'A maioria é viral. Usar o escore de Centor modificado (McIsaac) para decidir; tratar a estreptocócica para prevenir febre reumática: amoxicilina por 10 dias ou penicilina benzatina em dose única.',
+    secoes: [
+      {
+        titulo: 'Viral ou bacteriana?',
+        itens: [
+          'Coriza, conjuntivite, tosse ou rouquidão sugerem vírus. Exsudato purulento sozinho não prova infecção bacteriana.',
+          'Centor modificado: febre >38 °C, ausência de tosse, adenomegalia cervical anterior dolorosa, exsudato ou edema amigdaliano, idade 3–14 anos (+1); ≥45 anos (−1).',
+        ],
+      },
+      {
+        titulo: 'Tratamento da estreptocócica',
+        itens: [
+          'Criança: amoxicilina 50 mg/kg/dia de 8/8h (máx. 500 mg/dose) por 10 dias.',
+          'Adulto: amoxicilina 500 mg de 8/8h por 10 dias.',
+          'Dose única IM (boa opção se a adesão for duvidosa): penicilina benzatina 600.000 UI até 30 kg; 1.200.000 UI a partir de 30 kg.',
+          'Alergia à penicilina: cefalexina (se a alergia não for anafilática) ou azitromicina 12 mg/kg/dia por 5 dias (adulto 500 mg/dia).',
+        ],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024'],
+    ferramenta: { rota: '/calculadoras/antibioticos', nome: 'Calcular antibiótico por peso' },
+  },
+  {
+    id: 'diarreia-aguda',
+    nome: 'Diarreia aguda e desidratação (criança)',
+    sistema: 'pediatria',
+    resumo: 'Avaliar o grau de desidratação e escolher o plano A, B ou C. Soro de reidratação oral e zinco são a base; antibiótico só na disenteria com comprometimento do estado geral.',
+    secoes: [
+      {
+        titulo: 'Plano A (sem desidratação, em casa)',
+        itens: [
+          'Manter a alimentação e o aleitamento. SRO após cada evacuação: <1 ano 50–100 mL; 1–10 anos 100–200 mL; >10 anos o quanto aceitar.',
+          'Zinco 1x/dia por 10–14 dias: 10 mg/dia até 6 meses; 20 mg/dia de 6 meses a 5 anos.',
+          'Não usar refrigerante nem chá ou suco adoçado. Ensinar os sinais de desidratação e de alarme.',
+        ],
+      },
+      {
+        titulo: 'Plano B (com desidratação, na unidade)',
+        itens: [
+          'SRO 50–100 mL/kg em 4–6 horas, em pequenas quantidades e com frequência, reavaliando até sumirem os sinais de desidratação.',
+          'Vômitos persistentes: ondansetrona VO (6 meses–2 anos 2 mg; 2–10 anos 4 mg; >10 anos 8 mg).',
+        ],
+      },
+      {
+        titulo: 'Plano C (desidratação grave, EV)',
+        itens: [
+          'Expansão com SF 0,9% ou Ringer lactato: <1 ano 30 mL/kg em 1 h + 70 mL/kg em 5 h; >1 ano 30 mL/kg em 30 min + 70 mL/kg em 2,5 h.',
+          'Recém-nascido e cardiopata grave <5 anos: 10 mL/kg, com velocidade ajustada à clínica.',
+          'Depois: manutenção (Holliday-Segar, SG 5% + SF 0,9% 4:1) + reposição de perdas (começar com 50 mL/kg/dia); KCl 10% 2 mL para cada 100 mL da manutenção.',
+        ],
+      },
+      {
+        titulo: 'Remédios',
+        itens: [
+          'Antibiótico só na disenteria com comprometimento do estado geral ou cólera grave: até 10 anos/30 kg, azitromicina 10 mg/kg no 1º dia e 5 mg/kg por mais 4 dias, ou ceftriaxona 50–100 mg/kg/dia por 3–5 dias.',
+          'Metoclopramida é proibida em menores de 18 anos (Anvisa). Antiparasitário só em casos específicos.',
+          'Probióticos com cepas estudadas (ex.: Saccharomyces boulardii) encurtam a diarreia em cerca de 1 dia.',
+        ],
+      },
+    ],
+    referencias: ['sbp-diarreia-2023'],
+    ferramenta: { rota: '/calculadoras/hidratacao', nome: 'Calcular hidratação pediátrica' },
+  },
+  {
+    id: 'pre-eclampsia',
+    nome: 'Pré-eclâmpsia',
+    sistema: 'gestacao',
+    catalogo: 'Hipertensão na gestação',
+    resumo: 'Hipertensão após 20 semanas com proteinúria ou disfunção de órgão-alvo. Com sinais de gravidade, sulfato de magnésio; PA ≥160/110, baixar em 15–25% com nifedipino VO ou hidralazina EV. AAS e cálcio previnem nas gestantes de risco.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'PA ≥140/90 mmHg após 20 semanas + proteinúria (≥300 mg/24 h, proteína/creatinina ≥0,3 ou ≥2+ na fita).',
+          'Ou, sem proteinúria, disfunção de órgão-alvo: plaquetas <150.000, TGO/TGP >40, creatinina >1,0, edema pulmonar, sintomas de iminência de eclâmpsia.',
+        ],
+      },
+      {
+        titulo: 'Sinais de gravidade',
+        itens: [
+          'PA ≥160/110 persistente após 15 min; HELLP (hemólise, enzimas hepáticas altas, plaquetas <100.000); oligúria (<500 mL/24 h); creatinina ≥1,0; dor torácica ou edema pulmonar.',
+          'Iminência de eclâmpsia: cefaleia, escotomas, visão turva, dor epigástrica ou em hipocôndrio direito, hiper-reflexia.',
+        ],
+      },
+      {
+        titulo: 'Sulfato de magnésio',
+        itens: [
+          'Zuspan: 4 g EV lento (≈15–20 min) + 1 g/h em bomba (2 g/h se continuar sintomática).',
+          'Pritchard: 4 g EV + 10 g IM (5 g em cada glúteo), depois 5 g IM a cada 4 h.',
+          'Manter 24 h após o parto ou após a última convulsão. Antes de cada dose: reflexo patelar presente, FR ≥16 irpm e diurese ≥25 mL/h.',
+          'Creatinina ≥1,0: metade da manutenção. Intoxicação: gluconato de cálcio 10% 10 mL (1 g) EV lento.',
+        ],
+      },
+      {
+        titulo: 'Crise hipertensiva (≥160/110)',
+        itens: [
+          'Nifedipino 10 mg VO (ação rápida, não retard), repetir a cada 20 min se preciso, máx. 30 mg.',
+          'Ou hidralazina 5 mg EV, repetir a cada 20 min, máx. 30 mg.',
+          'Meta: reduzir 15–25%, chegando a 140–150/90–100 mmHg, sem quedas bruscas.',
+        ],
+      },
+      {
+        titulo: 'Manutenção e prevenção',
+        itens: [
+          'Manutenção VO: metildopa 750–2.000 mg/dia; nifedipino retard 20–120 mg/dia; anlodipino 5–20 mg/dia.',
+          'Prevenção em gestante de risco: AAS 100 mg à noite (início de preferência antes de 16 semanas, até 36 semanas) + carbonato de cálcio 1–2 g/dia. Suspender os dois se a pré-eclâmpsia for confirmada.',
+        ],
+      },
+      {
+        titulo: 'Quando interromper a gestação',
+        itens: [
+          'Sem sinais de gravidade: conduta expectante até 37 semanas.',
+          'Com gravidade: resolver se HELLP, eclâmpsia refratária, descolamento de placenta, hipertensão refratária a 3 drogas, edema pulmonar, insuficiência renal ou comprometimento fetal.',
+          '23–34 semanas estável: expectante com corticoide (betametasona 12 mg IM 24/24h, 2 doses) e MgSO4 para neuroproteção se o parto for antes de 32 semanas.',
+        ],
+      },
+    ],
+    referencias: ['rbehg-pe-2023'],
+    ferramenta: { rota: '/plantao/pre-eclampsia', nome: 'Protocolo no Plantão' },
+  },
+  {
+    id: 'diabetes-gestacional',
+    nome: 'Diabetes gestacional',
+    sistema: 'gestacao',
+    resumo: 'Glicemia de jejum na 1ª consulta e TOTG 75 g entre 24 e 28 semanas se o jejum for <92. Tratar com dieta e atividade física; sem atingir as metas, insulina é a 1ª escolha.',
+    secoes: [
+      {
+        titulo: 'Rastreamento e diagnóstico',
+        itens: [
+          'Glicemia de jejum na 1ª consulta: ≥126 mg/dL = diabetes prévio; 92–125 = diabetes gestacional; <92 → TOTG 75 g com 24–28 semanas.',
+          'TOTG 75 g: diabetes gestacional se jejum ≥92, 1 h ≥180 ou 2 h ≥153 mg/dL (basta um valor).',
+          'Pré-natal iniciado após 20 semanas: fazer o TOTG o quanto antes.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Metas: jejum <95, 1 h pós-refeição <140 e 2 h <120 mg/dL.',
+          '1º: orientação nutricional, atividade física e glicemia capilar (jejum e pós-prandiais).',
+          'Sem metas com essas medidas: tratamento farmacológico. Insulina é a 1ª escolha (dose inicial em torno de 0,5 UI/kg/dia); metformina é alternativa.',
+        ],
+      },
+      {
+        titulo: 'Depois do parto',
+        itens: ['Reavaliar 6–8 semanas após o parto, de preferência com TOTG 75 g. Risco alto de diabetes tipo 2 ao longo da vida.'],
+      },
+    ],
+    referencias: ['opas-dmg-2017', 'sbd-dmg'],
+  },
+  {
+    id: 'itu-gestacao',
+    nome: 'Infecção urinária e bacteriúria na gestação',
+    sistema: 'gestacao',
+    catalogo: 'ITU na gestação',
+    resumo: 'Pedir urocultura na 1ª consulta de pré-natal. Bacteriúria assintomática deve ser tratada na gestante (diferente da não gestante), guiada pelo antibiograma, com urocultura de controle.',
+    secoes: [
+      {
+        titulo: 'Rastreio',
+        itens: [
+          'Urocultura na 1ª consulta. Positiva: tratar conforme antibiograma, mesmo sem sintomas.',
+          'Controle: nova urocultura após o tratamento; se continuar positiva, tratar de novo. No alto risco, repetir 2 semanas após terminar.',
+        ],
+      },
+      {
+        titulo: 'Tratamento empírico (ajustar pelo antibiograma)',
+        itens: [
+          'Cefalexina 500 mg VO 6/6h por 5–7 dias.',
+          'Amoxicilina 500 mg VO 8/8h por 5–7 dias.',
+          'Fosfomicina 3 g VO em dose única.',
+          'ITU de repetição na gestação: profilaxia com cefalexina 250 mg/dia.',
+        ],
+      },
+      {
+        titulo: 'Atenção',
+        itens: ['Febre, dor lombar ou Giordano positivo sugerem pielonefrite: avaliação hospitalar e antibiótico EV.'],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024'],
   },
 ]
 

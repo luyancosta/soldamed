@@ -25,6 +25,8 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Infusão contínua (mL/h)', tipo: 'Calculadora', rota: '/calculadoras/diluicao', termos: 'diluicao noradrenalina droga vasoativa bomba infusao vazao mcg' },
   { titulo: 'Idade gestacional e DPP', tipo: 'Calculadora · GO', rota: '/calculadoras/gestacao', termos: 'gestacao gravidez dum usg dpp parto naegele pre natal' },
   { titulo: 'Hidratação venosa pediátrica', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/hidratacao', termos: 'holliday segar soro manutencao crianca pediatria' },
+  { titulo: 'Antibióticos em pediatria', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/antibioticos', termos: 'amoxicilina cefalexina azitromicina clavulanato crianca dose peso ml suspensao' },
+  { titulo: 'Pré-eclâmpsia: sulfato de magnésio', tipo: 'Plantão · Obstetrícia', rota: '/plantao/pre-eclampsia', termos: 'eclampsia mgso4 zuspan pritchard hidralazina nifedipino crise hipertensiva gestante' },
   { titulo: 'PHQ-9', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/phq9', termos: 'depressao rastreio saude mental suicidio' },
   { titulo: 'Antitérmicos em pediatria', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/antitermicos', termos: 'febre paracetamol dipirona ibuprofeno dose crianca mg kg' },
   { titulo: 'GAD-7', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/gad7', termos: 'ansiedade rastreio saude mental' },
