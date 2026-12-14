@@ -80,8 +80,8 @@ export function Inicio() {
     <>
       <header className="hero">
         <div className="hero-linha">
-          <Marca />
-          <div className="alternador" role="group" aria-label="Modo de uso">
+          <span className="so-celular"><Marca /></span><h1 className="so-computador" style={{ fontFamily: 'var(--display)', fontSize: 28, fontWeight: 800 }}>O que você procura?</h1>
+          <div className="alternador so-celular" role="group" aria-label="Modo de uso">
             <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')}>Didático</button>
             <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')}>Rápido</button>
           </div>
@@ -104,7 +104,7 @@ export function Inicio() {
             {resultados.map((r) => (
               <Link key={r.tipo + r.titulo} to={r.rota} className="cartao" style={{ padding: '12px 16px', gap: 2 }}>
                 <b style={{ fontSize: 15 }}>{r.titulo}</b>
-                <span style={{ fontSize: 12.5, color: '#5E584D' }}>{r.tipo}</span>
+                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>{r.tipo}</span>
               </Link>
             ))}
           </section>
@@ -129,7 +129,7 @@ export function Inicio() {
           <IconePulso cor="#fff" tamanho={26} />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
             <div className="faixa-titulo">Modo plantão</div>
-            <div style={{ fontSize: 13, opacity: 0.92 }}>Sepse · CAD · Dor torácica · AVC · CURB-65</div>
+            <div style={{ fontSize: 'var(--fs-sm)' }}>Sepse · CAD · Dor torácica · AVC · CURB-65</div>
           </div>
           <IconeSeta cor="#fff" />
         </Link>
@@ -155,7 +155,7 @@ export function Inicio() {
           <b style={{ fontSize: 14 }}>Revisar</b>
         </Link>
 
-        <Link to="/referencias" style={{ fontSize: 13, color: '#5E584D', textDecoration: 'underline', alignSelf: 'center' }}>
+        <Link to="/referencias" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)', textDecoration: 'underline', alignSelf: 'center' }}>
           Referências usadas no app
         </Link>
       </main>

@@ -47,7 +47,7 @@ function Lista() {
           <IconeAlerta cor="#8A5A00" />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
             <b style={{ fontSize: 15 }}>Alta: quando voltar ao serviço</b>
-            <span style={{ fontSize: 13, color: '#5E584D' }}>Você escolhe os sinais de alerta e a data de retorno</span>
+            <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>Você escolhe os sinais de alerta e a data de retorno</span>
           </div>
           <IconeSeta cor="#5E584D" />
         </Link>
@@ -56,7 +56,7 @@ function Lista() {
             <IconePessoa cor="#1F4D3A" />
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
               <b style={{ fontSize: 15 }}>{f.titulo}</b>
-              <span style={{ fontSize: 13, color: '#5E584D' }}>{f.passos.length} passos ilustrados</span>
+              <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>{f.passos.length} passos ilustrados</span>
             </div>
             <IconeSeta cor="#5E584D" />
           </Link>
@@ -119,7 +119,7 @@ function Alta() {
         </section>
         <section className="folheto cartao" style={{ gap: 12 }}>
           <h2 className="folheto-titulo">Volte ao serviço de saúde se tiver:</h2>
-          {escolhidos.length ? escolhidos.map((s) => <Passo key={s.id} ilustracao={s.ilustracao} texto={s.texto} />) : <p style={{ margin: 0, color: '#5E584D' }}>Marque ao menos um sinal acima.</p>}
+          {escolhidos.length ? escolhidos.map((s) => <Passo key={s.id} ilustracao={s.ilustracao} texto={s.texto} />) : <p style={{ margin: 0, color: 'var(--texto-2)' }}>Marque ao menos um sinal acima.</p>}
           {retorno.trim() ? <p className="folheto-sub" style={{ margin: 0 }}><b>Retorno:</b> {retorno}</p> : null}
           {local.trim() ? <p className="folheto-sub" style={{ margin: 0 }}><b>Onde procurar:</b> {local}</p> : null}
           <div className="aviso aviso-vermelho folheto-atencao">

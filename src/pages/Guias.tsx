@@ -67,7 +67,7 @@ export function Guias() {
             <h2 className="titulo-secao">Calendário da criança (0–9 anos)</h2>
             <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>O calendário muda ao longo do ano. Em dúvida, vale o que está na sala de vacina e no site do PNI.</div></div>
             <Tabela linhas={VACINAS_CRIANCA} />
-            <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 6 }}>
+            <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 6 }}>
               {NOTAS_VACINA_CRIANCA.map((n) => <div key={n}>• {n}</div>)}
               <Fonte id="pni-2026" />
             </div>

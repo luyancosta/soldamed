@@ -27,7 +27,7 @@ function Lista() {
             <IconeDocumento cor="#1F4D3A" />
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
               <b style={{ fontSize: 15 }}>{m.nome}</b>
-              <span style={{ fontSize: 13, color: '#5E584D' }}>{m.descricao}</span>
+              <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>{m.descricao}</span>
             </div>
             <IconeSeta cor="#5E584D" />
           </Link>
@@ -70,7 +70,7 @@ function Editor({ id }: { id: string }) {
           ) : (
             <label key={c.id} style={{ display: 'flex', flexDirection: 'column', gap: 4, fontWeight: 600, fontSize: 14 }}>
               {c.rotulo}
-              {c.dica ? <span style={{ fontWeight: 400, fontSize: 12.5, color: '#5E584D' }}>{c.dica}</span> : null}
+              {c.dica ? <span style={{ fontWeight: 400, fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>{c.dica}</span> : null}
               {c.multilinha ? (
                 <textarea className="campo" value={v[c.id] ?? ''} onChange={(e) => setV({ ...v, [c.id]: e.target.value })} />
               ) : (

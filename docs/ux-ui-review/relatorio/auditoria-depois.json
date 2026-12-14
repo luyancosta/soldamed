@@ -1,0 +1,654 @@
+[
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/prescricao",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/plantao/sepse",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/plantao/curb65",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/calculadoras/renal",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/documentos",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/paciente",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/guias/vacinas",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/estudo/revisao",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/estudo/logbook",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/doencas",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/doencas/insuficiencia-cardiaca",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/diretrizes",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/referencias",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile320",
+  "rota": "/conta",
+  "larguraExcede": false,
+  "scrollWidth": 320,
+  "violacoes": []
+ },
+ {
+  "viewport": "mobile320",
+  "errosConsole": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/prescricao",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/plantao/sepse",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/plantao/curb65",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/calculadoras/renal",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/documentos",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/paciente",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/guias/vacinas",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/estudo/revisao",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/estudo/logbook",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/doencas",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/doencas/insuficiencia-cardiaca",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/diretrizes",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/referencias",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile390",
+  "rota": "/conta",
+  "larguraExcede": false,
+  "scrollWidth": 390,
+  "violacoes": []
+ },
+ {
+  "viewport": "mobile390",
+  "errosConsole": [
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/prescricao",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/plantao/sepse",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/plantao/curb65",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/calculadoras/renal",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/documentos",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/paciente",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/guias/vacinas",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/estudo/revisao",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/estudo/logbook",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/doencas",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/doencas/insuficiencia-cardiaca",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/diretrizes",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/referencias",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "mobile414",
+  "rota": "/conta",
+  "larguraExcede": false,
+  "scrollWidth": 414,
+  "violacoes": []
+ },
+ {
+  "viewport": "mobile414",
+  "errosConsole": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/prescricao",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/plantao/sepse",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/plantao/curb65",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/calculadoras/renal",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/documentos",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/paciente",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/guias/vacinas",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/estudo/revisao",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/estudo/logbook",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/doencas",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/doencas/insuficiencia-cardiaca",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/diretrizes",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/referencias",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1366",
+  "rota": "/conta",
+  "larguraExcede": false,
+  "scrollWidth": 1366,
+  "violacoes": []
+ },
+ {
+  "viewport": "desktop1366",
+  "errosConsole": [
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/prescricao",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/plantao/sepse",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/plantao/curb65",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/calculadoras/renal",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/documentos",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/paciente",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/guias/vacinas",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/estudo/revisao",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/estudo/logbook",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/doencas",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/doencas/insuficiencia-cardiaca",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/diretrizes",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/referencias",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "rotulo": "depois",
+  "viewport": "desktop1920",
+  "rota": "/conta",
+  "larguraExcede": false,
+  "scrollWidth": 1920,
+  "violacoes": []
+ },
+ {
+  "viewport": "desktop1920",
+  "errosConsole": []
+ }
+]

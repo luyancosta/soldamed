@@ -75,7 +75,7 @@ export function Conta() {
                 <input type="email" className="campo" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
               </label>
               <button className="botao botao-primario" onClick={() => void entrar()}>Receber link de acesso</button>
-              <small style={{ color: '#5E584D' }}>Sem senha: você recebe um link no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta.</small>
+              <small style={{ color: 'var(--texto-2)' }}>Sem senha: você recebe um link no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta.</small>
             </>
           ) : (
             <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A conta ainda não foi ativada nesta versão do app. Seus dados continuam salvos neste aparelho.</div></div>

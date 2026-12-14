@@ -30,11 +30,11 @@ export function Checklist({ itens, marcados, alternar }: { itens: string[]; marc
 
 export function Campo({ rotulo, valor, onChange, unidade }: { rotulo: string; valor: string; onChange: (v: string) => void; unidade: string }) {
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 600 }}>
+    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
       {rotulo}
       <span className="busca" style={{ background: '#fff', border: '1px solid #DCD3C2' }}>
         <input inputMode="decimal" value={valor} onChange={(e) => onChange(e.target.value)} aria-label={rotulo} />
-        <span style={{ color: '#5E584D', fontWeight: 500 }}>{unidade}</span>
+        <span style={{ color: 'var(--texto-2)', fontWeight: 500 }}>{unidade}</span>
       </span>
     </label>
   )
@@ -57,8 +57,8 @@ export function Opcoes({ titulo, opcoes, valor, onChange }: { titulo: string; op
 export function Sexo({ valor, onChange }: { valor: 'F' | 'M'; onChange: (v: 'F' | 'M') => void }) {
   return (
     <div className="abas" role="radiogroup" aria-label="Sexo">
-      <button role="radio" aria-checked={valor === 'F'} aria-selected={valor === 'F'} onClick={() => onChange('F')}>Feminino</button>
-      <button role="radio" aria-checked={valor === 'M'} aria-selected={valor === 'M'} onClick={() => onChange('M')}>Masculino</button>
+      <button role="radio" aria-checked={valor === 'F'} onClick={() => onChange('F')}>Feminino</button>
+      <button role="radio" aria-checked={valor === 'M'} onClick={() => onChange('M')}>Masculino</button>
     </div>
   )
 }

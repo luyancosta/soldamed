@@ -35,7 +35,7 @@ function Curb65() {
           <button key={c.id} className="criterio" aria-pressed={marcados.has(c.id)} onClick={() => alternar(c.id)}>
             <span className="letra">{c.id}</span>
             <span style={{ flex: 1 }}>{c.texto}</span>
-            <span style={{ fontWeight: 700, fontSize: 13 }}>{marcados.has(c.id) ? '+1' : '0'}</span>
+            <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>{marcados.has(c.id) ? '+1' : '0'}</span>
           </button>
         ))}
       </div>
@@ -47,7 +47,7 @@ function Curb65() {
         </div>
       </div>
       {modo === 'didatico' ? (
-        <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
           <div><b>Por quê?</b> O escore estima a mortalidade em 30 dias e ajuda a decidir onde tratar. Não substitui o julgamento clínico (hipoxemia, comorbidades, condição social).</div>
           <Fonte id="sbpt-pac-2018" />
         </div>
@@ -87,7 +87,7 @@ function Sepse() {
         </>
       ) : null}
       {modo === 'didatico' ? (
-        <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
           <div><b>Por quê?</b> O ILAS usa a SRIS para triar e define sepse pela disfunção orgânica, mantendo o lactato como critério. A nota técnica do CONASS de 2026 organiza o cuidado em 5 passos (reconhecer, resgatar, reavaliar, referenciar, refletir) e mantém esses critérios de disfunção para adultos.</div>
           <Fonte id="ilas-sepse-2019" />
           <Fonte id="conass-sepse-2026" />
@@ -123,7 +123,7 @@ function Cad() {
           </div>
         ))}
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>Diagnóstico (SBD): glicemia &gt; 200 mg/dL, pH venoso &lt; 7,3 e/ou HCO₃ &lt; 15 mEq/L, cetonemia ≥ 3 mmol/L. Para transição para insulina SC, iniciar a SC ao menos 2 h antes de desligar a infusão.</div>
         <Fonte id="sbd-cad" />
       </div>
@@ -164,7 +164,7 @@ function DorToracica() {
   return (
     <>
       <h2 className="titulo-secao">Dor torácica na emergência</h2>
-      <div className="cartao" style={{ fontSize: 13.5, lineHeight: 1.45, gap: 6 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 6 }}>
         <b>Quando abrir o protocolo</b>
         {ABRIR_DOR.map((t) => <div key={t}>• {t}</div>)}
       </div>
@@ -186,7 +186,7 @@ function DorToracica() {
           {preenchidos === 5 ? <div style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.35 }}>{c.texto}</div> : null}
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         {modo === 'didatico' ? <div><b>Por quê?</b> A diretriz de 2025 passou a valorizar padrões de ECG de oclusão coronariana que não têm supra de ST clássico, para não atrasar a reperfusão. Troponina &gt; 5× o limite em dosagem única indica alta probabilidade de IAM.</div> : null}
         <Fonte id="sbc-dor-toracica-2025" />
       </div>
@@ -242,7 +242,7 @@ function Avc() {
           <div>Infusão: {dose ? fmt(dose.infusao) : '–'} mg em 60 min</div>
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         {modo === 'didatico' ? <div><b>Por quê?</b> Controlar a PA antes, durante e depois, com monitorização contínua por ao menos 24 h. Após trombectomia com recanalização efetiva, o PCDT indica alvo abaixo de 160/100 mmHg.</div> : null}
         <Fonte id="pcdt-avci-2023" />
       </div>

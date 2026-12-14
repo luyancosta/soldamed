@@ -10,7 +10,7 @@ export function Referencias() {
         <h1>Referências</h1>
       </div>
       <main className="conteudo">
-        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5, color: '#3D3A33' }}>
+        <p style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: '#3D3A33' }}>
           Priorizamos diretrizes brasileiras. Cada fonte tem a data da última conferência; depois de {PRAZO_REVISAO_DIAS} dias, ou se algo
           estiver pendente, ela aparece como "rever fonte" até alguém confirmar que ainda é a versão mais recente.
         </p>
@@ -20,11 +20,11 @@ export function Referencias() {
               <b style={{ fontSize: 14.5 }}>{r.titulo}</b>
               {precisaRevisar(r) ? <span className="selo-rever" style={{ alignSelf: 'flex-start' }}>rever</span> : null}
             </div>
-            <div style={{ fontSize: 13, color: '#5E584D' }}>{r.orgao}{r.ano > 0 ? ` · ${r.ano}` : ''}</div>
-            <div style={{ fontSize: 12.5 }}>{r.citacao}{r.doi ? ` · DOI ${r.doi}` : ''}</div>
-            {r.observacao ? <div style={{ fontSize: 12.5, color: '#3D3A33' }}>{r.observacao}</div> : null}
-            {r.pendente ? <div style={{ fontSize: 12.5, color: '#6B4A00' }}>Pendente: {r.pendente}</div> : null}
-            <div style={{ fontSize: 12, color: '#5E584D' }}>
+            <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>{r.orgao}{r.ano > 0 ? ` · ${r.ano}` : ''}</div>
+            <div style={{ fontSize: 'var(--fs-xs)' }}>{r.citacao}{r.doi ? ` · DOI ${r.doi}` : ''}</div>
+            {r.observacao ? <div style={{ fontSize: 'var(--fs-xs)', color: '#3D3A33' }}>{r.observacao}</div> : null}
+            {r.pendente ? <div style={{ fontSize: 'var(--fs-xs)', color: '#6B4A00' }}>Pendente: {r.pendente}</div> : null}
+            <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>
               Conferida em {formatarData(r.verificadoEm)} · <a href={r.url} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>abrir</a>
             </div>
           </article>

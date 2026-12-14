@@ -4,7 +4,7 @@ import { condicoes } from '../data/condicoes'
 import { daCondicao, medicamentos, modelosEnfermaria, SISTEMAS, type Medicamento } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
-import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
+import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { textoDaReceita, verificarPrescricao } from '../lib/verificador'
 
@@ -26,9 +26,9 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
         ? atual.condicoes.map((c) => (
             <div key={c} style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
-                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#1F4D3A' }}>{c}</span>
+                <span className="secao-titulo">{c}</span>
                 {condicoes.filter((d) => d.catalogo === c).map((d) => (
-                  <Link key={d.id} to={`/doencas/${d.id}`} style={{ fontSize: 12, color: '#1F4D3A', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
+                  <Link key={d.id} to={`/doencas/${d.id}`} className="botao-link" style={{ fontSize: 'var(--fs-xs)', textDecoration: 'underline', minHeight: 32 }}>
                     {condicoes.filter((x) => x.catalogo === c).length > 1 ? d.nome.split(' (')[0] : 'Resumo de manejo'}
                   </Link>
                 ))}
@@ -46,17 +46,17 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
                       disabled={ja}
                       aria-label={ja ? `${m.nome} (já na receita)` : `Adicionar ${m.nome}`}
                     >
-                      <span style={{ color: ja ? '#5E584D' : '#1F4D3A', fontWeight: 800, width: 16 }}>{ja ? '✓' : '+'}</span>
+                      <span style={{ color: ja ? 'var(--texto-2)' : '#1F4D3A', fontWeight: 800, width: 16 }}>{ja ? '✓' : '+'}</span>
                       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
                         <span style={{ fontWeight: 650 }}>{m.nome}</span>
-                        <span style={{ fontSize: 12, color: '#5E584D', fontWeight: 500 }}>{m.porque.classe}</span>
+                        <span className="texto-2" style={{ fontSize: 'var(--fs-xs)', fontWeight: 500 }}>{m.porque.classe}</span>
                       </span>
                     </button>
                   )
                 })}
             </div>
           ))
-        : <small style={{ color: '#5E584D' }}>Toque num sistema para ver as condições e os medicamentos.</small>}
+        : <small className="texto-2">Toque num sistema para ver as condições e os medicamentos.</small>}
     </section>
   )
 }
@@ -69,7 +69,7 @@ function ItemReceita({ med, n, onRemover }: { med: Medicamento; n: number; onRem
     <article className="cartao">
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
         <b style={{ fontSize: 16 }}>{n}. {med.nome}</b>
-        <span style={{ fontSize: 12.5, color: '#5E584D', whiteSpace: 'nowrap' }}>{med.quantidade}</span>
+        <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)', whiteSpace: 'nowrap' }}>{med.quantidade}</span>
       </div>
       <div style={{ fontSize: 14, lineHeight: 1.45, color: '#3D3A33' }}>{med.posologia}</div>
       <Pictogramas med={med} />
@@ -125,7 +125,7 @@ export function Prescricao() {
         <h1>Prescrição</h1>
       </div>
       <main className="conteudo">
-        <div className="abas" role="tablist">
+        <div className="abas leitura-centro" role="tablist" aria-label="Tipo de prescrição">
           <button role="tab" aria-selected={aba === 'amb'} onClick={() => setAba('amb')}>Ambulatorial</button>
           <button role="tab" aria-selected={aba === 'enf'} onClick={() => setAba('enf')}>Enfermaria</button>
         </div>
@@ -137,33 +137,52 @@ export function Prescricao() {
               <p>Estabelecimento: {cab.estabelecimento || '—'}<br />Profissional: {cab.nome || '—'} · CRM: {cab.crm || 'PARA VALIDAÇÃO (sem CRM)'}</p>
             </div>
 
+            <div className="duas-colunas">
+            <div className="coluna nao-imprimir">
             <details className="cartao nao-imprimir" style={{ display: 'block' }}>
-              <summary style={{ fontWeight: 700, cursor: 'pointer', minHeight: 32 }}>Cabeçalho da receita</summary>
+              <summary style={{ fontWeight: 700 }}>Cabeçalho da receita</summary>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 10 }}>
-              <label>Estabelecimento<input className="busca" style={{ border: '1px solid #E8E0D0', width: '100%' }} value={cab.estabelecimento} onChange={(e) => setCab({ ...cab, estabelecimento: e.target.value })} /></label>
-              <label>Nome do profissional<input className="busca" style={{ border: '1px solid #E8E0D0', width: '100%' }} value={cab.nome} onChange={(e) => setCab({ ...cab, nome: e.target.value })} /></label>
-              <label>CRM<input className="busca" style={{ border: '1px solid #E8E0D0', width: '100%' }} value={cab.crm} onChange={(e) => setCab({ ...cab, crm: e.target.value })} /></label>
+              <label>Estabelecimento<input className="campo" style={{ marginTop: 4 }} value={cab.estabelecimento} onChange={(e) => setCab({ ...cab, estabelecimento: e.target.value })} /></label>
+              <label>Nome do profissional<input className="campo" style={{ marginTop: 4 }} value={cab.nome} onChange={(e) => setCab({ ...cab, nome: e.target.value })} /></label>
+              <label>CRM<input className="campo" style={{ marginTop: 4 }} inputMode="numeric" value={cab.crm} onChange={(e) => setCab({ ...cab, crm: e.target.value })} /></label>
               <label style={{ display: 'flex', gap: 8, alignItems: 'center', minHeight: 44 }}>
-                <input type="checkbox" checked={especial} onChange={(e) => setEspecial(e.target.checked)} /> Controle especial
+                <input type="checkbox" style={{ width: 24, height: 24 }} checked={especial} onChange={(e) => setEspecial(e.target.checked)} /> Controle especial
               </label>
-              <small style={{ color: '#5E584D' }}>Sem CRM, a receita sai marcada "para validação" (uso de internos).</small>
+              <small className="texto-2">Sem CRM, a receita sai marcada "para validação" (uso de internos).</small>
               </div>
             </details>
 
-            <label className="busca nao-imprimir" style={{ border: '1px solid #E8E0D0', background: '#fff' }}>
+            <label className="busca nao-imprimir">
+              <IconeBusca cor="#6B6458" />
               <input type="search" placeholder="Buscar remédio ou doença…" aria-label="Adicionar medicamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
             </label>
             {sugestoes.length ? (
               <div className="cartao nao-imprimir" style={{ padding: '4px 16px', gap: 0 }}>
                 {sugestoes.map((m) => (
-                  <button key={m.id} className="lista-linha botao-link" style={{ width: '100%', color: '#1A1A17' }} onClick={() => { setItens([...itens, m]); setBusca('') }}>
-                    + {m.nome} <span style={{ color: '#5E584D', fontWeight: 500 }}>· {m.categoria}</span>
+                  <button key={m.id} className="lista-linha botao-link" style={{ width: '100%', color: 'var(--tinta)' }} onClick={() => { setItens([...itens, m]); setBusca('') }}>
+                    + {m.nome} <span className="texto-2" style={{ fontWeight: 500 }}>· {m.categoria}</span>
                   </button>
                 ))}
               </div>
             ) : null}
 
+            {busca.trim() && !sugestoes.length ? <div className="aviso aviso-pequi nao-imprimir">Nada encontrado para “{busca.trim()}”. Tente o nome do princípio ativo ou da doença.</div> : null}
+
             <Catalogo naReceita={naReceita} onAdicionar={(m) => setItens([...itens, m])} />
+            </div>
+
+            <div className="coluna">
+            <div className="nao-imprimir" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <h2 className="titulo-secao">Receita</h2>
+              <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>{itens.length} {itens.length === 1 ? 'item' : 'itens'}</span>
+            </div>
+            {itens.length === 0 ? (
+              <div className="cartao nao-imprimir" style={{ alignItems: 'center', textAlign: 'center', padding: 'var(--e-8) var(--e-5)' }}>
+                <IconeReceita cor="#1F4D3A" tamanho={32} />
+                <b>Nenhum remédio na receita</b>
+                <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>Escolha pelo sistema ou doença, ou busque pelo nome.</span>
+              </div>
+            ) : null}
 
             {itens.map((m, i) => (
               <ItemReceita key={`${m.id}-${i}`} med={m} n={i + 1} onRemover={() => setItens(itens.filter((_, j) => j !== i))} />
@@ -175,7 +194,7 @@ export function Prescricao() {
                   <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Verificador:</b> nenhum alerta.</div></div>
                 ) : (
                   alertas.map((a) => (
-                    <div key={a.texto} className={`aviso ${a.nivel === 'grave' ? 'aviso-pequi' : 'aviso-verde'}`} style={a.nivel === 'grave' ? { background: '#FBE3E4', color: '#7A0F14' } : undefined}>
+                    <div key={a.texto} className={`aviso ${a.nivel === 'grave' ? 'aviso-vermelho' : 'aviso-verde'}`} role={a.nivel === 'grave' ? 'alert' : undefined}>
                       <IconeAlerta cor={a.nivel === 'grave' ? '#A3141B' : '#1F4D3A'} />
                       <div><b>Verificador:</b> {a.texto}</div>
                     </div>
@@ -185,8 +204,10 @@ export function Prescricao() {
             ) : null}
 
             <div className="nao-imprimir" style={{ display: 'flex', gap: 10 }}>
-              <button className="botao botao-secundario" style={{ flex: 1 }} onClick={copiar}>{copiado ? 'Copiado!' : 'Copiar texto'}</button>
-              <button className="botao botao-primario" style={{ flex: 1.3 }} onClick={() => window.print()}>Imprimir ilustrada</button>
+              <button className="botao botao-secundario" style={{ flex: 1 }} onClick={copiar} disabled={!itens.length} aria-live="polite">{copiado ? 'Copiado!' : 'Copiar texto'}</button>
+              <button className="botao botao-primario" style={{ flex: 1.3 }} onClick={() => window.print()} disabled={!itens.length}>Imprimir ilustrada</button>
+            </div>
+            </div>
             </div>
           </>
         ) : (
@@ -196,20 +217,20 @@ export function Prescricao() {
                 <button key={m.id} className="chip" aria-pressed={m.id === modelo.id} onClick={() => setModeloId(m.id)}>{m.nome}</button>
               ))}
             </div>
-            <div style={{ fontSize: 13, color: '#5E584D' }}>{modelo.titulo}</div>
-            <div className="cartao" style={{ padding: '6px 16px', gap: 0 }}>
+            <div className="texto-2 leitura-centro" style={{ fontSize: 'var(--fs-sm)' }}>{modelo.titulo}</div>
+            <div className="cartao leitura-centro" style={{ padding: '6px 16px', gap: 0 }}>
               {modelo.itens.map((it, i) => (
                 <div key={it.item} className="lista-linha">
                   <b style={{ width: 22, color: '#1F4D3A' }}>{i + 1}</b>
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <span style={{ fontWeight: 600, fontSize: 14 }}>{it.item}</span>
-                    <span style={{ fontSize: 12, color: '#5E584D' }}>{it.grupo}</span>
+                    <span style={{ fontWeight: 600, fontSize: 'var(--fs-md)' }}>{it.item}</span>
+                    <span className="texto-2" style={{ fontSize: 'var(--fs-xs)' }}>{it.grupo}</span>
                     {it.referencia ? <Fonte id={it.referencia} /> : null}
                   </div>
                 </div>
               ))}
             </div>
-            <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos e plano de alta.</div></div>
+            <div className="aviso aviso-verde leitura-centro"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos e plano de alta.</div></div>
           </>
         )}
       </main>

@@ -46,9 +46,9 @@ function Renal() {
       </div>
       <div className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <div className="numero">{fmt(cg, 0)}</div>
-        <div style={{ fontSize: 13.5 }}>mL/min · Cockcroft-Gault (muitas bulas usam esta para ajuste de dose)</div>
+        <div style={{ fontSize: 'var(--fs-sm)' }}>mL/min · Cockcroft-Gault (muitas bulas usam esta para ajuste de dose)</div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         {modo === 'didatico' ? <div><b>Por quê?</b> A SBN recomenda a CKD-EPI 2021, que não usa raça. Ela estima a TFG em pacientes estáveis; na lesão renal aguda, a creatinina ainda não refletiu a queda da função.</div> : null}
         <Fonte id="sbn-tfg-2024" />
       </div>
@@ -75,7 +75,7 @@ function Glasgow() {
           {completo ? <div style={{ fontSize: 14.5, fontWeight: 600 }}>{gravidadeGlasgow(total)}</div> : null}
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>Registre os três componentes, não só o total. Se um item não puder ser testado (ex.: intubado), anote "NT".</div>
         <Fonte id="glasgow" />
       </div>
@@ -109,7 +109,7 @@ function Diluicao() {
           <div style={{ fontSize: 14, fontWeight: 600 }}>Concentração: {fmt(concentracaoMcgPorMl(e), 2)} mcg/mL</div>
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45 }}>
         Fórmula: mL/h = dose (mcg/kg/min) × peso (kg) × 60 ÷ concentração (mcg/mL). Confira sempre com a dupla checagem da enfermagem.
       </div>
     </>
@@ -119,7 +119,7 @@ function Diluicao() {
 
 function CampoData({ rotulo, valor, onChange }: { rotulo: string; valor: string; onChange: (v: string) => void }) {
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 600 }}>
+    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
       {rotulo}
       <input type="date" className="campo" value={valor} onChange={(e) => onChange(e.target.value)} />
     </label>
@@ -159,9 +159,9 @@ function Gestacao() {
           ) : null}
         </>
       ) : (
-        <div className="cartao" style={{ fontSize: 13.5, color: '#5E584D' }}>Informe a DUM e/ou a USG.</div>
+        <div className="cartao" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>Informe a DUM e/ou a USG.</div>
       )}
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>A USG mais precoce define a datação quando a diferença para a DUM passa do limite da idade gestacional em que foi feita. DPP = DUM + 280 dias.</div>
         <Fonte id="datacao-ig" />
       </div>
@@ -183,7 +183,7 @@ function Hidratacao() {
           <div style={{ fontSize: 14.5, fontWeight: 600 }}>{r ? `${fmt(r.mlDia, 0)} mL/dia` : 'Informe o peso'}</div>
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>100 mL/kg até 10 kg + 50 mL/kg de 10 a 20 kg + 20 mL/kg acima de 20 kg, por dia. Prefira solução isotônica (com glicose e potássio conforme o caso) e reavalie diurese, sódio e peso. Não vale para reposição de perdas nem para choque.</div>
         <Fonte id="jped-hv-2011" />
       </div>
@@ -200,7 +200,7 @@ function Phq9() {
   return (
     <>
       <h2 className="titulo-secao">PHQ-9 (rastreio de depressão)</h2>
-      <div style={{ fontSize: 13.5, color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
+      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
       {PHQ9_ITENS.map((t, i) => (
         <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={PHQ9_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => { const n = [...r]; n[i] = j; setR(n) }} />
       ))}
@@ -217,7 +217,7 @@ function Phq9() {
           {completos === 9 ? <div style={{ fontSize: 14, fontWeight: 600 }}>{total >= 9 ? 'Rastreio positivo: confirmar diagnóstico na avaliação clínica.' : 'Rastreio negativo.'}</div> : null}
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>Instrumento de rastreio, não de diagnóstico. No estudo brasileiro de validação, o ponto de corte ≥ 9 teve o melhor equilíbrio entre sensibilidade e especificidade.</div>
         <Fonte id="phq9-br" />
         <Fonte id="cvv-188" />
@@ -253,7 +253,7 @@ function Antitermicos() {
         <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
         <Campo rotulo="Concentração do rótulo" valor={conc} onChange={setConc} unidade="mg/mL" />
         <Campo rotulo="Idade" valor={idade} onChange={setIdade} unidade="" />
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 600 }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
           Unidade da idade
           <select className="campo" value={unidade} onChange={(e) => setUnidade(e.target.value as 'dias' | 'meses' | 'anos')}>
             <option value="dias">dias</option>
@@ -272,7 +272,7 @@ function Antitermicos() {
           {r?.maxDiaMg ? <div style={{ fontSize: 14, fontWeight: 600 }}>Máximo por dia: {fmt(r.maxDiaMg, 0)} mg</div> : null}
         </div>
       )}
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>{a.observacao}</div>
         <div>Não alternar antitérmicos: mesmo mecanismo, sem benefício e com mais risco de intoxicação. Não usar AAS (síndrome de Reye). Não ultrapassar a dose de adulto da bula em crianças maiores.</div>
         <Fonte id="sbp-febre-2021" />
@@ -289,7 +289,7 @@ function Gad7() {
   return (
     <>
       <h2 className="titulo-secao">GAD-7 (ansiedade generalizada)</h2>
-      <div style={{ fontSize: 13.5, color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
+      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
       {GAD7_ITENS.map((t, i) => (
         <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={PHQ9_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => { const n = [...r]; n[i] = j; setR(n) }} />
       ))}
@@ -300,7 +300,7 @@ function Gad7() {
           {completos === 7 ? <div style={{ fontSize: 14, fontWeight: 600 }}>{total >= 10 ? 'Sugere ansiedade clinicamente relevante: confirmar na avaliação clínica.' : 'Abaixo do ponto de atenção (10).'}</div> : null}
         </div>
       </div>
-      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>Instrumento de rastreio. As faixas vêm do estudo original; a versão brasileira teve a estrutura validada.</div>
         <Fonte id="gad7" />
       </div>

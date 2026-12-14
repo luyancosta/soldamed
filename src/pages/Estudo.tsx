@@ -58,19 +58,19 @@ function Revisao() {
     <>
       <div className="grade-3">
         <div className="cartao" style={{ background: '#1F4D3A', color: '#FAF6EE', padding: 12, gap: 2 }}>
-          <div className="numero">{fila.length}</div><div style={{ fontSize: 12 }}>para hoje</div>
+          <div className="numero">{fila.length}</div><div style={{ fontSize: 'var(--fs-xs)' }}>para hoje</div>
         </div>
         <div className="cartao" style={{ padding: 12, gap: 2 }}>
-          <div className="numero">{estados.size}</div><div style={{ fontSize: 12, color: '#5E584D' }}>já estudados</div>
+          <div className="numero">{estados.size}</div><div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>já estudados</div>
         </div>
         <div className="cartao" style={{ padding: 12, gap: 2 }}>
-          <div className="numero">{todos.length}</div><div style={{ fontSize: 12, color: '#5E584D' }}>no baralho</div>
+          <div className="numero">{todos.length}</div><div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>no baralho</div>
         </div>
       </div>
 
       {card ? (
         <article className="flash">
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#D7262E', letterSpacing: 1, textTransform: 'uppercase' }}>{card.tema}{card.proprio ? ' · meu cartão' : ''}</div>
+          <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: '#D7262E', letterSpacing: 1, textTransform: 'uppercase' }}>{card.tema}{card.proprio ? ' · meu cartão' : ''}</div>
           <h2>{card.pergunta}</h2>
           {virada ? (
             <>
@@ -101,7 +101,7 @@ function Revisao() {
           <button className="botao botao-primario" onClick={criar}>Salvar cartão</button>
         </div>
       </details>
-      <p style={{ margin: 0, fontSize: 12.5, color: '#5E584D' }}>Revisão espaçada: "Errei" volta hoje; "Bom" e "Fácil" espaçam cada vez mais. Até {NOVOS_POR_DIA} cartões novos por dia.</p>
+      <p style={{ margin: 0, fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Revisão espaçada: "Errei" volta hoje; "Bom" e "Fácil" espaçam cada vez mais. Até {NOVOS_POR_DIA} cartões novos por dia.</p>
     </>
   )
 }
@@ -138,9 +138,9 @@ function Logbook() {
   return (
     <>
       <div className="grade-3">
-        <div className="cartao" style={{ background: '#1F4D3A', color: '#FAF6EE', padding: 12, gap: 2 }}><div className="numero">{casos}</div><div style={{ fontSize: 12 }}>casos</div></div>
-        <div className="cartao" style={{ padding: 12, gap: 2 }}><div className="numero">{registros.length - casos}</div><div style={{ fontSize: 12, color: '#5E584D' }}>procedimentos</div></div>
-        <div className="cartao" style={{ padding: 12, gap: 2 }}><div className="numero">{new Set(registros.map((r) => r.dados.rodizio)).size}</div><div style={{ fontSize: 12, color: '#5E584D' }}>rodízios</div></div>
+        <div className="cartao" style={{ background: '#1F4D3A', color: '#FAF6EE', padding: 12, gap: 2 }}><div className="numero">{casos}</div><div style={{ fontSize: 'var(--fs-xs)' }}>casos</div></div>
+        <div className="cartao" style={{ padding: 12, gap: 2 }}><div className="numero">{registros.length - casos}</div><div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>procedimentos</div></div>
+        <div className="cartao" style={{ padding: 12, gap: 2 }}><div className="numero">{new Set(registros.map((r) => r.dados.rodizio)).size}</div><div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>rodízios</div></div>
       </div>
 
       {!aberto ? (
@@ -152,8 +152,8 @@ function Logbook() {
             {(['Caso', 'Procedimento'] as const).map((t) => <button key={t} role="tab" aria-selected={f.tipo === t} onClick={() => setF({ ...f, tipo: t })}>{t}</button>)}
           </div>
           <div className="grade-2">
-            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontWeight: 600, fontSize: 13 }}>Data<input type="date" className="campo" value={f.data} onChange={(e) => setF({ ...f, data: e.target.value })} /></label>
-            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontWeight: 600, fontSize: 13 }}>Rodízio
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontWeight: 600, fontSize: 'var(--fs-sm)' }}>Data<input type="date" className="campo" value={f.data} onChange={(e) => setF({ ...f, data: e.target.value })} /></label>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontWeight: 600, fontSize: 'var(--fs-sm)' }}>Rodízio
               <select className="campo" value={f.rodizio} onChange={(e) => setF({ ...f, rodizio: e.target.value })}>{RODIZIOS.map((r) => <option key={r}>{r}</option>)}</select>
             </label>
           </div>
@@ -185,15 +185,15 @@ function Logbook() {
             <div key={r.id} className="lista-linha" style={{ flexDirection: 'column', gap: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <b style={{ fontSize: 14.5 }}>{r.dados.titulo}</b>
-                <button className="botao-link" style={{ color: '#A3141B', fontSize: 13 }} onClick={() => apagar('logbook', r.id)}>Apagar</button>
+                <button className="botao-link" style={{ color: '#A3141B', fontSize: 'var(--fs-sm)' }} onClick={() => apagar('logbook', r.id)}>Apagar</button>
               </div>
-              <span style={{ fontSize: 12.5, color: '#5E584D' }}>{r.dados.tipo} · {r.dados.rodizio} · {r.dados.data.split('-').reverse().join('/')}{r.dados.tipo === 'Procedimento' ? (r.dados.supervisionado ? ' · supervisionado' : ' · sem supervisão') : ''}</span>
-              {r.dados.aprendizado ? <span style={{ fontSize: 13.5, color: '#3D3A33' }}>{r.dados.aprendizado}</span> : null}
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>{r.dados.tipo} · {r.dados.rodizio} · {r.dados.data.split('-').reverse().join('/')}{r.dados.tipo === 'Procedimento' ? (r.dados.supervisionado ? ' · supervisionado' : ' · sem supervisão') : ''}</span>
+              {r.dados.aprendizado ? <span style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>{r.dados.aprendizado}</span> : null}
             </div>
           ))}
         </div>
       ) : (
-        <div className="cartao" style={{ fontSize: 13.5, color: '#5E584D' }}>Nenhum registro{filtro !== 'Todos' ? ` em ${filtro}` : ''} ainda.</div>
+        <div className="cartao" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>Nenhum registro{filtro !== 'Todos' ? ` em ${filtro}` : ''} ainda.</div>
       )}
     </>
   )
@@ -223,7 +223,7 @@ function Questoes() {
         {['Todos', ...TEMAS].map((t) => <button key={t} className="chip" aria-pressed={tema === t} onClick={() => { setTema(t); setI(0); setEscolha(null) }}>{t}</button>)}
       </div>
       <article className="flash">
-        <div style={{ fontSize: 12, fontWeight: 700, color: '#D7262E', letterSpacing: 1, textTransform: 'uppercase' }}>{q.tema} · {(i % pool.length) + 1}/{pool.length}</div>
+        <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: '#D7262E', letterSpacing: 1, textTransform: 'uppercase' }}>{q.tema} · {(i % pool.length) + 1}/{pool.length}</div>
         <h2 style={{ fontSize: 18 }}>{q.enunciado}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {q.alternativas.map((a, idx) => {
@@ -256,7 +256,7 @@ function Questoes() {
             const pct = Math.round((d.acertos / d.total) * 100)
             return (
               <div key={d.tema} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5 }}><span>{d.tema}</span><b>{pct}% ({d.acertos}/{d.total})</b></div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}><span>{d.tema}</span><b>{pct}% ({d.acertos}/{d.total})</b></div>
                 <div style={{ height: 8, borderRadius: 4, background: '#EFE8DA' }}><div style={{ height: 8, borderRadius: 4, width: `${pct}%`, background: pct >= 70 ? '#1F4D3A' : pct >= 50 ? '#F2B21B' : '#D7262E' }} /></div>
               </div>
             )
@@ -280,12 +280,12 @@ export function Estudo() {
       <div className="topo">
         <Link to="/" className="voltar" aria-label="Voltar"><IconeVoltar /></Link>
         <h1>Estudo</h1>
-        <Link to="/conta" style={{ fontSize: 13, fontWeight: 700, color: '#1F4D3A', textDecoration: 'underline' }}>Conta</Link>
+        <Link to="/conta" className="botao-link so-celular">Conta</Link>
       </div>
       <main className="conteudo">
         <nav className="abas" aria-label="Seções do estudo">
           {ABAS.map((a) => (
-            <NavLink key={a.id} to={`/estudo/${a.id}`} role="tab" aria-selected={aba === a.id} style={{ flex: 1, height: 40, borderRadius: 11, fontWeight: 700, display: 'grid', placeItems: 'center', ...(aba === a.id ? { background: '#fff', color: '#1A1A17', boxShadow: '0 1px 2px rgba(0,0,0,0.08)' } : { color: '#5E584D' }) }}>{a.nome}</NavLink>
+            <NavLink key={a.id} to={`/estudo/${a.id}`} aria-current={aba === a.id ? 'page' : undefined}>{a.nome}</NavLink>
           ))}
         </nav>
         {aba === 'logbook' ? <Logbook /> : aba === 'questoes' ? <Questoes /> : <Revisao />}
