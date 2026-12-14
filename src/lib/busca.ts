@@ -35,6 +35,8 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Logbook de casos e procedimentos', tipo: 'Estudo', rota: '/estudo/logbook', termos: 'logbook portfolio casos procedimentos registro' },
   { titulo: 'Questões por tema', tipo: 'Estudo', rota: '/estudo/questoes', termos: 'questoes residencia prova simulado' },
   { titulo: 'Conta e meus dados', tipo: 'Conta', rota: '/conta', termos: 'login conta sincronizar exportar apagar dados privacidade lgpd' },
+  { titulo: 'Termos de uso', tipo: 'App', rota: '/termos', termos: 'termos uso responsabilidade foro regras' },
+  { titulo: 'Política de privacidade', tipo: 'App', rota: '/privacidade', termos: 'privacidade lgpd dados encarregado dpo excluir conta' },
   { titulo: 'Diretrizes brasileiras (PDF oficial)', tipo: 'Diretrizes', rota: '/diretrizes', termos: 'diretriz protocolo pcdt pdf consenso sociedade ministerio' },
   { titulo: 'Referências do app', tipo: 'Referências', rota: '/referencias', termos: 'diretriz fonte referencia' },
 ]

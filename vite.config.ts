@@ -25,14 +25,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
-            handler: 'CacheFirst',
-            options: { cacheName: 'fontes', expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 } },
-          },
-        ],
+        // Fontes vêm do próprio app (woff2), então entram no cache offline junto com o resto.
+        globPatterns: ['**/*.{js,css,html,svg,png}', '**/*latin*.woff2'],
       },
     }),
   ],

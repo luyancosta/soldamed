@@ -1,4 +1,4 @@
-import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
 import { ModoProvider } from './lib/modo'
 import { Inicio } from './pages/Inicio'
 import { Prescricao } from './pages/Prescricao'
@@ -13,6 +13,8 @@ import { Conta } from './pages/Conta'
 import { Privacidade } from './pages/Privacidade'
 import { Doencas } from './pages/Doencas'
 import { Diretrizes } from './pages/Diretrizes'
+import { Termos } from './pages/Termos'
+import { LEGAL } from './data/legal'
 import { IconeCalculadora, IconeCartoes, IconeCasa, IconeDocumento, IconeLivro, IconePessoa, IconePulso, IconeReceita } from './components/Icones'
 import { Marca } from './components/Logo'
 import { useModo } from './lib/modo'
@@ -86,6 +88,7 @@ function Lateral() {
         </div>
         <NavLink to="/referencias">Referências</NavLink>
         <NavLink to="/privacidade">Privacidade</NavLink>
+        <NavLink to="/termos">Termos de uso</NavLink>
       </div>
     </aside>
   )
@@ -112,6 +115,7 @@ export default function App() {
             <Route path="/doencas" element={<Doencas />} />
             <Route path="/doencas/:id" element={<Doencas />} />
             <Route path="/diretrizes" element={<Diretrizes />} />
+            <Route path="/termos" element={<Termos />} />
             <Route path="/documentos" element={<Documentos />} />
             <Route path="/calculadoras" element={<Calculadoras />} />
             <Route path="/paciente" element={<Paciente />} />
@@ -121,9 +125,13 @@ export default function App() {
             <Route path="/calculadoras/:aba" element={<Calculadoras />} />
             <Route path="/documentos/:tipo" element={<Documentos />} />
           </Routes>
-          <p className="aviso-global nao-imprimir">
-            Versão em desenvolvimento. Conteúdo clínico em revisão: não substitui o julgamento médico.
-          </p>
+          <footer className="aviso-global nao-imprimir">
+            <p style={{ margin: 0 }}>Uso exclusivo de estudantes de medicina e médicos, para estudo e apoio. Não substitui a avaliação e a conduta médica.</p>
+            <p style={{ margin: '4px 0 0' }}>
+              © 2026 {LEGAL.responsavel} · {LEGAL.cidade} · <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> ·{' '}
+              <Link to="/termos">Termos de uso</Link> · <Link to="/privacidade">Privacidade</Link>
+            </p>
+          </footer>
           </div>
           <Navegacao />
         </div>

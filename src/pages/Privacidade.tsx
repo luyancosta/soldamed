@@ -1,46 +1,88 @@
 import { Link } from 'react-router-dom'
 import { IconeVoltar } from '../components/Icones'
+import { TextoLegal, type SecaoLegal } from '../components/TextoLegal'
+import { LEGAL } from '../data/legal'
 
-const SECOES: { titulo: string; texto: string[] }[] = [
+const email = <a href={`mailto:${LEGAL.email}`} style={{ textDecoration: 'underline' }}>{LEGAL.email}</a>
+
+const SECOES: SecaoLegal[] = [
   {
-    titulo: 'O que o Soldamed é',
-    texto: [
-      'Ferramenta de apoio ao estudo e à prática para estudantes de medicina e médicos. Não substitui o julgamento clínico, a bula, os protocolos do serviço nem a supervisão do preceptor.',
-      'Prescrições feitas por estudantes saem marcadas "para validação" e só valem com a assinatura de um médico.',
+    titulo: 'Quem é o responsável',
+    itens: [
+      <>O Soldamed é mantido por <b>{LEGAL.responsavel}</b>, {LEGAL.tipo}, de {LEGAL.cidade}, que é o controlador dos dados pessoais tratados no app (Lei 13.709/2018, a LGPD).</>,
+      <>Contato e encarregado pelo tratamento de dados (DPO): {email}.</>,
     ],
   },
   {
-    titulo: 'Dados que guardamos',
-    texto: [
-      'Sem conta: nada sai do seu aparelho. Logbook, cartões, revisões e respostas ficam no armazenamento do navegador.',
-      'Com conta: seu e-mail (para o link de acesso) e os mesmos registros, para sincronizar entre aparelhos.',
-      'Não coletamos localização, contatos nem dados de navegação para publicidade.',
+    titulo: 'Para quem é o app',
+    itens: [
+      'O Soldamed é de uso exclusivo de estudantes de medicina e médicos, maiores de 18 anos, como ferramenta de estudo e de apoio. Nada nele substitui a avaliação e a conduta de um médico.',
+    ],
+  },
+  {
+    titulo: 'Que dados tratamos',
+    itens: [
+      <><b>Sem conta:</b> nenhum dado seu sai do aparelho. Logbook, cartões, revisões, respostas e preferências ficam só no armazenamento do navegador.</>,
+      <><b>Com conta:</b> seu e-mail, um identificador interno da conta e os registros que você cria (logbook, cartões, revisões e respostas), com as datas de alteração.</>,
+      'O provedor do servidor mantém registros técnicos de acesso, como endereço IP e horário, para segurança e funcionamento do login.',
+      'Não coletamos nome, CPF, telefone, localização, contatos nem dados de navegação para publicidade. Não usamos Google Analytics, pixels ou qualquer outro rastreamento.',
     ],
   },
   {
     titulo: 'Dados de pacientes',
-    texto: [
-      'Dados de saúde são dados pessoais sensíveis pela LGPD (Lei 13.709/2018). Por isso o logbook não deve ter nada que identifique o paciente: nome, iniciais, data de nascimento, prontuário, leito, CPF, telefone.',
-      'O app procura esses padrões antes de salvar e bloqueia o registro quando encontra. Documentos e receitas são montados só na tela e não são guardados.',
+    itens: [
+      'Dados de saúde são dados pessoais sensíveis (LGPD, art. 5º, II). Por isso é proibido registrar no app qualquer dado que identifique um paciente: nome, iniciais, data de nascimento, prontuário, leito, CPF, telefone ou endereço.',
+      'O app procura esses padrões antes de salvar o logbook e bloqueia o registro quando encontra. Receitas e documentos são montados só na tela: não são salvos nem enviados.',
+    ],
+  },
+  {
+    titulo: 'Para que usamos e com qual base legal',
+    itens: [
+      'Criar e manter sua conta, enviar o link de acesso e sincronizar seus registros entre aparelhos: execução do serviço que você pediu (LGPD, art. 7º, V).',
+      'Registros técnicos de acesso: segurança e prevenção de fraude (art. 7º, IX, legítimo interesse).',
+      'Não vendemos, alugamos nem usamos seus dados para publicidade.',
+    ],
+  },
+  {
+    titulo: 'O que fica guardado no seu aparelho',
+    itens: [
+      'O app não usa cookies. Usa o armazenamento local do navegador para: seus registros (soldamed.dados.v1), o modo de uso didático ou rápido (soldamed.modo), os atalhos do rodízio (soldamed.rodizio) e, se você entrar, a sessão de login do Supabase.',
+      'Para funcionar sem internet, o app também guarda uma cópia das próprias telas (cache do aplicativo). Tudo isso é necessário para o funcionamento e some quando você apaga os dados ou limpa os dados do site no navegador.',
+    ],
+  },
+  {
+    titulo: 'Com quem compartilhamos e onde ficam os dados',
+    itens: [
+      <>Quando você cria conta, os dados ficam no {LEGAL.operadorBanco}, que atua como operador. Os servidores ficam nos <b>{LEGAL.regiaoBanco}</b>. Isso é transferência internacional de dados, feita nos termos do art. 33 da LGPD, com as garantias contratuais de proteção de dados oferecidas pelo provedor.</>,
+      'O e-mail com o link de acesso é enviado pelo próprio serviço de login do Supabase.',
+      'As fontes de letra e as ilustrações vêm do próprio app: abrir o Soldamed não envia seus dados a terceiros. Os links para diretrizes abrem os sites oficiais das entidades, que têm políticas próprias.',
+    ],
+  },
+  {
+    titulo: 'Por quanto tempo',
+    itens: [
+      'Enquanto a sua conta existir. Ao excluir a conta, o cadastro e os registros são apagados do banco na hora.',
+      'Cópias de segurança do provedor podem manter os dados por um período curto, até serem substituídas.',
     ],
   },
   {
     titulo: 'Seus direitos',
-    texto: [
-      'Você pode, a qualquer momento: ver seus dados, baixar uma cópia, corrigir registros e apagar tudo (aparelho e nuvem) na tela Conta e dados.',
-      'Apagar a conta remove seus registros do servidor.',
+    itens: [
+      <>Pela LGPD (art. 18) você pode: confirmar se tratamos seus dados, acessá-los, corrigi-los, levá-los para outro serviço, pedir a eliminação e saber com quem são compartilhados.</>,
+      <>No app, em <Link to="/conta" style={{ textDecoration: 'underline' }}>Conta e dados</Link>, você baixa uma cópia, apaga os registros ou exclui a conta. Para qualquer outro pedido, escreva para {email}. Respondemos em até 15 dias.</>,
+      'Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).',
     ],
   },
   {
     titulo: 'Segurança',
-    texto: [
-      'Na nuvem, cada pessoa só consegue ler e alterar os próprios registros (regras de acesso por usuário no banco de dados). A conexão é sempre criptografada (HTTPS).',
+    itens: [
+      'A conexão é sempre criptografada (HTTPS). No banco, regras de acesso por usuário garantem que cada pessoa só lê e altera os próprios registros. O app não guarda senha: o acesso é por link enviado ao e-mail.',
     ],
   },
   {
-    titulo: 'Conteúdo clínico',
-    texto: [
-      'Cada conteúdo cita a fonte usada, priorizando diretrizes brasileiras, com a data da última conferência. Fontes vencidas ou pendentes aparecem marcadas como "rever fonte".',
+    titulo: 'Mudanças nesta política',
+    itens: [
+      <>Esta política vale a partir de {LEGAL.vigencia}. Se ela mudar, a nova versão aparece aqui com a nova data e, havendo mudança relevante, avisamos no app.</>,
     ],
   },
 ]
@@ -50,16 +92,13 @@ export function Privacidade() {
     <>
       <div className="topo">
         <Link to="/conta" className="voltar" aria-label="Voltar"><IconeVoltar /></Link>
-        <h1>Privacidade e termos</h1>
+        <h1>Política de privacidade</h1>
       </div>
       <main className="conteudo">
-        <div className="aviso aviso-pequi"><div><b>Rascunho para revisão jurídica</b> antes do lançamento público (indicar responsável pelo tratamento e canal de contato do encarregado).</div></div>
-        {SECOES.map((s) => (
-          <section key={s.titulo} className="cartao" style={{ gap: 8 }}>
-            <h2 style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 18 }}>{s.titulo}</h2>
-            {s.texto.map((t) => <p key={t} style={{ margin: 0, fontSize: 14.5, lineHeight: 1.55, color: '#3D3A33' }}>{t}</p>)}
-          </section>
-        ))}
+        <TextoLegal
+          secoes={SECOES}
+          rodape={<Link to="/termos" className="botao-link" style={{ alignSelf: 'center', textDecoration: 'underline' }}>Ler os Termos de uso</Link>}
+        />
       </main>
     </>
   )

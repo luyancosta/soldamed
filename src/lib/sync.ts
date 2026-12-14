@@ -107,7 +107,18 @@ export async function sair() {
   await (await sb())?.auth.signOut()
 }
 
-/** Apaga os dados da conta no servidor (os registros; a conta em si é apagada pelo painel ou função do Supabase). */
+/** Apaga a conta inteira (registros + usuário de login) pela função apagar_minha_conta do banco. */
+export async function apagarConta(): Promise<string | null> {
+  const c = await sb()
+  if (!c || !estado.sessao) return null
+  const { error } = await c.rpc('apagar_minha_conta')
+  if (error) return error.message
+  await c.auth.signOut()
+  definir({ sessao: null, ultimaSync: undefined })
+  return null
+}
+
+/** Apaga só os registros da conta no servidor (a conta continua existindo). */
 export async function apagarDadosNaNuvem(): Promise<string | null> {
   const c = await sb()
   if (!c || !estado.sessao) return null

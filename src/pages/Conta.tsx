@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { apagarTudoLocal, exportarJSON, todos } from '../lib/armazenamento'
-import { apagarDadosNaNuvem, contaDisponivel, entrarComEmail, sair, sincronizar } from '../lib/sync'
+import { apagarConta, apagarDadosNaNuvem, contaDisponivel, entrarComEmail, sair, sincronizar } from '../lib/sync'
 import { useSync } from '../lib/useDados'
 
 export function Conta() {
@@ -10,6 +10,7 @@ export function Conta() {
   const [email, setEmail] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
   const [confirmarApagar, setConfirmarApagar] = useState(false)
+  const [confirmarConta, setConfirmarConta] = useState(false)
   const [copiado, setCopiado] = useState(false)
   const qtd = todos().filter((r) => !r.apagado).length
 
@@ -45,6 +46,14 @@ export function Conta() {
     setMsg(erro ? `Dados do aparelho apagados. Na nuvem: ${erro}` : 'Seus dados foram apagados.')
   }
 
+  async function excluirConta() {
+    const erro = await apagarConta()
+    setConfirmarConta(false)
+    if (erro) return setMsg(`Não foi possível apagar a conta: ${erro}`)
+    apagarTudoLocal()
+    setMsg('Sua conta e todos os seus dados foram apagados.')
+  }
+
   return (
     <>
       <div className="topo">
@@ -75,7 +84,7 @@ export function Conta() {
                 <input type="email" className="campo" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
               </label>
               <button className="botao botao-primario" onClick={() => void entrar()}>Receber link de acesso</button>
-              <small style={{ color: 'var(--texto-2)' }}>Sem senha: você recebe um link no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta.</small>
+              <small style={{ color: 'var(--texto-2)' }}>Sem senha: você recebe um link no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta. Ao criar a conta você concorda com os <Link to="/termos" style={{ textDecoration: 'underline' }}>Termos de uso</Link> e a <Link to="/privacidade" style={{ textDecoration: 'underline' }}>Política de privacidade</Link>.</small>
             </>
           ) : (
             <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A conta ainda não foi ativada nesta versão do app. Seus dados continuam salvos neste aparelho.</div></div>
@@ -91,19 +100,35 @@ export function Conta() {
             <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => void copiar()}>{copiado ? 'Copiado!' : 'Copiar'}</button>
           </div>
           {!confirmarApagar ? (
-            <button className="botao" style={{ border: '1px solid #D7262E', background: '#fff', color: '#A3141B' }} onClick={() => setConfirmarApagar(true)}>Apagar todos os meus dados</button>
+            <button className="botao botao-perigo" onClick={() => setConfirmarApagar(true)}>Apagar todos os meus dados</button>
           ) : (
             <div className="aviso aviso-vermelho" style={{ flexDirection: 'column' }}>
               <div><b>Isso apaga de vez</b> o logbook, os cartões, o histórico de revisão e as respostas{sync.sessao ? ', neste aparelho e na nuvem' : ' deste aparelho'}. Não dá para desfazer.</div>
               <div style={{ display: 'flex', gap: 10, width: '100%' }}>
                 <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setConfirmarApagar(false)}>Cancelar</button>
-                <button className="botao" style={{ flex: 1, border: 0, background: '#A3141B', color: '#fff' }} onClick={() => void apagarTudo()}>Apagar tudo</button>
+                <button className="botao" style={{ flex: 1, border: 0, background: 'var(--vermelho-escuro)', color: '#fff' }} onClick={() => void apagarTudo()}>Apagar tudo</button>
               </div>
             </div>
           )}
+          {sync.sessao ? (
+            !confirmarConta ? (
+              <button className="botao botao-perigo" onClick={() => setConfirmarConta(true)}>Excluir minha conta</button>
+            ) : (
+              <div className="aviso aviso-vermelho" style={{ flexDirection: 'column' }}>
+                <div><b>Excluir a conta</b> apaga seu cadastro (e-mail) e todos os registros, no servidor e neste aparelho. Não dá para desfazer.</div>
+                <div style={{ display: 'flex', gap: 10, width: '100%' }}>
+                  <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setConfirmarConta(false)}>Cancelar</button>
+                  <button className="botao" style={{ flex: 1, border: 0, background: 'var(--vermelho-escuro)', color: '#fff' }} onClick={() => void excluirConta()}>Excluir conta</button>
+                </div>
+              </div>
+            )
+          ) : null}
         </section>
 
-        <Link to="/privacidade" style={{ fontSize: 14, fontWeight: 700, color: '#1F4D3A', textDecoration: 'underline', alignSelf: 'center' }}>Política de privacidade e termos de uso</Link>
+        <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link to="/privacidade" className="botao-link" style={{ textDecoration: 'underline' }}>Política de privacidade</Link>
+          <Link to="/termos" className="botao-link" style={{ textDecoration: 'underline' }}>Termos de uso</Link>
+        </div>
       </main>
     </>
   )

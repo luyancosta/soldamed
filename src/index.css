@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
+/* Fontes servidas pelo próprio app (@fontsource-variable, licença OFL): funcionam offline e não enviam o IP a terceiros. */
 
 /* =====================================================================
    SOLDAMED — DESIGN SYSTEM
@@ -42,8 +42,8 @@
   --info: #24507a;     --info-fundo: #e6eef6;
 
   /* Tipografia */
-  --display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --texto: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --texto: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs: 12.5px;   /* mínimo para texto auxiliar */
   --fs-sm: 13.5px;
   --fs-md: 15px;     /* corpo */
@@ -237,7 +237,8 @@ textarea.campo { width: 100%; min-height: 72px; border: 1px solid var(--borda-fo
 details > summary { cursor: pointer; min-height: var(--alvo); display: flex; align-items: center; }
 
 /* Rodapé de aviso */
-.aviso-global { font-size: var(--fs-xs); text-align: center; color: var(--texto-2); padding: var(--e-2) var(--e-5) 0; }
+.aviso-global { font-size: var(--fs-xs); text-align: center; color: var(--texto-2); padding: var(--e-4) var(--e-5) 0; line-height: 1.5; }
+.aviso-global a { text-decoration: underline; text-underline-offset: 2px; display: inline-block; min-height: 24px; }
 
 /* ======================== NAVEGAÇÃO =============================== */
 /* Celular e tablet: barra inferior */

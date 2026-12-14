@@ -33,3 +33,27 @@ create policy "apagar os proprios registros" on public.registros
 revoke all on table public.registros from anon;
 revoke all on table public.registros from authenticated;
 grant select, insert, update, delete on table public.registros to authenticated;
+
+-- Exclusão da própria conta (LGPD, art. 18, VI). Aplicada como migration "apagar_minha_conta".
+-- O aviso do linter (SECURITY DEFINER executável por authenticated) é intencional:
+-- a função não recebe parâmetros e só apaga o usuário que a chamou.
+create or replace function public.apagar_minha_conta()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := (select auth.uid());
+begin
+  if uid is null then
+    raise exception 'Sem sessão';
+  end if;
+  delete from public.registros where user_id = uid;
+  delete from auth.users where id = uid;
+end;
+$$;
+
+revoke all on function public.apagar_minha_conta() from public;
+revoke all on function public.apagar_minha_conta() from anon;
+grant execute on function public.apagar_minha_conta() to authenticated;
