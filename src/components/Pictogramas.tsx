@@ -46,9 +46,68 @@ function Calendario() {
   )
 }
 
+function Capsula() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="6" y="13" width="28" height="14" rx="7" fill="#FFFFFF" stroke="#1A1A17" strokeWidth="2.5" />
+      <path d="M20 13v14" stroke="#1A1A17" strokeWidth="2.5" />
+      <path d="M13 13h7v14h-7a7 7 0 0 1 0-14z" fill="#D7262E" />
+    </svg>
+  )
+}
+function Bombinha() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="17" y="4" width="10" height="20" rx="3" stroke="#1A1A17" strokeWidth="2.5" />
+      <path d="M12 22h15v8a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z" stroke="#1A1A17" strokeWidth="2.5" fill="#FFFFFF" />
+      <path d="M6 27h6" stroke="#1F4D3A" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+function Sache() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M9 8h22v24H9z" fill="#FFFFFF" stroke="#1A1A17" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M9 13h22" stroke="#1A1A17" strokeWidth="2.5" strokeDasharray="3 2" />
+    </svg>
+  )
+}
+function Relogio() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="14" stroke="#1F4D3A" strokeWidth="2.5" />
+      <path d="M20 11v9l6 4" stroke="#1F4D3A" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+function SePrecisar() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 5l16 28H4z" fill="#F2B21B" stroke="#1A1A17" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M20 15v8" stroke="#1A1A17" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="20" cy="28" r="1.8" fill="#1A1A17" />
+    </svg>
+  )
+}
+
+const UNIDADE = {
+  comprimido: ['comprimido', 'comprimidos', Comprimido],
+  'cápsula': ['cápsula', 'cápsulas', Capsula],
+  jato: ['jato', 'jatos', Bombinha],
+  'inalação': ['inalação', 'inalações', Bombinha],
+  'sachê': ['sachê', 'sachês', Sache],
+} as const
+
+/** "1 comprimido", "4 jatos"… */
+export function rotuloUnidade(med: Medicamento) {
+  const [um, varios] = UNIDADE[med.unidade ?? 'comprimido']
+  return `${med.comprimidos} ${med.comprimidos === 1 ? um : varios}`
+}
+
 const icone: Record<Periodo, () => React.JSX.Element> = { manha: Sol, tarde: SolPoente, noite: Lua }
 
 export function Pictogramas({ med }: { med: Medicamento }) {
+  const Unidade = UNIDADE[med.unidade ?? 'comprimido'][2]
   return (
     <div className="pictos">
       {med.periodos.map((p) => {
@@ -60,10 +119,28 @@ export function Pictogramas({ med }: { med: Medicamento }) {
           </div>
         )
       })}
+      {med.seNecessario ? (
+        <div className="picto" style={{ background: '#FFF3D1' }}>
+          <SePrecisar />
+          Se precisar
+        </div>
+      ) : null}
+      {med.intervaloHoras ? (
+        <div className="picto" style={{ background: '#E3EDE6' }}>
+          <Relogio />
+          De {med.intervaloHoras} em {med.intervaloHoras} h
+        </div>
+      ) : null}
       <div className="picto" style={{ background: '#F3F0EA' }}>
-        <Comprimido />
-        {med.comprimidos} {med.comprimidos === 1 ? 'comprimido' : 'comprimidos'}
+        <Unidade />
+        {rotuloUnidade(med)}
       </div>
+      {med.dias ? (
+        <div className="picto" style={{ background: '#E3EDE6' }}>
+          <Calendario />
+          {med.dias === 1 ? 'Dose única' : `Por ${med.dias} dias`}
+        </div>
+      ) : null}
       {med.continuo ? (
         <div className="picto" style={{ background: '#E3EDE6' }}>
           <Calendario />

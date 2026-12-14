@@ -1,11 +1,57 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { medicamentos, prescricaoEnfermariaExemplo, type Medicamento } from '../data/medicamentos'
+import { medicamentos, prescricaoEnfermariaExemplo, SISTEMAS, type Medicamento } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { textoDaReceita, verificarPrescricao } from '../lib/verificador'
+
+/** Catálogo navegável: Sistema → condição → medicamentos (como no Cuidado Para Todos). */
+function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicionar: (m: Medicamento) => void }) {
+  const [sistema, setSistema] = useState<string | null>(null)
+  const atual = SISTEMAS.find((s) => s.id === sistema)
+  return (
+    <section className="cartao nao-imprimir" aria-label="Catálogo por sistema">
+      <b style={{ fontSize: 15 }}>Escolher por sistema ou doença</b>
+      <div className="chips" role="group" aria-label="Sistemas">
+        {SISTEMAS.map((s) => (
+          <button key={s.id} className="chip" aria-pressed={sistema === s.id} onClick={() => setSistema(sistema === s.id ? null : s.id)}>
+            {s.nome}
+          </button>
+        ))}
+      </div>
+      {atual
+        ? atual.condicoes.map((c) => (
+            <div key={c} style={{ display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: '#1F4D3A', marginTop: 6 }}>{c}</div>
+              {medicamentos
+                .filter((m) => m.categoria === c)
+                .map((m) => {
+                  const ja = naReceita.has(m.id)
+                  return (
+                    <button
+                      key={m.id}
+                      className="lista-linha botao-link"
+                      style={{ width: '100%', color: '#1A1A17', textAlign: 'left', alignItems: 'center' }}
+                      onClick={() => onAdicionar(m)}
+                      disabled={ja}
+                      aria-label={ja ? `${m.nome} (já na receita)` : `Adicionar ${m.nome}`}
+                    >
+                      <span style={{ color: ja ? '#5E584D' : '#1F4D3A', fontWeight: 800, width: 16 }}>{ja ? '✓' : '+'}</span>
+                      <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
+                        <span style={{ fontWeight: 650 }}>{m.nome}</span>
+                        <span style={{ fontSize: 12, color: '#5E584D', fontWeight: 500 }}>{m.porque.classe}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+            </div>
+          ))
+        : <small style={{ color: '#5E584D' }}>Toque num sistema para ver as condições e os medicamentos.</small>}
+    </section>
+  )
+}
 
 function ItemReceita({ med, n, onRemover }: { med: Medicamento; n: number; onRemover: () => void }) {
   const { modo } = useModo()
@@ -46,9 +92,11 @@ export function Prescricao() {
   const [copiado, setCopiado] = useState(false)
 
   const alertas = useMemo(() => verificarPrescricao(itens), [itens])
-  const sugestoes = busca.trim()
-    ? medicamentos.filter((m) => m.nome.toLowerCase().includes(busca.trim().toLowerCase()))
+  const termo = busca.trim().toLowerCase()
+  const sugestoes = termo
+    ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || m.categoria.toLowerCase().includes(termo))
     : []
+  const naReceita = useMemo(() => new Set(itens.map((m) => m.id)), [itens])
 
   async function copiar() {
     try {
@@ -93,7 +141,7 @@ export function Prescricao() {
             </details>
 
             <label className="busca nao-imprimir" style={{ border: '1px solid #E8E0D0', background: '#fff' }}>
-              <input type="search" placeholder="Adicionar medicamento…" aria-label="Adicionar medicamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
+              <input type="search" placeholder="Buscar remédio ou doença…" aria-label="Adicionar medicamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
             </label>
             {sugestoes.length ? (
               <div className="cartao nao-imprimir" style={{ padding: '4px 16px', gap: 0 }}>
@@ -104,6 +152,8 @@ export function Prescricao() {
                 ))}
               </div>
             ) : null}
+
+            <Catalogo naReceita={naReceita} onAdicionar={(m) => setItens([...itens, m])} />
 
             {itens.map((m, i) => (
               <ItemReceita key={`${m.id}-${i}`} med={m} n={i + 1} onRemover={() => setItens(itens.filter((_, j) => j !== i))} />

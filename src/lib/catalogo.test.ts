@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest'
+import { medicamentos, SISTEMAS, principioAtivo } from '../data/medicamentos'
+import { verificarPrescricao } from './verificador'
+import referencias from '../data/referencias.json'
+
+const por = (id: string) => medicamentos.find((m) => m.id === id)!
+
+describe('catálogo por sistema', () => {
+  it('todo medicamento aparece em alguma condição de algum sistema', () => {
+    const condicoes = new Set(SISTEMAS.flatMap((s) => s.condicoes))
+    for (const m of medicamentos) expect(condicoes.has(m.categoria), m.id).toBe(true)
+  })
+
+  it('toda condição listada tem pelo menos um medicamento', () => {
+    for (const s of SISTEMAS)
+      for (const c of s.condicoes) expect(medicamentos.some((m) => m.categoria === c), c).toBe(true)
+  })
+
+  it('ids únicos e referência existente', () => {
+    const ids = new Set(referencias.map((r) => r.id))
+    expect(new Set(medicamentos.map((m) => m.id)).size).toBe(medicamentos.length)
+    for (const m of medicamentos) expect(ids.has(m.referencia), m.id).toBe(true)
+  })
+
+  it('uso "se precisar" não é contínuo nem amarrado a período', () => {
+    for (const m of medicamentos.filter((x) => x.seNecessario)) {
+      expect(m.continuo, m.id).toBe(false)
+      expect(m.periodos, m.id).toEqual([])
+    }
+  })
+
+  it('princípio ativo ignora a dose e o "MR"', () => {
+    expect(principioAtivo(por('paracetamol-750'))).toBe('paracetamol')
+    expect(principioAtivo(por('gliclazida-mr-30'))).toBe('gliclazida')
+    expect(principioAtivo(por('metformina-850'))).toBe('metformina')
+  })
+})
+
+describe('verificador com o catálogo novo', () => {
+  it('acusa o mesmo princípio ativo em duas apresentações', () => {
+    const a = verificarPrescricao([por('paracetamol-750'), por('paracetamol-500')])
+    expect(a.some((x) => x.nivel === 'grave' && x.texto.includes('paracetamol'))).toBe(true)
+  })
+
+  it('acusa duas estatinas e duas sulfonilureias', () => {
+    expect(verificarPrescricao([por('sinvastatina-40'), por('atorvastatina-40')]).some((x) => x.texto.includes('estatinas'))).toBe(true)
+    expect(verificarPrescricao([por('gliclazida-mr-30'), por('glibenclamida-5')]).some((x) => x.texto.includes('sulfonilureias'))).toBe(true)
+  })
+
+  it('não acusa duplicidade em combinação habitual', () => {
+    const a = verificarPrescricao([por('metformina-850'), por('gliclazida-mr-30'), por('atorvastatina-40')])
+    expect(a.filter((x) => x.nivel === 'grave')).toEqual([])
+  })
+})

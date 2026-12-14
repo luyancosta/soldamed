@@ -255,6 +255,63 @@
     "doi": "",
     "url": "https://diretriz.diabetes.org.br/tratamento-do-dm2-no-sus/",
     "verificadoEm": "2026-12-14",
-    "observacao": "Metformina 500 e 850 mg no SUS, até 2 g/dia; tratamento de escolha inicial. O MS publicou PCDT de DM2 em 2026: conferir se muda algo."
+    "observacao": "Metformina 500 e 850 mg no SUS, até 2 g/dia; tratamento de escolha inicial. Glibenclamida 5 mg: 2,5–20 mg/dia. Gliclazida 30 e 60 mg: 30–120 mg/dia (SBD sugere preferir a gliclazida MR). O MS atualizou o PCDT de DM2 (Portaria SCTIE/MS nº 13, de 21/02/2026)."
+  },
+  {
+    "id": "bula-paracetamol",
+    "titulo": "Paracetamol comprimidos – bula padrão",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2024,
+    "citacao": "Bula do profissional, paracetamol 500 e 750 mg (medicamento de referência e genéricos)",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Adultos e >12 anos: 500–1.000 mg por dose a cada 4–6 h; máximo 4 g em 24 h (750 mg: até 5 comprimidos/dia)."
+  },
+  {
+    "id": "bula-dipirona",
+    "titulo": "Dipirona monoidratada comprimidos – bula padrão",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2024,
+    "citacao": "Bula do profissional, dipirona 500 mg e 1 g",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Adultos e >15 anos: 500 mg, 1–2 comprimidos até 4x/dia; 1 g, ½–1 comprimido até 4x/dia."
+  },
+  {
+    "id": "sbc-dislipidemia",
+    "titulo": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025",
+    "orgao": "Sociedade Brasileira de Cardiologia",
+    "ano": 2025,
+    "citacao": "Rached FH et al. Arq Bras Cardiol. 2025;122(9):e20250640",
+    "doi": "10.36660/abc.20250640",
+    "url": "https://www.scielo.br/j/abc/a/tRJrwGzKX6C4GvMqdJpZcGk/",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Metas de LDL: risco baixo <115, intermediário <100, alto <70, muito alto <50, extremo <40 mg/dL. Intensidade: moderada (redução 30–50%) sinvastatina 20–40, atorvastatina 10–20, rosuvastatina 5–10 mg; alta (≥50%) atorvastatina 40–80, rosuvastatina 20–40 mg. PCDT de Dislipidemia do MS em consulta pública (CP 94/2026).",
+    "pendente": "A tabela de intensidade foi conferida na Diretriz de Prevenção Cardiovascular da SBC (2019); conferir a tabela equivalente no PDF da diretriz de 2025 e o PCDT final do MS."
+  },
+  {
+    "id": "pcdt-asma-2026",
+    "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Asma",
+    "orgao": "Ministério da Saúde / Conitec",
+    "ano": 2026,
+    "citacao": "Portaria Conjunta SAES/SCTIE nº 43, de 24/03/2026 (revoga a Portaria Conjunta nº 32/2023)",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-da-asma",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Budesonida-formoterol 6/200: etapas 1–2, 1 inalação se necessário; etapa 3, 1 inalação 1–2x/dia + 1 se necessário; etapas 4–5, 2 inalações 2x/dia + 1 se necessário; máximo 12/dia. Crise leve/moderada: salbutamol 100 mcg 4–10 jatos a cada 20 min na 1ª hora, com espaçador."
+  },
+  {
+    "id": "febrasgo-itu",
+    "titulo": "Infecção do trato urinário",
+    "orgao": "FEBRASGO",
+    "ano": 2018,
+    "citacao": "Haddad JM, Fernandes DAO. Protocolo FEBRASGO – Ginecologia nº 63, 2018",
+    "doi": "",
+    "url": "https://www.febrasgo.org.br/",
+    "verificadoEm": "2026-12-14",
+    "observacao": "Cistite não complicada: fosfomicina 3 g dose única; nitrofurantoína 100 mg 4x/dia por 7 dias. Fluoroquinolonas não são primeira escolha; betalactâmicos não de rotina.",
+    "pendente": "Protocolo de 2018: procurar versão mais recente da FEBRASGO ou o consenso SBI/FEBRASGO/SBU e conferir a resistência local."
   }
 ]
