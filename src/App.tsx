@@ -6,6 +6,7 @@ import { Plantao } from './pages/Plantao'
 import { Estudo } from './pages/Estudo'
 import { Referencias } from './pages/Referencias'
 import { Documentos } from './pages/Documentos'
+import { MeuModeloPagina, ModeloTextoPagina } from './pages/ModelosTexto'
 import { Calculadoras } from './pages/Calculadoras'
 import { Paciente } from './pages/Paciente'
 import { Guias } from './pages/Guias'
@@ -42,7 +43,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/calculadoras', nome: 'Calculadoras', icone: <IconeCalculadora tamanho={20} /> },
-      { rota: '/documentos', nome: 'Documentos', icone: <IconeDocumento tamanho={20} /> },
+      { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeDocumento tamanho={20} /> },
     ],
   },
   {
@@ -126,6 +127,8 @@ export default function App() {
             <Route path="/paciente/:id" element={<Paciente />} />
             <Route path="/calculadoras/:aba" element={<Calculadoras />} />
             <Route path="/documentos/:tipo" element={<Documentos />} />
+            <Route path="/documentos/texto/:id" element={<ModeloTextoPagina />} />
+            <Route path="/documentos/meus/:id" element={<MeuModeloPagina />} />
           </Routes>
           <footer className="aviso-global nao-imprimir">
             <p style={{ margin: 0 }}>Uso exclusivo de estudantes de medicina e médicos, para estudo e apoio. Não substitui a avaliação e a conduta médica.</p>

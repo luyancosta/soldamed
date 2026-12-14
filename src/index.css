@@ -348,3 +348,8 @@ details > summary { list-style: none; gap: var(--e-2); }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--transicao); flex-shrink: 0; margin-right: 4px; }
 details[open] > summary::before { transform: rotate(45deg); }
+
+/* Editor de modelos de texto */
+.editor-barra { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+.editor-barra .botao { flex: 1; min-width: 140px; }
+textarea.campo.editor-texto { min-height: 60vh; height: auto; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; white-space: pre-wrap; resize: vertical; }

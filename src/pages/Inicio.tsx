@@ -137,7 +137,7 @@ export function Inicio() {
         <div className="grade-2">
           <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>
           <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
-          <Link to="/documentos" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Documentos</b><small>Admissão, SOAP, SBAR, alta, atestado</small></Link>
+          <Link to="/documentos" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
           <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
           <Link to="/doencas" className="atalho"><IconeLivro cor="#1F4D3A" /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
           <Link to="/diretrizes" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>

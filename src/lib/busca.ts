@@ -3,6 +3,7 @@ import { modelos } from '../data/documentos'
 import { flashcards } from '../data/flashcards'
 import { folhetos } from '../data/folhetos'
 import { condicoes } from '../data/condicoes'
+import { textos } from '../data/textos'
 import { referencias } from './referencias'
 
 export type ResultadoBusca = { titulo: string; tipo: string; rota: string; termos: string }
@@ -46,6 +47,7 @@ export const INDICE: ResultadoBusca[] = [
   ...condicoes.map((c) => ({ titulo: c.nome, tipo: 'Doença · resumo de manejo', rota: `/doencas/${c.id}`, termos: `${c.resumo} ${c.secoes.map((x) => x.titulo).join(' ')}` })),
   ...referencias.filter((r) => r.area).map((r) => ({ titulo: r.titulo, tipo: `Diretriz · ${r.area}`, rota: '/diretrizes', termos: `${r.orgao} ${r.ano} diretriz` })),
   ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe}` })),
+  ...textos.map((t) => ({ titulo: t.nome, tipo: `Modelo · ${t.area}`, rota: `/documentos/texto/${t.id}`, termos: `${t.descricao} modelo evolucao anamnese texto prontuario` })),
   ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: d.descricao })),
   ...folhetos.map((f) => ({ titulo: f.titulo, tipo: 'Paciente', rota: `/paciente/${f.id}`, termos: f.subtitulo + ' orientacao paciente folheto' })),
   ...flashcards.map((f) => ({ titulo: f.pergunta, tipo: `Cartão · ${f.tema}`, rota: '/estudo', termos: f.tema })),

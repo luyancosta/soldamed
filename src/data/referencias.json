@@ -450,5 +450,17 @@
     "area": "Infectologia",
     "observacao": "Esquema básico ≥10 anos: 2RHZE/4RH. RHZE 150/75/400/275: 20–35 kg 2 comp; 36–50 kg 3; 51–70 kg 4; >70 kg 5. RH: 20–35 kg 1×300/150; 36–50 kg 1×300/150 + 1×150/75; 51–70 kg 2×300/150; >70 kg 2×300/150 + 1×150/75. Meningoencefálica/osteoarticular: 12 meses. Baciloscopia mensal; teste de HIV ao diagnóstico; TDO para todos.",
     "pendente": "Manual de 2019 segue vigente; acompanhar nova edição e o esquema encurtado de 4 meses."
+  },
+  {
+    "id": "ms-parto-normal-2017",
+    "titulo": "Diretrizes Nacionais de Assistência ao Parto Normal",
+    "orgao": "Ministério da Saúde (CONITEC)",
+    "ano": 2017,
+    "citacao": "Brasil. MS/SCTIE. Portaria SAS nº 353, de 14/02/2017",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/arquivos/2017/assistencia-ao-parto-normal-diretriz-nacional.pdf",
+    "verificadoEm": "2026-12-14",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "Terceiro período: ocitocina 10 UI IM para todas as parturientes; clampeamento do cordão não antes de 1 minuto se RN com boa vitalidade; contato pele a pele imediato; episiotomia não deve ser de rotina."
   }
 ]
