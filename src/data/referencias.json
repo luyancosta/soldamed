@@ -211,16 +211,15 @@
     "observacao": "Telefone 188, 24 horas, sem custo; também chat e e-mail em cvv.org.br. Em risco imediato: SAMU 192."
   },
   {
-    "id": "sbp-febre-2021",
-    "titulo": "Manejo da febre aguda (Documento Científico)",
+    "id": "sbp-febre-2025",
+    "titulo": "Abordagem da febre aguda em pediatria e reflexões sobre a febre nas arboviroses (Documento Científico nº 206)",
     "orgao": "Sociedade Brasileira de Pediatria (DC Pediatria Ambulatorial e Infectologia)",
-    "ano": 2021,
-    "citacao": "SBP. Documento Científico Manejo da Febre Aguda, 05/10/2021",
+    "ano": 2025,
+    "citacao": "SBP. Documento Científico nº 206, 15/05/2025",
     "doi": "",
-    "url": "https://www.sbp.com.br/fileadmin/user_upload/23229c-DC_Manejo_da_febre_aguda.pdf",
+    "url": "https://www.sbp.com.br/",
     "verificadoEm": "2026-12-14",
-    "observacao": "Paracetamol 10–15 mg/kg/dose (máx. 75 mg/kg/dia); dipirona 10–12 mg/kg/dose; ibuprofeno 5–10 mg/kg/dose. Menores de 1 mês: só paracetamol. Não alternar antitérmicos. Gotejadores variam: calcular em mg e mL.",
-    "pendente": "Uma fonte secundária cita documento da SBP sobre febre publicado em 2025: localizar e comparar as doses."
+    "observacao": "Quadro 1: paracetamol 10–15 mg/kg a cada 4–6 h, máx. 50–75 mg/kg/dia (neonatos e >3 kg); dipirona 10–16 mg/kg a cada 6–8 h, máx. 40–64 mg/kg/dia (≥3 meses e >5 kg; conferir máximo por idade na bula); ibuprofeno 5–10 mg/kg a cada 6–8 h, máx. 40 mg/kg/dia (≥6 meses e >5 kg). Menores de 1 mês: só paracetamol. Não alternar nem associar antitérmicos. Tratar o desconforto, não o número. Na dengue: paracetamol ou dipirona; evitar AINEs."
   },
   {
     "id": "pni-2026",
@@ -259,14 +258,14 @@
   },
   {
     "id": "sbd-dm2-sus",
-    "titulo": "Tratamento do DM2 no SUS",
+    "titulo": "Tratamento do DM2 no Sistema Único de Saúde (SUS)",
     "orgao": "Sociedade Brasileira de Diabetes",
-    "ano": 2025,
-    "citacao": "Diretriz Oficial da SBD, edição 2025 (capítulo DM2 no SUS)",
-    "doi": "",
-    "url": "https://diretriz.diabetes.org.br/tratamento-do-dm2-no-sus/",
+    "ano": 2026,
+    "citacao": "Almeida-Pititto B, Bahia L, Volaco A, Mello K. Diretriz Oficial da SBD 2026 (revisão 05/10/2026)",
+    "doi": "10.29327/5937204.2026-1",
+    "url": "https://diretriz.diabetes.org.br/tratamento-do-dm2-no-sistema-unico-de-saude-sus/",
     "verificadoEm": "2026-12-14",
-    "observacao": "Metformina 500 e 850 mg no SUS, até 2 g/dia; tratamento de escolha inicial. Glibenclamida 5 mg: 2,5–20 mg/dia. Gliclazida 30 e 60 mg: 30–120 mg/dia (SBD sugere preferir a gliclazida MR). O MS atualizou o PCDT de DM2 (Portaria SCTIE/MS nº 13, de 21/02/2026).",
+    "observacao": "Meta HbA1c ≤7% na maioria (idoso saudável <7,5; comprometido <8,0); GJ 80–130; pós-prandial <180. Metformina 1ª linha (máx. 1 g se TFG <45; suspender se <30). Gliclazida MR é a sulfonilureia preferida. NPH: 10 U ou 0,2 U/kg à noite, ajustar 2 U até a meta; GJ <70: reduzir 4 U ou 10%. Transição NPH→glargina (NT 169/2026, ≥70 anos): 1x/dia 1:1; 2x/dia reduzir 20%.",
     "area": "Endocrinologia"
   },
   {
@@ -298,10 +297,9 @@
     "ano": 2025,
     "citacao": "Rached FH et al. Arq Bras Cardiol. 2025;122(9):e20250640",
     "doi": "10.36660/abc.20250640",
-    "url": "https://www.scielo.br/j/abc/a/tRJrwGzKX6C4GvMqdJpZcGk/",
+    "url": "https://abccardiol.org/article/diretriz-brasileira-de-dislipidemias-e-prevencao-da-aterosclerose-2025/",
     "verificadoEm": "2026-12-14",
-    "observacao": "Metas de LDL: risco baixo <115, intermediário <100, alto <70, muito alto <50, extremo <40 mg/dL. Intensidade: moderada (redução 30–50%) sinvastatina 20–40, atorvastatina 10–20, rosuvastatina 5–10 mg; alta (≥50%) atorvastatina 40–80, rosuvastatina 20–40 mg. PCDT de Dislipidemia do MS em consulta pública (CP 94/2026).",
-    "pendente": "A tabela de intensidade foi conferida na Diretriz de Prevenção Cardiovascular da SBC (2019); conferir a tabela equivalente no PDF da diretriz de 2025 e o PCDT final do MS.",
+    "observacao": "Metas: baixo LDL <115 (redução ≥30%), intermediário <100 (≥30%), alto <70 (≥50%, estatina de alta potência ou estatina + ezetimiba), muito alto <50, extremo <40. Sinvastatina 80 mg proscrita. A diretriz 2025 não traz tabela de doses por intensidade; a classificação usada no app (moderada: sinvastatina 20–40, atorvastatina 10–20, rosuvastatina 5–10; alta: atorvastatina 40–80, rosuvastatina 20–40) vem da Atualização da Diretriz de Prevenção Cardiovascular da SBC 2019.",
     "area": "Cardiologia"
   },
   {
@@ -362,21 +360,8 @@
     "doi": "",
     "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2",
     "verificadoEm": "2026-12-14",
-    "observacao": "Atualiza o PCDT de 2024 e inclui análogos de insulina para DM2 no SUS.",
-    "pendente": "Conferir no texto do PCDT 2026 os critérios de iSGLT2 e de análogos de insulina.",
+    "observacao": "Metformina: começar 500 ou 850 mg 1x/dia, subir após 5–7 dias; máx. 2.550 mg/dia; ≤1 g se TFG 30–45; suspender <30. Glibenclamida 5–20 mg (não recomendada ≥60 anos); gliclazida MR 30–120 mg. Dapagliflozina 10 mg (DM2 com 2ª intensificação e ≥40 anos com DCV, ou homem ≥55/mulher ≥60 com HAS, dislipidemia ou tabagismo; não iniciar se TFG <25). NPH ao deitar: 10 U ou 0,1–0,2 U/kg, +2 U a cada 3 dias até GJ 80–130; GJ <70 ou hipoglicemia noturna: −2 a 4 U; basal máx. 0,5 U/kg/dia. Hipoglicemia: nível 1 (54–69) 15 g; nível 2 (<54) 30 g; nível 3 emergência.",
     "area": "Endocrinologia"
-  },
-  {
-    "id": "telessaude-insulina-dm2",
-    "titulo": "Uso de insulina no diabetes tipo 2",
-    "orgao": "Telessaúde HC-UFMG (UNA-SUS)",
-    "ano": 2020,
-    "citacao": "E-book para profissionais da APS",
-    "doi": "",
-    "url": "https://ares.unasus.gov.br/acervo/html/ARES/3259/1/Insulina%20no%20Diabetes%20tipo%202.pdf",
-    "verificadoEm": "2026-12-14",
-    "observacao": "Início: insulina basal ao deitar, 10 UI ou 0,1–0,2 UI/kg/dia; manter metformina; ajustar 2–4 UI a cada 3–7 dias até glicemia de jejum 80–130 mg/dL.",
-    "pendente": "Material de apoio da APS: trocar pelo capítulo de insulinoterapia da SBD quando o site abrir."
   },
   {
     "id": "amb-hipotireoidismo",

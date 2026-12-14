@@ -108,8 +108,8 @@ export const medicamentos: Medicamento[] = [
     continuo: true,
     porque: {
       classe: 'Biguanida. Tratamento inicial de escolha no DM2.',
-      doseUsual: 'Iniciar com dose baixa e subir aos poucos; no SUS, até 2 g/dia (comprimidos de 500 e 850 mg).',
-      atencao: 'Tomar com as refeições reduz náusea e diarreia. Ajustar ou suspender conforme a função renal (ver bula).',
+      doseUsual: 'Começar com 500 ou 850 mg 1x/dia e subir após 5–7 dias; máximo 2.550 mg/dia (850 mg 3x/dia).',
+      atencao: 'Tomar com as refeições reduz náusea e diarreia. TFG 30–45: no máximo 1 g/dia; TFG <30: suspender. Suspender na internação, sepse ou contraste.',
     },
     referencia: 'sbd-dm2-sus',
   },
@@ -124,8 +124,8 @@ export const medicamentos: Medicamento[] = [
     continuo: true,
     porque: {
       classe: 'Biguanida. Dose inicial para melhorar a tolerância.',
-      doseUsual: 'Aumentar aos poucos conforme a tolerância; no SUS, até 2 g/dia.',
-      atencao: 'Tomar com a refeição. Ajustar ou suspender conforme a função renal (ver bula).',
+      doseUsual: 'Começar com 500 mg 1x/dia e subir após 5–7 dias conforme a tolerância; máximo 2.550 mg/dia. Há metformina XR 500 mg na Farmácia Popular se houver intolerância.',
+      atencao: 'Tomar com a refeição. TFG 30–45: no máximo 1 g/dia; TFG <30: suspender.',
     },
     referencia: 'sbd-dm2-sus',
   },
@@ -264,7 +264,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Sulfonilureia.',
       doseUsual: '2,5 a 20 mg/dia.',
-      atencao: 'Maior risco de hipoglicemia que a gliclazida, sobretudo em idosos e na doença renal. Ensinar a regra dos 15.',
+      atencao: 'Maior risco de hipoglicemia que a gliclazida. Não recomendada a partir de 60 anos; contraindicada se TFG <30. Ensinar a regra dos 15.',
     },
     referencia: 'sbd-dm2-sus',
   },
@@ -388,7 +388,7 @@ export const medicamentos: Medicamento[] = [
     continuo: true,
     porque: {
       classe: 'Inibidor de SGLT2 (pilar da ICFEr e ICFEp; protege o rim na DRC).',
-      doseUsual: '10 mg 1x/dia (dose inicial = dose-alvo). No SUS para DRC: TFG 25–75, com IECA/BRA, e diabetes ou RAC >300 mg/g.',
+      doseUsual: '10 mg 1x/dia (dose inicial = dose-alvo). Não iniciar se TFG <25. No SUS: IC, DRC (TFG 25–75 com IECA/BRA) e DM2 com DCV ou alto risco (ver PCDT).',
       atencao: 'Orientar higiene íntima (infecção genital). Suspender em jejum prolongado, cirurgia ou doença aguda grave (risco de cetoacidose).',
     },
     referencia: 'sbc-ic-2026',
@@ -472,10 +472,10 @@ export const medicamentos: Medicamento[] = [
     unidade: 'unidade de insulina',
     porque: {
       classe: 'Insulina basal humana (início da insulinização no DM2).',
-      doseUsual: 'Início 10 UI ou 0,1–0,2 UI/kg ao deitar, mantendo a metformina. Ajustar 2–4 UI a cada 3–7 dias até glicemia de jejum 80–130 mg/dL.',
+      doseUsual: 'Início 10 U ou 0,1–0,2 U/kg perto das 22 h, mantendo a metformina. Aumentar 2 U a cada 3 dias até a glicemia de jejum ficar entre 80 e 130 mg/dL. Jejum <70 ou hipoglicemia à noite: reduzir 2–4 U. Dose basal máxima ~0,5 U/kg/dia.',
       atencao: 'Ensinar técnica de aplicação, rodízio de locais e a regra dos 15 para hipoglicemia. Pode reduzir a sulfonilureia da noite.',
     },
-    referencia: 'telessaude-insulina-dm2',
+    referencia: 'pcdt-dm2-2026',
   },
   // ---------- Tireoide ----------
   {

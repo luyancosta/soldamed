@@ -15,6 +15,13 @@ describe('antitérmicos (SBP)', () => {
     expect(r.mlMax).toBeCloseTo(0.75)
   })
   it('sem concentração não mostra mL', () => expect(calcularAntitermico(a('dipirona'), 12, 400)!.mlMin).toBeUndefined())
+  it('limites de idade e peso da SBP 2025', () => {
+    expect(calcularAntitermico(a('dipirona'), 6, 60)!.bloqueado).toMatch(/3 meses/)
+    expect(calcularAntitermico(a('ibuprofeno'), 7, 150)!.bloqueado).toMatch(/6 meses/)
+    expect(calcularAntitermico(a('ibuprofeno'), 4.5, 200)!.bloqueado).toMatch(/5 kg/)
+    const r = calcularAntitermico(a('dipirona'), 10, 365)!
+    expect([r.mgMin, r.mgMax, r.maxDiaMg]).toEqual([100, 160, 640])
+  })
   it('dipirona e ibuprofeno bloqueados em < 1 mês', () => {
     expect(calcularAntitermico(a('dipirona'), 3.5, 20)!.bloqueado).toBeTruthy()
     expect(calcularAntitermico(a('ibuprofeno'), 3.5, 20)!.bloqueado).toBeTruthy()

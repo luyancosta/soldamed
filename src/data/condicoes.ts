@@ -197,8 +197,9 @@ export const condicoes: Condicao[] = [
         itens: [
           'Moderada intensidade (reduz LDL 30–50%): sinvastatina 20–40, atorvastatina 10–20, rosuvastatina 5–10 mg.',
           'Alta intensidade (≥50%): atorvastatina 40–80, rosuvastatina 20–40 mg.',
-          'Quem precisa reduzir 50% ou mais já pode começar com estatina de alta intensidade ou estatina + ezetimiba.',
+          'Risco baixo e intermediário: reduzir o LDL em pelo menos 30%. Risco alto em diante: pelo menos 50%, com estatina de alta potência ou estatina + ezetimiba.',
           'Ezetimiba sozinha reduz o LDL em cerca de 18–20%.',
+          'Sinvastatina 80 mg é proscrita (risco muscular).',
         ],
       },
     ],
@@ -210,33 +211,62 @@ export const condicoes: Condicao[] = [
     nome: 'Diabetes tipo 2',
     sistema: 'endocrino',
     catalogo: 'Diabetes',
-    resumo: 'Metformina primeiro. Sulfonilureia, iSGLT2 e insulina conforme a necessidade; insulina basal começa com 10 unidades ao deitar.',
+    resumo: 'Meta de HbA1c ≤7% na maioria. Metformina primeiro; sulfonilureia, dapagliflozina e insulina conforme a resposta. Insulina NPH começa com 10 U à noite.',
     secoes: [
       {
-        titulo: 'Tratamento oral',
+        titulo: 'Diagnóstico (adultos)',
         itens: [
-          'Metformina é a escolha inicial: 500 ou 850 mg, até 2 g/dia no SUS.',
-          'Sulfonilureia associada: gliclazida (30–120 mg/dia, preferida) ou glibenclamida (2,5–20 mg/dia).',
-          'iSGLT2 (dapagliflozina 10 mg): benefício extra em IC e DRC.',
+          'Glicemia de jejum ≥126 mg/dL; HbA1c ≥6,5%; TOTG de 1 h ≥209 ou de 2 h ≥200 mg/dL; glicemia ao acaso ≥200 com sintomas.',
+          'Sem sintomas: confirmar com 2 exames alterados (mesmo teste em dias diferentes ou dois testes na mesma amostra).',
+          'Pré-diabetes: jejum 100–125, HbA1c 5,7–6,4%.',
+          'Rastrear todos a partir de 35 anos, ou antes se sobrepeso com fator de risco.',
         ],
       },
       {
-        titulo: 'Começando insulina',
+        titulo: 'Metas',
         itens: [
-          'Insulina basal ao deitar: 10 UI ou 0,1–0,2 UI/kg/dia.',
-          'Manter a metformina; a sulfonilureia da noite pode sair.',
-          'Ajustar 2–4 UI a cada 3–7 dias até a glicemia de jejum ficar entre 80 e 130 mg/dL.',
+          'HbA1c ≤7%; glicemia de jejum 80–130; 2 h após comer <180 mg/dL.',
+          'Idoso saudável: HbA1c <7,5%. Idoso comprometido: <8,0%. Muito comprometido: evitar sintomas de hiper e hipoglicemia.',
         ],
       },
       {
-        titulo: 'Segurança',
+        titulo: 'Tratamento oral (SUS)',
         itens: [
-          'Ensinar a regra dos 15 para hipoglicemia (ver folheto do paciente).',
-          'Cetoacidose: ver o protocolo de plantão.',
+          'Metformina: 500 ou 850 mg 1x/dia com a refeição, subir após 5–7 dias; máximo 2.550 mg/dia. TFG 30–45: até 1 g/dia; <30: suspender.',
+          'HbA1c inicial >7,5%: já pode começar com dois remédios.',
+          'Sulfonilureia: gliclazida MR 30–120 mg/dia é a preferida; glibenclamida 5–20 mg/dia (evitar a partir de 60 anos).',
+          'Dapagliflozina 10 mg na 2ª intensificação: ≥40 anos com doença cardiovascular, ou homem ≥55 / mulher ≥60 com hipertensão, dislipidemia ou tabagismo. Não iniciar se TFG <25.',
+          'Cada remédio acrescentado reduz a HbA1c em cerca de 0,5–1,5%.',
+        ],
+      },
+      {
+        titulo: 'Insulina',
+        itens: [
+          'Indicar se não controla com orais, ou já de início se HbA1c >9%, glicemia ≥300 ou sintomas (poliúria, polidipsia, perda de peso).',
+          'NPH perto das 22 h: 10 U ou 0,1–0,2 U/kg. Aumentar 2 U a cada 3 dias até jejum 80–130. Jejum <70 ou hipoglicemia noturna: reduzir 2–4 U.',
+          'Dose basal acima de 0,5 U/kg/dia sugere excesso de basal: rever o esquema.',
+          'Jejum na meta e HbA1c alta: dividir a NPH (2/3 de manhã, 1/3 à noite) ou acrescentar insulina rápida na refeição com maior glicemia (3–4 U).',
+          'Glargina (≥70 anos, pela NT 169/2026): de NPH 1x/dia, trocar 1:1; de NPH 2x/dia, reduzir 20% e dar 1x/dia.',
+        ],
+      },
+      {
+        titulo: 'Hipoglicemia',
+        itens: [
+          'Nível 1 (54–69 mg/dL): 15 g de carboidrato rápido e medir de novo em 15 minutos.',
+          'Nível 2 (<54) e consciente: 30 g.',
+          'Nível 3 (alteração grave da consciência): emergência.',
+        ],
+      },
+      {
+        titulo: 'Seguimento',
+        itens: [
+          'Consulta a cada 6 meses na meta; a cada 3 meses fora da meta ou após mudança.',
+          'HbA1c a cada 6 meses (3 se fora da meta). Lipídios, creatinina/TFG, RAC urinária, pé diabético e fundo de olho: ao diagnóstico e 1x por ano.',
+          'Encaminhar ao endocrinologista se sem controle com basal ≥0,75 U/kg/dia, se precisar de insulina rápida, ou com complicações.',
         ],
       },
     ],
-    referencias: ['sbd-dm2-sus', 'telessaude-insulina-dm2', 'pcdt-dm2-2026'],
+    referencias: ['pcdt-dm2-2026', 'sbd-dm2-sus'],
     harrison: 'caps. 396–398 (Diabetes melito)',
   },
   {

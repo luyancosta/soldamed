@@ -109,7 +109,7 @@ export const questoes: Questao[] = [
     alternativas: ['Dipirona', 'Ibuprofeno', 'Paracetamol', 'Ácido acetilsalicílico'],
     correta: 2,
     comentario: 'Em menores de 1 mês, só paracetamol. AAS é contraindicado em crianças (síndrome de Reye).',
-    referencia: 'sbp-febre-2021',
+    referencia: 'sbp-febre-2025',
   },
   {
     id: 'hipo-nivel2',

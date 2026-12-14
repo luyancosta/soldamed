@@ -266,7 +266,7 @@ function Antitermicos() {
         <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>{r.bloqueado}</div></div>
       ) : (
         <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
-          <div className="resultado-rotulo">{a.nome} · {a.mgKgMin}–{a.mgKgMax} mg/kg/dose</div>
+          <div className="resultado-rotulo">{a.nome} · {a.mgKgMin}–{a.mgKgMax} mg/kg/dose, {a.intervalo}</div>
           <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>{r ? `${fmt(r.mgMin, 0)}–${fmt(r.mgMax, 0)} mg por dose` : 'Informe o peso'}</div>
           {r?.mlMin !== undefined ? <div style={{ fontSize: 16, fontWeight: 700 }}>= {fmt(r.mlMin, 2)}–{fmt(r.mlMax!, 2)} mL por dose</div> : r ? <div style={{ fontSize: 14 }}>Informe a concentração do rótulo para ver em mL.</div> : null}
           {r?.maxDiaMg ? <div style={{ fontSize: 14, fontWeight: 600 }}>Máximo por dia: {fmt(r.maxDiaMg, 0)} mg</div> : null}
@@ -274,8 +274,8 @@ function Antitermicos() {
       )}
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <div>{a.observacao}</div>
-        <div>Não alternar antitérmicos: mesmo mecanismo, sem benefício e com mais risco de intoxicação. Não usar AAS (síndrome de Reye). Não ultrapassar a dose de adulto da bula em crianças maiores.</div>
-        <Fonte id="sbp-febre-2021" />
+        <div>Dar antitérmico quando a febre causa desconforto (choro, irritabilidade, sono ruim), não por um número fixo. Não alternar nem associar antitérmicos: mesmo mecanismo, sem benefício e com mais risco de intoxicação. Não usar AAS (síndrome de Reye). Suspeita de dengue: paracetamol ou dipirona, sem anti-inflamatórios. Não ultrapassar a dose de adulto da bula em crianças maiores.</div>
+        <Fonte id="sbp-febre-2025" />
       </div>
     </>
   )
