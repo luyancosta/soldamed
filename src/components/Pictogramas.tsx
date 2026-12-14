@@ -106,6 +106,7 @@ const UNIDADE = {
   'inalação': ['inalação', 'inalações', Bombinha],
   'sachê': ['sachê', 'sachês', Sache],
   'unidade de insulina': ['unidade', 'unidades', Seringa],
+  ampola: ['ampola', 'ampolas', Seringa],
 } as const
 
 /** "1 comprimido", "4 jatos"… */

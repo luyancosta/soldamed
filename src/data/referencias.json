@@ -30,9 +30,9 @@
     "ano": 2018,
     "citacao": "Corrêa RA et al. J Bras Pneumol. 2018 (artigo especial)",
     "doi": "10.1590/S1806-37562018000000130",
-    "url": "https://jornaldepneumologia.com.br/details/2853/en-US",
+    "url": "https://doi.org/10.1590/S1806-37562018000000130",
     "verificadoEm": "2026-12-13",
-    "observacao": "Documento brasileiro mais recente da SBPT para PAC em adultos (verificado em 12/2026). Acompanhar nova edição.",
+    "observacao": "Ambulatorial hígido: amoxicilina 500 mg 8/8h ou macrolídeo (azitromicina 500 mg/dia), 5 dias. Com comorbidade ou antibiótico recente: β-lactâmico + macrolídeo ou quinolona respiratória, 5–7 dias. Enfermaria: ceftriaxona (1 g 12/12h ou 2 g/dia) ou amoxicilina-clavulanato + macrolídeo, 7–10 dias. UTI: β-lactâmico IV + macrolídeo IV. Tratar em casa: CURB-65 0–1 / CRB-65 0 e SpO2 ≥92%. Corticoide adjuvante na PAC grave. Documento brasileiro mais recente da SBPT (12/2026).",
     "area": "Pneumologia"
   },
   {
@@ -400,5 +400,55 @@
     "verificadoEm": "2026-12-14",
     "observacao": "Dapagliflozina 10 mg 1x/dia no SUS: TFG 25–75 mL/min/1,73 m², em uso de IECA ou BRA, e diabetes ou RAC >300 mg/g; suspender ao iniciar diálise ou transplante. Novo PCDT unificado do cuidado na DRC em consulta pública (CP 56/2026).",
     "area": "Nefrologia"
+  },
+  {
+    "id": "pcdt-dpoc-2025",
+    "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Doença Pulmonar Obstrutiva Crônica",
+    "orgao": "Ministério da Saúde / Conitec",
+    "ano": 2025,
+    "citacao": "Portaria Conjunta SAES/SCTIE nº 29, de 27/11/2025",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-pulmonar-obstrutiva-cronica",
+    "verificadoEm": "2026-12-14",
+    "area": "Pneumologia",
+    "observacao": "Diagnóstico: VEF1/CVF pós-BD <0,7. Grupos A, B (mMRC ≥2 ou CAT ≥10) e E (≥1 exacerbação com internação ou ≥2 moderadas/ano). B e E: LAMA+LABA (umeclidínio+vilanterol 62,5/25 mcg 1x/dia). CI se eosinófilos ≥300 (considerar 100–300 com exacerbações); evitar se <100 ou pneumonia prévia. Exacerbação: prednisona/prednisolona 40 mg/dia por 5 dias. O2 domiciliar: PaO2 <55 ou SpO2 <88% (2 medidas em 3 semanas), ≥15 h/dia. Formoterol 12–24 mcg 2x/dia; salbutamol 200–400 mcg; ipratrópio 40 mcg 3–4x/dia."
+  },
+  {
+    "id": "ms-dengue-2024",
+    "titulo": "Dengue: diagnóstico e manejo clínico – adulto e criança (6ª edição)",
+    "orgao": "Ministério da Saúde (SVSA)",
+    "ano": 2024,
+    "citacao": "Brasil. MS/SVSA/DEDT. Brasília, 2024",
+    "doi": "",
+    "url": "https://bvsms.saude.gov.br/bvs/publicacoes/dengue_diagnostico_manejo_clinico_6ed.pdf",
+    "verificadoEm": "2026-12-14",
+    "area": "Infectologia",
+    "observacao": "Hidratação oral: adulto 60 mL/kg/dia (1/3 SRO); criança <13 anos: até 10 kg 130, 10–20 kg 100, >20 kg 80 mL/kg/dia. Grupo C: SF 0,9% 10 mL/kg na 1ª h, reavaliar; até 3 fases de 20 mL/kg em 2 h; manutenção 25 mL/kg em 6 h e 25 mL/kg em 8 h; internar ≥48 h. Grupo D: SF 0,9% 20 mL/kg em até 20 min, até 3 vezes. Evitar AINEs, AAS e corticoide. Alta: 5 critérios."
+  },
+  {
+    "id": "pcdt-ist-2022",
+    "titulo": "PCDT para Atenção Integral às Pessoas com Infecções Sexualmente Transmissíveis (IST)",
+    "orgao": "Ministério da Saúde",
+    "ano": 2022,
+    "citacao": "Brasil. MS/SVS/DCCI. Brasília, 2022",
+    "doi": "",
+    "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts",
+    "verificadoEm": "2026-12-14",
+    "area": "Infectologia",
+    "observacao": "Sífilis recente: benzilpenicilina benzatina 2,4 milhões UI IM dose única; tardia: 2,4 milhões UI 1x/semana por 3 semanas. Alternativa (não gestante): doxiciclina 100 mg 12/12h 15 dias (recente) ou 30 dias (tardia). Neurossífilis: penicilina cristalina 18–24 milhões UI/dia 14 dias. VDRL trimestral; resposta: queda de 2 diluições em 6 meses (recente) ou 12 (tardia). Parcerias (90 dias): 2,4 milhões UI dose única. Gonorreia: ceftriaxona 500 mg IM + azitromicina 1 g VO. Clamídia: azitromicina 1 g ou doxiciclina 7 dias. Vaginose: metronidazol 500 mg 12/12h 7 dias. Candidíase: miconazol 7 noites ou fluconazol 150 mg. Tricomoníase: metronidazol 2 g.",
+    "pendente": "Versão de 2022: conferir se o PCDT-IST foi atualizado depois (houve incorporação de doxiciclina PEP em 2026)."
+  },
+  {
+    "id": "ms-tb-2019",
+    "titulo": "Manual de Recomendações para o Controle da Tuberculose no Brasil (2ª edição)",
+    "orgao": "Ministério da Saúde",
+    "ano": 2019,
+    "citacao": "Brasil. MS/SVS. Brasília, 2019 (atualizado 2022); doses conforme Nota Informativa PMCT 10/2026 (SMS-SP)",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tuberculose",
+    "verificadoEm": "2026-12-14",
+    "area": "Infectologia",
+    "observacao": "Esquema básico ≥10 anos: 2RHZE/4RH. RHZE 150/75/400/275: 20–35 kg 2 comp; 36–50 kg 3; 51–70 kg 4; >70 kg 5. RH: 20–35 kg 1×300/150; 36–50 kg 1×300/150 + 1×150/75; 51–70 kg 2×300/150; >70 kg 2×300/150 + 1×150/75. Meningoencefálica/osteoarticular: 12 meses. Baciloscopia mensal; teste de HIV ao diagnóstico; TDO para todos.",
+    "pendente": "Manual de 2019 segue vigente; acompanhar nova edição e o esquema encurtado de 4 meses."
   }
 ]

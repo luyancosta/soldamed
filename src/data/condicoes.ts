@@ -347,6 +347,241 @@ export const condicoes: Condicao[] = [
     referencias: ['pcdt-drc-2024', 'sbn-tfg-2024', 'sbc-ha-2025'],
     harrison: 'cap. 305 (Doença renal crônica)',
   },
+  // ===================== ÁREA 2: PNEUMO E INFECTO =====================
+  {
+    id: 'asma',
+    nome: 'Asma',
+    sistema: 'respiratorio',
+    catalogo: 'Asma',
+    resumo: 'Budesonida-formoterol é o remédio de alívio preferido em todas as etapas; nunca tratar só com salbutamol.',
+    secoes: [
+      {
+        titulo: 'Tratamento por etapas (PCDT 2026)',
+        itens: [
+          'Etapas 1–2 (leve): budesonida-formoterol 6/200, 1 inalação quando houver sintomas. Alternativa: corticoide inalatório em dose baixa + salbutamol de resgate.',
+          'Etapa 3: 1 inalação 1–2x/dia + 1 a mais se sintomas.',
+          'Etapas 4–5: 2 inalações 2x/dia + 1 a mais se sintomas; etapa 5 com especialista.',
+          'Máximo de 12 inalações de budesonida-formoterol por dia.',
+        ],
+      },
+      {
+        titulo: 'Crise',
+        itens: [
+          'Leve a moderada: salbutamol 100 mcg, 4 a 10 jatos com espaçador a cada 20 minutos na 1ª hora.',
+          'Sem melhora, fala entrecortada, SpO2 baixa ou sonolência: tratar como grave e encaminhar.',
+        ],
+      },
+      {
+        titulo: 'Em toda consulta',
+        itens: ['Conferir técnica inalatória e adesão antes de subir de etapa.', 'Precisar de resgate muitas vezes por semana indica controle ruim.'],
+      },
+    ],
+    referencias: ['pcdt-asma-2026'],
+    harrison: 'cap. 281 (Asma)',
+  },
+  {
+    id: 'dpoc',
+    nome: 'DPOC',
+    sistema: 'respiratorio',
+    catalogo: 'DPOC',
+    resumo: 'Confirmar com espirometria (VEF1/CVF <0,7 pós-broncodilatador). LAMA+LABA nos grupos B e E; exacerbação com prednisona 40 mg por 5 dias.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico e classificação',
+        itens: [
+          'Espirometria: VEF1/CVF pós-broncodilatador <0,7 (entre 0,6 e 0,8, repetir).',
+          'Grupo A: poucos sintomas (mMRC 0–1 ou CAT <10) e no máximo 1 exacerbação moderada sem internação no ano.',
+          'Grupo B: mais sintomas (mMRC ≥2 ou CAT ≥10), mesmo perfil de exacerbações.',
+          'Grupo E: ≥1 exacerbação com internação ou ≥2 moderadas no ano.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Parar de fumar é a medida mais importante.',
+          'Grupo A: broncodilatador de curta ação se necessário (salbutamol 2–4 jatos); LABA se sintomas frequentes.',
+          'Grupos B e E: umeclidínio + vilanterol 62,5/25 mcg 1x/dia.',
+          'Corticoide inalatório só com eosinófilos ≥300/µL (considerar entre 100 e 300 se exacerbações persistem); evitar se <100 ou pneumonia prévia. Nunca sozinho.',
+          'Terapia tripla em dose fixa para exacerbadores graves, conforme o PCDT.',
+        ],
+      },
+      {
+        titulo: 'Exacerbação',
+        itens: [
+          'Prednisona ou prednisolona 40 mg/dia por 5 dias (hidrocortisona 200 mg IV 6/6h se não puder via oral).',
+          'Antibiótico só quando indicado, conforme gravidade e, se possível, microbiologia.',
+        ],
+      },
+      {
+        titulo: 'Oxigênio e vacinas',
+        itens: [
+          'O2 domiciliar: PaO2 <55 mmHg ou SpO2 <88% em 2 medidas em 3 semanas (ou 55–60 / 88% com hipertensão pulmonar, edema ou hematócrito >55%). Pelo menos 15 h/dia.',
+          'Influenza todo ano; pneumocócicas 13 e 23 conforme o PCDT.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-dpoc-2025'],
+    harrison: 'cap. 286 (DPOC)',
+  },
+  {
+    id: 'pneumonia',
+    nome: 'Pneumonia adquirida na comunidade',
+    sistema: 'respiratorio',
+    catalogo: 'Pneumonia',
+    resumo: 'CURB-65 0–1 e SpO2 ≥92%: tratar em casa com amoxicilina ou macrolídeo por 5 dias. Internou: ceftriaxona + macrolídeo.',
+    secoes: [
+      {
+        titulo: 'Onde tratar',
+        itens: [
+          'CURB-65: confusão, ureia >50 mg/dL, FR >30, PAS <90 ou PAD <60, idade ≥65 (1 ponto cada). Calculadora no Plantão.',
+          'Ambulatorial: CURB-65 0–1 (ou CRB-65 0), SpO2 ≥92%, aceita via oral e tem condições sociais.',
+        ],
+      },
+      {
+        titulo: 'Antibiótico empírico',
+        itens: [
+          'Hígido, sem antibiótico recente: amoxicilina 500 mg 8/8h ou azitromicina 500 mg 1x/dia, 5 dias.',
+          'Com comorbidade ou antibiótico recente: amoxicilina-clavulanato (ou cefalosporina) + macrolídeo, ou quinolona respiratória, 5–7 dias.',
+          'Enfermaria: ceftriaxona + macrolídeo (ou amoxicilina-clavulanato + macrolídeo), 7–10 dias.',
+          'UTI: betalactâmico IV + macrolídeo IV, o mais cedo possível.',
+        ],
+      },
+      {
+        titulo: 'Outros pontos',
+        itens: [
+          'Corticoide adjuvante na PAC grave (sobretudo com PCR >150 mg/L); não no ambulatório.',
+          'Reavaliar em 48–72 h; sem melhora, rever diagnóstico e complicações (derrame, abscesso, TB).',
+        ],
+      },
+    ],
+    referencias: ['sbpt-pac-2018'],
+    harrison: 'cap. 121 (Pneumonia)',
+  },
+  {
+    id: 'sifilis',
+    nome: 'Sífilis adquirida',
+    sistema: 'infeccoes',
+    catalogo: 'Sífilis',
+    resumo: 'Penicilina benzatina 2,4 milhões UI: dose única na sífilis recente, 3 doses semanais na tardia. Tratar as parcerias.',
+    secoes: [
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Recente (primária, secundária, latente ≤1 ano): benzilpenicilina benzatina 2,4 milhões UI IM, dose única (1,2 milhão em cada glúteo).',
+          'Tardia (latente >1 ano, duração ignorada, terciária): 2,4 milhões UI por semana por 3 semanas. Intervalo máximo de 14 dias (7 na gestante), senão reinicia.',
+          'Alternativa fora da gestação: doxiciclina 100 mg 12/12h por 15 dias (recente) ou 30 dias (tardia).',
+          'Neurossífilis: penicilina cristalina 18–24 milhões UI/dia por 14 dias (internado).',
+          'Gestante: só penicilina benzatina previne a sífilis congênita.',
+        ],
+      },
+      {
+        titulo: 'Parcerias e seguimento',
+        itens: [
+          'Parcerias dos últimos 90 dias: 2,4 milhões UI dose única, mesmo sem sintomas ou com teste negativo.',
+          'VDRL a cada 3 meses (mensal na gestante) até 12 meses.',
+          'Resposta: queda de 2 diluições em 6 meses (recente) ou 12 meses (tardia). Retratar se não cair, se subir 2 diluições ou se voltarem os sintomas.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-ist-2022'],
+    harrison: 'cap. 177 (Sífilis)',
+  },
+  {
+    id: 'ist-corrimentos',
+    nome: 'IST: corrimentos e cervicite',
+    sistema: 'infeccoes',
+    catalogo: 'IST (corrimentos)',
+    resumo: 'Corrimento uretral ou cervicite: ceftriaxona 500 mg IM + azitromicina 1 g VO. Vaginose: metronidazol 7 dias.',
+    secoes: [
+      {
+        titulo: 'Uretrite e cervicite',
+        itens: [
+          'Gonorreia não complicada: ceftriaxona 500 mg IM + azitromicina 1 g VO, dose única.',
+          'Clamídia: azitromicina 1 g dose única ou doxiciclina 100 mg 12/12h por 7 dias (não na gestante).',
+          'Sem agente definido: ceftriaxona 500 mg IM + doxiciclina 7 dias.',
+        ],
+      },
+      {
+        titulo: 'Corrimento vaginal',
+        itens: [
+          'Vaginose bacteriana: metronidazol 500 mg 12/12h por 7 dias (ou gel vaginal 5 noites).',
+          'Candidíase: miconazol creme 2% 7 noites; ou fluconazol 150 mg dose única.',
+          'Tricomoníase: metronidazol 2 g dose única ou 500 mg 12/12h por 7 dias; tratar a parceria.',
+        ],
+      },
+      {
+        titulo: 'Sempre',
+        itens: ['Oferecer testes para HIV, sífilis e hepatites B e C.', 'Tratar parcerias nas IST (vaginose e candidíase não são IST).'],
+      },
+    ],
+    referencias: ['pcdt-ist-2022'],
+    harrison: 'cap. 131 (IST: abordagem clínica)',
+  },
+  {
+    id: 'tuberculose',
+    nome: 'Tuberculose',
+    sistema: 'infeccoes',
+    catalogo: 'Tuberculose',
+    resumo: 'Esquema básico 2RHZE/4RH por 6 meses, com dose pelo peso; teste de HIV e tratamento observado para todos.',
+    secoes: [
+      {
+        titulo: 'Esquema básico (≥10 anos)',
+        itens: [
+          'Fase intensiva, 2 meses, RHZE 150/75/400/275 mg: 20–35 kg, 2 comprimidos; 36–50 kg, 3; 51–70 kg, 4; >70 kg, 5.',
+          'Manutenção, 4 meses, RH: 20–35 kg, 1 de 300/150; 36–50 kg, 1 de 300/150 + 1 de 150/75; 51–70 kg, 2 de 300/150; >70 kg, 2 de 300/150 + 1 de 150/75.',
+          'Meningoencefálica ou osteoarticular: 12 meses (2 + 10).',
+        ],
+      },
+      {
+        titulo: 'Acompanhamento',
+        itens: [
+          'Consulta mensal (retorno em 15 dias no início); baciloscopia mensal.',
+          'Função hepática no início e em 15 dias; teste de HIV no diagnóstico.',
+          'Tratamento diretamente observado oferecido a todos. Notificar e avaliar contatos.',
+        ],
+      },
+    ],
+    referencias: ['ms-tb-2019'],
+    harrison: 'cap. 173 (Tuberculose)',
+  },
+  {
+    id: 'dengue',
+    nome: 'Dengue',
+    sistema: 'infeccoes',
+    catalogo: 'Dengue',
+    resumo: 'Classificar em A, B, C ou D e hidratar de acordo. Paracetamol ou dipirona; nunca AINE, AAS ou corticoide.',
+    secoes: [
+      {
+        titulo: 'Sinais de alarme',
+        itens: [
+          'Dor abdominal intensa e contínua; vômitos persistentes; acúmulo de líquidos; hipotensão postural ou lipotimia; hepatomegalia >2 cm; sangramento de mucosa; letargia ou irritabilidade; hematócrito subindo.',
+          'Atenção maior na queda da febre (3º ao 7º dia): é quando começa a fase crítica.',
+        ],
+      },
+      {
+        titulo: 'Grupos e conduta',
+        itens: [
+          'A (sem alarme, sem comorbidade): hidratação oral em casa; retorno no dia em que a febre baixar ou no 5º dia.',
+          'B (sangramento de pele, comorbidade ou condição especial): hemograma com resultado em até 2–4 h; hidratação oral; reavaliação diária até 48 h após a febre.',
+          'C (sinal de alarme): SF 0,9% 10 mL/kg na 1ª hora, reavaliar; até 3 fases de 20 mL/kg em 2 h; depois 25 mL/kg em 6 h e 25 mL/kg em 8 h. Internar ≥48 h.',
+          'D (choque, sangramento grave ou disfunção de órgão): SF 0,9% 20 mL/kg em até 20 minutos, até 3 vezes; reavaliar a cada 15–30 min, de preferência em UTI.',
+        ],
+      },
+      {
+        titulo: 'Hidratação oral',
+        itens: [
+          'Adulto: 60 mL/kg/dia, 1/3 em soro de reidratação oral (mais no início).',
+          'Criança <13 anos: até 10 kg 130 mL/kg/dia; 10–20 kg 100; >20 kg 80 (1/3 em SRO). Calculadora em Calculadoras.',
+        ],
+      },
+      {
+        titulo: 'Alta (todos os critérios)',
+        itens: ['48 h estável sem choque; 24 h sem febre; melhora clínica; hematócrito normal e estável por 24 h; plaquetas subindo.'],
+      },
+    ],
+    referencias: ['ms-dengue-2024', 'sbp-febre-2025'],
+    harrison: 'cap. 204 (Infecções virais transmitidas por artrópodes)',
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

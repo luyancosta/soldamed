@@ -7,6 +7,7 @@ import { categoriaTfg, ckdEpi2021, cockcroftGault, GLASGOW, gravidadeGlasgow } f
 import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
 import { useModo } from '../lib/modo'
 import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
+import { hidratacaoDengue } from '../lib/dengue'
 import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao, classificarPhq9, formatarDataBR, formatarIG, hojeUTC, hollidaySegar, parseData } from '../lib/rodizios'
 
 const ABAS = [
@@ -16,6 +17,7 @@ const ABAS = [
   { id: 'gestacao', nome: 'Gestação' },
   { id: 'hidratacao', nome: 'Hidratação pediátrica' },
   { id: 'antitermicos', nome: 'Antitérmicos (criança)' },
+  { id: 'dengue', nome: 'Dengue (hidratação)' },
   { id: 'phq9', nome: 'PHQ-9' },
   { id: 'gad7', nome: 'GAD-7' },
 ]
@@ -281,6 +283,51 @@ function Antitermicos() {
   )
 }
 
+function Dengue() {
+  const [peso, setPeso] = useState('')
+  const [crianca, setCrianca] = useState(false)
+  const h = hidratacaoDengue(num(peso) ?? NaN, crianca)
+  const L = (ml: number) => (ml >= 1000 ? `${fmt(ml / 1000, 1)} L` : `${fmt(ml, 0)} mL`)
+  return (
+    <>
+      <h2 className="titulo-secao">Dengue: volumes de hidratação</h2>
+      <div className="abas" role="radiogroup" aria-label="Paciente">
+        <button role="radio" aria-checked={!crianca} onClick={() => setCrianca(false)}>Adulto</button>
+        <button role="radio" aria-checked={crianca} onClick={() => setCrianca(true)}>Criança (&lt;13 anos)</button>
+      </div>
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      </div>
+      {h ? (
+        <>
+          <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+            <div className="resultado-rotulo">Grupos A e B · hidratação oral ({h.mlKgDia} mL/kg/dia)</div>
+            <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>{L(h.totalDia)} por dia</div>
+            <div style={{ fontSize: 15, fontWeight: 600 }}>{L(h.sro)} de soro de reidratação oral + {L(h.caseiros)} de água, sucos e chás</div>
+            <div style={{ fontSize: 14 }}>Oferecer cerca de {L(h.primeiras6h)} nas primeiras 4 a 6 horas.</div>
+          </div>
+          <div className="resultado r-intermediario" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+            <div className="resultado-rotulo">Grupo C · sinal de alarme (SF 0,9%)</div>
+            <div style={{ fontSize: 15, fontWeight: 700 }}>1ª hora: {L(h.grupoC1aHora)} (10 mL/kg). Reavaliar.</div>
+            <div style={{ fontSize: 14 }}>Cada fase de expansão: até {L(h.grupoCFaseMax)} em 2 h (repetir até 3 vezes). Melhorou: {L(h.manutencao6h)} em 6 h, depois {L(h.manutencao8h)} em 8 h.</div>
+          </div>
+          <div className="resultado r-alto" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+            <div className="resultado-rotulo">Grupo D · choque</div>
+            <div style={{ fontSize: 15, fontWeight: 700 }}>SF 0,9% {L(h.grupoDBolus)} (20 mL/kg) em até 20 minutos, até 3 vezes. Reavaliar a cada 15–30 min.</div>
+          </div>
+        </>
+      ) : (
+        <div className="resultado r-baixo"><div>Informe o peso.</div></div>
+      )}
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <div>Febre e dor: paracetamol ou dipirona. Não usar anti-inflamatórios, AAS nem corticoide.</div>
+        <div>Manter a hidratação durante a febre e por 24–48 h depois que ela passar. A classificação em grupos está em <Link to="/doencas/dengue" style={{ textDecoration: 'underline' }}>Doenças → Dengue</Link>.</div>
+        <Fonte id="ms-dengue-2024" />
+      </div>
+    </>
+  )
+}
+
 function Gad7() {
   const [r, setR] = useState<(number | null)[]>(Array(7).fill(null))
   const completos = r.filter((x) => x !== null).length
@@ -329,7 +376,7 @@ export function Calculadoras() {
           <NavLink to="/plantao/dor-toracica" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>HEART ↗</NavLink>
         </nav>
       </header>
-      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : <Renal />}</main>
+      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : <Renal />}</main>
     </>
   )
 }

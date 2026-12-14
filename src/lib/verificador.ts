@@ -11,6 +11,7 @@ const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'duas sulfonilureias', ids: new Set(['gliclazida-mr-30', 'glibenclamida-5']) },
   { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20']) },
   { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25']) },
+  { nome: 'dois betalactâmicos orais', ids: new Set(['amoxicilina-500', 'amoxicilina-clavulanato-875']) },
   { nome: 'dois antibióticos para cistite', ids: new Set(['fosfomicina-3g', 'nitrofurantoina-100']) },
 ]
 const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25', 'espironolactona-25', 'sacubitril-valsartana-50'])
@@ -38,6 +39,10 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
   for (const c of CLASSES)
     if (itens.filter((m) => c.ids.has(m.id)).length > 1)
       alertas.push({ nivel: 'grave', texto: `Duplicidade terapêutica: ${c.nome} na mesma receita.` })
+  if (ids.has('doxiciclina-100'))
+    alertas.push({ nivel: 'atencao', texto: 'Doxiciclina é contraindicada na gestação: confirmar que não há gravidez.' })
+  if (ids.has('rhze-150-75-400-275'))
+    alertas.push({ nivel: 'atencao', texto: 'Rifampicina reduz o efeito de anticoncepcional hormonal, varfarina e outros remédios: revisar interações.' })
   if (ids.has('paracetamol-750') || ids.has('paracetamol-500'))
     alertas.push({ nivel: 'atencao', texto: 'Paracetamol: orientar a não somar com antigripais que também têm paracetamol (máx. 4 g/dia).' })
   if ([...ids].some((id) => MEXEM_POTASSIO.has(id)))

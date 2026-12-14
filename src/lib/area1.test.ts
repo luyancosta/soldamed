@@ -29,6 +29,11 @@ describe('resumos de manejo', () => {
       expect(condicoes.some((c) => c.id === id), id).toBe(true)
   })
 
+  it('cobre a área 2 (pneumo e infecto)', () => {
+    for (const id of ['asma', 'dpoc', 'pneumonia', 'sifilis', 'ist-corrimentos', 'tuberculose', 'dengue'])
+      expect(condicoes.some((c) => c.id === id), id).toBe(true)
+  })
+
   it('a busca acha doença pelo nome', () => {
     expect(buscar('fibrilacao')[0].rota).toBe('/doencas/fibrilacao-atrial')
   })
