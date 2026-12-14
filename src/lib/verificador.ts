@@ -13,6 +13,8 @@ const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25']) },
   { nome: 'dois betalactâmicos orais', ids: new Set(['amoxicilina-500', 'amoxicilina-clavulanato-875']) },
   { nome: 'dois antibióticos para cistite', ids: new Set(['fosfomicina-3g', 'nitrofurantoina-100']) },
+  { nome: 'dois antidepressivos ISRS', ids: new Set(['fluoxetina-20', 'sertralina-50', 'escitalopram-10']) },
+  { nome: 'dois anticonvulsivantes iniciados juntos (preferir monoterapia)', ids: new Set(['carbamazepina-200', 'valproato-250']) },
 ]
 const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25', 'espironolactona-25', 'sacubitril-valsartana-50'])
 
@@ -43,6 +45,12 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
     alertas.push({ nivel: 'atencao', texto: 'Doxiciclina é contraindicada na gestação: confirmar que não há gravidez.' })
   if (ids.has('rhze-150-75-400-275'))
     alertas.push({ nivel: 'atencao', texto: 'Rifampicina reduz o efeito de anticoncepcional hormonal, varfarina e outros remédios: revisar interações.' })
+  if (ids.has('valproato-250'))
+    alertas.push({ nivel: 'atencao', texto: 'Ácido valproico: evitar em mulher em idade fértil (risco de malformações). Se inevitável, menor dose eficaz.' })
+  if (ids.has('carbamazepina-200'))
+    alertas.push({ nivel: 'atencao', texto: 'Carbamazepina reduz o efeito de anticoncepcional hormonal: orientar método alternativo (ex.: DIU).' })
+  if (['fluoxetina-20', 'sertralina-50', 'escitalopram-10', 'amitriptilina-25'].some((id) => ids.has(id)))
+    alertas.push({ nivel: 'atencao', texto: 'Antidepressivo: avaliar risco de suicídio e afastar transtorno bipolar antes de iniciar.' })
   if (ids.has('paracetamol-750') || ids.has('paracetamol-500'))
     alertas.push({ nivel: 'atencao', texto: 'Paracetamol: orientar a não somar com antigripais que também têm paracetamol (máx. 4 g/dia).' })
   if ([...ids].some((id) => MEXEM_POTASSIO.has(id)))

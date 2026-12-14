@@ -582,6 +582,261 @@ export const condicoes: Condicao[] = [
     referencias: ['ms-dengue-2024', 'sbp-febre-2025'],
     harrison: 'cap. 204 (Infecções virais transmitidas por artrópodes)',
   },
+  // ───────── Área 3: gastro, neuro e psiquiatria ─────────
+  {
+    id: 'drge',
+    nome: 'Doença do refluxo gastroesofágico (DRGE)',
+    sistema: 'gastro',
+    catalogo: 'Refluxo (DRGE)',
+    resumo: 'Pirose e regurgitação típicas, sem sinais de alarme: tratar com IBP em dose padrão por 4–8 semanas e orientar medidas caso a caso. Endoscopia se alarme ou falha.',
+    secoes: [
+      {
+        titulo: 'Quando investigar antes de tratar',
+        itens: [
+          'Sinais de alarme: disfagia, odinofagia, perda de peso, sangramento digestivo, anemia, vômitos persistentes. Com qualquer um, pedir endoscopia digestiva alta.',
+          'Sintomas atípicos (tosse crônica, rouquidão, dor torácica) exigem afastar outras causas antes de atribuir ao refluxo; dor torácica: descartar causa cardíaca primeiro.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Medidas individualizadas: perder peso se sobrepeso, elevar a cabeceira, não deitar 2–3 h após comer, parar de fumar e reduzir álcool.',
+          'IBP em dose padrão 1x/dia (omeprazol 20 mg), 30 min antes do café, por 4–8 semanas.',
+          'Sem resposta em 4 semanas: confirmar adesão e horário; pode-se dobrar a dose, mas o ganho é pouco comprovado.',
+          'Esofagite erosiva: a vonoprazana (P-CAB) é opção preferível pela diretriz.',
+          'Manutenção: contínua (dose plena ou meia dose) ou sob demanda, decidida caso a caso. Recaída é comum após parar.',
+        ],
+      },
+      {
+        titulo: 'Uso prolongado de IBP',
+        itens: [
+          'Não há risco grave definitivamente comprovado; usar a menor dose eficaz e reavaliar a indicação.',
+          'Mais atenção em idosos, imunossuprimidos e em quem tem risco ósseo, renal ou de deficiência de ferro, B12 ou magnésio.',
+        ],
+      },
+      {
+        titulo: 'Quando encaminhar para cirurgia',
+        itens: ['Esofagite grave (Los Angeles C/D), hérnia hiatal sintomática >5 cm, refratariedade ou efeito adverso ao IBP. Não operar só por sintoma extraesofágico.'],
+      },
+    ],
+    referencias: ['fbg-drge-2024', 'amb-drge-diagnostico-2011'],
+    harrison: 'cap. 316 (Doenças do esôfago)',
+  },
+  {
+    id: 'helicobacter-pylori',
+    nome: 'Infecção por Helicobacter pylori',
+    sistema: 'gastro',
+    resumo: 'Tratar toda infecção confirmada. A resistência à claritromicina mudou o padrão: 1ª linha preferida é a quádrupla com bismuto por 10–14 dias, e o controle de cura é obrigatório.',
+    secoes: [
+      {
+        titulo: 'Quem testar e tratar',
+        itens: [
+          'Úlcera péptica, gastrite crônica, linfoma MALT, lesões pré-malignas e após ressecção de câncer gástrico.',
+          'Parentes de 1º grau de pessoa com câncer gástrico; uso prolongado de AAS ou antiagregante; anemia ferropriva sem causa ou PTI; DRGE em uso crônico de antissecretor; antes de cirurgia bariátrica.',
+          'Dispepsia não investigada, até 45 anos e sem sinais de alarme: estratégia "testar e tratar".',
+        ],
+      },
+      {
+        titulo: '1ª linha (14 dias, de preferência)',
+        itens: [
+          'Quádrupla com bismuto (preferida, 10–14 dias): subcitrato de bismuto 240 mg 12/12h + tetraciclina 500 mg 6/6h + metronidazol 400–500 mg 6/6h + IBP dose padrão 12/12h (ou vonoprazana 20 mg 12/12h).',
+          'Tríplice IBP + amoxicilina + claritromicina: só se a resistência local à claritromicina for <15% ou a sensibilidade estiver confirmada.',
+          'Sem bismuto disponível: dupla em alta dose por 14 dias, amoxicilina 3–4 g/dia (750 mg–1 g 3 a 4x/dia) + IBP em alta dose ou vonoprazana 20 mg 12/12h.',
+        ],
+      },
+      {
+        titulo: 'Falha e alergia',
+        itens: [
+          'Nunca repetir o esquema que falhou. 2ª linha: quádrupla com bismuto, ou amoxicilina + levofloxacino + bismuto + IBP/P-CAB por 14 dias.',
+          'Resgate: rifabutina 150 mg 12/12h + amoxicilina 1 g 12/12h + IBP/P-CAB 12/12h por 14 dias.',
+          'Alergia à penicilina: quádrupla com bismuto é a 1ª opção.',
+          'Probióticos só como adjuvantes, nunca sozinhos.',
+        ],
+      },
+      {
+        titulo: 'Controle de cura',
+        itens: [
+          'Teste respiratório com ureia marcada (padrão-ouro não invasivo) ou outro método validado.',
+          'Preparo: suspender IBP e P-CAB 14 dias antes, e antibiótico e bismuto 4 semanas antes. Antiácido e alginato não precisam ser suspensos.',
+        ],
+      },
+    ],
+    referencias: ['consenso-hp-2026'],
+    harrison: 'cap. 158 (Infecções por Helicobacter pylori)',
+  },
+  {
+    id: 'enxaqueca',
+    nome: 'Enxaqueca (migrânea)',
+    sistema: 'neuro',
+    catalogo: 'Enxaqueca',
+    resumo: 'Tratar a crise cedo, com analgésico simples nas leves e triptano nas moderadas a fortes. Profilaxia se ≥3 crises por mês ou crises incapacitantes. Sempre procurar sinais de alarme de cefaleia secundária.',
+    secoes: [
+      {
+        titulo: 'Sinais de alarme (investigar)',
+        itens: [
+          'Cefaleia súbita ("a pior da vida"), nova após os 50 anos, com mudança de padrão, febre ou rigidez de nuca, déficit focal, crise convulsiva, papiledema, piora com a posição, imunossupressão ou câncer.',
+        ],
+      },
+      {
+        titulo: 'Crise em casa',
+        itens: [
+          'Leve a moderada: dipirona 1–2 g ou paracetamol 1 g (máx. 4 g/dia), de preferência no início da dor. Antiemético (metoclopramida ou domperidona) ajuda mesmo sem náusea.',
+          'Moderada a forte: sumatriptano 50 mg VO (100 mg se resposta insuficiente), pode repetir após 2 h; máx. 200 mg/dia. Rizatriptano 10 mg (máx. 30 mg/dia) é alternativa.',
+          'Triptano é contraindicado em doença coronariana, AVC isquêmico, aura de tronco, hemiplégica ou prolongada, e junto com ergóticos.',
+          'Evitar opioides (codeína, tramadol): risco de dependência e cronificação. Meperidina: não usar.',
+        ],
+      },
+      {
+        titulo: 'Abuso de analgésico',
+        itens: ['Analgésico em excesso cronifica a dor. Registrar as crises em diário e discutir automedicação em toda consulta.'],
+      },
+      {
+        titulo: 'Profilaxia',
+        itens: [
+          'Indicar com ≥3 crises/mês por ≥3 meses, incapacidade importante, falha do tratamento da crise ou subtipos especiais de aura.',
+          'Nível A: propranolol (80–160 mg/dia), metoprolol, topiramato (50–200 mg/dia), valproato, amitriptilina (25 mg) e anticorpos anti-CGRP.',
+          'Avaliar cada esquema por 2–3 meses. Se funcionar, manter pelo menos 6 meses; retirar devagar.',
+        ],
+      },
+      {
+        titulo: 'Gestação',
+        itens: [
+          'Paracetamol é a opção de base. Ibuprofeno ou naproxeno só no 1º e 2º trimestres, nunca no 3º.',
+          'Crise forte com vômitos: metoclopramida 10 mg ou ondansetrona 8 mg EV. Triptano se o benefício superar o risco. Ergóticos proibidos.',
+        ],
+      },
+    ],
+    referencias: ['sbce-crise-2016', 'sbce-profilaxia-2022'],
+    harrison: 'caps. 13 (Cefaleia) e 422 (Migrânea e outras cefaleias primárias)',
+  },
+  {
+    id: 'epilepsia',
+    nome: 'Epilepsia',
+    sistema: 'neuro',
+    catalogo: 'Epilepsia',
+    resumo: 'Monoterapia com o fármaco certo para o tipo de crise, iniciada em dose baixa e aumentada aos poucos. Cuidado especial com valproato em mulheres em idade fértil. No plantão, crise prolongada ou crises seguidas sem recuperar a consciência pedem o protocolo de estado de mal.',
+    secoes: [
+      {
+        titulo: 'Escolha do fármaco (PCDT)',
+        itens: [
+          'Crise focal: carbamazepina, fenitoína ou valproato. Idoso: lamotrigina ou gabapentina.',
+          'Crise generalizada tônico-clônica: valproato segue como 1ª escolha.',
+          'Ausência típica: etossuximida. Mioclônica: clonazepam (sozinho ou associado).',
+        ],
+      },
+      {
+        titulo: 'Doses de adulto (início → máximo)',
+        itens: [
+          'Carbamazepina: 200 mg/dia, +200 mg por semana, até 1.800 mg/dia.',
+          'Ácido valproico: 250 mg/dia, +250 mg a cada 3 dias, até 3.000 mg/dia.',
+          'Fenitoína: 100 mg/dia, +100 mg por semana, até 500 mg/dia.',
+          'Fenobarbital: 50 mg/dia, +50 mg por semana, até 300 mg/dia.',
+          'Lamotrigina: 25 mg/dia por 2 semanas, 50 mg/dia por 2 semanas, depois +50–100 mg a cada 1–2 semanas, até 500 mg/dia.',
+          'Topiramato: 25 mg/dia, +25–50 mg por semana, até 400 mg/dia.',
+        ],
+      },
+      {
+        titulo: 'Mulher em idade fértil',
+        itens: [
+          'Decisão compartilhada. Evitar valproato sempre que possível; se inevitável, a menor dose eficaz (de preferência até 500–600 mg/dia).',
+          'Quem planeja engravidar deve ajustar o tratamento bem antes da concepção, com o menor número de fármacos.',
+          'Carbamazepina, fenitoína e fenobarbital reduzem o efeito do anticoncepcional oral: considerar DIU.',
+        ],
+      },
+      {
+        titulo: 'Estado de mal epiléptico (plantão)',
+        itens: [
+          'ABC, glicemia capilar, acesso venoso e monitorização.',
+          '1ª linha: diazepam EV 5–10 mg, repetir se preciso, máx. 20 mg, a no máximo 5 mg/min.',
+          '2ª linha: fenitoína EV 15–20 mg/kg (≤50 mg/min, com monitor de ECG e PA) ou fenobarbital EV 15 mg/kg.',
+          'Sem resposta em 30 minutos: UTI, anestesia geral (midazolam, propofol ou tiopental) com EEG contínuo.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-epilepsia-2018'],
+    harrison: 'cap. 418 (Convulsões e epilepsia)',
+  },
+  {
+    id: 'depressao',
+    nome: 'Depressão',
+    sistema: 'psiquiatria',
+    catalogo: 'Depressão',
+    resumo: 'Classificar a gravidade e avaliar risco de suicídio em toda consulta. Leve: medidas não farmacológicas primeiro. Moderada a grave: antidepressivo (ISRS na maioria) com psicoterapia, mantido 6–9 meses após a resposta.',
+    secoes: [
+      {
+        titulo: 'Avaliação',
+        itens: [
+          'Rastreio com PHQ-9 (há calculadora no app). Gravidade pelo número de sintomas, intensidade e prejuízo funcional.',
+          'Perguntar sempre sobre ideação suicida, plano e tentativas. Afastar transtorno bipolar (episódio de euforia prévio) antes de iniciar antidepressivo.',
+          'Investigar causas clínicas e uso de álcool e outras substâncias.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Leve: psicoeducação, atividade física, sono, rede de apoio e psicoterapia por pelo menos 6 semanas; antidepressivo se persistir ou se houver episódio prévio moderado/grave.',
+          'Moderada ou grave: antidepressivo, de preferência com psicoterapia.',
+          'Doses (início → faixa/dia): fluoxetina 10–20 → 20–80 mg; sertralina 25 → 50–200 mg; escitalopram 5–10 → 10–20 mg; citalopram 10–20 → 20–40 mg; amitriptilina 25 → 75–300 mg; nortriptilina 10–25 → 50–150 mg.',
+          'Consultas semanais nas primeiras semanas. Sem resposta após 4–8 semanas em dose adequada e com boa adesão: aumentar a dose, associar ou trocar.',
+          'Tricíclico: ECG antes se dose alta (amitriptilina ≥100 mg ou nortriptilina ≥62,5 mg/dia) ou se houver risco cardíaco.',
+        ],
+      },
+      {
+        titulo: 'Duração',
+        itens: [
+          'Fase aguda 2–3 meses; continuação 4–9 meses. Manter a dose eficaz por 6–9 meses após a resposta e retirar aos poucos.',
+          'Alto risco de recorrência (≥3 episódios, sintomas residuais, recaída anterior ao parar): pelo menos 2 anos.',
+        ],
+      },
+      {
+        titulo: 'Quando encaminhar',
+        itens: [
+          'Ideação suicida persistente; sintomas psicóticos; episódios graves prévios (tentativa, internação); uso grave de substâncias; falha de duas estratégias por ≥8 semanas cada.',
+          'Risco iminente de suicídio é urgência: não deixar a pessoa sozinha e acionar o serviço de emergência ou o CAPS.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-depressao'],
+    harrison: 'cap. 444 (Transtornos psiquiátricos)',
+  },
+  {
+    id: 'ansiedade',
+    nome: 'Ansiedade generalizada e pânico',
+    sistema: 'psiquiatria',
+    catalogo: 'Ansiedade',
+    resumo: 'Terapia cognitivo-comportamental e ISRS são a base. Benzodiazepínico é 2ª linha e exige cautela pelo risco de dependência. Manter o remédio pelo menos 1 ano após a remissão.',
+    secoes: [
+      {
+        titulo: 'Avaliação',
+        itens: [
+          'Rastreio com GAD-7 (há calculadora no app). Afastar causas clínicas (tireoide, arritmia, substâncias, cafeína) e depressão associada.',
+          'Pânico: crises súbitas de medo intenso com sintomas físicos, preocupação com novas crises e evitação.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'TAG: TCC; 1ª linha ISRS (sertralina, escitalopram, paroxetina, citalopram) ou IRSN (venlafaxina, duloxetina).',
+          'Pânico: TCC é 1ª linha; ISRS (fluoxetina, sertralina, paroxetina, escitalopram) ou venlafaxina.',
+          'Doses (início → faixa/dia): sertralina 25 → 50–200 mg; escitalopram 5–10 → 10–20 mg; fluoxetina 10–20 → 20–80 mg; paroxetina 10 → 20–60 mg.',
+          'Benzodiazepínicos: 2ª linha, com cautela, pelo risco de dependência.',
+        ],
+      },
+      {
+        titulo: 'Seguimento e duração',
+        itens: [
+          'Retorno 1 semana após iniciar, reavaliar em 4 semanas e, depois da remissão, mensalmente.',
+          'Manter pelo menos 1 ano após a remissão (geralmente 1–2 anos) e retirar aos poucos, nunca de forma abrupta.',
+        ],
+      },
+      {
+        titulo: 'Quando encaminhar',
+        itens: ['Falha de duas estratégias eficazes por ≥8 semanas; uso grave de substâncias; ideação suicida persistente.'],
+      },
+    ],
+    referencias: ['telessauders-ansiedade'],
+    harrison: 'cap. 444 (Transtornos psiquiátricos)',
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)
