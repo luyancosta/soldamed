@@ -1,0 +1,277 @@
+import { useState } from 'react'
+import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
+import { CRITERIOS_CURB65, calcularCurb65, type CriterioCurb } from '../lib/curb65'
+import { CRITERIOS_SRIS, DISFUNCOES_ORGANICAS, PACOTE_1H, avaliarSepse } from '../lib/sepse'
+import { calcularCad } from '../lib/cad'
+import { HEART, classificarHeart, doseAlteplase } from '../lib/escores'
+import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/Formulario'
+import { Fonte } from '../components/Fonte'
+import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
+import { useModo } from '../lib/modo'
+
+const ABAS = [
+  { id: 'curb65', nome: 'CURB-65' },
+  { id: 'sepse', nome: 'Sepse' },
+  { id: 'cad', nome: 'CAD' },
+  { id: 'dor-toracica', nome: 'Dor torácica' },
+  { id: 'avc', nome: 'AVC' },
+]
+
+function Curb65() {
+  const { modo } = useModo()
+  const [marcados, setMarcados] = useState<Set<CriterioCurb>>(new Set())
+  const res = calcularCurb65(marcados)
+  const alternar = (id: CriterioCurb) => {
+    const n = new Set(marcados)
+    if (n.has(id)) n.delete(id)
+    else n.add(id)
+    setMarcados(n)
+  }
+  return (
+    <>
+      <h2 className="titulo-secao">Pneumonia: CURB-65</h2>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {CRITERIOS_CURB65.map((c) => (
+          <button key={c.id} className="criterio" aria-pressed={marcados.has(c.id)} onClick={() => alternar(c.id)}>
+            <span className="letra">{c.id}</span>
+            <span style={{ flex: 1 }}>{c.texto}</span>
+            <span style={{ fontWeight: 700, fontSize: 13 }}>{marcados.has(c.id) ? '+1' : '0'}</span>
+          </button>
+        ))}
+      </div>
+      <div className={`resultado r-${res.nivel}`} aria-live="polite">
+        <div className="num">{res.pontos}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{res.risco}</div>
+          <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>{res.conduta}</div>
+        </div>
+      </div>
+      {modo === 'didatico' ? (
+        <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+          <div><b>Por quê?</b> O escore estima a mortalidade em 30 dias e ajuda a decidir onde tratar. Não substitui o julgamento clínico (hipoxemia, comorbidades, condição social).</div>
+          <Fonte id="sbpt-pac-2018" />
+        </div>
+      ) : (
+        <Fonte id="sbpt-pac-2018" />
+      )}
+    </>
+  )
+}
+
+function Sepse() {
+  const { modo } = useModo()
+  const [infeccao, setInfeccao] = useState(true)
+  const [sris, alternarSris] = useConjunto()
+  const [disf, alternarDisf] = useConjunto()
+  const [pacote, alternarPacote] = useConjunto()
+  const av = avaliarSepse(sris.size, disf.size, infeccao)
+  return (
+    <>
+      <h2 className="titulo-secao">Sepse: triagem e pacote de 1 hora</h2>
+      <label className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: '12px 16px', fontWeight: 600 }}>
+        <input type="checkbox" checked={infeccao} onChange={(e) => setInfeccao(e.target.checked)} style={{ width: 22, height: 22 }} />
+        Foco infeccioso suspeito ou confirmado
+      </label>
+      <div className="rotulo">SRIS (triagem) · {sris.size} de 4</div>
+      <Checklist itens={CRITERIOS_SRIS} marcados={sris} alternar={alternarSris} />
+      <div className="rotulo">Disfunção orgânica · {disf.size}</div>
+      <Checklist itens={DISFUNCOES_ORGANICAS} marcados={disf} alternar={alternarDisf} />
+      <div className={`resultado r-${av.nivel}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{av.titulo}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.4 }}>{av.texto}</div>
+      </div>
+      {av.nivel === 'alto' ? (
+        <>
+          <div className="rotulo">Pacote de 1 hora · {pacote.size} de {PACOTE_1H.length}</div>
+          <Checklist itens={PACOTE_1H} marcados={pacote} alternar={alternarPacote} />
+        </>
+      ) : null}
+      {modo === 'didatico' ? (
+        <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+          <div><b>Por quê?</b> O ILAS usa a SRIS para triar e define sepse pela disfunção orgânica, mantendo o lactato como critério. A nota técnica do CONASS de 2026 organiza o cuidado em 5 passos (reconhecer, resgatar, reavaliar, referenciar, refletir) e mantém esses critérios de disfunção para adultos.</div>
+          <Fonte id="ilas-sepse-2019" />
+          <Fonte id="conass-sepse-2026" />
+        </div>
+      ) : (
+        <Fonte id="ilas-sepse-2019" />
+      )}
+    </>
+  )
+}
+
+function Cad() {
+  const [peso, setPeso] = useState('70')
+  const [k, setK] = useState('')
+  const [gli, setGli] = useState('')
+  const [ph, setPh] = useState('')
+  const passos = calcularCad({ pesoKg: num(peso) ?? NaN, potassio: num(k), glicemia: num(gli), ph: num(ph) })
+  const cor = { ok: 'aviso-verde', atencao: 'aviso-pequi', bloqueio: 'aviso-vermelho' }
+  return (
+    <>
+      <h2 className="titulo-secao">Cetoacidose diabética (adulto)</h2>
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Potássio" valor={k} onChange={setK} unidade="mEq/L" />
+        <Campo rotulo="Glicemia" valor={gli} onChange={setGli} unidade="mg/dL" />
+        <Campo rotulo="pH" valor={ph} onChange={setPh} unidade="" />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-live="polite">
+        {passos.map((p) => (
+          <div key={p.titulo} className={`aviso ${cor[p.nivel]}`}>
+            {p.nivel === 'ok' ? <IconeCheck cor="#1F4D3A" /> : <IconeAlerta cor={p.nivel === 'bloqueio' ? '#A3141B' : '#8A5A00'} />}
+            <div><b>{p.titulo}:</b> {p.texto}</div>
+          </div>
+        ))}
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>Diagnóstico (SBD): glicemia &gt; 200 mg/dL, pH venoso &lt; 7,3 e/ou HCO₃ &lt; 15 mEq/L, cetonemia ≥ 3 mmol/L. Para transição para insulina SC, iniciar a SC ao menos 2 h antes de desligar a infusão.</div>
+        <Fonte id="sbd-cad" />
+      </div>
+    </>
+  )
+}
+
+
+const ABRIR_DOR = [
+  'Dor atual entre a cicatriz umbilical e a mandíbula, ou dor que durou > 10 minutos',
+  'Equivalentes isquêmicos: dispneia, diaforese (10–30% das SCA não têm dor torácica)',
+]
+const ACOES_DOR = [
+  'ECG realizado e avaliado por médico em até 10 minutos',
+  'ECG seriado (um ECG isolado detecta menos da metade dos IAM)',
+  'Troponina na chegada; repetir em 1–2 h (ultrassensível) ou em 3–6 h (convencional)',
+  'Procurar padrões de oclusão coronariana além do supra de ST',
+]
+const PADROES_OCLUSAO = [
+  'Supra de ST',
+  'Infarto posterior (ínfero-lateral): confirmar com supra ≥ 0,5 mm em V7–V9',
+  'Padrão de De Winter',
+  'Ondas T hiperagudas',
+  'Padrão de Aslanger',
+  'Distorção terminal do QRS',
+  'Supra em aVR e/ou V1 com infra em ≥ 6 derivações (tronco ou multiarterial)',
+  'Síndrome de Wellens (DA proximal)',
+]
+
+function DorToracica() {
+  const { modo } = useModo()
+  const [acoes, alternarAcoes] = useConjunto()
+  const [padroes, alternarPadroes] = useConjunto()
+  const [heart, setHeart] = useState<Record<string, number | null>>({})
+  const preenchidos = HEART.filter((h) => heart[h.id] != null).length
+  const total = HEART.reduce((s, h) => s + (heart[h.id] ?? 0), 0)
+  const c = classificarHeart(total)
+  return (
+    <>
+      <h2 className="titulo-secao">Dor torácica na emergência</h2>
+      <div className="cartao" style={{ fontSize: 13.5, lineHeight: 1.45, gap: 6 }}>
+        <b>Quando abrir o protocolo</b>
+        {ABRIR_DOR.map((t) => <div key={t}>• {t}</div>)}
+      </div>
+      <div className="rotulo">Primeiros passos · {acoes.size} de {ACOES_DOR.length}</div>
+      <Checklist itens={ACOES_DOR} marcados={acoes} alternar={alternarAcoes} />
+      <div className="rotulo">ECG: padrões de oclusão e alto risco</div>
+      <Checklist itens={PADROES_OCLUSAO} marcados={padroes} alternar={alternarPadroes} />
+      {padroes.size > 0 ? (
+        <div className="aviso aviso-vermelho"><IconeAlerta cor="#A3141B" /><div><b>Padrão de oclusão/alto risco marcado:</b> acionar imediatamente o fluxo de reperfusão/hemodinâmica do serviço.</div></div>
+      ) : null}
+      <h2 className="titulo-secao" style={{ marginTop: 8 }}>Escore HEART</h2>
+      {HEART.map((h) => (
+        <Opcoes key={h.id} titulo={`${h.id} · ${h.nome}`} opcoes={h.opcoes.map((o, i) => `${o} (${i})`)} valor={heart[h.id] ?? null} onChange={(i) => setHeart({ ...heart, [h.id]: i })} />
+      ))}
+      <div className={`resultado r-${preenchidos === 5 ? c.nivel : 'baixo'}`} aria-live="polite">
+        <div className="num">{preenchidos === 5 ? total : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{preenchidos === 5 ? c.risco : `Preencha os 5 itens (${preenchidos}/5)`}</div>
+          {preenchidos === 5 ? <div style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.35 }}>{c.texto}</div> : null}
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        {modo === 'didatico' ? <div><b>Por quê?</b> A diretriz de 2025 passou a valorizar padrões de ECG de oclusão coronariana que não têm supra de ST clássico, para não atrasar a reperfusão. Troponina &gt; 5× o limite em dosagem única indica alta probabilidade de IAM.</div> : null}
+        <Fonte id="sbc-dor-toracica-2025" />
+      </div>
+    </>
+  )
+}
+
+const INCLUSAO_AVC = [
+  'Idade ≥ 18 anos',
+  'Avaliação de neurologista confirmando AVC isquêmico',
+  'Até 4,5 h do início dos sintomas (ou de quando foi visto bem) até a infusão',
+  'TC ou RM sem sinais de hemorragia',
+]
+const EXCLUSAO_AVC = [
+  'PA > 185/110 mmHg sem resposta ao anti-hipertensivo',
+  'Hemorragia intracraniana prévia',
+  'Hipodensidade precoce > 1/3 do território da ACM na TC',
+  'Plaquetas < 100.000/µL',
+  'INR > 1,7 ou TTPA > 40 s',
+  'HBPM em dose terapêutica nas últimas 24 h',
+  'Anticoagulante oral direto nas últimas 48 h (função renal normal)',
+  'Cirurgia de grande porte nos últimos 14 dias',
+  'Hemorragia gastrointestinal ou geniturinária nos últimos 21 dias / sangramento ativo',
+  'Relativas: AVC grave, TCE ou cirurgia intracraniana < 3 meses; IAM < 3 meses; punção arterial não compressível ou lombar < 7 dias; glicemia < 50 mg/dL com déficit que melhorou',
+]
+
+function Avc() {
+  const { modo } = useModo()
+  const [inc, alternarInc] = useConjunto()
+  const [exc, alternarExc] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const dose = doseAlteplase(num(peso) ?? NaN)
+  const elegivel = inc.size === INCLUSAO_AVC.length && exc.size === 0
+  return (
+    <>
+      <h2 className="titulo-secao">AVC isquêmico: trombólise</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Glicemia capilar antes de tudo: hipoglicemia imita AVC. Escala recomendada: NIHSS.</div></div>
+      <div className="rotulo">Critérios de inclusão · {inc.size} de {INCLUSAO_AVC.length}</div>
+      <Checklist itens={INCLUSAO_AVC} marcados={inc} alternar={alternarInc} />
+      <div className="rotulo">Contraindicações presentes · {exc.size}</div>
+      <Checklist itens={EXCLUSAO_AVC} marcados={exc} alternar={alternarExc} />
+      <div className={`resultado ${elegivel ? 'r-baixo' : exc.size ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{elegivel ? 'Critérios preenchidos' : exc.size ? 'Contraindicação marcada' : 'Checklist incompleto'}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600 }}>{elegivel ? 'Elegível pelo checklist: decisão final com o neurologista.' : exc.size ? 'Rever com neurologista: há contraindicação marcada.' : 'Complete os critérios de inclusão.'}</div>
+      </div>
+      <h2 className="titulo-secao" style={{ marginTop: 8 }}>Dose da alteplase</h2>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <div className="resultado r-baixo" aria-live="polite">
+        <div className="num" style={{ fontSize: 36 }}>{dose ? fmt(dose.total) : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 14, fontWeight: 600 }}>
+          <div className="resultado-rotulo">mg no total (0,9 mg/kg, máx. 90 mg)</div>
+          <div>Bolus (10%): {dose ? fmt(dose.bolus) : '–'} mg em 1 min</div>
+          <div>Infusão: {dose ? fmt(dose.infusao) : '–'} mg em 60 min</div>
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        {modo === 'didatico' ? <div><b>Por quê?</b> Controlar a PA antes, durante e depois, com monitorização contínua por ao menos 24 h. Após trombectomia com recanalização efetiva, o PCDT indica alvo abaixo de 160/100 mmHg.</div> : null}
+        <Fonte id="pcdt-avci-2023" />
+      </div>
+    </>
+  )
+}
+
+export function Plantao() {
+  const { aba = 'curb65' } = useParams()
+  return (
+    <>
+      <header className="hero hero-plantao">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Link to="/" className="voltar" aria-label="Voltar" style={{ background: 'rgba(255,255,255,0.18)', border: 0 }}>
+            <IconeVoltar cor="#fff" />
+          </Link>
+          <h1 style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>Modo plantão</h1>
+        </div>
+        <nav className="chips" aria-label="Protocolos">
+          {ABAS.map((a) => (
+            <NavLink key={a.id} to={`/plantao/${a.id}`} className="chip chip-claro" aria-current={aba === a.id ? 'page' : undefined} style={{ display: 'flex', alignItems: 'center' }}>
+              {a.nome}
+            </NavLink>
+          ))}
+        </nav>
+      </header>
+      <main className="conteudo">
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+      </main>
+    </>
+  )
+}

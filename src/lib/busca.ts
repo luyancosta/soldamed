@@ -1,0 +1,61 @@
+import { medicamentos } from '../data/medicamentos'
+import { modelos } from '../data/documentos'
+import { flashcards } from '../data/flashcards'
+import { folhetos } from '../data/folhetos'
+
+export type ResultadoBusca = { titulo: string; tipo: string; rota: string; termos: string }
+
+const normalizar = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+
+const ITENS_FIXOS: ResultadoBusca[] = [
+  { titulo: 'CURB-65', tipo: 'Plantão', rota: '/plantao/curb65', termos: 'pneumonia pac escore gravidade internar' },
+  { titulo: 'Sepse: triagem e pacote de 1 hora', tipo: 'Plantão', rota: '/plantao/sepse', termos: 'sepse choque septico sris disfuncao organica lactato ilas antibiotico' },
+  { titulo: 'Cetoacidose diabética', tipo: 'Plantão', rota: '/plantao/cad', termos: 'cad cetoacidose diabetes insulina potassio hidratacao glicemia' },
+  { titulo: 'Dor torácica e escore HEART', tipo: 'Plantão', rota: '/plantao/dor-toracica', termos: 'iam infarto sca sindrome coronariana ecg troponina heart supra oclusao' },
+  { titulo: 'AVC isquêmico: trombólise', tipo: 'Plantão', rota: '/plantao/avc', termos: 'avc ave acidente vascular trombolise alteplase nihss' },
+  { titulo: 'Função renal (CKD-EPI 2021 e Cockcroft-Gault)', tipo: 'Calculadora', rota: '/calculadoras/renal', termos: 'tfg clearance creatinina rim drc ckd epi cockcroft' },
+  { titulo: 'Escala de Coma de Glasgow', tipo: 'Calculadora', rota: '/calculadoras/glasgow', termos: 'glasgow coma consciencia neuro tce' },
+  { titulo: 'Infusão contínua (mL/h)', tipo: 'Calculadora', rota: '/calculadoras/diluicao', termos: 'diluicao noradrenalina droga vasoativa bomba infusao vazao mcg' },
+  { titulo: 'Idade gestacional e DPP', tipo: 'Calculadora · GO', rota: '/calculadoras/gestacao', termos: 'gestacao gravidez dum usg dpp parto naegele pre natal' },
+  { titulo: 'Hidratação venosa pediátrica', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/hidratacao', termos: 'holliday segar soro manutencao crianca pediatria' },
+  { titulo: 'PHQ-9', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/phq9', termos: 'depressao rastreio saude mental suicidio' },
+  { titulo: 'Antitérmicos em pediatria', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/antitermicos', termos: 'febre paracetamol dipirona ibuprofeno dose crianca mg kg' },
+  { titulo: 'GAD-7', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/gad7', termos: 'ansiedade rastreio saude mental' },
+  { titulo: 'Calendário vacinal da criança', tipo: 'Consulta rápida', rota: '/guias/vacinas', termos: 'vacina vacinacao pni calendario crianca bcg penta vpc20' },
+  { titulo: 'Vacinas da gestante', tipo: 'Consulta rápida', rota: '/guias/gestante', termos: 'vacina gestante dtpa vsr influenza gravidez' },
+  { titulo: 'Exames do pré-natal', tipo: 'Consulta rápida', rota: '/guias/prenatal', termos: 'pre natal exames gestante totg sifilis hiv toxoplasmose consultas' },
+  { titulo: 'Folheto de alta: sinais de alerta', tipo: 'Paciente', rota: '/paciente/alta', termos: 'alta orientacao retorno sinais alerta' },
+  { titulo: 'Prescrição de enfermaria', tipo: 'Prescrição', rota: '/prescricao', termos: 'enfermaria internacao dieta profilaxia' },
+  { titulo: 'Logbook de casos e procedimentos', tipo: 'Estudo', rota: '/estudo/logbook', termos: 'logbook portfolio casos procedimentos registro' },
+  { titulo: 'Questões por tema', tipo: 'Estudo', rota: '/estudo/questoes', termos: 'questoes residencia prova simulado' },
+  { titulo: 'Conta e meus dados', tipo: 'Conta', rota: '/conta', termos: 'login conta sincronizar exportar apagar dados privacidade lgpd' },
+  { titulo: 'Referências do app', tipo: 'Referências', rota: '/referencias', termos: 'diretriz fonte referencia' },
+]
+
+export const INDICE: ResultadoBusca[] = [
+  ...ITENS_FIXOS,
+  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${m.porque.classe}` })),
+  ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: d.descricao })),
+  ...folhetos.map((f) => ({ titulo: f.titulo, tipo: 'Paciente', rota: `/paciente/${f.id}`, termos: f.subtitulo + ' orientacao paciente folheto' })),
+  ...flashcards.map((f) => ({ titulo: f.pergunta, tipo: `Cartão · ${f.tema}`, rota: '/estudo', termos: f.tema })),
+]
+
+export function buscar(consulta: string, limite = 12): ResultadoBusca[] {
+  const palavras = normalizar(consulta).split(/\s+/).filter(Boolean)
+  if (!palavras.length) return []
+  return INDICE.map((r) => {
+    const alvo = normalizar(`${r.titulo} ${r.termos}`)
+    const titulo = normalizar(r.titulo)
+    if (!palavras.every((p) => alvo.includes(p))) return null
+    const pontos = palavras.reduce((s, p) => s + (titulo.includes(p) ? 2 : 1), 0)
+    return { r, pontos }
+  })
+    .filter((x): x is { r: ResultadoBusca; pontos: number } => x !== null)
+    .sort((a, b) => b.pontos - a.pontos)
+    .slice(0, limite)
+    .map((x) => x.r)
+}

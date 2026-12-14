@@ -1,0 +1,162 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Marca } from '../components/Logo'
+import { IconeLivro, IconeBusca, IconeCalculadora, IconeCartoes, IconeDocumento, IconePessoa, IconePulso, IconeReceita, IconeSeta } from '../components/Icones'
+import { useModo } from '../lib/modo'
+import { buscar } from '../lib/busca'
+import { useBaralho } from './Estudo'
+
+const RODIZIOS = ['Clínica', 'Cirurgia', 'Pediatria', 'GO', 'MFC / APS', 'Saúde mental', 'Urgência']
+
+const ATALHOS: Record<string, { nome: string; rota: string }[]> = {
+  'Clínica': [
+    { nome: 'Sepse', rota: '/plantao/sepse' },
+    { nome: 'CAD', rota: '/plantao/cad' },
+    { nome: 'Função renal', rota: '/calculadoras/renal' },
+    { nome: 'Folheto de alta', rota: '/paciente/alta' },
+  ],
+  'Cirurgia': [
+    { nome: 'Sepse', rota: '/plantao/sepse' },
+    { nome: 'Glasgow', rota: '/calculadoras/glasgow' },
+    { nome: 'Função renal', rota: '/calculadoras/renal' },
+    { nome: 'Folheto de alta', rota: '/paciente/alta' },
+  ],
+  'Pediatria': [
+    { nome: 'Antitérmicos', rota: '/calculadoras/antitermicos' },
+    { nome: 'Hidratação venosa', rota: '/calculadoras/hidratacao' },
+    { nome: 'Vacinas', rota: '/guias/vacinas' },
+    { nome: 'Glasgow', rota: '/calculadoras/glasgow' },
+    { nome: 'Bombinha com espaçador', rota: '/paciente/bombinha' },
+  ],
+  'GO': [
+    { nome: 'Idade gestacional e DPP', rota: '/calculadoras/gestacao' },
+    { nome: 'Exames do pré-natal', rota: '/guias/prenatal' },
+    { nome: 'Vacinas da gestante', rota: '/guias/gestante' },
+    { nome: 'Folheto de alta', rota: '/paciente/alta' },
+  ],
+  'MFC / APS': [
+    { nome: 'Receita ilustrada', rota: '/prescricao' },
+    { nome: 'PHQ-9', rota: '/calculadoras/phq9' },
+    { nome: 'Insulina com caneta', rota: '/paciente/insulina-caneta' },
+    { nome: 'Hipoglicemia', rota: '/paciente/hipoglicemia' },
+    { nome: 'Vacinas', rota: '/guias/vacinas' },
+  ],
+  'Saúde mental': [
+    { nome: 'PHQ-9', rota: '/calculadoras/phq9' },
+    { nome: 'GAD-7', rota: '/calculadoras/gad7' },
+  ],
+  'Urgência': [
+    { nome: 'Dor torácica', rota: '/plantao/dor-toracica' },
+    { nome: 'AVC', rota: '/plantao/avc' },
+    { nome: 'Sepse', rota: '/plantao/sepse' },
+    { nome: 'CAD', rota: '/plantao/cad' },
+  ],
+}
+
+function lerRodizio() {
+  try {
+    const r = localStorage.getItem('soldamed.rodizio')
+    return r && RODIZIOS.includes(r) ? r : 'Clínica'
+  } catch {
+    return 'Clínica'
+  }
+}
+
+export function Inicio() {
+  const { modo, setModo } = useModo()
+  const [rodizio, setRodizioEstado] = useState(lerRodizio)
+  const setRodizio = (r: string) => {
+    setRodizioEstado(r)
+    try {
+      localStorage.setItem('soldamed.rodizio', r)
+    } catch {
+      /* sem armazenamento: segue em memória */
+    }
+  }
+  const [consulta, setConsulta] = useState('')
+  const resultados = buscar(consulta)
+  const { fila } = useBaralho()
+  return (
+    <>
+      <header className="hero">
+        <div className="hero-linha">
+          <Marca />
+          <div className="alternador" role="group" aria-label="Modo de uso">
+            <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')}>Didático</button>
+            <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')}>Rápido</button>
+          </div>
+        </div>
+        <label className="busca">
+          <IconeBusca cor="#6B6458" />
+          <input type="search" placeholder="Buscar remédio, conduta, escore…" aria-label="Buscar" value={consulta} onChange={(e) => setConsulta(e.target.value)} />
+        </label>
+        <div className="nota-modo">
+          {modo === 'didatico'
+            ? 'Modo didático: cada conduta explica o porquê e cita a fonte.'
+            : 'Modo rápido: direto ao ponto, só alertas importantes.'}
+        </div>
+      </header>
+
+      <main className="conteudo">
+        {consulta.trim() ? (
+          <section aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="rotulo">{resultados.length ? `${resultados.length} resultado(s)` : 'Nada encontrado'}</div>
+            {resultados.map((r) => (
+              <Link key={r.tipo + r.titulo} to={r.rota} className="cartao" style={{ padding: '12px 16px', gap: 2 }}>
+                <b style={{ fontSize: 15 }}>{r.titulo}</b>
+                <span style={{ fontSize: 12.5, color: '#5E584D' }}>{r.tipo}</span>
+              </Link>
+            ))}
+          </section>
+        ) : null}
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="rotulo">Seu rodízio</div>
+          <div className="chips">
+            {RODIZIOS.map((r) => (
+              <button key={r} className="chip" aria-pressed={rodizio === r} onClick={() => setRodizio(r)}>
+                {r}
+              </button>
+            ))}
+          </div>
+          <div className="chips" style={{ marginTop: 2 }}>
+            {ATALHOS[rodizio].map((a) => (
+              <Link key={a.rota} to={a.rota} className="atalho-rodizio">{a.nome} →</Link>
+            ))}
+          </div>
+        </section>
+
+        <Link to="/plantao" className="faixa faixa-vermelha">
+          <IconePulso cor="#fff" tamanho={26} />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <div className="faixa-titulo">Modo plantão</div>
+            <div style={{ fontSize: 13, opacity: 0.92 }}>Sepse · CAD · Dor torácica · AVC · CURB-65</div>
+          </div>
+          <IconeSeta cor="#fff" />
+        </Link>
+
+        <div className="grade-2">
+          <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>
+          <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
+          <Link to="/documentos" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Documentos</b><small>Admissão, SOAP, SBAR, alta, atestado</small></Link>
+          <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
+        </div>
+
+        <Link to="/guias" className="faixa" style={{ background: '#E3EDE6', color: '#1F4D3A', padding: '14px 16px', borderRadius: 18 }}>
+          <IconeLivro cor="#1F4D3A" tamanho={24} />
+          <div style={{ flex: 1, fontSize: 14 }}><b>Consulta rápida:</b> vacinas e exames do pré-natal</div>
+          <IconeSeta cor="#1F4D3A" />
+        </Link>
+
+        <Link to="/estudo/revisao" className="faixa faixa-pequi" style={{ padding: '14px 16px', borderRadius: 18 }}>
+          <IconeCartoes cor="#1A1A17" />
+          <div style={{ flex: 1, fontSize: 14 }}><b>{fila.length} cartões</b> para revisar hoje</div>
+          <b style={{ fontSize: 14 }}>Revisar</b>
+        </Link>
+
+        <Link to="/referencias" style={{ fontSize: 13, color: '#5E584D', textDecoration: 'underline', alignSelf: 'center' }}>
+          Referências usadas no app
+        </Link>
+      </main>
+    </>
+  )
+}

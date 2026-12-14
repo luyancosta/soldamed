@@ -1,0 +1,335 @@
+import { useState } from 'react'
+import { Link, NavLink, useParams } from 'react-router-dom'
+import { Campo, Opcoes, Sexo, fmt, num } from '../components/Formulario'
+import { Fonte } from '../components/Fonte'
+import { IconeAlerta, IconeVoltar } from '../components/Icones'
+import { categoriaTfg, ckdEpi2021, cockcroftGault, GLASGOW, gravidadeGlasgow } from '../lib/escores'
+import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
+import { useModo } from '../lib/modo'
+import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
+import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao, classificarPhq9, formatarDataBR, formatarIG, hojeUTC, hollidaySegar, parseData } from '../lib/rodizios'
+
+const ABAS = [
+  { id: 'renal', nome: 'Função renal' },
+  { id: 'glasgow', nome: 'Glasgow' },
+  { id: 'diluicao', nome: 'Diluições' },
+  { id: 'gestacao', nome: 'Gestação' },
+  { id: 'hidratacao', nome: 'Hidratação pediátrica' },
+  { id: 'antitermicos', nome: 'Antitérmicos (criança)' },
+  { id: 'phq9', nome: 'PHQ-9' },
+  { id: 'gad7', nome: 'GAD-7' },
+]
+
+function Renal() {
+  const { modo } = useModo()
+  const [cr, setCr] = useState('')
+  const [idade, setIdade] = useState('')
+  const [peso, setPeso] = useState('')
+  const [sexo, setSexo] = useState<'F' | 'M'>('F')
+  const tfg = ckdEpi2021(num(cr) ?? NaN, num(idade) ?? NaN, sexo)
+  const cg = cockcroftGault(num(cr) ?? NaN, num(idade) ?? NaN, num(peso) ?? NaN, sexo)
+  return (
+    <>
+      <h2 className="titulo-secao">Função renal (adulto)</h2>
+      <Sexo valor={sexo} onChange={setSexo} />
+      <div className="grade-2">
+        <Campo rotulo="Creatinina" valor={cr} onChange={setCr} unidade="mg/dL" />
+        <Campo rotulo="Idade" valor={idade} onChange={setIdade} unidade="anos" />
+        <Campo rotulo="Peso (só para Cockcroft-Gault)" valor={peso} onChange={setPeso} unidade="kg" />
+      </div>
+      <div className="resultado r-baixo" aria-live="polite">
+        <div className="num" style={{ fontSize: 38 }}>{fmt(tfg, 0)}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">TFGe CKD-EPI 2021 · mL/min/1,73 m²</div>
+          <div style={{ fontSize: 14.5, fontWeight: 600 }}>{categoriaTfg(tfg)}</div>
+        </div>
+      </div>
+      <div className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <div className="numero">{fmt(cg, 0)}</div>
+        <div style={{ fontSize: 13.5 }}>mL/min · Cockcroft-Gault (muitas bulas usam esta para ajuste de dose)</div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        {modo === 'didatico' ? <div><b>Por quê?</b> A SBN recomenda a CKD-EPI 2021, que não usa raça. Ela estima a TFG em pacientes estáveis; na lesão renal aguda, a creatinina ainda não refletiu a queda da função.</div> : null}
+        <Fonte id="sbn-tfg-2024" />
+      </div>
+    </>
+  )
+}
+
+function Glasgow() {
+  const [o, setO] = useState<number | null>(null)
+  const [v, setV] = useState<number | null>(null)
+  const [m, setM] = useState<number | null>(null)
+  const completo = o != null && v != null && m != null
+  const total = (o ?? 0) + 1 + (v ?? 0) + 1 + (m ?? 0) + 1
+  return (
+    <>
+      <h2 className="titulo-secao">Escala de Coma de Glasgow</h2>
+      <Opcoes titulo="Abertura ocular" opcoes={GLASGOW.ocular} valor={o} onChange={setO} />
+      <Opcoes titulo="Resposta verbal" opcoes={GLASGOW.verbal} valor={v} onChange={setV} />
+      <Opcoes titulo="Resposta motora" opcoes={GLASGOW.motora} valor={m} onChange={setM} />
+      <div className={`resultado ${completo ? (total <= 8 ? 'r-alto' : total <= 12 ? 'r-intermediario' : 'r-baixo') : 'r-baixo'}`} aria-live="polite">
+        <div className="num">{completo ? total : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{completo ? `O${o! + 1} V${v! + 1} M${m! + 1}` : 'Marque os três itens'}</div>
+          {completo ? <div style={{ fontSize: 14.5, fontWeight: 600 }}>{gravidadeGlasgow(total)}</div> : null}
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>Registre os três componentes, não só o total. Se um item não puder ser testado (ex.: intubado), anote "NT".</div>
+        <Fonte id="glasgow" />
+      </div>
+    </>
+  )
+}
+
+function Diluicao() {
+  const [mg, setMg] = useState('')
+  const [ml, setMl] = useState('')
+  const [peso, setPeso] = useState('')
+  const [dose, setDose] = useState('')
+  const e = { massaMg: num(mg) ?? NaN, volumeMl: num(ml) ?? NaN, pesoKg: num(peso) ?? NaN }
+  return (
+    <>
+      <h2 className="titulo-secao">Infusão contínua (mcg/kg/min → mL/h)</h2>
+      <div className="aviso aviso-pequi">
+        <IconeAlerta cor="#8A5A00" />
+        <div>Use a diluição padrão e a faixa de dose do protocolo do seu serviço. A calculadora só faz a conta, não sugere valores.</div>
+      </div>
+      <div className="grade-2">
+        <Campo rotulo="Fármaco na solução" valor={mg} onChange={setMg} unidade="mg" />
+        <Campo rotulo="Volume final" valor={ml} onChange={setMl} unidade="mL" />
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Dose desejada" valor={dose} onChange={setDose} unidade="mcg/kg/min" />
+      </div>
+      <div className="resultado r-baixo" aria-live="polite">
+        <div className="num">{fmt(vazaoMlH(e, num(dose) ?? NaN))}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">mL/h na bomba</div>
+          <div style={{ fontSize: 14, fontWeight: 600 }}>Concentração: {fmt(concentracaoMcgPorMl(e), 2)} mcg/mL</div>
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45 }}>
+        Fórmula: mL/h = dose (mcg/kg/min) × peso (kg) × 60 ÷ concentração (mcg/mL). Confira sempre com a dupla checagem da enfermagem.
+      </div>
+    </>
+  )
+}
+
+
+function CampoData({ rotulo, valor, onChange }: { rotulo: string; valor: string; onChange: (v: string) => void }) {
+  return (
+    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 600 }}>
+      {rotulo}
+      <input type="date" className="campo" value={valor} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  )
+}
+
+function Gestacao() {
+  const [dum, setDum] = useState('')
+  const [dataUsg, setDataUsg] = useState('')
+  const [sem, setSem] = useState('')
+  const [dias, setDias] = useState('')
+  const hoje = hojeUTC()
+  const usg = parseData(dataUsg) && num(sem) !== undefined ? { data: parseData(dataUsg)!, semanas: num(sem)!, dias: num(dias) ?? 0 } : null
+  const r = calcularGestacao(hoje, parseData(dum), usg)
+  return (
+    <>
+      <h2 className="titulo-secao">Idade gestacional e DPP</h2>
+      <CampoData rotulo="DUM (primeiro dia da última menstruação)" valor={dum} onChange={setDum} />
+      <div className="rotulo">USG mais precoce (opcional)</div>
+      <CampoData rotulo="Data da USG" valor={dataUsg} onChange={setDataUsg} />
+      <div className="grade-2">
+        <Campo rotulo="IG na USG: semanas" valor={sem} onChange={setSem} unidade="sem" />
+        <Campo rotulo="IG na USG: dias" valor={dias} onChange={setDias} unidade="dias" />
+      </div>
+      {r ? (
+        <>
+          <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+            <div className="resultado-rotulo">Hoje · {r.trimestre} · {r.usarUsg ? 'pela USG' : 'pela DUM'}</div>
+            <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>{formatarIG(r.igFinal)}</div>
+            <div style={{ fontSize: 15, fontWeight: 600 }}>DPP: {formatarDataBR(r.dpp)}</div>
+          </div>
+          {r.diferenca !== undefined ? (
+            <div className={`aviso ${r.usarUsg ? 'aviso-pequi' : 'aviso-verde'}`}>
+              <IconeAlerta cor={r.usarUsg ? '#8A5A00' : '#1F4D3A'} />
+              <div>Diferença DUM × USG: {r.diferenca} dia(s); limite para a IG desta USG: {r.limite} dias. {r.usarUsg ? 'Corrigir a datação pela USG.' : 'Manter a DUM.'}</div>
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <div className="cartao" style={{ fontSize: 13.5, color: '#5E584D' }}>Informe a DUM e/ou a USG.</div>
+      )}
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>A USG mais precoce define a datação quando a diferença para a DUM passa do limite da idade gestacional em que foi feita. DPP = DUM + 280 dias.</div>
+        <Fonte id="datacao-ig" />
+      </div>
+    </>
+  )
+}
+
+function Hidratacao() {
+  const [peso, setPeso] = useState('')
+  const r = hollidaySegar(num(peso) ?? NaN)
+  return (
+    <>
+      <h2 className="titulo-secao">Hidratação venosa de manutenção</h2>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <div className="resultado r-baixo" aria-live="polite">
+        <div className="num" style={{ fontSize: 36 }}>{r ? fmt(r.mlHora, 0) : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">mL/h (Holliday-Segar)</div>
+          <div style={{ fontSize: 14.5, fontWeight: 600 }}>{r ? `${fmt(r.mlDia, 0)} mL/dia` : 'Informe o peso'}</div>
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>100 mL/kg até 10 kg + 50 mL/kg de 10 a 20 kg + 20 mL/kg acima de 20 kg, por dia. Prefira solução isotônica (com glicose e potássio conforme o caso) e reavalie diurese, sódio e peso. Não vale para reposição de perdas nem para choque.</div>
+        <Fonte id="jped-hv-2011" />
+      </div>
+    </>
+  )
+}
+
+function Phq9() {
+  const [r, setR] = useState<(number | null)[]>(Array(9).fill(null))
+  const completos = r.filter((x) => x !== null).length
+  const total = r.reduce<number>((s, x) => s + (x ?? 0), 0)
+  const c = classificarPhq9(total)
+  const item9 = (r[8] ?? 0) > 0
+  return (
+    <>
+      <h2 className="titulo-secao">PHQ-9 (rastreio de depressão)</h2>
+      <div style={{ fontSize: 13.5, color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
+      {PHQ9_ITENS.map((t, i) => (
+        <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={PHQ9_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => { const n = [...r]; n[i] = j; setR(n) }} />
+      ))}
+      {item9 ? (
+        <div className="aviso aviso-vermelho" role="alert">
+          <IconeAlerta cor="#A3141B" />
+          <div><b>Item 9 positivo:</b> avaliar risco de suicídio agora, na consulta (ideação, plano, meios, tentativas prévias). Em risco imediato, não deixe a pessoa sozinha e acione o SAMU (192). Apoio emocional: CVV, 188, 24 horas, gratuito.</div>
+        </div>
+      ) : null}
+      <div className={`resultado r-${completos === 9 ? c.nivel : 'baixo'}`} aria-live="polite">
+        <div className="num">{completos === 9 ? total : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{completos === 9 ? c.faixa : `Responda os 9 itens (${completos}/9)`}</div>
+          {completos === 9 ? <div style={{ fontSize: 14, fontWeight: 600 }}>{total >= 9 ? 'Rastreio positivo: confirmar diagnóstico na avaliação clínica.' : 'Rastreio negativo.'}</div> : null}
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>Instrumento de rastreio, não de diagnóstico. No estudo brasileiro de validação, o ponto de corte ≥ 9 teve o melhor equilíbrio entre sensibilidade e especificidade.</div>
+        <Fonte id="phq9-br" />
+        <Fonte id="cvv-188" />
+      </div>
+    </>
+  )
+}
+
+
+function Antitermicos() {
+  const [peso, setPeso] = useState('')
+  const [idade, setIdade] = useState('')
+  const [unidade, setUnidade] = useState<'dias' | 'meses' | 'anos'>('meses')
+  const [id, setId] = useState<'paracetamol' | 'dipirona' | 'ibuprofeno'>('paracetamol')
+  const [conc, setConc] = useState('')
+  const a = ANTITERMICOS.find((x) => x.id === id)!
+  const idadeNum = num(idade)
+  const idadeDias = idadeNum === undefined ? undefined : idadeNum * (unidade === 'dias' ? 1 : unidade === 'meses' ? 30.4 : 365)
+  const r = calcularAntitermico(a, num(peso) ?? NaN, idadeDias, num(conc))
+  return (
+    <>
+      <h2 className="titulo-secao">Antitérmicos em pediatria</h2>
+      <div className="aviso aviso-pequi">
+        <IconeAlerta cor="#8A5A00" />
+        <div>Calcule em mg e mL, nunca em gotas: o tamanho da gota muda entre frascos. Use a concentração escrita no rótulo do frasco que a família tem.</div>
+      </div>
+      <div className="abas" role="tablist" aria-label="Medicamento">
+        {ANTITERMICOS.map((x) => (
+          <button key={x.id} role="tab" aria-selected={id === x.id} onClick={() => setId(x.id)}>{x.nome}</button>
+        ))}
+      </div>
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Concentração do rótulo" valor={conc} onChange={setConc} unidade="mg/mL" />
+        <Campo rotulo="Idade" valor={idade} onChange={setIdade} unidade="" />
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 600 }}>
+          Unidade da idade
+          <select className="campo" value={unidade} onChange={(e) => setUnidade(e.target.value as 'dias' | 'meses' | 'anos')}>
+            <option value="dias">dias</option>
+            <option value="meses">meses</option>
+            <option value="anos">anos</option>
+          </select>
+        </label>
+      </div>
+      {r?.bloqueado ? (
+        <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>{r.bloqueado}</div></div>
+      ) : (
+        <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+          <div className="resultado-rotulo">{a.nome} · {a.mgKgMin}–{a.mgKgMax} mg/kg/dose</div>
+          <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>{r ? `${fmt(r.mgMin, 0)}–${fmt(r.mgMax, 0)} mg por dose` : 'Informe o peso'}</div>
+          {r?.mlMin !== undefined ? <div style={{ fontSize: 16, fontWeight: 700 }}>= {fmt(r.mlMin, 2)}–{fmt(r.mlMax!, 2)} mL por dose</div> : r ? <div style={{ fontSize: 14 }}>Informe a concentração do rótulo para ver em mL.</div> : null}
+          {r?.maxDiaMg ? <div style={{ fontSize: 14, fontWeight: 600 }}>Máximo por dia: {fmt(r.maxDiaMg, 0)} mg</div> : null}
+        </div>
+      )}
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>{a.observacao}</div>
+        <div>Não alternar antitérmicos: mesmo mecanismo, sem benefício e com mais risco de intoxicação. Não usar AAS (síndrome de Reye). Não ultrapassar a dose de adulto da bula em crianças maiores.</div>
+        <Fonte id="sbp-febre-2021" />
+      </div>
+    </>
+  )
+}
+
+function Gad7() {
+  const [r, setR] = useState<(number | null)[]>(Array(7).fill(null))
+  const completos = r.filter((x) => x !== null).length
+  const total = r.reduce<number>((s, x) => s + (x ?? 0), 0)
+  const c = classificarGad7(total)
+  return (
+    <>
+      <h2 className="titulo-secao">GAD-7 (ansiedade generalizada)</h2>
+      <div style={{ fontSize: 13.5, color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
+      {GAD7_ITENS.map((t, i) => (
+        <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={PHQ9_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => { const n = [...r]; n[i] = j; setR(n) }} />
+      ))}
+      <div className={`resultado r-${completos === 7 ? c.nivel : 'baixo'}`} aria-live="polite">
+        <div className="num">{completos === 7 ? total : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{completos === 7 ? c.faixa : `Responda os 7 itens (${completos}/7)`}</div>
+          {completos === 7 ? <div style={{ fontSize: 14, fontWeight: 600 }}>{total >= 10 ? 'Sugere ansiedade clinicamente relevante: confirmar na avaliação clínica.' : 'Abaixo do ponto de atenção (10).'}</div> : null}
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 13, lineHeight: 1.45, gap: 8 }}>
+        <div>Instrumento de rastreio. As faixas vêm do estudo original; a versão brasileira teve a estrutura validada.</div>
+        <Fonte id="gad7" />
+      </div>
+    </>
+  )
+}
+
+export function Calculadoras() {
+  const { aba = 'renal' } = useParams()
+  return (
+    <>
+      <header className="hero">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Link to="/" className="voltar" aria-label="Voltar" style={{ background: 'rgba(255,255,255,0.15)', border: 0 }}>
+            <IconeVoltar cor="#FAF6EE" />
+          </Link>
+          <h1 style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>Calculadoras</h1>
+        </div>
+        <nav className="chips" aria-label="Calculadoras">
+          {ABAS.map((a) => (
+            <NavLink key={a.id} to={`/calculadoras/${a.id}`} className="chip chip-claro" aria-current={aba === a.id ? 'page' : undefined} style={{ display: 'flex', alignItems: 'center' }}>
+              {a.nome}
+            </NavLink>
+          ))}
+          <NavLink to="/plantao/curb65" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>CURB-65 ↗</NavLink>
+          <NavLink to="/plantao/dor-toracica" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>HEART ↗</NavLink>
+        </nav>
+      </header>
+      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : <Renal />}</main>
+    </>
+  )
+}
