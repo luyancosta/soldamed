@@ -13,7 +13,10 @@ let cliente: Promise<SupabaseClient> | null = null
 /** O cliente só é baixado quando a conta está configurada (deixa o app leve para quem usa sem conta). */
 function sb(): Promise<SupabaseClient> | null {
   if (!contaDisponivel) return null
-  if (!cliente) cliente = import('@supabase/supabase-js').then(({ createClient }) => createClient(URL!, CHAVE!))
+  if (!cliente) cliente = import('@supabase/supabase-js').then(({ createClient }) =>
+      // PKCE: o link do e-mail volta com ?code= (e não #access_token=), que não briga com o roteamento por # do app.
+      createClient(URL!, CHAVE!, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } }),
+    )
   return cliente
 }
 

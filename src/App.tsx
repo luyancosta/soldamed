@@ -1,4 +1,4 @@
-import { HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
+import { HashRouter, Link, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { ModoProvider } from './lib/modo'
 import { Inicio } from './pages/Inicio'
 import { Prescricao } from './pages/Prescricao'
@@ -116,6 +116,8 @@ export default function App() {
             <Route path="/doencas/:id" element={<Doencas />} />
             <Route path="/diretrizes" element={<Diretrizes />} />
             <Route path="/termos" element={<Termos />} />
+            {/* Qualquer endereço desconhecido volta ao início (evita tela em branco). */}
+            <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="/documentos" element={<Documentos />} />
             <Route path="/calculadoras" element={<Calculadoras />} />
             <Route path="/paciente" element={<Paciente />} />
