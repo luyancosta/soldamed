@@ -1,0 +1,136 @@
+// CID de cada doença com resumo no app.
+// CID-10: tabela DATASUS (códigos conferidos contra src/data/cid10.json nos testes).
+// CID-11: códigos e títulos copiados do navegador oficial da OMS, versão 2026-01 em português
+// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026. A CID-11 entra no SUS a partir de 2027.
+
+export type CodigoCid = { codigo: string; titulo: string }
+export type CidDaCondicao = { cid10: string[]; cid11: CodigoCid[]; nota?: string }
+
+export const CID11_VERSAO = 'CID-11 MMS 2026-01 (OMS, português)'
+
+export const CID_CONDICOES: Record<string, CidDaCondicao> = {
+  hipertensao: { cid10: ['I10'], cid11: [{ codigo: 'BA00', titulo: 'Hipertensão essencial' }] },
+  'insuficiencia-cardiaca': { cid10: ['I50.0', 'I50.9'], cid11: [{ codigo: 'BD1Z', titulo: 'Insuficiência cardíaca não especificada' }] },
+  'fibrilacao-atrial': { cid10: ['I48'], cid11: [{ codigo: 'BC81.3', titulo: 'Fibrilação atrial' }] },
+  dislipidemia: {
+    cid10: ['E78.0', 'E78.2', 'E78.5'],
+    cid11: [
+      { codigo: '5C80.0', titulo: 'Hipercolesterolemia' },
+      { codigo: '5C80.2', titulo: 'Hiperlipidemia mista' },
+    ],
+  },
+  'diabetes-tipo-2': { cid10: ['E11.9'], cid11: [{ codigo: '5A11', titulo: 'Diabetes mellitus tipo 2' }] },
+  hipotireoidismo: { cid10: ['E03.9'], cid11: [{ codigo: '5A00.2', titulo: 'Hipotireoidismo adquirido' }] },
+  hipertireoidismo: { cid10: ['E05.9'], cid11: [{ codigo: '5A02', titulo: 'Tireotoxicose' }] },
+  'doenca-renal-cronica': {
+    cid10: ['N18.9'],
+    cid11: [{ codigo: 'GB61', titulo: 'Insuficiência renal crônica' }],
+    nota: 'Na CID-11 há um código por estágio (GB61.0 a GB61.5).',
+  },
+  asma: { cid10: ['J45.9'], cid11: [{ codigo: 'CA23', titulo: 'Asma' }] },
+  dpoc: {
+    cid10: ['J44.9', 'J44.1'],
+    cid11: [
+      { codigo: 'CA22', titulo: 'Doença pulmonar obstrutiva crônica' },
+      { codigo: 'CA22.0', titulo: 'Doença pulmonar obstrutiva crônica com exacerbação aguda, não especificada' },
+    ],
+  },
+  pneumonia: {
+    cid10: ['J18.9', 'J15.9'],
+    cid11: [
+      { codigo: 'CA40', titulo: 'Pneumonia' },
+      { codigo: 'CA40.0', titulo: 'Pneumonia bacteriana' },
+    ],
+  },
+  sifilis: {
+    cid10: ['A51', 'A53.9', 'O98.1'],
+    cid11: [
+      { codigo: '1A61', titulo: 'Sífilis precoce' },
+      { codigo: '1A62', titulo: 'Sífilis tardia' },
+      { codigo: '1A6Z', titulo: 'Sífilis, não especificada' },
+    ],
+  },
+  'ist-corrimentos': {
+    cid10: ['A54.9', 'A56', 'A59.0', 'B37.3', 'N76.0'],
+    cid11: [],
+    nota: 'O código depende do agente (gonorreia, clamídia, tricomoníase, candidíase, vaginose). Busque o agente na CID.',
+  },
+  tuberculose: {
+    cid10: ['A15', 'A16.2'],
+    cid11: [{ codigo: '1B10', titulo: 'Tuberculose do sistema respiratório' }],
+  },
+  dengue: {
+    cid10: ['A90', 'A91'],
+    cid11: [
+      { codigo: '1D20', titulo: 'Dengue sem sinais de alarme' },
+      { codigo: '1D21', titulo: 'Dengue com sinais de alarme' },
+      { codigo: '1D22', titulo: 'Dengue grave' },
+    ],
+    nota: 'A CID-11 segue a classificação clínica atual (com e sem sinais de alarme, grave).',
+  },
+  drge: {
+    cid10: ['K21.0', 'K21.9'],
+    cid11: [
+      { codigo: 'DA22.0', titulo: 'Doença do refluxo gastroesofágico não erosiva' },
+      { codigo: 'DA22.1', titulo: 'Doença do refluxo gastroesofágico erosiva' },
+    ],
+  },
+  'helicobacter-pylori': {
+    cid10: ['K29.5', 'K27.9'],
+    cid11: [{ codigo: 'DA60.1', titulo: 'Úlcera gástrica associada a Helicobacter pylori' }],
+    nota: 'Codifique a lesão encontrada (gastrite, úlcera). A tabela DATASUS não tem código próprio para a bactéria.',
+  },
+  enxaqueca: {
+    cid10: ['G43.0', 'G43.1', 'G43.9'],
+    cid11: [
+      { codigo: '8A80.0', titulo: 'Enxaqueca sem aura' },
+      { codigo: '8A80.1', titulo: 'Enxaqueca com aura' },
+      { codigo: '8A80.2', titulo: 'Enxaqueca crônica' },
+    ],
+  },
+  epilepsia: {
+    cid10: ['G40.9', 'G41.9'],
+    cid11: [],
+    nota: 'Na CID-11 a epilepsia é codificada pela causa e pelo tipo (grupo 8A60 a 8A6Z). Busque o tipo na CID.',
+  },
+  depressao: {
+    cid10: ['F32.9', 'F33'],
+    cid11: [{ codigo: '6A70', titulo: 'Transtorno depressivo, episódio único' }],
+  },
+  ansiedade: {
+    cid10: ['F41.1', 'F41.0'],
+    cid11: [
+      { codigo: '6B00', titulo: 'Transtorno de ansiedade generalizada' },
+      { codigo: '6B01', titulo: 'Transtorno de pânico' },
+    ],
+  },
+  'otite-media-aguda': { cid10: ['H66.0', 'H66.9'], cid11: [{ codigo: 'AB00', titulo: 'Otite média aguda' }] },
+  faringoamigdalite: {
+    cid10: ['J02.0', 'J03.0', 'J02.9'],
+    cid11: [{ codigo: '1B51', titulo: 'Faringite estreptocócica' }],
+  },
+  'diarreia-aguda': {
+    cid10: ['A09', 'E86'],
+    cid11: [{ codigo: '1A40.Z', titulo: 'Gastroenterite ou colite infecciosa sem especificação do agente infeccioso' }],
+  },
+  'pre-eclampsia': {
+    cid10: ['O14.9', 'O14.1', 'O15', 'O11'],
+    cid11: [
+      { codigo: 'JA24.0', titulo: 'Pré-eclâmpsia leve a moderada' },
+      { codigo: 'JA24.1', titulo: 'Pré-eclâmpsia grave' },
+      { codigo: 'JA21', titulo: 'Pré-eclâmpsia superposta a hipertensão crônica' },
+    ],
+  },
+  'diabetes-gestacional': { cid10: ['O24.4'], cid11: [{ codigo: 'JA63.2', titulo: 'Diabetes mellitus que surge durante a gravidez' }] },
+  'itu-gestacao': {
+    cid10: ['O23.4', 'O23.1'],
+    cid11: [{ codigo: 'JA62.Y', titulo: 'Infecções do trato geniturinário na gravidez, outra localização especificada' }],
+  },
+}
+
+/** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */
+export function cid11PorCid10(codigo10: string): CodigoCid[] {
+  const r: CodigoCid[] = []
+  for (const c of Object.values(CID_CONDICOES)) if (c.cid10.includes(codigo10)) r.push(...c.cid11)
+  return r.filter((x, i, a) => a.findIndex((y) => y.codigo === x.codigo) === i)
+}

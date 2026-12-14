@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { condicoes, getCondicao } from '../data/condicoes'
 import { daCondicao, medicamentos, SISTEMAS } from '../data/medicamentos'
+import { CidDaDoenca } from './Cid'
 import { Fonte } from '../components/Fonte'
 import { IconeVoltar } from '../components/Icones'
 
@@ -58,6 +59,7 @@ function Detalhe({ id }: { id: string }) {
           <Link to="/prescricao" className="botao-link">Abrir a prescrição →</Link>
         </section>
       ) : null}
+      <CidDaDoenca id={c.id} />
       <section className="cartao" style={{ gap: 6 }}>
         <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Fontes</h2>
         {c.referencias.map((r) => <Fonte key={r} id={r} />)}

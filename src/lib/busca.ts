@@ -4,6 +4,7 @@ import { flashcards } from '../data/flashcards'
 import { folhetos } from '../data/folhetos'
 import { condicoes } from '../data/condicoes'
 import { textos } from '../data/textos'
+import { CID_CONDICOES } from '../data/cidCondicoes'
 import { referencias } from './referencias'
 
 export type ResultadoBusca = { titulo: string; tipo: string; rota: string; termos: string }
@@ -46,7 +47,8 @@ const ITENS_FIXOS: ResultadoBusca[] = [
 
 export const INDICE: ResultadoBusca[] = [
   ...ITENS_FIXOS,
-  ...condicoes.map((c) => ({ titulo: c.nome, tipo: 'Doença · resumo de manejo', rota: `/doencas/${c.id}`, termos: `${c.resumo} ${c.secoes.map((x) => x.titulo).join(' ')}` })),
+  ...condicoes.map((c) => ({ titulo: c.nome, tipo: 'Doença · resumo de manejo', rota: `/doencas/${c.id}`, termos: `${c.resumo} ${c.secoes.map((x) => x.titulo).join(' ')} ${(CID_CONDICOES[c.id]?.cid10 ?? []).join(' ')} ${(CID_CONDICOES[c.id]?.cid11 ?? []).map((x) => x.codigo).join(' ')}` })),
+  { titulo: 'Busca de CID-10 e CID-11', tipo: 'Consulta', rota: '/cid', termos: 'cid cid10 cid-10 cid11 cid-11 codigo doenca classificacao internacional datasus diagnostico' },
   ...referencias.filter((r) => r.area).map((r) => ({ titulo: r.titulo, tipo: `Diretriz · ${r.area}`, rota: '/diretrizes', termos: `${r.orgao} ${r.ano} diretriz` })),
   ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe}` })),
   ...textos.map((t) => ({ titulo: t.nome, tipo: `Modelo · ${t.area}`, rota: `/documentos/texto/${t.id}`, termos: `${t.descricao} modelo evolucao anamnese texto prontuario` })),

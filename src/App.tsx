@@ -6,6 +6,7 @@ import { Plantao } from './pages/Plantao'
 import { Estudo } from './pages/Estudo'
 import { Referencias } from './pages/Referencias'
 import { Documentos } from './pages/Documentos'
+import { Cid } from './pages/Cid'
 import { MeuModeloPagina, ModeloTextoPagina } from './pages/ModelosTexto'
 import { Calculadoras } from './pages/Calculadoras'
 import { Paciente } from './pages/Paciente'
@@ -16,7 +17,7 @@ import { Doencas } from './pages/Doencas'
 import { Diretrizes } from './pages/Diretrizes'
 import { Termos } from './pages/Termos'
 import { LEGAL } from './data/legal'
-import { IconeCalculadora, IconeCartoes, IconeCasa, IconeDocumento, IconeLivro, IconePessoa, IconePulso, IconeReceita } from './components/Icones'
+import { IconeCalculadora, IconeCartoes, IconeCasa, IconeDocumento, IconeLivro, IconePessoa, IconePulso, IconeReceita, IconeBusca } from './components/Icones'
 import { Marca } from './components/Logo'
 import { useModo } from './lib/modo'
 import type { ReactNode } from 'react'
@@ -50,6 +51,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
     titulo: 'Consulta',
     itens: [
       { rota: '/doencas', nome: 'Doenças', icone: <IconeLivro tamanho={20} /> },
+      { rota: '/cid', nome: 'CID-10 e CID-11', icone: <IconeBusca tamanho={20} /> },
       { rota: '/diretrizes', nome: 'Diretrizes', icone: <IconeDocumento tamanho={20} /> },
       { rota: '/guias', nome: 'Consulta rápida', icone: <IconeLivro tamanho={20} /> },
       { rota: '/paciente', nome: 'Paciente', icone: <IconePessoa tamanho={20} /> },
@@ -116,6 +118,7 @@ export default function App() {
             <Route path="/doencas" element={<Doencas />} />
             <Route path="/doencas/:id" element={<Doencas />} />
             <Route path="/diretrizes" element={<Diretrizes />} />
+            <Route path="/cid" element={<Cid />} />
             <Route path="/termos" element={<Termos />} />
             {/* Qualquer endereço desconhecido volta ao início (evita tela em branco). */}
             <Route path="*" element={<Navigate to="/" replace />} />

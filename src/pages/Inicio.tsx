@@ -100,7 +100,11 @@ export function Inicio() {
       <main className="conteudo">
         {consulta.trim() ? (
           <section aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="rotulo">{resultados.length ? `${resultados.length} resultado(s)` : 'Nada encontrado'}</div>
+            <div className="rotulo">{resultados.length ? `${resultados.length} resultado(s)` : 'Nada encontrado no app'}</div>
+            <Link to={`/cid?q=${encodeURIComponent(consulta.trim())}`} className="cartao" style={{ padding: '10px 16px', gap: 2 }}>
+              <b style={{ fontSize: 15 }}>Procurar “{consulta.trim()}” na CID-10</b>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Código ou nome da doença</span>
+            </Link>
             {resultados.map((r) => (
               <Link key={r.tipo + r.titulo} to={r.rota} className="cartao" style={{ padding: '12px 16px', gap: 2 }}>
                 <b style={{ fontSize: 15 }}>{r.titulo}</b>
@@ -140,6 +144,7 @@ export function Inicio() {
           <Link to="/documentos" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
           <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
           <Link to="/doencas" className="atalho"><IconeLivro cor="#1F4D3A" /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
+          <Link to="/cid" className="atalho"><IconeBusca cor="#1F4D3A" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
           <Link to="/diretrizes" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
         </div>
 
