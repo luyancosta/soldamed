@@ -37,15 +37,16 @@
   },
   {
     "id": "sbacv-tev",
-    "titulo": "Diretrizes sobre trombose venosa profunda",
+    "titulo": "Diretrizes sobre trombose venosa profunda da Sociedade Brasileira de Angiologia e Cirurgia Vascular",
     "orgao": "Sociedade Brasileira de Angiologia e Cirurgia Vascular",
-    "ano": 0,
-    "citacao": "J Vasc Bras — Diretrizes SBACV sobre TVP",
-    "doi": "",
+    "ano": 2024,
+    "citacao": "Sobreira ML, Marques MA, Paschoa AF, et al. J Vasc Bras. 2024;23:e20230107",
+    "doi": "10.1590/1677-5449.202301071",
     "url": "https://www.scielo.br/j/jvb/a/QrkKryFq4fDkCHZPLBbgpdJ/",
-    "verificadoEm": "2026-12-13",
-    "observacao": "Usar junto com escore de risco (Padua) e o protocolo de tromboprofilaxia da instituição.",
-    "pendente": "Confirmar ano/edição e se há diretriz brasileira mais recente específica de tromboprofilaxia em pacientes clínicos."
+    "verificadoEm": "2026-12-15",
+    "observacao": "Wells baixa probabilidade + D-dímero negativo exclui TVP; corte ajustado pela idade (>50 anos: idade × 10). Alta probabilidade: Doppler; se negativo, repetir em 3–7 dias. Rivaroxabana 15 mg 12/12h 21 dias → 20 mg/dia (extensão 10 mg); apixabana 10 mg 12/12h na fase inicial → 5 mg 12/12h (extensão 2,5 mg 12/12h após 6 meses); edoxabana 60 mg/dia e dabigatrana 150 mg 12/12h após ≥5 dias de heparina; edoxabana 30 mg se ClCr 15–50, ≤60 kg ou inibidor de P-gp. HNF EV 80 U/kg + 18 U/kg/h (TTPa 1,5–2,5×). Varfarina sobreposta à heparina ≥5 dias até INR 2–3 por 2 dias. Duração: provocada por fator transitório 3–6 meses; não provocada indefinida (dose padrão ou reduzida); recorrente/fator persistente indefinida. TVP não complicada: tratamento domiciliar com DOAC. Filtro de cava só com contraindicação formal à anticoagulação. Usar junto com escore de risco (Padua) e o protocolo de tromboprofilaxia da instituição.",
+    "pendente": "A duração da dose de ataque da apixabana (7 dias pela bula) e o texto completo sobre câncer e terapia compressiva não foram lidos (PDF cortado). Ver também se há diretriz brasileira específica de tromboprofilaxia em pacientes clínicos.",
+    "area": "Hematologia"
   },
   {
     "id": "ilas-sepse-2019",
@@ -572,9 +573,9 @@
     "citacao": "Hospital das Clínicas da FMUSP. 1ª ed. São Paulo: HC-FMUSP, 2024 (publicado pela Anvisa em 2025)",
     "doi": "",
     "url": "https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/AntimicrobianosnaPrticaClnica_GuiaparaAPS.pdf",
-    "verificadoEm": "2026-12-14",
+    "verificadoEm": "2026-12-15",
     "area": "Infectologia",
-    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única."
+    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única. Celulite/erisipela: diagnóstico clínico (na dúvida, tratar como celulite); adulto amoxicilina-clavulanato 500/125 mg 8/8h ou cefalexina 1 g 6/6h; criança amox-clav 50–90 mg/kg/dia 8/8h ou cefalexina 100 mg/kg/dia 6/6h (máx. 1 g/dose); 5–7 dias; elevar o membro, tratar porta de entrada (tinea pedis, onicomicose) e condições de base; internar se sepse, progressão rápida, dor desproporcional ou sinais de infecção necrotizante."
   },
   {
     "id": "sbp-diarreia-2023",
@@ -624,5 +625,107 @@
     "area": "Ginecologia e obstetrícia",
     "observacao": "Metas: jejum <95, 1 h pós-prandial <140, 2 h <120 mg/dL. Sem metas com dieta e atividade física: tratamento farmacológico, insulina como 1ª escolha (dose inicial em torno de 0,5 UI/kg/dia); metformina é alternativa. Reavaliar glicemia 6–8 semanas após o parto (TOTG 75 g).",
     "pendente": "Conferir o ano da edição online vigente da Diretriz SBD."
+  },
+  {
+    "id": "pcdt-anemia-ferro-2014",
+    "titulo": "Protocolo Clínico e Diretrizes Terapêuticas: Anemia por deficiência de ferro",
+    "orgao": "Ministério da Saúde",
+    "ano": 2014,
+    "citacao": "Portaria SAS/MS nº 1.247, de 10 de novembro de 2014",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/arquivos/2014/pcdt_anemia_deficienciaferro_2014.pdf",
+    "verificadoEm": "2026-12-15",
+    "area": "Hematologia",
+    "observacao": "Hb (g/dL) abaixo de: homem 13, mulher 12, gestante 11, criança 6–59 m 11, 5–11 a 11,5, 12–14 a 12. Ferritina <30 ng/mL sem inflamação sugere deficiência; com inflamação dividir por 3 (≤20 sugere deficiência). Investigar sangramento em homens e mulheres após a menopausa (câncer colorretal). Ferro elementar: adulto 120 mg/dia; criança 3–6 mg/kg/dia (máx. 60 mg/dia); gestante 60–200 mg/dia + ácido fólico 400 mcg. Sulfato ferroso: comprimido 40 mg, solução 25 mg/mL, xarope 5 mg/mL de ferro elementar. Tomar 1 h antes ou 2 h após refeições. Manter 6 meses após normalizar a Hb. Hb sobe até ~2 g/dL em 3 semanas e normaliza em 6–8 semanas. Ferro EV (sacarato de hidróxido férrico): déficit = (Hb desejada − atual) × peso × 2,4 + 500 mg; até 300 mg por dose, em 30 min, intervalo ≥48 h. Refratária após 8 semanas: pesquisar H. pylori.",
+    "pendente": "A Conitec aprovou a atualização deste PCDT em 2025 (consulta pública 98/2024), mas até 12/2026 a versão de 2014 segue publicada como vigente. Trocar quando sair a portaria nova."
+  },
+  {
+    "id": "rbmfc-gota-2017",
+    "titulo": "Tratamento da gota na Atenção Primária à Saúde",
+    "orgao": "Revista Brasileira de Medicina de Família e Comunidade",
+    "ano": 2017,
+    "citacao": "Guimarães FMG. Rev Bras Med Fam Comunidade. 2017;12(39):1-8",
+    "doi": "10.5712/rbmfc12(39)1445",
+    "url": "https://rbmfc.org.br/rbmfc/article/view/1445",
+    "verificadoEm": "2026-12-15",
+    "area": "Reumatologia",
+    "observacao": "Crise: colchicina 1 mg + 0,5 mg 1 h depois; após 12 h, 0,5 mg 3x/dia até resolver (metade se TFG <50; evitar se <30); naproxeno 500 mg 12/12h ou indometacina 50 mg 8/8h; prednisona 30–35 mg/dia por 5 dias; corticoide intra-articular em 1–2 articulações após excluir artrite séptica. Profilaxia: colchicina 0,5–1 mg/dia (ou naproxeno 250 mg 12/12h; prednisona ≤10 mg/dia) por ≥6 meses e ≥3 meses após a meta. Alopurinol 100 mg/dia, +100 mg a cada 2–5 semanas; refratários 600–800 mg/dia. Meta <6 mg/dL (<5 se tofos). Indicações de hipouricemiante: tofos, ≥2 crises/ano, litíase, DRC 2–5; considerar após 1ª crise se <40 anos, urato >8 ou comorbidades.",
+    "pendente": "Revisão de 2017. Procurar diretriz da SBR específica de tratamento da gota."
+  },
+  {
+    "id": "telessauders-gota",
+    "titulo": "Como iniciar o alopurinol em pacientes com crises recorrentes de gota?",
+    "orgao": "TelessaúdeRS-UFRGS",
+    "ano": 0,
+    "citacao": "TelessaúdeRS-UFRGS. Pergunta da semana",
+    "doi": "",
+    "url": "https://www.ufrgs.br/telessauders/?p=2761",
+    "verificadoEm": "2026-12-15",
+    "area": "Reumatologia",
+    "observacao": "Alopurinol 2–4 semanas após a crise, com profilaxia (de preferência colchicina) iniciada 2 semanas antes e mantida 3–6 meses após estabilizar o urato. Início 100 mg/dia, +100 mg a cada 2–4 semanas, mínimo 300 mg; até a meta (<6, ou <5 com tofos) ou 800 mg/dia. DRC grau IV: começar com 50 mg, aumentos de 50 mg a cada 3–5 semanas. Ácido úrico, hemograma e transaminases mensais no início.",
+    "pendente": "Confirmar a data de publicação."
+  },
+  {
+    "id": "sbr-sbpc-urato-2024",
+    "titulo": "Recomendação da SBR e da SBPC/ML para laudos de ácido úrico em pacientes em tratamento de gota",
+    "orgao": "Sociedade Brasileira de Reumatologia / SBPC-ML",
+    "ano": 2024,
+    "citacao": "Pinheiro GRC, et al. Adv Rheumatol. 2024;64:73",
+    "doi": "10.1186/s42358-024-00415-6",
+    "url": "https://doi.org/10.1186/s42358-024-00415-6",
+    "verificadoEm": "2026-12-15",
+    "area": "Reumatologia",
+    "observacao": "No tratamento da gota, manter o ácido úrico sérico abaixo de 6 mg/dL."
+  },
+  {
+    "id": "pcdt-osteoporose-2025",
+    "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Osteoporose",
+    "orgao": "Ministério da Saúde",
+    "ano": 2025,
+    "citacao": "Portaria Conjunta SAES/SECTICS nº 22, de 22 de outubro de 2025",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/o/osteoporose",
+    "verificadoEm": "2026-12-15",
+    "area": "Reumatologia",
+    "observacao": "Diagnóstico: T-score ≤−2,5 (mulher pós-menopausa, homem >50 anos), fratura por fragilidade, ou T-score −1 a −2,49 com FRAX acima do limiar. Cálcio 500–1.400 mg/dia de cálcio elementar (até 500 mg por tomada); vitamina D 800–1.000 UI/dia ou 7.000 UI/semana (≥60 anos até 2.000 UI/dia). Alendronato 70 mg/semana ou 10 mg/dia; risedronato 35 mg/semana; ácido zoledrônico 5 mg EV 1x/ano (intolerância/disfagia); raloxifeno 60 mg/dia em casos restritos; romosozumabe 210 mg SC mensal por 12 meses, depois bisfosfonato. Alendronato em jejum, 30 min antes da refeição, com 200 mL de água, sentado ou em pé 30–60 min. Alendronato não recomendado com ClCr <35; orais contraindicados <30. Duração: oral 5 anos, EV 3 anos (alto risco até 10/6 anos); pausa de 1–2 anos após 5 anos. Densitometria a cada 1–2 anos até estabilizar."
+  },
+  {
+    "id": "telessauders-escabiose",
+    "titulo": "Qual o tratamento para escabiose (sarna)?",
+    "orgao": "TelessaúdeRS-UFRGS",
+    "ano": 0,
+    "citacao": "TelessaúdeRS-UFRGS. Pergunta da semana",
+    "doi": "",
+    "url": "https://www.ufrgs.br/telessauders/?p=21250",
+    "verificadoEm": "2026-12-15",
+    "area": "Dermatologia",
+    "observacao": "Permetrina 5% tópica é a 1ª escolha. Ivermectina 0,2 mg/kg em dose única, repetir após 7–14 dias, quando o tópico não puder ser usado (comprimido de 6 mg na Rename). Escabiose crostosa: permetrina a cada 2–3 dias por 1–2 semanas + ivermectina 0,2 mg/kg nos dias 1, 2 e 8 (ou 5–7 doses conforme a intensidade). Tratar os contatos, mesmo sem sintomas, e cuidados com roupas. A nota técnica SES-GO nº 1/2025 orienta permetrina 5% para maiores de 2 meses, repetida após 7 dias.",
+    "pendente": "Confirmar a data de publicação."
+  },
+  {
+    "id": "consenso-alergia-alimentar-2018",
+    "titulo": "Consenso Brasileiro sobre Alergia Alimentar: 2018 - Parte 2 (diagnóstico, tratamento e prevenção)",
+    "orgao": "Sociedade Brasileira de Pediatria / Associação Brasileira de Alergia e Imunologia",
+    "ano": 2018,
+    "citacao": "Solé D, et al. Arq Asma Alerg Imunol. 2018;2(1)",
+    "doi": "",
+    "url": "https://www.sbp.com.br/flip/consenso-alergia-alimentar-parte-02/13/",
+    "verificadoEm": "2026-12-15",
+    "area": "Urgência",
+    "observacao": "Anafilaxia: adrenalina 1 mg/mL IM na face anterolateral da coxa, adulto/adolescente 0,2–0,5 mg, criança 0,01 mg/kg (máx. 0,3 mg pré-púbere, 0,5 mg adolescente), repetir a cada 5–15 min. Decúbito com membros inferiores elevados; O2. Volume: adulto 1–2 L de SF ou Ringer rápido; criança 5–10 mL/kg em 5 min e 30 mL/kg na 1ª hora. Salbutamol 100 mcg: adulto 4–8 jatos 20/20 min; criança 1 jato/2 kg (máx. 10). Difenidramina adulto 25–50 mg EV, criança 1 mg/kg (máx. 50 mg). Metilprednisolona 1–2 mg/kg/dia EV ou prednisona 0,5–1 mg/kg/dia VO (papel incerto). Adrenalina EV só em PCR ou hipotensão refratária. Autoinjetor 0,15 mg (7,5–25 kg) e 0,3 mg (≥25 kg).",
+    "pendente": "Existe a Atualização em Alergia Alimentar 2025 (ASBAI/SBP, Arq Asma Alerg Imunol 2025;9(1):5-96) e o Guia Prático de Anafilaxia da SBP (2021). Conferir as doses nesses textos completos."
+  },
+  {
+    "id": "hgec-potassio-2020",
+    "titulo": "Protocolo: distúrbios do potássio",
+    "orgao": "Hospital Geral Eduardo Campos (Serra Talhada-PE), Serviço de Nefrologia",
+    "ano": 2020,
+    "citacao": "Protocolo assistencial, versão 1.0, 29/07/2020",
+    "doi": "",
+    "url": "https://htri.org.br/portal_u/hec/phocadownloadpap/userupload/protocolos_assistenciais/2023/PROTOCOLO_DISTURBIOS_DO_POTASSIO.pdf",
+    "verificadoEm": "2026-12-15",
+    "area": "Urgência",
+    "observacao": "Urgência: sintomas, ECG alterado, arritmia ou K >6,5; ou K >5,5 com insuficiência renal, oligúria, lise celular, sangramento digestivo ou cirurgia de urgência. Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5% em 2–5 min (30 min se digitálico), repetir após 5 min se o ECG seguir alterado. Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) em 10–30 min, até 4/4h; sem glicose se glicemia >250. Salbutamol ou fenoterol 10 gotas + 5 mL SF nebulizados até 4/4h. Bicarbonato de sódio 8,4% 1 mEq/kg em 15–20 min se acidose. Furosemida 40–80 mg EV se hipervolemia. Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não em íleo, pós-operatório, obstrução). Diálise se refratária ou DRC terminal. Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina, trimetoprim. Pseudo-hipercalemia: repetir coleta sem garrote.",
+    "pendente": "Protocolo institucional de 2020. Há protocolo Ebserh mais novo (HUAC-UFCG, PRT.UUE.001, versão 30/11/2024) que não pôde ser lido aqui; conferir as doses."
   }
 ]

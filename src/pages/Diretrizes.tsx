@@ -14,6 +14,10 @@ export const AREAS = [
   'Psiquiatria',
   'Pediatria',
   'Ginecologia e obstetrícia',
+  'Hematologia',
+  'Reumatologia',
+  'Dermatologia',
+  'Urgência',
 ]
 
 export function Diretrizes() {

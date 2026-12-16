@@ -515,4 +515,21 @@ export const flashcards: Flashcard[] = [
     resposta: 'Cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias. Fosfomicina 3 g em dose única.',
     referencia: 'hcfmusp-antimicrobianos-aps-2024',
   },
+
+  // ───── Hemato, reumato, pele e urgências ─────
+  { id: 'anemia-dose', tema: 'Anemia ferropriva', pergunta: 'Qual a dose de ferro elementar no adulto e na criança com anemia ferropriva?', resposta: 'Adulto: 120 mg/dia. Criança: 3–6 mg/kg/dia (máx. 60 mg/dia).', referencia: 'pcdt-anemia-ferro-2014' },
+  { id: 'anemia-duracao', tema: 'Anemia ferropriva', pergunta: 'Por quanto tempo manter o sulfato ferroso?', resposta: 'Por 6 meses depois que a hemoglobina normalizar, para repor o estoque de ferro.', referencia: 'pcdt-anemia-ferro-2014' },
+  { id: 'anemia-causa', tema: 'Anemia ferropriva', pergunta: 'Em quem a anemia ferropriva obriga a investigar sangramento digestivo?', resposta: 'Homens e mulheres após a menopausa, principalmente para afastar câncer colorretal.', referencia: 'pcdt-anemia-ferro-2014' },
+  { id: 'tvp-rivaroxabana', tema: 'Trombose venosa', pergunta: 'Qual o esquema de rivaroxabana na TVP?', resposta: '15 mg 12/12h por 21 dias, depois 20 mg 1x/dia. Não precisa de heparina antes.', referencia: 'sbacv-tev' },
+  { id: 'tvp-duracao', tema: 'Trombose venosa', pergunta: 'Quanto tempo anticoagular a TVP provocada por fator transitório e a não provocada?', resposta: 'Provocada por fator transitório: 3 a 6 meses. Não provocada: tempo indefinido.', referencia: 'sbacv-tev' },
+  { id: 'gota-crise', tema: 'Gota', pergunta: 'Como usar a colchicina na crise de gota?', resposta: '1 mg + 0,5 mg 1 hora depois; após 12 h, 0,5 mg 3x/dia até melhorar. Metade da dose se TFG <50.', referencia: 'rbmfc-gota-2017' },
+  { id: 'gota-meta', tema: 'Gota', pergunta: 'Qual a meta de ácido úrico no tratamento da gota?', resposta: 'Abaixo de 6 mg/dL; abaixo de 5 mg/dL se houver tofos.', referencia: 'sbr-sbpc-urato-2024' },
+  { id: 'gota-alopurinol', tema: 'Gota', pergunta: 'Como iniciar o alopurinol?', resposta: '100 mg/dia, 2 a 4 semanas após a crise, subindo 100 mg a cada 2–4 semanas, com colchicina de profilaxia.', referencia: 'telessauders-gota' },
+  { id: 'osteo-diagnostico', tema: 'Osteoporose', pergunta: 'Quais critérios definem osteoporose pelo PCDT?', resposta: 'T-score ≤ −2,5 ou fratura por fragilidade, independentemente do T-score.', referencia: 'pcdt-osteoporose-2025' },
+  { id: 'osteo-alendronato', tema: 'Osteoporose', pergunta: 'Como tomar o alendronato 70 mg?', resposta: '1x/semana, em jejum, 30 min antes do café, com um copo de água, ficando sentado ou em pé por 30–60 min.', referencia: 'pcdt-osteoporose-2025' },
+  { id: 'escabiose-tratamento', tema: 'Escabiose', pergunta: 'Qual o tratamento de 1ª escolha da escabiose?', resposta: 'Permetrina 5% no corpo todo, do pescoço para baixo, repetida após 7 dias. Tratar os contatos ao mesmo tempo.', referencia: 'telessauders-escabiose' },
+  { id: 'celulite-tratamento', tema: 'Erisipela e celulite', pergunta: 'Qual o antibiótico oral para celulite no adulto?', resposta: 'Cefalexina 1 g 6/6h ou amoxicilina-clavulanato 500/125 mg 8/8h, por 5 a 7 dias.', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+  { id: 'anafilaxia-adrenalina', tema: 'Anafilaxia', pergunta: 'Qual a dose de adrenalina IM na anafilaxia?', resposta: '0,01 mg/kg da solução 1 mg/mL na coxa; máx. 0,3 mg na criança e 0,5 mg no adulto. Repetir a cada 5–15 min.', referencia: 'consenso-alergia-alimentar-2018' },
+  { id: 'hipercalemia-calcio', tema: 'Hipercalemia', pergunta: 'Para que serve o gluconato de cálcio na hipercalemia?', resposta: 'Estabiliza a membrana do coração quando o ECG está alterado. Não baixa o potássio.', referencia: 'hgec-potassio-2020' },
+  { id: 'hipercalemia-insulina', tema: 'Hipercalemia', pergunta: 'Qual o esquema de insulina com glicose na hipercalemia?', resposta: 'Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) EV em 10–30 min.', referencia: 'hgec-potassio-2020' },
 ]

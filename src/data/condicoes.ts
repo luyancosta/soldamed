@@ -1051,6 +1051,367 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['hcfmusp-antimicrobianos-aps-2024'],
   },
+  // ───────── Área 5: hemato, reumato, pele e urgências clínicas ─────────
+  {
+    id: 'anemia-ferropriva',
+    nome: 'Anemia ferropriva',
+    sistema: 'hemato',
+    catalogo: 'Anemia ferropriva',
+    resumo: 'Confirmar com hemograma e ferritina e sempre procurar a causa. Sulfato ferroso VO (adulto 120 mg/dia de ferro elementar; criança 3–6 mg/kg/dia), mantido 6 meses após a hemoglobina normalizar.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Anemia se Hb (g/dL) abaixo de: homem 13; mulher 12; gestante 11; criança de 6 a 59 meses 11; de 5 a 11 anos 11,5; de 12 a 14 anos 12.',
+          'Ferritina <30 ng/mL, sem inflamação, sugere deficiência de ferro (o corte de 15 é específico, mas pouco sensível).',
+          'Com inflamação, infecção, câncer ou doença hepática: dividir a ferritina por 3; resultado ≤20 sugere deficiência associada.',
+        ],
+      },
+      {
+        titulo: 'Procurar a causa',
+        itens: [
+          'Homem e mulher após a menopausa: investigar sangramento, principalmente para afastar câncer colorretal.',
+          'Mulher em idade fértil: perdas menstruais e gestação. Criança: dieta pobre em ferro.',
+          'Sem resposta após 8 semanas de tratamento correto: pesquisar H. pylori e outras causas de má absorção.',
+        ],
+      },
+      {
+        titulo: 'Ferro oral',
+        itens: [
+          'Sulfato ferroso: comprimido com 40 mg de ferro elementar; solução 25 mg/mL; xarope 5 mg/mL.',
+          'Adulto: 120 mg/dia de ferro elementar (3 comprimidos). Criança: 3–6 mg/kg/dia (máx. 60 mg/dia). Gestante: 60–200 mg/dia + ácido fólico 400 mcg/dia.',
+          'Tomar 1 h antes ou 2 h depois das refeições, com água ou suco de laranja; se der enjoo, pode tomar junto da refeição.',
+          'Separar de antiácidos, IBP, cálcio, leite, café e chá. Fezes escuras são esperadas.',
+        ],
+      },
+      {
+        titulo: 'Resposta e duração',
+        itens: [
+          'A Hb sobe até cerca de 2 g/dL em 3 semanas e normaliza em 6 a 8 semanas, se não houver perda contínua.',
+          'Manter por 6 meses depois que a Hb normalizar, para repor o estoque.',
+          'Hb a cada 8 semanas e ferritina a cada 3 meses durante o tratamento.',
+        ],
+      },
+      {
+        titulo: 'Ferro venoso',
+        itens: [
+          'Intolerância ou falha do ferro oral, doença inflamatória intestinal, cirurgia bariátrica, diálise.',
+          'Sacarato de hidróxido férrico. Déficit (mg) = (Hb desejada − Hb atual) × peso (kg) × 2,4 + 500.',
+          'Até 300 mg por dose, infundido em 30 min, com intervalo mínimo de 48 h, em ambiente hospitalar.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-anemia-ferro-2014'],
+    harrison: 'cap. 93 (Anemia ferropriva e outras anemias hipoproliferativas)',
+  },
+  {
+    id: 'trombose-venosa-profunda',
+    nome: 'Trombose venosa profunda',
+    sistema: 'hemato',
+    catalogo: 'Trombose venosa (TVP)',
+    resumo: 'Escore de Wells com D-dímero para decidir o ultrassom. A maioria trata em casa com anticoagulante oral direto. Provocada por fator transitório: 3 a 6 meses; não provocada: por tempo indefinido.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Wells de baixa probabilidade com D-dímero negativo: TVP excluída, sem ultrassom.',
+          'Acima de 50 anos, o corte do D-dímero pode ser ajustado pela idade (idade × 10).',
+          'Alta probabilidade ou D-dímero positivo: ultrassom com Doppler. Se negativo com suspeita alta, repetir em 3 a 7 dias.',
+          'TVP distal (abaixo do joelho) progride para segmento proximal em até 20%: manejo semelhante ao da proximal.',
+        ],
+      },
+      {
+        titulo: 'Anticoagulante oral direto (preferido)',
+        itens: [
+          'Rivaroxabana 15 mg 12/12h por 21 dias, depois 20 mg 1x/dia. Não precisa de heparina antes.',
+          'Apixabana 10 mg 12/12h na fase inicial (7 dias pela bula), depois 5 mg 12/12h. Não precisa de heparina antes.',
+          'Edoxabana 60 mg/dia ou dabigatrana 150 mg 12/12h, sempre depois de pelo menos 5 dias de heparina.',
+          'Edoxabana 30 mg se ClCr 15–50, peso ≤60 kg ou inibidor de P-gp. Não usar DOAC com ClCr <15 (dabigatrana: <30).',
+        ],
+      },
+      {
+        titulo: 'Heparina e varfarina',
+        itens: [
+          'Heparina não fracionada EV: 80 U/kg em bólus + 18 U/kg/h, ajustando para TTPa 1,5 a 2,5 vezes o basal.',
+          'Varfarina desde o 1º dia, junto com a heparina por pelo menos 5 dias, até INR 2–3 em 2 dias seguidos. Nunca começar só com varfarina.',
+          'Meta de INR: 2 a 3.',
+        ],
+      },
+      {
+        titulo: 'Duração',
+        itens: [
+          'Provocada por fator transitório (cirurgia, imobilização): 3 a 6 meses.',
+          'Não provocada: tempo indefinido; após a fase inicial pode-se usar dose reduzida (rivaroxabana 10 mg/dia ou apixabana 2,5 mg 12/12h).',
+          'Recorrente ou com fator de risco persistente: tempo indefinido.',
+        ],
+      },
+      {
+        titulo: 'Onde tratar',
+        itens: [
+          'TVP não complicada: em casa, de preferência com DOAC, exceto se alto risco de sangramento.',
+          'Filtro de veia cava só se houver contraindicação formal à anticoagulação; não colocar em quem já está anticoagulado.',
+        ],
+      },
+    ],
+    referencias: ['sbacv-tev'],
+    harrison: 'cap. 273 (Trombose venosa profunda e tromboembolismo pulmonar)',
+  },
+  {
+    id: 'gota',
+    nome: 'Gota',
+    sistema: 'reumato',
+    catalogo: 'Gota',
+    resumo: 'Na crise, colchicina em dose baixa, AINE ou prednisona, o quanto antes. Fora da crise, alopurinol começando em 100 mg, com profilaxia, até o ácido úrico ficar abaixo de 6 mg/dL.',
+    secoes: [
+      {
+        titulo: 'Crise',
+        itens: [
+          'Colchicina: 1 mg + 0,5 mg 1 hora depois; após 12 h, 0,5 mg 3x/dia até melhorar. Começar nas primeiras 12–36 h. TFG <50: metade da dose; TFG <30: não usar.',
+          'Ou AINE: naproxeno 500 mg 12/12h ou indometacina 50 mg 8/8h (evitar na doença renal).',
+          'Ou prednisona 30–35 mg/dia por 5 dias.',
+          'Uma ou duas articulações: corticoide intra-articular, depois de afastar artrite séptica.',
+          'Gelo local por 20 min, 3x/dia, e repouso da articulação.',
+        ],
+      },
+      {
+        titulo: 'Quando baixar o ácido úrico',
+        itens: [
+          'Tofos, 2 ou mais crises por ano, litíase urinária ou DRC estágio 2 a 5.',
+          'Considerar já após a 1ª crise se <40 anos, ácido úrico >8 mg/dL ou comorbidades (hipertensão, doença coronária, IC, insuficiência renal).',
+          'Não iniciar durante a crise (esperar 2 a 4 semanas). Quem já usa alopurinol não deve parar na crise.',
+        ],
+      },
+      {
+        titulo: 'Alopurinol',
+        itens: [
+          '100 mg/dia, subindo 100 mg a cada 2–4 semanas até a meta; máximo de 800 mg/dia.',
+          'Doença renal crônica grave: começar com 50 mg e subir 50 mg a cada 3–5 semanas.',
+          'Meta: ácido úrico <6 mg/dL; <5 mg/dL se houver tofos.',
+          'Ácido úrico, hemograma e transaminases mensais no início; depois, ácido úrico a cada 6 meses.',
+        ],
+      },
+      {
+        titulo: 'Profilaxia ao iniciar o alopurinol',
+        itens: [
+          'Colchicina 0,5–1 mg/dia (alternativas: naproxeno 250 mg 12/12h ou prednisona ≤10 mg/dia).',
+          'Manter por pelo menos 6 meses e por 3 meses após atingir a meta.',
+        ],
+      },
+      {
+        titulo: 'Estilo de vida',
+        itens: ['Perder peso e fazer exercício; reduzir carnes, vísceras, frutos do mar, refrigerantes e bebidas açucaradas; evitar álcool, sobretudo cerveja.'],
+      },
+    ],
+    referencias: ['rbmfc-gota-2017', 'telessauders-gota', 'sbr-sbpc-urato-2024'],
+    harrison: 'cap. 365 (Gota e outras artropatias associadas a cristais)',
+  },
+  {
+    id: 'osteoporose',
+    nome: 'Osteoporose',
+    sistema: 'reumato',
+    catalogo: 'Osteoporose',
+    resumo: 'Diagnóstico por T-score ≤−2,5 ou fratura por fragilidade. Cálcio e vitamina D com alendronato 70 mg por semana; reavaliar após 5 anos.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico (PCDT 2025)',
+        itens: [
+          'T-score ≤−2,5 na coluna, colo femoral, quadril total ou rádio, em mulher pós-menopausa ou homem >50 anos.',
+          'Fratura por fragilidade (trauma mínimo), independentemente do T-score.',
+          'T-score entre −1,0 e −2,49 com risco no FRAX acima do limiar de intervenção.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Cálcio: 500–1.400 mg/dia de cálcio elementar, no máximo 500 mg por tomada.',
+          'Vitamina D: 800–1.000 UI/dia ou 7.000 UI/semana; a partir de 60 anos, até 2.000 UI/dia (14.000 UI/semana).',
+          'Preferencial: alendronato 70 mg 1x/semana (ou 10 mg/dia) ou risedronato 35 mg 1x/semana.',
+          'Intolerância ou dificuldade de engolir: ácido zoledrônico 5 mg EV 1x/ano.',
+          'Raloxifeno 60 mg/dia só em casos restritos. Osteoporose grave com falha: romosozumabe 210 mg SC por mês, por 12 meses, seguido de bisfosfonato.',
+        ],
+      },
+      {
+        titulo: 'Como tomar o alendronato',
+        itens: [
+          'Em jejum, pelo menos 30 min antes do café e de outros remédios, com um copo de água (200 mL).',
+          'Ficar sentado ou em pé por 30 a 60 minutos depois.',
+          'Não usar com ClCr <35 mL/min, hipocalcemia, gestação, amamentação ou se não conseguir ficar sentado. Na DRC estágios 4 e 5, o PCDT não indica tratamento medicamentoso.',
+        ],
+      },
+      {
+        titulo: 'Duração e seguimento',
+        itens: [
+          'Bisfosfonato oral por 5 anos; EV por 3 anos. Alto risco (T-score <−3,0 ou fraturas): até 10 anos (oral) ou 6 (EV).',
+          'Após 5 anos de oral, pode-se fazer pausa de 1 a 2 anos (risco de fratura atípica de fêmur e osteonecrose de mandíbula).',
+          'Densitometria a cada 1 a 2 anos até estabilizar, sempre no mesmo aparelho.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-osteoporose-2025'],
+    harrison: 'cap. 404 (Osteoporose)',
+  },
+  {
+    id: 'escabiose',
+    nome: 'Escabiose (sarna)',
+    sistema: 'pele',
+    catalogo: 'Escabiose',
+    resumo: 'Permetrina 5% no corpo todo, repetida após 7 dias. Ivermectina 200 mcg/kg é alternativa. Tratar todos os contatos ao mesmo tempo, mesmo sem coceira.',
+    secoes: [
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Permetrina 5% (1ª escolha, acima de 2 meses): aplicar do pescoço para baixo, à noite, incluindo entre os dedos, sob as unhas e as dobras; retirar no banho. Repetir após 7 dias.',
+          'Ivermectina 0,2 mg/kg (200 mcg/kg) VO em dose única, repetida após 7 a 14 dias, quando o tópico não puder ser usado. Comprimido de 6 mg na Rename.',
+          'Ivermectina não é indicada para crianças com menos de 15 kg nem na gestação (bula).',
+        ],
+      },
+      {
+        titulo: 'Escabiose crostosa',
+        itens: ['Sempre tópico + oral: permetrina a cada 2 a 3 dias por 1 a 2 semanas + ivermectina 0,2 mg/kg nos dias 1, 2 e 8 (casos mais intensos: 5 ou 7 doses).'],
+      },
+      {
+        titulo: 'Contatos e ambiente',
+        itens: [
+          'Tratar ao mesmo tempo os contatos da casa e parcerias sexuais, mesmo sem sintomas.',
+          'Lavar roupas de cama e de uso pessoal usadas nos últimos dias.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-escabiose'],
+    harrison: 'cap. 452 (Infestações por ectoparasitas e lesões por artrópodes)',
+  },
+  {
+    id: 'erisipela-celulite',
+    nome: 'Erisipela e celulite',
+    sistema: 'pele',
+    catalogo: 'Erisipela e celulite',
+    resumo: 'Diagnóstico clínico; na dúvida, tratar como celulite. Cefalexina ou amoxicilina-clavulanato por 5 a 7 dias, elevando o membro e tratando a porta de entrada.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Erisipela: placa vermelha com borda elevada e bem delimitada. Celulite: bordas mal definidas e mais profunda.',
+          'Marcar a borda com caneta para acompanhar a evolução.',
+        ],
+      },
+      {
+        titulo: 'Internar se',
+        itens: ['Sinais de sepse ou choque, progressão rápida, dor desproporcional ao exame ou sinais de infecção necrotizante: internação e avaliação cirúrgica imediatas.'],
+      },
+      {
+        titulo: 'Antibiótico (5 a 7 dias)',
+        itens: [
+          'Adulto: cefalexina 1 g VO 6/6h ou amoxicilina-clavulanato 500/125 mg VO 8/8h.',
+          'Criança: cefalexina 100 mg/kg/dia de 6/6h (máx. 1 g/dose) ou amoxicilina-clavulanato 50–90 mg/kg/dia de 8/8h.',
+        ],
+      },
+      {
+        titulo: 'Medidas gerais',
+        itens: [
+          'Elevar o membro acometido.',
+          'Procurar e tratar a porta de entrada: frieira (tinea pedis), onicomicose, feridas.',
+          'Controlar diabetes, insuficiência venosa, edema e eczema.',
+        ],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024'],
+    ferramenta: { rota: '/calculadoras/antibioticos', nome: 'Calcular antibiótico por peso (criança)' },
+    harrison: 'cap. 124 (Infecções da pele, dos músculos e dos tecidos moles)',
+  },
+  {
+    id: 'anafilaxia',
+    nome: 'Anafilaxia',
+    sistema: 'urgencia',
+    resumo: 'Adrenalina IM na coxa é o primeiro e mais importante remédio, sem esperar: 0,01 mg/kg (máx. 0,5 mg no adulto e 0,3 mg na criança), repetindo a cada 5 a 15 minutos. Anti-histamínico e corticoide são só complementos.',
+    secoes: [
+      {
+        titulo: 'Reconhecer',
+        itens: [
+          'Reação aguda, de minutos a poucas horas após a exposição, com pele ou mucosas (urticária, angioedema) e falta de ar, chiado, queda da PA ou vômitos intensos.',
+          'Exposição a alérgeno conhecido seguida de queda da PA, broncoespasmo ou edema de laringe também é anafilaxia, mesmo sem lesão de pele.',
+        ],
+      },
+      {
+        titulo: 'Conduta imediata',
+        itens: [
+          'Adrenalina 1 mg/mL IM na face anterolateral da coxa: adulto e adolescente 0,2–0,5 mg; criança 0,01 mg/kg (0,01 mL/kg), máx. 0,3 mg. Repetir a cada 5–15 min se preciso.',
+          'Deitar com as pernas elevadas; não deixar levantar ou sentar de repente.',
+          'Oxigênio por cateter ou máscara.',
+          'Acesso venoso e volume: adulto 1–2 L de SF 0,9% ou Ringer rápido; criança 5–10 mL/kg nos primeiros 5 min e 30 mL/kg na 1ª hora.',
+        ],
+      },
+      {
+        titulo: 'Complementos',
+        itens: [
+          'Broncoespasmo: salbutamol 100 mcg com espaçador, adulto 4–8 jatos a cada 20 min; criança 1 jato a cada 2 kg (máx. 10).',
+          'Difenidramina 25–50 mg EV (criança 1 mg/kg, máx. 50 mg): alivia a pele, não trata o choque.',
+          'Corticoide (metilprednisolona 1–2 mg/kg/dia EV ou prednisona 0,5–1 mg/kg/dia VO): papel incerto, pode reduzir reação bifásica.',
+        ],
+      },
+      {
+        titulo: 'Sem resposta',
+        itens: ['Hipotensão que não melhora com volume e várias doses IM: adrenalina EV em infusão, só em ambiente monitorizado (UTI ou sala de emergência).'],
+      },
+      {
+        titulo: 'Na alta',
+        itens: [
+          'Plano de ação por escrito e encaminhamento ao alergista para investigar a causa.',
+          'Quando indicado, adrenalina autoinjetável: 0,15 mg (7,5–25 kg) ou 0,3 mg (≥25 kg).',
+        ],
+      },
+    ],
+    referencias: ['consenso-alergia-alimentar-2018'],
+    ferramenta: { rota: '/plantao/anafilaxia', nome: 'Calcular adrenalina no Plantão' },
+    harrison: 'cap. 346 (Anafilaxia)',
+  },
+  {
+    id: 'hipercalemia',
+    nome: 'Hipercalemia',
+    sistema: 'urgencia',
+    resumo: 'K >6,5 mEq/L ou alteração no ECG é urgência: gluconato de cálcio se o ECG estiver alterado, insulina com glicose e beta-2 para levar o potássio para dentro da célula, e retirar o excesso. Afastar pseudo-hipercalemia.',
+    secoes: [
+      {
+        titulo: 'Quando é urgência',
+        itens: [
+          'Sintomas, alteração no ECG (T apiculada, QRS alargado), arritmia ou K >6,5 mEq/L.',
+          'K >5,5 mEq/L com insuficiência renal, oligúria, lise celular, sangramento digestivo ou cirurgia de urgência.',
+        ],
+      },
+      {
+        titulo: '1. Proteger o coração (ECG alterado)',
+        itens: [
+          'Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5%, em 2–5 min (em 30 min se usa digitálico).',
+          'Repetir após 5 min se o ECG continuar alterado. Não baixa o potássio; efeito de 30 a 60 min.',
+        ],
+      },
+      {
+        titulo: '2. Levar o potássio para dentro da célula',
+        itens: [
+          'Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) EV em 10–30 min, até de 4/4h. Glicemia >250 mg/dL: insulina sem glicose. Glicemia capilar a cada 4–6 h.',
+          'Nebulização com salbutamol ou fenoterol 10 gotas + 5 mL de SF, até de 4/4h.',
+          'Bicarbonato de sódio 8,4% 1 mEq/kg EV em 15–20 min só se houver acidose metabólica.',
+        ],
+      },
+      {
+        titulo: '3. Retirar o excesso',
+        itens: [
+          'Furosemida 40–80 mg EV, se hipervolemia ou hipertensão.',
+          'Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não usar em íleo, obstrução ou pós-operatório).',
+          'Diálise se refratária ou em DRC terminal.',
+        ],
+      },
+      {
+        titulo: 'Também',
+        itens: [
+          'Suspender IECA, BRA, espironolactona e outros poupadores de potássio, AINE, betabloqueador não seletivo, digital, heparina e trimetoprim.',
+          'Pseudo-hipercalemia (assintomático, ECG normal, sem causa): repetir a coleta sem garrote; pensar em hemólise, plaquetas >1 milhão ou leucócitos >100 mil.',
+        ],
+      },
+    ],
+    referencias: ['hgec-potassio-2020'],
+    ferramenta: { rota: '/plantao/hipercalemia', nome: 'Protocolo no Plantão' },
+    harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

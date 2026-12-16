@@ -1,7 +1,7 @@
 // CID de cada doença com resumo no app.
 // CID-10: tabela DATASUS (códigos conferidos contra src/data/cid10.json nos testes).
 // CID-11: códigos e títulos copiados do navegador oficial da OMS, versão 2026-01 em português
-// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026. A CID-11 entra no SUS a partir de 2027.
+// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (área 5 em 15/12/2026). A CID-11 entra no SUS a partir de 2027.
 
 export type CodigoCid = { codigo: string; titulo: string }
 export type CidDaCondicao = { cid10: string[]; cid11: CodigoCid[]; nota?: string }
@@ -126,6 +126,42 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
     cid10: ['O23.4', 'O23.1'],
     cid11: [{ codigo: 'JA62.Y', titulo: 'Infecções do trato geniturinário na gravidez, outra localização especificada' }],
   },
+  'anemia-ferropriva': {
+    cid10: ['D50.9', 'D50.0', 'D50.8'],
+    cid11: [
+      { codigo: '3A00', titulo: 'Anemia por deficiência de ferro' },
+      { codigo: '3A00.0', titulo: 'Anemia adquirida por deficiência de ferro devido à perda de sangue' },
+    ],
+  },
+  'trombose-venosa-profunda': {
+    cid10: ['I80.2', 'I80.3', 'I82.9'],
+    cid11: [{ codigo: 'BD71.4', titulo: 'Trombose venosa profunda de membro inferior' }],
+  },
+  gota: { cid10: ['M10.9', 'M10.0'], cid11: [{ codigo: 'FA25', titulo: 'Gota' }, { codigo: 'FA25.0', titulo: 'Gota primária' }] },
+  osteoporose: {
+    cid10: ['M81.0', 'M81.9', 'M80.0'],
+    cid11: [
+      { codigo: 'FB83.1', titulo: 'Osteoporose' },
+      { codigo: 'FB83.11', titulo: 'Osteoporose pós-menopausa' },
+    ],
+  },
+  escabiose: { cid10: ['B86'], cid11: [{ codigo: '1G04', titulo: 'Escabiose' }, { codigo: '1G04.1', titulo: 'Escabiose crostosa' }] },
+  'erisipela-celulite': {
+    cid10: ['A46', 'L03.1'],
+    cid11: [
+      { codigo: '1B70.0', titulo: 'Erisipela' },
+      { codigo: '1B70.Z', titulo: 'Celulite ou linfangite bacteriana devida a bactéria não especificada' },
+    ],
+  },
+  anafilaxia: {
+    cid10: ['T78.2', 'T88.6', 'T78.0'],
+    cid11: [
+      { codigo: '4A84', titulo: 'Anafilaxia' },
+      { codigo: '4A84.1', titulo: 'Anafilaxia induzida por droga' },
+      { codigo: '4A84.0', titulo: 'Anafilaxia devida a reação alérgica a alimentos' },
+    ],
+  },
+  hipercalemia: { cid10: ['E87.5'], cid11: [{ codigo: '5C76', titulo: 'Hiperpotassemia' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

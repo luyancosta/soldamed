@@ -8,6 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
+import { classificarHipercalemia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -16,6 +17,8 @@ const ABAS = [
   { id: 'dor-toracica', nome: 'Dor torácica' },
   { id: 'avc', nome: 'AVC' },
   { id: 'pre-eclampsia', nome: 'Pré-eclâmpsia' },
+  { id: 'anafilaxia', nome: 'Anafilaxia' },
+  { id: 'hipercalemia', nome: 'Hipercalemia' },
 ]
 
 function Curb65() {
@@ -298,6 +301,85 @@ function PreEclampsia() {
   )
 }
 
+function Anafilaxia() {
+  const [peso, setPeso] = useState('')
+  const [crianca, setCrianca] = useState(false)
+  const p = num(peso) ?? NaN
+  const dose = doseAdrenalina(p, crianca)
+  const vol = volumeAnafilaxia(p, crianca)
+  return (
+    <>
+      <h2 className="titulo-secao">Anafilaxia</h2>
+      <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div><b>Adrenalina IM primeiro, sem esperar.</b> Anti-histamínico e corticoide não substituem a adrenalina.</div></div>
+      <div className="abas" role="radiogroup" aria-label="Faixa etária">
+        <button role="radio" aria-checked={!crianca} onClick={() => setCrianca(false)}>Adolescente ou adulto</button>
+        <button role="radio" aria-checked={crianca} onClick={() => setCrianca(true)}>Criança</button>
+      </div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <div className="resultado r-alto" aria-live="polite">
+        <div className="num" style={{ fontSize: 36 }}>{dose ? fmt(dose.mg, 2) : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 14, fontWeight: 600 }}>
+          <div className="resultado-rotulo">mg de adrenalina IM (0,01 mg/kg, máx. {crianca ? '0,3' : '0,5'} mg)</div>
+          <div>{dose ? `= ${fmt(dose.ml, 2)} mL da ampola de 1 mg/mL` : 'Informe o peso'}{dose?.limitada ? ' (dose máxima)' : ''}</div>
+          <div>Face anterolateral da coxa. Repetir a cada 5–15 min se preciso.</div>
+        </div>
+      </div>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Junto com a adrenalina</h2>
+        <div>Deitar com as pernas elevadas; não deixar levantar ou sentar de repente. Oxigênio.</div>
+        <div><b>Volume:</b> {vol ? vol.texto : crianca ? '5–10 mL/kg nos primeiros 5 min e 30 mL/kg na 1ª hora.' : '1 a 2 L de SF 0,9% ou Ringer rápido.'}</div>
+        <div><b>Broncoespasmo:</b> salbutamol 100 mcg com espaçador, {crianca ? '1 jato a cada 2 kg (máx. 10)' : '4–8 jatos'} a cada 20 min.</div>
+        <div><b>Complementos:</b> difenidramina {crianca ? '1 mg/kg EV (máx. 50 mg)' : '25–50 mg EV'}; corticoide tem papel incerto.</div>
+        <div><b>Sem resposta</b> a volume e várias doses IM: adrenalina EV em infusão, só com monitorização.</div>
+      </section>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/anafilaxia" className="botao-link">Resumo completo de anafilaxia →</Link>
+        <Fonte id="consenso-alergia-alimentar-2018" />
+      </div>
+    </>
+  )
+}
+
+const RISCO_K = ['Insuficiência renal ou oligúria', 'Lise celular, sangramento digestivo ou cirurgia de urgência']
+
+function Hipercalemia() {
+  const [k, setK] = useState('')
+  const [ecg, alternarEcg] = useConjunto()
+  const [risco, alternarRisco] = useConjunto()
+  const nivel = classificarHipercalemia(num(k) ?? NaN, ecg.size > 0, risco.size > 0)
+  const rotulo = nivel === 'urgencia' ? 'Urgência hipercalêmica' : nivel === 'atencao' ? 'Hipercalemia sem critério de urgência' : nivel === 'normal' ? 'Potássio até 5,0 mEq/L' : 'Informe o potássio'
+  return (
+    <>
+      <h2 className="titulo-secao">Hipercalemia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Faça um ECG já. Paciente sem sintomas, com ECG normal e sem causa: repetir a coleta sem garrote (pseudo-hipercalemia).</div></div>
+      <Campo rotulo="Potássio" valor={k} onChange={setK} unidade="mEq/L" />
+      <div className="rotulo">ECG</div>
+      <Checklist itens={['ECG alterado (T apiculada, QRS largo, arritmia) ou sintomas']} marcados={ecg} alternar={alternarEcg} />
+      <div className="rotulo">Situação de risco</div>
+      <Checklist itens={RISCO_K} marcados={risco} alternar={alternarRisco} />
+      <div className={`resultado ${nivel === 'urgencia' ? 'r-alto' : nivel === 'atencao' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{rotulo}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600 }}>
+          {nivel === 'urgencia' ? (ecg.size ? 'Gluconato de cálcio agora, depois insulina com glicose e beta-2; monitorizar.' : 'Insulina com glicose e beta-2, monitor cardíaco e retirar o excesso.') : nivel === 'atencao' ? 'Suspender o que eleva o potássio, tratar a causa e repetir o exame.' : nivel === 'normal' ? 'Sem hipercalemia.' : 'Marque o ECG e a situação de risco.'}
+        </div>
+      </div>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Doses</h2>
+        <div><b>1. Cálcio (se ECG alterado):</b> gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5%, em 2–5 min (30 min se digitálico). Repetir após 5 min se o ECG seguir alterado.</div>
+        <div><b>2. Insulina + glicose:</b> insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) EV em 10–30 min, até 4/4h. Glicemia &gt;250: sem glicose. Glicemia capilar.</div>
+        <div><b>Beta-2:</b> salbutamol ou fenoterol 10 gotas + 5 mL de SF nebulizados, até 4/4h.</div>
+        <div><b>Bicarbonato de sódio 8,4%:</b> 1 mEq/kg EV em 15–20 min, só com acidose metabólica.</div>
+        <div><b>3. Retirar:</b> furosemida 40–80 mg EV (hipervolemia); poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h; diálise se refratária.</div>
+        <div>Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina e trimetoprim.</div>
+      </section>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/hipercalemia" className="botao-link">Resumo completo de hipercalemia →</Link>
+        <Fonte id="hgec-potassio-2020" />
+      </div>
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -318,7 +400,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )
