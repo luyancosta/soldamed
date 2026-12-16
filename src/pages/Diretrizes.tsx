@@ -56,7 +56,7 @@ export function Diretrizes() {
           )
         })}
         </div>
-        <Link to="/referencias" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)', textDecoration: 'underline', alignSelf: 'center' }}>Ver todas as referências do app</Link>
+        <Link to="/referencias" className="link-toque" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)', alignSelf: 'center' }}>Ver todas as referências do app</Link>
       </main>
     </>
   )

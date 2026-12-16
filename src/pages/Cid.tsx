@@ -67,7 +67,7 @@ function DoApp() {
           if (!cond) return null
           return (
             <div key={id} className="cartao" style={{ padding: '10px 14px', gap: 4 }}>
-              <Link to={`/doencas/${id}`} style={{ fontWeight: 700, fontSize: 15 }}>{cond.nome}</Link>
+              <Link to={`/doencas/${id}`} className="link-lista">{cond.nome}</Link>
               <span style={{ fontSize: 'var(--fs-sm)' }}><b>CID-10:</b> {c.cid10.join(', ')}</span>
               <span style={{ fontSize: 'var(--fs-sm)' }}><b>CID-11:</b> {c.cid11.length ? c.cid11.map((x) => x.codigo).join(', ') : '–'}</span>
             </div>

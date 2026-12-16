@@ -91,3 +91,64 @@ As evidências estão nesta pasta:
 - Ainda há muitos estilos escritos direto nas telas, já apontando para os tokens. Vale migrar aos poucos para classes, tela a tela.
 - A fonte vem do Google Fonts. Sem internet, o app usa a fonte do sistema. Para funcionar offline de verdade, vale incluir a fonte no próprio app.
 - Nenhum problema funcional novo foi encontrado.
+
+---
+
+# Segunda passada de UX/UI (16/12/2026, versão 0.17)
+
+O mesmo comando de redesign foi rodado de novo depois das áreas clínicas 1 a 6A. O design system de 14/12 continua valendo (tokens em `src/index.css`). Esta passada corrigiu o que o uso real mostrou e levou a receita para o modelo do Cuidado Para Todos.
+
+## Diagnóstico
+
+O diagnóstico usou o app rodando (`vite preview`) em 21 telas e 9 larguras: 1280, 1440 e 1920 no computador; 320, 360, 375, 390, 414 e 430 no celular. Playwright mediu a largura de cada página, os textos abaixo de 12 px e os alvos de toque abaixo de 24 px; o axe-core rodou a checagem WCAG 2.2 AA.
+
+Na medição automática, nenhuma tela teve rolagem horizontal, texto abaixo de 12 px, violação do axe ou erro de console. Os problemas reais apareceram ao usar as telas:
+
+| Problema | Onde | Gravidade |
+|---|---|---|
+| A barra inferior do celular só levava a 4 seções. Doenças, CID, Calculadoras, Diretrizes, Documentos, Paciente e Conta só abriam pelos cartões da tela inicial | Celular e tablet | Alta |
+| Receita sem edição: não dava para mudar dose, quantidade ou posologia, nem escrever um item à mão | Prescrição | Alta |
+| Ícones repetidos e um ícone de "livro" que parecia uma bandeira. Doenças e Consulta rápida eram iguais; Modelos e Diretrizes também; Paciente e Conta também | Menu e tela inicial | Média |
+| O menu lateral não recolhia, e ocupava 256 px fixos em telas de 1280 | Computador | Média |
+| Cartões de alturas diferentes deixavam buracos na grade | Doenças | Baixa |
+| Links de lista com 20–22 px de altura (abaixo dos 24 px da WCAG 2.5.8) | CID, Referências, Diretrizes, Início | Média |
+
+## O que mudou
+
+1. **Receita editável** (`src/lib/receita.ts`, `src/pages/Prescricao.tsx`). Cada remédio clicado vira um item numerado com o texto pronto ("Nome ------ quantidade" e o modo de usar), e os dois campos podem ser reescritos. Também é possível:
+   - escrever um item do zero;
+   - subir ou descer itens;
+   - restaurar o texto original;
+   - ocultar os pictogramas;
+   - adicionar orientações gerais;
+   - limpar a receita.
+
+   Se a posologia for editada, aparece um aviso para conferir os pictogramas. A impressão e o "Copiar texto" usam o texto editado. O verificador continua checando os remédios do catálogo. O rascunho fica só na aba aberta (`sessionStorage`) e some ao fechar o navegador.
+2. **Menu no celular:** a barra inferior ganhou um botão "Menu", que abre uma gaveta lateral com todas as seções, o modo de uso e os links legais. A gaveta prende o foco do teclado, fecha com Esc, com toque fora ou ao navegar, e devolve o foco ao botão.
+3. **Menu lateral recolhível** no computador: fica só com ícones (76 px), mostra o nome ao passar o mouse e guarda a escolha no aparelho.
+4. **Ícones novos e distintos:** estetoscópio (Doenças), marcador (Diretrizes), raio (Consulta rápida), linhas de texto (Modelos), engrenagem (Conta) e um livro aberto redesenhado.
+5. **Grade em alvenaria** nas Doenças, sem buracos e com a leitura de cima para baixo em cada coluna.
+6. **Alvos de toque:** os links de lista passaram para 44 px (`.link-lista`) e os links soltos ganharam área ampliada sem mudar o layout (`.link-toque`). Os links que sobraram estão dentro de frases, o que a WCAG 2.5.8 permite.
+
+## Validação
+
+- **Testes:** 139 de 139 passam, incluindo os 5 novos da receita editável. TypeScript e build sem erro.
+- **Auditoria "depois":** 21 telas × 9 larguras, sem rolagem horizontal, sem violação do axe (WCAG 2.2 AA) e sem erro de console.
+- **Receita testada em 1366, 390 e 320 px:** adicionar, editar a dose, escrever um item, orientações, aviso de texto alterado, rascunho mantido após recarregar e prévia de impressão.
+- **Gaveta:** o foco vai para "Fechar", o Esc fecha e devolve o foco ao "Menu", e a gaveta fecha ao navegar.
+- **Menu recolhido:** a escolha persiste após recarregar.
+
+## Evidências
+
+- `desktop/` e `mobile/`: telas atuais em 1440 e 390 px.
+- `comparativos/`:
+  - `doenca_antes` / `doenca_depois`;
+  - `inicio_celular_antes` / `menu_celular_depois`;
+  - `menu_recolhido_depois`;
+  - `receita_editavel` e `receita_impressao`.
+- `relatorio/auditoria-antes.json` e `auditoria-depois.json`: medições por tela e por largura.
+
+## Pendências
+
+- Cerca de 300 estilos ainda estão escritos direto nas telas (sobretudo Calculadoras, Estudo e Plantão). Funcionam e usam os tokens, mas o ideal é migrá-los para classes, aos poucos.
+- Não há busca global no topo do computador. A busca fica na tela inicial.

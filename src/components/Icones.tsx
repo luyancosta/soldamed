@@ -22,7 +22,7 @@ export const IconePulso = ({ cor = 'currentColor', tamanho = 22 }: P) => (
   <svg {...base(cor, tamanho, 2.2)}><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>
 )
 export const IconeLivro = ({ cor = 'currentColor', tamanho = 22 }: P) => (
-  <svg {...base(cor, tamanho)}><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z" /><path d="M20 5h-7v15" /></svg>
+  <svg {...base(cor, tamanho)}><path d="M12 6.5C10.5 5.2 8 4.5 4 4.5v14c4 0 6.5.7 8 2 1.5-1.3 4-2 8-2v-14c-4 0-6.5.7-8 2z" /><path d="M12 6.5v14" /></svg>
 )
 export const IconeBusca = ({ cor = 'currentColor', tamanho = 18 }: P) => (
   <svg {...base(cor, tamanho)}><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
@@ -50,4 +50,29 @@ export const IconeCheck = ({ cor = 'currentColor', tamanho = 22 }: P) => (
 )
 export const IconeCartoes = ({ cor = 'currentColor', tamanho = 24 }: P) => (
   <svg {...base(cor, tamanho)}><rect x="3" y="6" width="14" height="12" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v10" /></svg>
+)
+
+export const IconeEstetoscopio = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><path d="M6 3v6a4 4 0 0 0 8 0V3" /><path d="M10 13v2a5 5 0 0 0 10 0v-2" /><circle cx="20" cy="11" r="2" /></svg>
+)
+export const IconeMarcador = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+)
+export const IconeRaio = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg>
+)
+export const IconeTexto = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><path d="M4 6h16M4 10h16M4 14h10M4 18h7" /></svg>
+)
+export const IconeEngrenagem = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+)
+export const IconeMenu = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+)
+export const IconeFechar = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><path d="M6 6l12 12M18 6L6 18" /></svg>
+)
+export const IconeRecolher = ({ cor = 'currentColor', tamanho = 20 }: P) => (
+  <svg {...base(cor, tamanho)}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M15 10l-2 2 2 2" /></svg>
 )

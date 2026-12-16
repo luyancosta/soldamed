@@ -1,772 +1,2117 @@
 [
  {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/",
-  "larguraExcede": true,
-  "scrollWidth": 327,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/prescricao",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/plantao/sepse",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/plantao/curb65",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/calculadoras/renal",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/documentos",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/paciente",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/guias/vacinas",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/estudo/revisao",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/estudo/logbook",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/doencas",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/doencas/insuficiencia-cardiaca",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/diretrizes",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/referencias",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile320",
-  "rota": "/conta",
-  "larguraExcede": false,
-  "scrollWidth": 320,
-  "violacoes": []
- },
- {
-  "viewport": "mobile320",
-  "errosConsole": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": [
-   {
-    "id": "color-contrast",
-    "impacto": "serious",
-    "n": 1,
-    "ex": [
-     ".faixa-vermelha > div > div:nth-child(2)"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/prescricao",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/plantao/sepse",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": [
-   {
-    "id": "color-contrast",
-    "impacto": "serious",
-    "n": 4,
-    "ex": [
-     "a[href$=\"#/plantao/curb65\"]",
-     "a[href$=\"#/plantao/cad\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/plantao/curb65",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": [
-   {
-    "id": "color-contrast",
-    "impacto": "serious",
-    "n": 4,
-    "ex": [
-     "a[href$=\"#/plantao/sepse\"]",
-     "a[href$=\"#/plantao/cad\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/calculadoras/renal",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": [
-   {
-    "id": "aria-allowed-attr",
-    "impacto": "critical",
-    "n": 2,
-    "ex": [
-     "button:nth-child(1)",
-     "button:nth-child(2)"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/documentos",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/paciente",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/guias/vacinas",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/estudo/revisao",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": [
-   {
-    "id": "aria-required-parent",
-    "impacto": "critical",
-    "n": 3,
-    "ex": [
-     "a[href$=\"#/estudo/revisao\"]",
-     "a[href$=\"#/estudo/logbook\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/estudo/logbook",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": [
-   {
-    "id": "aria-required-parent",
-    "impacto": "critical",
-    "n": 3,
-    "ex": [
-     "a[href$=\"#/estudo/revisao\"]",
-     "a[href$=\"#/estudo/logbook\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/doencas",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/doencas/insuficiencia-cardiaca",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/diretrizes",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/referencias",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile390",
-  "rota": "/conta",
-  "larguraExcede": false,
-  "scrollWidth": 390,
-  "violacoes": []
- },
- {
-  "viewport": "mobile390",
-  "errosConsole": [
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED"
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/prescricao",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/plantao/sepse",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/plantao/curb65",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/calculadoras/renal",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/documentos",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/paciente",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/guias/vacinas",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/estudo/revisao",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/estudo/logbook",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/doencas",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/doencas/insuficiencia-cardiaca",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/diretrizes",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/referencias",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "mobile414",
-  "rota": "/conta",
-  "larguraExcede": false,
-  "scrollWidth": 414,
-  "violacoes": []
- },
- {
-  "viewport": "mobile414",
-  "errosConsole": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": [
-   {
-    "id": "color-contrast",
-    "impacto": "serious",
-    "n": 1,
-    "ex": [
-     ".faixa-vermelha > div > div:nth-child(2)"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/prescricao",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/plantao/sepse",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": [
-   {
-    "id": "color-contrast",
-    "impacto": "serious",
-    "n": 4,
-    "ex": [
-     "a[href$=\"#/plantao/curb65\"]",
-     "a[href$=\"#/plantao/cad\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/plantao/curb65",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": [
-   {
-    "id": "color-contrast",
-    "impacto": "serious",
-    "n": 4,
-    "ex": [
-     "a[href$=\"#/plantao/sepse\"]",
-     "a[href$=\"#/plantao/cad\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/calculadoras/renal",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": [
-   {
-    "id": "aria-allowed-attr",
-    "impacto": "critical",
-    "n": 2,
-    "ex": [
-     "button:nth-child(1)",
-     "button:nth-child(2)"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/documentos",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/paciente",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/guias/vacinas",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/estudo/revisao",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": [
-   {
-    "id": "aria-required-parent",
-    "impacto": "critical",
-    "n": 3,
-    "ex": [
-     "a[href$=\"#/estudo/revisao\"]",
-     "a[href$=\"#/estudo/logbook\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/estudo/logbook",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": [
-   {
-    "id": "aria-required-parent",
-    "impacto": "critical",
-    "n": 3,
-    "ex": [
-     "a[href$=\"#/estudo/revisao\"]",
-     "a[href$=\"#/estudo/logbook\"]"
-    ]
-   }
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/doencas",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/doencas/insuficiencia-cardiaca",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/diretrizes",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/referencias",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1366",
-  "rota": "/conta",
-  "larguraExcede": false,
-  "scrollWidth": 1366,
-  "violacoes": []
- },
- {
-  "viewport": "desktop1366",
-  "errosConsole": [
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED",
-   "Failed to load resource: net::ERR_FAILED"
-  ]
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/prescricao",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/plantao/sepse",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/plantao/curb65",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/calculadoras/renal",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/documentos",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/paciente",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/guias/vacinas",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/estudo/revisao",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/estudo/logbook",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/doencas",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/doencas/insuficiencia-cardiaca",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/diretrizes",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/referencias",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "rotulo": "antes",
-  "viewport": "desktop1920",
-  "rota": "/conta",
-  "larguraExcede": false,
-  "scrollWidth": 1920,
-  "violacoes": []
- },
- {
-  "viewport": "desktop1920",
-  "errosConsole": []
+  "nome": "d1280",
+  "r": "/",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/prescricao",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/plantao/curb65",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/plantao/anafilaxia",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/estudo/revisao",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/estudo/questoes",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/estudo/logbook",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/conta",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/doencas",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/doencas/hipertensao",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/diretrizes",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/cid",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 43,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/documentos",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/calculadoras",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/calculadoras/antibioticos",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/paciente",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/guias",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/referencias",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/privacidade",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "r": "/termos",
+  "sw": 1280,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1280",
+  "erros": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/prescricao",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/plantao/curb65",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/plantao/anafilaxia",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/estudo/revisao",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/estudo/questoes",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/estudo/logbook",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/conta",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/doencas",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/doencas/hipertensao",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/diretrizes",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/cid",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 43,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/documentos",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/calculadoras",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/calculadoras/antibioticos",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/paciente",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/guias",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/referencias",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/privacidade",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "r": "/termos",
+  "sw": 1440,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1440",
+  "erros": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/prescricao",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/plantao/curb65",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/plantao/anafilaxia",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/estudo/revisao",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/estudo/questoes",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/estudo/logbook",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/conta",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/doencas",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/doencas/hipertensao",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/diretrizes",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/cid",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 43,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/documentos",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/calculadoras",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/calculadoras/antibioticos",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/paciente",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/guias",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/referencias",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/privacidade",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "r": "/termos",
+  "sw": 1920,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "d1920",
+  "erros": []
+ },
+ {
+  "nome": "m320",
+  "r": "/",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/prescricao",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/plantao/curb65",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/plantao/anafilaxia",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/estudo/revisao",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/estudo/questoes",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/estudo/logbook",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/conta",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/doencas",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/doencas/hipertensao",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/diretrizes",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/cid",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 38,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/documentos",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/calculadoras",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/calculadoras/antibioticos",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/paciente",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/guias",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/referencias",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/privacidade",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "r": "/termos",
+  "sw": 320,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m320",
+  "erros": []
+ },
+ {
+  "nome": "m360",
+  "r": "/",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/prescricao",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/plantao/curb65",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/plantao/anafilaxia",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/estudo/revisao",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/estudo/questoes",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/estudo/logbook",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/conta",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/doencas",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/doencas/hipertensao",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/diretrizes",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/cid",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 41,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/documentos",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/calculadoras",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/calculadoras/antibioticos",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/paciente",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/guias",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/referencias",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/privacidade",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "r": "/termos",
+  "sw": 360,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m360",
+  "erros": []
+ },
+ {
+  "nome": "m375",
+  "r": "/",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/prescricao",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/plantao/curb65",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/plantao/anafilaxia",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/estudo/revisao",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/estudo/questoes",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/estudo/logbook",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/conta",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/doencas",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/doencas/hipertensao",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/diretrizes",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/cid",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 41,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/documentos",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/calculadoras",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/calculadoras/antibioticos",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/paciente",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/guias",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/referencias",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/privacidade",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "r": "/termos",
+  "sw": 375,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m375",
+  "erros": []
+ },
+ {
+  "nome": "m390",
+  "r": "/",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/prescricao",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/plantao/curb65",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/plantao/anafilaxia",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/estudo/revisao",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/estudo/questoes",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/estudo/logbook",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/conta",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/doencas",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/doencas/hipertensao",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/diretrizes",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/cid",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 43,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/documentos",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/calculadoras",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/calculadoras/antibioticos",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/paciente",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/guias",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/referencias",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/privacidade",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "r": "/termos",
+  "sw": 390,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m390",
+  "erros": []
+ },
+ {
+  "nome": "m414",
+  "r": "/",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/prescricao",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/plantao/curb65",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/plantao/anafilaxia",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/estudo/revisao",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/estudo/questoes",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/estudo/logbook",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/conta",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/doencas",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/doencas/hipertensao",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/diretrizes",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/cid",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 43,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/documentos",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/calculadoras",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/calculadoras/antibioticos",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/paciente",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/guias",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/referencias",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/privacidade",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "r": "/termos",
+  "sw": 414,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m414",
+  "erros": []
+ },
+ {
+  "nome": "m430",
+  "r": "/",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/prescricao",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/plantao/curb65",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/plantao/anafilaxia",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/estudo/revisao",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/estudo/questoes",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/estudo/logbook",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/conta",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/doencas",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/doencas/hipertensao",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/diretrizes",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 1,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/cid",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 43,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/documentos",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/documentos/texto/evolucao-clinica",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/calculadoras",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/calculadoras/antibioticos",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/paciente",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/guias",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 0,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/referencias",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 67,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/privacidade",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 3,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "r": "/termos",
+  "sw": 430,
+  "fora": [],
+  "peq": 0,
+  "alvos": 2,
+  "h1": 1,
+  "excede": false,
+  "ax": []
+ },
+ {
+  "nome": "m430",
+  "erros": []
  }
 ]

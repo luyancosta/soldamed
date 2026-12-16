@@ -11,7 +11,7 @@ function Lista() {
       <p className="leitura" style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: '#3D3A33' }}>
         Resumos de manejo baseados nas diretrizes brasileiras mais recentes, com os remédios de cada doença no catálogo da prescrição.
       </p>
-      <div className="grade-cartoes">
+      <div className="grade-cartoes alvenaria">
       {SISTEMAS.map((s) => {
         const doSistema = condicoes.filter((c) => c.sistema === s.id)
         if (!doSistema.length) return null
@@ -40,7 +40,7 @@ function Detalhe({ id }: { id: string }) {
     <>
       <div className="aviso aviso-verde leitura" style={{ fontSize: 15 }}><div><b>Em uma frase:</b> {c.resumo}</div></div>
       {c.ferramenta ? <Link to={c.ferramenta.rota} className="botao botao-secundario" style={{ alignSelf: 'flex-start' }}>{c.ferramenta.nome} →</Link> : null}
-      <div className="grade-cartoes">
+      <div className="grade-cartoes alvenaria">
       {c.secoes.map((s) => (
         <section key={s.titulo} className="cartao" style={{ gap: 6 }}>
           <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>{s.titulo}</h2>

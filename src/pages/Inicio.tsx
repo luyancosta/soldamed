@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Marca } from '../components/Logo'
-import { IconeLivro, IconeBusca, IconeCalculadora, IconeCartoes, IconeDocumento, IconePessoa, IconePulso, IconeReceita, IconeSeta } from '../components/Icones'
+import { IconeBusca, IconeCalculadora, IconeCartoes, IconeEstetoscopio, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeta, IconeTexto } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { buscar } from '../lib/busca'
 import { useBaralho } from './Estudo'
@@ -141,15 +141,15 @@ export function Inicio() {
         <div className="grade-2">
           <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>
           <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
-          <Link to="/documentos" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
+          <Link to="/documentos" className="atalho"><IconeTexto cor="#1F4D3A" tamanho={26} /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
           <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
-          <Link to="/doencas" className="atalho"><IconeLivro cor="#1F4D3A" /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
+          <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="#1F4D3A" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
           <Link to="/cid" className="atalho"><IconeBusca cor="#1F4D3A" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
-          <Link to="/diretrizes" className="atalho"><IconeDocumento cor="#1F4D3A" /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
+          <Link to="/diretrizes" className="atalho"><IconeMarcador cor="#1F4D3A" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
         </div>
 
         <Link to="/guias" className="faixa" style={{ background: '#E3EDE6', color: '#1F4D3A', padding: '14px 16px', borderRadius: 18 }}>
-          <IconeLivro cor="#1F4D3A" tamanho={24} />
+          <IconeRaio cor="#1F4D3A" tamanho={24} />
           <div style={{ flex: 1, fontSize: 14 }}><b>Consulta rápida:</b> vacinas e exames do pré-natal</div>
           <IconeSeta cor="#1F4D3A" />
         </Link>
@@ -160,7 +160,7 @@ export function Inicio() {
           <b style={{ fontSize: 14 }}>Revisar</b>
         </Link>
 
-        <Link to="/referencias" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)', textDecoration: 'underline', alignSelf: 'center' }}>
+        <Link to="/referencias" className="link-toque" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)', alignSelf: 'center' }}>
           Referências usadas no app
         </Link>
       </main>

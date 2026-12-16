@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { condicoes } from '../data/condicoes'
 import { daCondicao, medicamentos, modelosEnfermaria, SISTEMAS, type Medicamento } from '../data/medicamentos'
@@ -6,7 +6,8 @@ import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { textoDaReceita, verificarPrescricao } from '../lib/verificador'
+import { verificarPrescricao } from '../lib/verificador'
+import { foiEditado, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, mover, restaurar, salvarRascunho, textoReceita, type ItemReceita } from '../lib/receita'
 
 /** Catálogo navegável: Sistema → condição → medicamentos (como no Cuidado Para Todos). */
 function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicionar: (m: Medicamento) => void }) {
@@ -61,30 +62,52 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
   )
 }
 
-function ItemReceita({ med, n, onRemover }: { med: Medicamento; n: number; onRemover: () => void }) {
+/** Campo de texto que cresce com o conteúdo (sem barra de rolagem interna). */
+function TextoAuto({ valor, onChange, rotulo, placeholder }: { valor: string; onChange: (v: string) => void; rotulo: string; placeholder?: string }) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight + 2}px`
+  }, [valor])
+  return <textarea ref={ref} className="campo receita-corpo" rows={2} value={valor} aria-label={rotulo} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+}
+
+function CartaoItem({ it, n, total, onMudar, onRemover, onMover }: { it: ItemReceita; n: number; total: number; onMudar: (x: ItemReceita) => void; onRemover: () => void; onMover: (d: -1 | 1) => void }) {
   const { modo } = useModo()
   const [abrir, setAbrir] = useState<boolean | null>(null)
   const mostrar = abrir ?? modo === 'didatico'
+  const editado = foiEditado(it)
+  const nome = it.titulo.split(' ------')[0] || `item ${n}`
   return (
-    <article className="cartao">
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
-        <b style={{ fontSize: 16 }}>{n}. {med.nome}</b>
-        <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)', whiteSpace: 'nowrap' }}>{med.quantidade}</span>
+    <article className="cartao item-receita">
+      <div className="item-receita-cabeca">
+        <span className="item-receita-num" aria-hidden="true">{n})</span>
+        <input className="campo receita-titulo" value={it.titulo} placeholder="Remédio e dose ------ quantidade" aria-label={`Item ${n}: nome, dose e quantidade`} onChange={(e) => onMudar({ ...it, titulo: e.target.value })} />
       </div>
-      <div style={{ fontSize: 14, lineHeight: 1.45, color: '#3D3A33' }}>{med.posologia}</div>
-      <Pictogramas med={med} />
-      <div className="nao-imprimir" style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <button className="botao-link" onClick={() => setAbrir(!mostrar)} aria-expanded={mostrar}>
-          {mostrar ? '− Esconder o porquê' : '+ Por que esta prescrição?'}
-        </button>
-        <button className="botao-link" style={{ color: '#A3141B' }} onClick={onRemover}>Remover</button>
+      <TextoAuto valor={it.corpo} rotulo={`Item ${n}: como usar`} placeholder="Como usar: quantas vezes, por quantos dias…" onChange={(v) => onMudar({ ...it, corpo: v })} />
+      {it.med && it.pictos ? <Pictogramas med={it.med} /> : null}
+      {editado ? (
+        <div className="aviso aviso-pequi nao-imprimir" style={{ padding: '8px 12px' }}>
+          <IconeAlerta cor="#8A5A00" />
+          <div style={{ fontSize: 'var(--fs-sm)' }}>Texto alterado. {it.pictos ? 'Confira se os pictogramas ainda batem com a nova posologia.' : 'Pictogramas ocultos.'}</div>
+        </div>
+      ) : null}
+      <div className="item-receita-acoes nao-imprimir">
+        <button className="botao-link" onClick={() => onMover(-1)} disabled={n === 1} aria-label={`Subir ${nome}`}>↑</button>
+        <button className="botao-link" onClick={() => onMover(1)} disabled={n === total} aria-label={`Descer ${nome}`}>↓</button>
+        {it.med ? <button className="botao-link" onClick={() => onMudar({ ...it, pictos: !it.pictos })} aria-pressed={it.pictos}>{it.pictos ? 'Ocultar pictogramas' : 'Mostrar pictogramas'}</button> : null}
+        {editado ? <button className="botao-link" onClick={() => onMudar(restaurar(it))}>Restaurar texto</button> : null}
+        {it.med ? <button className="botao-link" onClick={() => setAbrir(!mostrar)} aria-expanded={mostrar}>{mostrar ? 'Esconder o porquê' : 'Por quê?'}</button> : null}
+        <button className="botao-link perigo" onClick={onRemover} aria-label={`Remover ${nome}`}>Remover</button>
       </div>
-      {mostrar ? (
+      {it.med && mostrar ? (
         <div className="porque nao-imprimir">
-          <div><b>Classe:</b> {med.porque.classe}</div>
-          <div><b>Dose usual:</b> {med.porque.doseUsual}</div>
-          <div><b>Atenção:</b> {med.porque.atencao}</div>
-          <Fonte id={med.referencia} />
+          <div><b>Classe:</b> {it.med.porque.classe}</div>
+          <div><b>Dose usual:</b> {it.med.porque.doseUsual}</div>
+          <div><b>Atenção:</b> {it.med.porque.atencao}</div>
+          <Fonte id={it.med.referencia} />
         </div>
       ) : null}
     </article>
@@ -93,7 +116,10 @@ function ItemReceita({ med, n, onRemover }: { med: Medicamento; n: number; onRem
 
 export function Prescricao() {
   const [aba, setAba] = useState<'amb' | 'enf'>('amb')
-  const [itens, setItens] = useState<Medicamento[]>([medicamentos[0], medicamentos[1]])
+  const rascunho = useMemo(() => lerRascunho(medicamentos), [])
+  const [itens, setItens] = useState<ItemReceita[]>(() => rascunho?.itens ?? [])
+  const [orientacoes, setOrientacoes] = useState(rascunho?.orientacoes ?? '')
+  useEffect(() => salvarRascunho(itens, orientacoes), [itens, orientacoes])
   const [busca, setBusca] = useState('')
   const [cab, setCab] = useState({ estabelecimento: '', nome: '', crm: '' })
   const [especial, setEspecial] = useState(false)
@@ -101,16 +127,20 @@ export function Prescricao() {
   const [modeloId, setModeloId] = useState(modelosEnfermaria[0].id)
   const modelo = modelosEnfermaria.find((m) => m.id === modeloId) ?? modelosEnfermaria[0]
 
-  const alertas = useMemo(() => verificarPrescricao(itens), [itens])
+  const meds = useMemo(() => medsDaReceita(itens), [itens])
+  const alertas = useMemo(() => verificarPrescricao(meds), [meds])
+  const adicionar = (m: Medicamento) => setItens((v) => [...v, itemDoCatalogo(m)])
+  const mudar = (x: ItemReceita) => setItens((v) => v.map((y) => (y.uid === x.uid ? x : y)))
+  const texto = textoReceita(itens, orientacoes)
   const termo = busca.trim().toLowerCase()
   const sugestoes = termo
     ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || [m.categoria, ...(m.outras ?? [])].some((c) => c.toLowerCase().includes(termo)))
     : []
-  const naReceita = useMemo(() => new Set(itens.map((m) => m.id)), [itens])
+  const naReceita = useMemo(() => new Set(meds.map((m) => m.id)), [meds])
 
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(textoDaReceita(itens))
+      await navigator.clipboard.writeText(texto)
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
     } catch {
@@ -159,7 +189,7 @@ export function Prescricao() {
             {sugestoes.length ? (
               <div className="cartao nao-imprimir" style={{ padding: '4px 16px', gap: 0 }}>
                 {sugestoes.map((m) => (
-                  <button key={m.id} className="lista-linha botao-link" style={{ width: '100%', color: 'var(--tinta)' }} onClick={() => { setItens([...itens, m]); setBusca('') }}>
+                  <button key={m.id} className="lista-linha botao-link" style={{ width: '100%', color: 'var(--tinta)' }} onClick={() => { adicionar(m); setBusca('') }}>
                     + {m.nome} <span className="texto-2" style={{ fontWeight: 500 }}>· {m.categoria}</span>
                   </button>
                 ))}
@@ -168,7 +198,7 @@ export function Prescricao() {
 
             {busca.trim() && !sugestoes.length ? <div className="aviso aviso-pequi nao-imprimir">Nada encontrado para “{busca.trim()}”. Tente o nome do princípio ativo ou da doença.</div> : null}
 
-            <Catalogo naReceita={naReceita} onAdicionar={(m) => setItens([...itens, m])} />
+            <Catalogo naReceita={naReceita} onAdicionar={adicionar} />
             </div>
 
             <div className="coluna">
@@ -180,13 +210,24 @@ export function Prescricao() {
               <div className="cartao nao-imprimir" style={{ alignItems: 'center', textAlign: 'center', padding: 'var(--e-8) var(--e-5)' }}>
                 <IconeReceita cor="#1F4D3A" tamanho={32} />
                 <b>Nenhum remédio na receita</b>
-                <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>Escolha pelo sistema ou doença, ou busque pelo nome.</span>
+                <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>Toque nos remédios do catálogo ou da busca: cada um entra aqui com o texto pronto, e você pode reescrever a dose, a quantidade e o modo de usar. Também dá para escrever um item do zero.</span>
               </div>
             ) : null}
 
-            {itens.map((m, i) => (
-              <ItemReceita key={`${m.id}-${i}`} med={m} n={i + 1} onRemover={() => setItens(itens.filter((_, j) => j !== i))} />
+            {itens.map((it, i) => (
+              <CartaoItem key={it.uid} it={it} n={i + 1} total={itens.length} onMudar={mudar} onMover={(d) => setItens((v) => mover(v, i, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
             ))}
+
+            <div className="nao-imprimir" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setItens((v) => [...v, itemLivre()])}>+ Escrever item</button>
+              {itens.length ? <button className="botao botao-discreto" onClick={() => { if (window.confirm('Apagar todos os itens e orientações da receita?')) { setItens([]); setOrientacoes('') } }}>Limpar receita</button> : null}
+            </div>
+
+            <label className="cartao orientacoes-receita" style={{ gap: 6 }}>
+              <span className="nao-imprimir">Orientações gerais (opcional)</span>
+              <span className="so-impressao">Orientações</span>
+              <TextoAuto valor={orientacoes} rotulo="Orientações gerais" placeholder="Ex.: retorno em 30 dias com exames; procurar a UPA se…" onChange={setOrientacoes} />
+            </label>
 
             {itens.length ? (
               <div className="nao-imprimir" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -204,8 +245,8 @@ export function Prescricao() {
             ) : null}
 
             <div className="nao-imprimir" style={{ display: 'flex', gap: 10 }}>
-              <button className="botao botao-secundario" style={{ flex: 1 }} onClick={copiar} disabled={!itens.length} aria-live="polite">{copiado ? 'Copiado!' : 'Copiar texto'}</button>
-              <button className="botao botao-primario" style={{ flex: 1.3 }} onClick={() => window.print()} disabled={!itens.length}>Imprimir ilustrada</button>
+              <button className="botao botao-secundario" style={{ flex: 1 }} onClick={copiar} disabled={!texto} aria-live="polite">{copiado ? 'Copiado!' : 'Copiar texto'}</button>
+              <button className="botao botao-primario" style={{ flex: 1.3 }} onClick={() => window.print()} disabled={!texto}>Imprimir ilustrada</button>
             </div>
             </div>
             </div>

@@ -1,4 +1,5 @@
-import { HashRouter, Link, Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ModoProvider } from './lib/modo'
 import { Inicio } from './pages/Inicio'
 import { Prescricao } from './pages/Prescricao'
@@ -17,23 +18,10 @@ import { Doencas } from './pages/Doencas'
 import { Diretrizes } from './pages/Diretrizes'
 import { Termos } from './pages/Termos'
 import { LEGAL } from './data/legal'
-import { IconeCalculadora, IconeCartoes, IconeCasa, IconeDocumento, IconeLivro, IconePessoa, IconePulso, IconeReceita, IconeBusca } from './components/Icones'
+import { IconeCalculadora, IconeCartoes, IconeCasa, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeTexto } from './components/Icones'
 import { Marca } from './components/Logo'
 import { useModo } from './lib/modo'
 import type { ReactNode } from 'react'
-
-function Navegacao() {
-  return (
-    <nav className="nav" aria-label="Navegação principal">
-      <div className="nav-interno">
-        <NavLink to="/" end><IconeCasa />Início</NavLink>
-        <NavLink to="/prescricao"><IconeReceita />Prescrição</NavLink>
-        <NavLink to="/plantao"><IconePulso />Plantão</NavLink>
-        <NavLink to="/estudo"><IconeLivro />Estudo</NavLink>
-      </div>
-    </nav>
-  )
-}
 
 type ItemMenu = { rota: string; nome: string; icone: ReactNode; fim?: boolean; classe?: string }
 const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
@@ -44,16 +32,16 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/calculadoras', nome: 'Calculadoras', icone: <IconeCalculadora tamanho={20} /> },
-      { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeDocumento tamanho={20} /> },
+      { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeTexto tamanho={20} /> },
     ],
   },
   {
     titulo: 'Consulta',
     itens: [
-      { rota: '/doencas', nome: 'Doenças', icone: <IconeLivro tamanho={20} /> },
+      { rota: '/doencas', nome: 'Doenças', icone: <IconeEstetoscopio tamanho={20} /> },
       { rota: '/cid', nome: 'CID-10 e CID-11', icone: <IconeBusca tamanho={20} /> },
-      { rota: '/diretrizes', nome: 'Diretrizes', icone: <IconeDocumento tamanho={20} /> },
-      { rota: '/guias', nome: 'Consulta rápida', icone: <IconeLivro tamanho={20} /> },
+      { rota: '/diretrizes', nome: 'Diretrizes', icone: <IconeMarcador tamanho={20} /> },
+      { rota: '/guias', nome: 'Consulta rápida', icone: <IconeRaio tamanho={20} /> },
       { rota: '/paciente', nome: 'Paciente', icone: <IconePessoa tamanho={20} /> },
     ],
   },
@@ -61,24 +49,110 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
     titulo: 'Estudo',
     itens: [
       { rota: '/estudo', nome: 'Estudo', icone: <IconeCartoes tamanho={20} /> },
-      { rota: '/conta', nome: 'Conta e dados', icone: <IconePessoa tamanho={20} /> },
+      { rota: '/conta', nome: 'Conta e dados', icone: <IconeEngrenagem tamanho={20} /> },
     ],
   },
 ]
 
-/** Menu lateral: só aparece em telas a partir de 1024 px (ver index.css). */
+/** Barra inferior do celular e tablet: 4 atalhos + "Menu", que abre a gaveta com todas as seções. */
+function Navegacao() {
+  const [aberto, setAberto] = useState(false)
+  const local = useLocation()
+  const botao = useRef<HTMLButtonElement>(null)
+  useEffect(() => setAberto(false), [local.pathname])
+  const fechar = useCallback(() => { setAberto(false); botao.current?.focus() }, [])
+  return (
+    <>
+      <nav className="nav" aria-label="Navegação principal">
+        <div className="nav-interno">
+          <NavLink to="/" end><IconeCasa />Início</NavLink>
+          <NavLink to="/plantao"><IconePulso />Plantão</NavLink>
+          <NavLink to="/prescricao"><IconeReceita />Prescrição</NavLink>
+          <NavLink to="/estudo"><IconeCartoes />Estudo</NavLink>
+          <button ref={botao} type="button" className="nav-menu" aria-haspopup="dialog" aria-expanded={aberto} onClick={() => setAberto(true)}><IconeMenu />Menu</button>
+        </div>
+      </nav>
+      {aberto ? <Gaveta fechar={fechar} /> : null}
+    </>
+  )
+}
+
+/** Gaveta (drawer) do celular com todas as seções, o modo de uso e os links legais. */
+function Gaveta({ fechar }: { fechar: () => void }) {
+  const { modo, setModo } = useModo()
+  const painel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = painel.current
+    el?.querySelector<HTMLElement>('button, a')?.focus()
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') fechar()
+      if (e.key !== 'Tab' || !el) return
+      const focaveis = [...el.querySelectorAll<HTMLElement>('a, button')]
+      const [primeiro, ultimo] = [focaveis[0], focaveis[focaveis.length - 1]]
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus() }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus() }
+    }
+    document.addEventListener('keydown', tecla)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', tecla); document.body.style.overflow = '' }
+  }, [fechar])
+  return (
+    <div className="gaveta-fundo" onClick={fechar}>
+      <div ref={painel} className="gaveta" role="dialog" aria-modal="true" aria-label="Todas as seções" onClick={(e) => e.stopPropagation()}>
+        <div className="gaveta-topo">
+          <Marca />
+          <button type="button" className="gaveta-fechar" onClick={fechar} aria-label="Fechar menu"><IconeFechar /></button>
+        </div>
+        {GRUPOS.map((g) => (
+          <nav key={g.titulo} className="lateral-grupo" aria-label={g.titulo}>
+            <div className="rotulo">{g.titulo}</div>
+            {g.itens.map((i) => (
+              <NavLink key={i.rota} to={i.rota} end={i.fim} className={`item ${i.classe ?? ''}`} onClick={fechar}>{i.icone}{i.nome}</NavLink>
+            ))}
+          </nav>
+        ))}
+        <div className="gaveta-rodape">
+          <div className="rotulo">Modo de uso</div>
+          <div className="alternador" role="group" aria-label="Modo de uso">
+            <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')}>Didático</button>
+            <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')}>Rápido</button>
+          </div>
+          <div className="gaveta-links">
+            <NavLink to="/referencias" onClick={fechar}>Referências</NavLink>
+            <NavLink to="/privacidade" onClick={fechar}>Privacidade</NavLink>
+            <NavLink to="/termos" onClick={fechar}>Termos de uso</NavLink>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const CHAVE_RECOLHIDO = 'soldamed.menuRecolhido'
+
+/** Menu lateral: só aparece em telas a partir de 1024 px (ver index.css). Pode ser recolhido para só ícones. */
 function Lateral() {
   const { modo, setModo } = useModo()
+  const [recolhido, setRecolhido] = useState(() => {
+    try { return localStorage.getItem(CHAVE_RECOLHIDO) === '1' } catch { return false }
+  })
+  useEffect(() => {
+    try { localStorage.setItem(CHAVE_RECOLHIDO, recolhido ? '1' : '0') } catch { /* sem armazenamento */ }
+    document.documentElement.dataset.menu = recolhido ? 'recolhido' : 'aberto'
+  }, [recolhido])
   return (
-    <aside className="lateral" aria-label="Menu">
-      <NavLink to="/" aria-label="Soldamed, início"><Marca /></NavLink>
+    <aside className={`lateral${recolhido ? ' recolhida' : ''}`} aria-label="Menu">
+      <div className="lateral-topo">
+        <NavLink to="/" aria-label="Soldamed, início" className="lateral-marca"><Marca /></NavLink>
+        <button type="button" className="lateral-recolher" onClick={() => setRecolhido(!recolhido)} aria-pressed={recolhido} aria-label={recolhido ? 'Expandir menu' : 'Recolher menu'} title={recolhido ? 'Expandir menu' : 'Recolher menu'}><IconeRecolher /></button>
+      </div>
       {GRUPOS.map((g) => (
         <nav key={g.titulo} className="lateral-grupo" aria-label={g.titulo}>
           <div className="rotulo">{g.titulo}</div>
           {g.itens.map((i) => (
-            <NavLink key={i.rota} to={i.rota} end={i.fim} className={`item ${i.classe ?? ''}`}>
+            <NavLink key={i.rota} to={i.rota} end={i.fim} className={`item ${i.classe ?? ''}`} title={recolhido ? i.nome : undefined} aria-label={recolhido ? i.nome : undefined}>
               {i.icone}
-              {i.nome}
+              <span className="item-nome">{i.nome}</span>
             </NavLink>
           ))}
         </nav>
@@ -86,8 +160,8 @@ function Lateral() {
       <div className="lateral-rodape">
         <div className="rotulo">Modo de uso</div>
         <div className="alternador" role="group" aria-label="Modo de uso">
-          <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')}>Didático</button>
-          <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')}>Rápido</button>
+          <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')} aria-label="Modo didático">{recolhido ? 'D' : 'Didático'}</button>
+          <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')} aria-label="Modo rápido">{recolhido ? 'R' : 'Rápido'}</button>
         </div>
         <NavLink to="/referencias">Referências</NavLink>
         <NavLink to="/privacidade">Privacidade</NavLink>
