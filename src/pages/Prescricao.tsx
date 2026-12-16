@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { condicoes } from '../data/condicoes'
-import { daCondicao, medicamentos, modelosEnfermaria, SISTEMAS, type Medicamento } from '../data/medicamentos'
+import { daCondicao, medicamentos, modelosEnfermaria, SISTEMAS, type Medicamento, type ModeloEnfermaria } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
@@ -114,6 +114,81 @@ function CartaoItem({ it, n, total, onMudar, onRemover, onMover }: { it: ItemRec
   )
 }
 
+const textoEnfermaria = (m: ModeloEnfermaria) => m.itens.map((it, i) => `${i + 1}. ${it.item}`).join('\n')
+
+/** Prescrição de enfermaria: modelos prontos (clínicos e pós-operatórios), com texto editável. */
+function Enfermaria() {
+  const [modeloId, setModeloId] = useState(modelosEnfermaria[0].id)
+  const modelo = modelosEnfermaria.find((m) => m.id === modeloId) ?? modelosEnfermaria[0]
+  const [texto, setTexto] = useState(() => textoEnfermaria(modelo))
+  const [copiado, setCopiado] = useState(false)
+  const [abrirFontes, setAbrirFontes] = useState(false)
+  const editado = texto !== textoEnfermaria(modelo)
+  function escolher(id: string) {
+    const m = modelosEnfermaria.find((x) => x.id === id)
+    if (!m) return
+    if (editado && !window.confirm('Trocar de modelo apaga as suas edições. Continuar?')) return
+    setModeloId(id)
+    setTexto(textoEnfermaria(m))
+  }
+  async function copiar() {
+    try { await navigator.clipboard.writeText(texto); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch { setCopiado(false) }
+  }
+  const grupos = [
+    { nome: 'Clínica', itens: modelosEnfermaria.filter((m) => !m.id.startsWith('pos-op')) },
+    { nome: 'Pós-operatório', itens: modelosEnfermaria.filter((m) => m.id.startsWith('pos-op')) },
+  ]
+  return (
+    <div className="duas-colunas">
+      <div className="coluna nao-imprimir">
+        {grupos.map((g) => (
+          <section key={g.nome} className="cartao" style={{ gap: 8 }} aria-label={`Modelos: ${g.nome}`}>
+            <span className="secao-titulo">{g.nome}</span>
+            <div className="chips" role="group">
+              {g.itens.map((m) => (
+                <button key={m.id} className="chip" aria-pressed={m.id === modelo.id} onClick={() => escolher(m.id)}>{m.nome}</button>
+              ))}
+            </div>
+          </section>
+        ))}
+        <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos, monitorização e plano de alta. Ajuste doses ao peso e à função renal.</div></div>
+      </div>
+      <div className="coluna">
+        <div className="nao-imprimir">
+          <h2 className="titulo-secao">{modelo.nome}</h2>
+          <div className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>{modelo.titulo}</div>
+        </div>
+        <h2 className="so-impressao">Prescrição: {modelo.nome}</h2>
+        <label className="cartao" style={{ gap: 6 }}>
+          <span className="nao-imprimir" style={{ fontWeight: 700, color: 'var(--tinta)' }}>Prescrição (editável)</span>
+          <TextoAuto valor={texto} rotulo="Prescrição de enfermaria" onChange={setTexto} />
+        </label>
+        {editado ? (
+          <div className="nao-imprimir" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>Texto alterado.</span>
+            <button className="botao-link" onClick={() => setTexto(textoEnfermaria(modelo))}>Restaurar o modelo</button>
+          </div>
+        ) : null}
+        <div className="nao-imprimir" style={{ display: 'flex', gap: 10 }}>
+          <button className="botao botao-secundario" style={{ flex: 1 }} onClick={copiar} aria-live="polite">{copiado ? 'Copiado!' : 'Copiar texto'}</button>
+          <button className="botao botao-primario" style={{ flex: 1.3 }} onClick={() => window.print()}>Imprimir</button>
+        </div>
+        <details className="cartao nao-imprimir" style={{ display: 'block' }} open={abrirFontes} onToggle={(e) => setAbrirFontes((e.target as HTMLDetailsElement).open)}>
+          <summary style={{ fontWeight: 700 }}>Fonte de cada item</summary>
+          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 6 }}>
+            {modelo.itens.map((it, i) => (
+              <div key={it.item} className="lista-linha" style={{ flexDirection: 'column', gap: 2 }}>
+                <span style={{ fontSize: 'var(--fs-sm)' }}><b>{i + 1}.</b> {it.grupo}</span>
+                {it.referencia ? <Fonte id={it.referencia} /> : <span className="texto-2" style={{ fontSize: 'var(--fs-xs)' }}>Conduta usual; conferir com o protocolo do serviço.</span>}
+              </div>
+            ))}
+          </div>
+        </details>
+      </div>
+    </div>
+  )
+}
+
 export function Prescricao() {
   const [aba, setAba] = useState<'amb' | 'enf'>('amb')
   const rascunho = useMemo(() => lerRascunho(medicamentos), [])
@@ -124,8 +199,6 @@ export function Prescricao() {
   const [cab, setCab] = useState({ estabelecimento: '', nome: '', crm: '' })
   const [especial, setEspecial] = useState(false)
   const [copiado, setCopiado] = useState(false)
-  const [modeloId, setModeloId] = useState(modelosEnfermaria[0].id)
-  const modelo = modelosEnfermaria.find((m) => m.id === modeloId) ?? modelosEnfermaria[0]
 
   const meds = useMemo(() => medsDaReceita(itens), [itens])
   const alertas = useMemo(() => verificarPrescricao(meds), [meds])
@@ -252,27 +325,7 @@ export function Prescricao() {
             </div>
           </>
         ) : (
-          <>
-            <div className="chips" role="group" aria-label="Modelos de enfermaria">
-              {modelosEnfermaria.map((m) => (
-                <button key={m.id} className="chip" aria-pressed={m.id === modelo.id} onClick={() => setModeloId(m.id)}>{m.nome}</button>
-              ))}
-            </div>
-            <div className="texto-2 leitura-centro" style={{ fontSize: 'var(--fs-sm)' }}>{modelo.titulo}</div>
-            <div className="cartao leitura-centro" style={{ padding: '6px 16px', gap: 0 }}>
-              {modelo.itens.map((it, i) => (
-                <div key={it.item} className="lista-linha">
-                  <b style={{ width: 22, color: '#1F4D3A' }}>{i + 1}</b>
-                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <span style={{ fontWeight: 600, fontSize: 'var(--fs-md)' }}>{it.item}</span>
-                    <span className="texto-2" style={{ fontSize: 'var(--fs-xs)' }}>{it.grupo}</span>
-                    {it.referencia ? <Fonte id={it.referencia} /> : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="aviso aviso-verde leitura-centro"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos e plano de alta.</div></div>
-          </>
+          <Enfermaria />
         )}
       </main>
     </>

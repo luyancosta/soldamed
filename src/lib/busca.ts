@@ -30,6 +30,7 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Pré-eclâmpsia: sulfato de magnésio', tipo: 'Plantão · Obstetrícia', rota: '/plantao/pre-eclampsia', termos: 'eclampsia mgso4 zuspan pritchard hidralazina nifedipino crise hipertensiva gestante' },
   { titulo: 'Anafilaxia: dose de adrenalina', tipo: 'Plantão · Urgência', rota: '/plantao/anafilaxia', termos: 'adrenalina epinefrina choque anafilatico alergia grave reacao alergica' },
   { titulo: 'Hipercalemia: tratamento de urgência', tipo: 'Plantão · Urgência', rota: '/plantao/hipercalemia', termos: 'potassio hiperpotassemia gluconato calcio insulina glicose solucao polarizante sorcal' },
+  { titulo: 'Hiponatremia: limite de correção e NaCl 3%', tipo: 'Plantão · Urgência', rota: '/plantao/hiponatremia', termos: 'sodio hiponatremia salina hipertonica desmielinizacao siadh' },
   { titulo: 'PHQ-9', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/phq9', termos: 'depressao rastreio saude mental suicidio' },
   { titulo: 'Antitérmicos em pediatria', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/antitermicos', termos: 'febre paracetamol dipirona ibuprofeno dose crianca mg kg' },
   { titulo: 'GAD-7', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/gad7', termos: 'ansiedade rastreio saude mental' },

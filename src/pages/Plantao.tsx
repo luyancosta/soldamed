@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { classificarHipercalemia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
+import { classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -19,6 +19,7 @@ const ABAS = [
   { id: 'pre-eclampsia', nome: 'Pré-eclâmpsia' },
   { id: 'anafilaxia', nome: 'Anafilaxia' },
   { id: 'hipercalemia', nome: 'Hipercalemia' },
+  { id: 'hiponatremia', nome: 'Hiponatremia' },
 ]
 
 function Curb65() {
@@ -380,6 +381,51 @@ function Hipercalemia() {
   )
 }
 
+function Hiponatremia() {
+  const [na, setNa] = useState('')
+  const [peso, setPeso] = useState('')
+  const [mulher, setMulher] = useState(false)
+  const [marc, alternar] = useConjunto()
+  const idoso = marc.has(0), altoRisco = marc.has(1), cronica = marc.has(2)
+  const r = correcaoHiponatremia(num(na) ?? NaN, num(peso) ?? NaN, mulher, idoso, altoRisco, cronica)
+  return (
+    <>
+      <h2 className="titulo-secao">Hiponatremia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Confirme a osmolalidade (afaste hiperglicemia) e a volemia. Corrigir rápido demais causa desmielinização osmótica.</div></div>
+      <div className="grade-2">
+        <Campo rotulo="Sódio" valor={na} onChange={setNa} unidade="mEq/L" />
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      </div>
+      <div className="abas" role="radiogroup" aria-label="Sexo">
+        <button role="radio" aria-checked={!mulher} onClick={() => setMulher(false)}>Homem</button>
+        <button role="radio" aria-checked={mulher} onClick={() => setMulher(true)}>Mulher</button>
+      </div>
+      <Checklist itens={['Idoso', 'Alto risco de desmielinização (desnutrido, alcoolista, hepatopata, hipocalemia)', 'Crônica (≥48 h ou tempo desconhecido)']} marcados={marc} alternar={alternar} />
+      <div className="resultado r-intermediario" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{r ? `Não passar de ${r.teto24h} mEq/L em 24 h` : 'Informe sódio (<135) e peso'}</div>
+        {r ? (
+          <div style={{ fontSize: 14.5, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <span>Subida máxima: {r.limite} mEq/L em 24 h (e 18 mEq/L em 48 h).</span>
+            <span>Sintomas graves: NaCl 3% {r.bolusMl} mL em 20 min, dosar Na e repetir até 2 vezes ou até subir 5 mEq/L.</span>
+            <span>Estimativa: cada 1 mEq/L pede ≈ {fmt(r.meqPorPonto)} mEq de Na ≈ {r.mlNaCl3PorPonto} mL de NaCl 3% (água corporal {fmt(r.act)} L). Conferir sempre com o sódio dosado.</span>
+          </div>
+        ) : null}
+      </div>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Preparo e conduta pela volemia</h2>
+        <div><b>NaCl 3%:</b> 850 mL de água destilada (ou SG 5%) + 150 mL de NaCl 20%.</div>
+        <div><b>Hipovolêmica:</b> SF 0,9% até euvolemia.</div>
+        <div><b>SIADH:</b> restrição hídrica (~1 L/dia), NaCl oral 2–3 g/dia; ureia 30–90 g/dia se preciso.</div>
+        <div><b>Hipervolêmica:</b> tratar IC ou cirrose e restringir água.</div>
+      </section>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/hiponatremia" className="botao-link">Resumo completo de hiponatremia →</Link>
+        <Fonte id="acta-hiponatremia-2018" />
+      </div>
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -400,7 +446,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

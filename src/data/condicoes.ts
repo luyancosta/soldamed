@@ -1657,6 +1657,193 @@ export const condicoes: Condicao[] = [
     referencias: ['hcfmusp-antimicrobianos-aps-2024'],
     harrison: 'cap. 130 (Infecções do trato urinário, pielonefrite e prostatite)',
   },
+  // ───────── Área 6B: fígado, rins e sódio ─────────
+  {
+    id: 'cirrose-ascite',
+    nome: 'Cirrose: ascite, PBE e síndrome hepatorrenal',
+    sistema: 'gastro',
+    catalogo: 'Cirrose',
+    resumo: 'Ascite: dieta com 2 g de sódio, espironolactona com ou sem furosemida, e paracentese diagnóstica em toda descompensação. PBE (neutrófilos >250/mm³): ceftriaxona + albumina. Piora renal: suspender diuréticos e nefrotóxicos e dar albumina.',
+    secoes: [
+      {
+        titulo: 'Ascite',
+        itens: [
+          'Paracentese diagnóstica na internação e em toda descompensação: celularidade com diferencial e cultura em frasco de hemocultura.',
+          'Dieta com cerca de 2 g de sódio por dia.',
+          'Espironolactona 100 mg/dia, subindo a cada 3–5 dias até 400 mg/dia; associar furosemida 40 mg/dia (até 160 mg).',
+          'Ascite tensa: paracentese de grande volume (4–6 L) com albumina (40 g no texto da SBH).',
+        ],
+      },
+      {
+        titulo: 'Peritonite bacteriana espontânea',
+        itens: [
+          'Diagnóstico: neutrófilos >250/mm³ no líquido ascítico, mesmo com cultura negativa. Na ascite hemorrágica, descontar 1 neutrófilo para cada 250 hemácias.',
+          'Ceftriaxona 1 g IV 12/12h por 5 dias.',
+          'Albumina 1,5 g/kg no 1º dia (máx. 150 g) e 1 g/kg no 3º dia (máx. 100 g), para prevenir síndrome hepatorrenal.',
+        ],
+      },
+      {
+        titulo: 'Piora renal no cirrótico',
+        itens: [
+          'IRA: creatinina +0,3 mg/dL em 48 h ou +50% em 7 dias.',
+          'Suspender nefrotóxicos (AINE, aminoglicosídeo, contraste) e reduzir ou suspender diuréticos; evitar IECA e BRA. Investigar sepse e PBE e fazer ultrassom.',
+          'Albumina 1 g/kg/dia por 2 dias (máx. 100 g/dia).',
+          'Sem resposta, sem choque e sem doença renal estrutural: síndrome hepatorrenal. Terlipressina 0,5–1 mg IV a cada 4–6 h (subir até 12 mg/dia se a creatinina não cair 25% em 48 h, por até 14 dias) com albumina; ou noradrenalina 0,5–3 mg/h em UTI.',
+        ],
+      },
+    ],
+    referencias: ['sbh-ascite', 'fmrp-pbe', 'hu-ufgd-ira-cirrose-2023'],
+    harrison: 'cap. 337 (Cirrose e suas complicações)',
+  },
+  {
+    id: 'encefalopatia-hepatica',
+    nome: 'Encefalopatia hepática',
+    sistema: 'gastro',
+    catalogo: 'Cirrose',
+    resumo: 'Procurar e tratar o precipitante (infecção, sangramento, constipação, distúrbio eletrolítico, sedativos). Lactulose até 2–3 evacuações pastosas por dia. Não restringir proteína.',
+    secoes: [
+      {
+        titulo: 'Graus (West Haven)',
+        itens: [
+          'I: alteração do sono, atenção reduzida, sem asterixis. II: letargia, desorientação leve, asterixis.',
+          'III: confusão importante, sonolência a semiestupor. IV: coma.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Corrigir o precipitante: constipação, infecção (incluindo PBE), sangramento digestivo, desidratação, hipocalemia ou hiponatremia, diuréticos, sedativos e neurolépticos.',
+          'Lactulose 30–45 mL VO 2 a 4 vezes ao dia, ajustando para 2–3 evacuações por dia. Sem via oral: enema de lactulose.',
+          'Sem melhora: metronidazol 250 mg 8/8h (VO ou EV) como alternativa no protocolo.',
+          'Não restringir proteína: cerca de 1,2 g/kg/dia e 35 kcal/kg/dia.',
+          'Graus III e IV: UTI pelo risco de aspiração. Avaliar para transplante após episódio grave ou recorrente.',
+        ],
+      },
+      { titulo: 'Depois', itens: ['Manter lactulose para 2–3 evacuações por dia como profilaxia secundária.'] },
+    ],
+    referencias: ['hc-ufmg-eh-2024'],
+    harrison: 'cap. 337 (Cirrose e suas complicações)',
+  },
+  {
+    id: 'hemorragia-varicosa',
+    nome: 'Hemorragia digestiva alta varicosa',
+    sistema: 'gastro',
+    catalogo: 'Cirrose',
+    resumo: 'Vasoativo (terlipressina) e ceftriaxona já na chegada, transfusão restritiva (Hb 7–9) e endoscopia com ligadura em até 12 h. Depois, betabloqueador não seletivo + ligadura seriada.',
+    secoes: [
+      {
+        titulo: 'Na chegada',
+        itens: [
+          'Dois acessos calibrosos, reposição volêmica cuidadosa e transfusão para Hb entre 7 e 9 g/dL. O INR não guia transfusão.',
+          'Terlipressina 2 mg IV, depois 1–2 mg a cada 4 h nas primeiras 48 h e 1 mg a cada 4 h, por 5 dias. Alternativas: somatostatina 250 µg + 250 µg/h; octreotida 50–100 µg + 50 µg/h.',
+          'Ceftriaxona 1 g/dia por até 7 dias (preferida em cirrose avançada ou instabilidade).',
+          'Prevenir encefalopatia com lactulose.',
+        ],
+      },
+      {
+        titulo: 'Endoscopia',
+        itens: [
+          'Idealmente nas primeiras 12 h, com ligadura elástica.',
+          'Sangramento não controlado: balão de Sengstaken-Blakemore por no máximo 24 h, como ponte; TIPS de resgate onde houver.',
+        ],
+      },
+      {
+        titulo: 'Prevenção',
+        itens: [
+          'Primária (varizes médias ou grandes): propranolol 20–40 mg 2x/dia, ajustado até FC 55–60 bpm e PAS >90 (máx. 160 mg/dia se ascite); ou carvedilol 3,125 → 6,25 mg 2x/dia; ou ligadura.',
+          'Secundária: betabloqueador não seletivo + ligadura a cada 2–4 semanas até erradicar.',
+        ],
+      },
+    ],
+    referencias: ['sbh-varizes-2017', 'hc-ufmg-eh-2024'],
+    harrison: 'caps. 44 (Hemorragia digestiva) e 337 (Cirrose)',
+  },
+  {
+    id: 'injuria-renal-aguda',
+    nome: 'Injúria renal aguda',
+    sistema: 'nefro',
+    resumo: 'Critério KDIGO: creatinina +0,3 mg/dL em 48 h, ≥1,5x em 7 dias ou diurese <0,5 mL/kg/h por 6 h. Procurar causa pré-renal, renal ou pós-renal, suspender nefrotóxicos e ajustar doses. Diálise de urgência para complicações refratárias.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico e estágios (KDIGO)',
+        itens: [
+          'Estágio 1: creatinina 1,5–1,9x o basal ou +0,3 mg/dL; diurese <0,5 mL/kg/h por 6–12 h.',
+          'Estágio 2: 2–2,9x; diurese <0,5 mL/kg/h por ≥12 h.',
+          'Estágio 3: 3x, creatinina ≥4 mg/dL ou diálise; diurese <0,3 mL/kg/h por ≥24 h ou anúria >12 h.',
+        ],
+      },
+      {
+        titulo: 'Causa',
+        itens: [
+          'Pré-renal (55–65%), renal (35–40%), pós-renal (5%). Ultrassom para afastar obstrução.',
+          'Pré-renal × necrose tubular: Na urinário <10 × >20 mEq/L; FENa <1% × >2%; osmolalidade urinária >500 × ~280; sedimento normal × cilindros granulosos.',
+        ],
+      },
+      {
+        titulo: 'Conduta',
+        itens: [
+          'Suspender AINE e nefrotóxicos; retirar IECA/BRA; ajustar todas as doses à função renal atual (CKD-EPI não serve na IRA).',
+          'Manter euvolemia: expandir se pré-renal, evitar balanço positivo.',
+          'Evitar contraste iodado; se indispensável em alto risco, SF 0,9% 1 mL/kg/h 12 h antes e 12 h depois.',
+          'Rabdomiólise: SF 0,9% para diurese ≥3 mL/kg/h.',
+          'Monitorar potássio, acidose e diurese.',
+        ],
+      },
+      {
+        titulo: 'Diálise de urgência e internação',
+        itens: [
+          'Diálise: síndrome urêmica (encefalopatia, pericardite, sangramento), hipervolemia com edema pulmonar refratário, hipercalemia grave refratária, ureia >200 ou creatinina >8.',
+          'Internar: estágio 2 ou 3; estágio 1 sem causa clara ou sem reversão rápida; comorbidade descompensada.',
+        ],
+      },
+    ],
+    referencias: ['hc-ufmg-lra-2026', 'hupaa-ira-2021'],
+    ferramenta: { rota: '/plantao/hipercalemia', nome: 'Hipercalemia no Plantão' },
+    harrison: 'cap. 304 (Lesão renal aguda)',
+  },
+  {
+    id: 'hiponatremia',
+    nome: 'Hiponatremia',
+    sistema: 'urgencia',
+    resumo: 'Na <135. Sintomas graves: NaCl 3% em bolus de 150 mL. Nunca subir mais de 10–12 mEq/L em 24 h (8 no alto risco), pelo risco de desmielinização osmótica. Fora disso, tratar pela volemia.',
+    secoes: [
+      {
+        titulo: 'Avaliação',
+        itens: [
+          'Osmolalidade plasmática: afasta hiperglicemia (hiponatremia hipertônica) e pseudo-hiponatremia.',
+          'Aguda (<48 h) ou crônica (≥48 h ou desconhecida). A crônica tolera menos a correção rápida.',
+          'Volemia: hipovolêmica, euvolêmica (SIADH, hipotireoidismo, insuficiência adrenal) ou hipervolêmica (IC, cirrose, nefrótica).',
+        ],
+      },
+      {
+        titulo: 'Sintomas graves (convulsão, rebaixamento, vômitos)',
+        itens: [
+          'NaCl 3% 150 mL EV em 20 min; dosar Na e repetir até 2 vezes ou até subir 5 mEq/L.',
+          'Hiponatremia crônica com sintomas graves: bolus de 100 mL.',
+          'NaCl 3%: 850 mL de água destilada (ou SG 5%) + 150 mL de NaCl 20%.',
+        ],
+      },
+      {
+        titulo: 'Limite de correção',
+        itens: [
+          'Até 10–12 mEq/L nas primeiras 24 h e 18 mEq/L em 48 h.',
+          'Alto risco de desmielinização (desnutrido, alcoolista, hepatopata, hipocalemia): cerca de 8 mEq/L por dia.',
+          'Dosar o sódio com frequência durante a correção.',
+        ],
+      },
+      {
+        titulo: 'Pela volemia',
+        itens: [
+          'Hipovolêmica: SF 0,9% até euvolemia.',
+          'SIADH: restrição hídrica (~1 L/dia), NaCl oral 2–3 g/dia e, se preciso, ureia 30–90 g/dia.',
+          'Hipervolêmica: tratar a doença de base (IC, cirrose) e restringir água.',
+        ],
+      },
+    ],
+    referencias: ['acta-hiponatremia-2018'],
+    ferramenta: { rota: '/plantao/hiponatremia', nome: 'Calcular no Plantão' },
+    harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

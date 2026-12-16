@@ -1,7 +1,7 @@
 // CID de cada doença com resumo no app.
 // CID-10: tabela DATASUS (códigos conferidos contra src/data/cid10.json nos testes).
 // CID-11: códigos e títulos copiados do navegador oficial da OMS, versão 2026-01 em português
-// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5 e 6A em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
+// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5, 6A e 6B em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
 
 export type CodigoCid = { codigo: string; titulo: string }
 export type CidDaCondicao = { cid10: string[]; cid11: CodigoCid[]; nota?: string }
@@ -181,6 +181,22 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   },
   'leishmaniose-visceral': { cid10: ['B55.0'], cid11: [{ codigo: '1F54.0', titulo: 'Leishmaniose visceral' }] },
   pielonefrite: { cid10: ['N10'], cid11: [{ codigo: 'GB51', titulo: 'Pielonefrite aguda' }] },
+  'cirrose-ascite': {
+    cid10: ['K74.6', 'K70.3', 'R18', 'K65.0', 'K76.7'],
+    cid11: [
+      { codigo: 'DB93.1', titulo: 'Cirrose hepática' },
+      { codigo: 'DC50.00', titulo: 'Peritonite bacteriana espontânea' },
+      { codigo: 'DB99.2', titulo: 'Síndrome hepatorrenal' },
+    ],
+  },
+  'encefalopatia-hepatica': { cid10: ['K72.9'], cid11: [{ codigo: 'DB99.5', titulo: 'Encefalopatia hepática' }] },
+  'hemorragia-varicosa': { cid10: ['I85.0'], cid11: [{ codigo: 'DA26.00', titulo: 'Variz esofágica rota' }] },
+  'injuria-renal-aguda': {
+    cid10: ['N17.9'],
+    cid11: [{ codigo: 'GB60', titulo: 'Insuficiência renal aguda' }],
+    nota: 'Na CID-11 há código por estágio: GB60.0 a GB60.2.',
+  },
+  hiponatremia: { cid10: ['E87.1'], cid11: [{ codigo: '5C72', titulo: 'Hiposmolalidade ou hiponatremia' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

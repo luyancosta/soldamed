@@ -15,7 +15,7 @@ export type Medicamento = {
   comprimidos: number
   continuo: boolean
   /** Forma da unidade nos pictogramas (padrão: comprimido). */
-  unidade?: 'comprimido' | 'cápsula' | 'jato' | 'sachê' | 'inalação' | 'unidade de insulina' | 'ampola' | 'aplicação'
+  unidade?: 'comprimido' | 'cápsula' | 'jato' | 'sachê' | 'inalação' | 'unidade de insulina' | 'ampola' | 'aplicação' | 'medida de 30 mL'
   /** Uso "se precisar" (dor, febre, falta de ar). */
   seNecessario?: boolean
   /** Intervalo entre doses, em horas (pictograma do relógio). */
@@ -1279,6 +1279,73 @@ export const medicamentos: Medicamento[] = [
     },
     referencia: 'hcfmusp-antimicrobianos-aps-2024',
   },
+  // ───────── Área 6B ─────────
+  {
+    id: 'espironolactona-100',
+    nome: 'Espironolactona 100 mg',
+    categoria: 'Cirrose',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido pela manhã, todos os dias. A dose pode subir a cada 3 a 5 dias, conforme o peso e o sódio.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Antagonista da aldosterona, base do tratamento da ascite.',
+      doseUsual: '100 mg/dia, até 400 mg/dia, em dose única; com furosemida na proporção de 100:40.',
+      atencao: 'Dosar potássio, sódio e creatinina. Suspender se IRA, hipercalemia ou hiponatremia importante.',
+    },
+    referencia: 'sbh-ascite',
+  },
+  {
+    id: 'furosemida-40',
+    nome: 'Furosemida 40 mg',
+    categoria: 'Cirrose',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido pela manhã, todos os dias, junto com a espironolactona.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Diurético de alça.',
+      doseUsual: '40 mg/dia na ascite, até 120–160 mg/dia, sempre associada à espironolactona.',
+      atencao: 'Risco de IRA, hipocalemia e encefalopatia. Pesar todo dia: perda de até 0,5 kg/dia sem edema.',
+    },
+    referencia: 'sbh-ascite',
+  },
+  {
+    id: 'lactulose',
+    nome: 'Lactulose 667 mg/mL xarope',
+    categoria: 'Cirrose',
+    quantidade: '1 frasco',
+    posologia: 'Tomar 30 mL de 2 a 4 vezes ao dia, ajustando para ter 2 a 3 evacuações pastosas por dia. Se passar de 3, diminuir; se tiver menos de 2, aumentar.',
+    periodos: ['manha', 'tarde', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    unidade: 'medida de 30 mL',
+    porque: {
+      classe: 'Dissacarídeo não absorvível (tratamento e prevenção da encefalopatia hepática).',
+      doseUsual: '30–45 mL 2 a 4 vezes ao dia, para 2–3 evacuações por dia.',
+      atencao: 'Diarreia em excesso desidrata e piora a encefalopatia. Sem via oral: enema de lactulose.',
+    },
+    referencia: 'hc-ufmg-eh-2024',
+  },
+  {
+    id: 'propranolol-40-varizes',
+    nome: 'Propranolol 40 mg',
+    categoria: 'Cirrose',
+    quantidade: '60 comp/mês',
+    posologia: 'Tomar meio a 1 comprimido de 12 em 12 horas, todos os dias. A dose sobe aos poucos até a frequência cardíaca ficar entre 55 e 60.',
+    periodos: ['manha', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    intervaloHoras: 12,
+    porque: {
+      classe: 'Betabloqueador não seletivo (prevenção de sangramento por varizes).',
+      doseUsual: '20–40 mg 2x/dia, titulando até FC 55–60 e PAS >90; máx. 160 mg/dia se ascite.',
+      atencao: 'Não parar de repente. Evitar se PAS <90, ascite refratária, sepse ou IRA.',
+    },
+    referencia: 'sbh-varizes-2017',
+  },
 ]
 
 export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
@@ -1288,7 +1355,7 @@ export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'nefro', nome: 'Rins', condicoes: ['Doença renal crônica'] },
   { id: 'respiratorio', nome: 'Respiratório', condicoes: ['Asma', 'DPOC', 'Pneumonia'] },
   { id: 'infeccoes', nome: 'Infecções', condicoes: ['Cistite não complicada (mulher)', 'Sífilis', 'IST (corrimentos)', 'Tuberculose', 'Dengue', 'Pielonefrite', 'HIV: PEP e PrEP', 'HIV: tratamento', 'Hepatite B', 'Hepatite C', 'Hanseníase'] },
-  { id: 'gastro', nome: 'Gastro', condicoes: ['Refluxo (DRGE)'] },
+  { id: 'gastro', nome: 'Gastro', condicoes: ['Refluxo (DRGE)', 'Cirrose'] },
   { id: 'neuro', nome: 'Neurologia', condicoes: ['Enxaqueca', 'Epilepsia'] },
   { id: 'psiquiatria', nome: 'Saúde mental', condicoes: ['Depressão', 'Ansiedade'] },
   { id: 'gestacao', nome: 'Gestação', condicoes: ['Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação'] },
@@ -1349,6 +1416,103 @@ export const modelosEnfermaria: ModeloEnfermaria[] = [
       { item: 'Dipirona 500 mg VO 6/6h ou paracetamol 500 mg a 1 g 6/6h (máx. 4 g/dia) se febre ou dor. Não usar AINE, AAS nem corticoide', grupo: 'Sintomáticos', referencia: 'ms-dengue-2024' },
       { item: 'Sinais vitais, PA e diurese de 1/1h na expansão (meta 1 mL/kg/h); hematócrito 2 h após cada fase', grupo: 'Cuidados', referencia: 'ms-dengue-2024' },
       { item: 'Hemograma, albumina e transaminases; internação mínima de 48 h', grupo: 'Exames', referencia: 'ms-dengue-2024' },
+    ],
+  },
+  {
+    id: 'pos-op-abdominal',
+    nome: 'Pós-op abdominal',
+    titulo: 'Exemplo: pós-operatório de cirurgia abdominal de médio ou grande porte (protocolo ACERTO)',
+    itens: [
+      { item: 'Dieta oral líquida no pós-operatório imediato ou em até 24 h, se estável; progredir conforme aceitação (vale também com anastomose)', grupo: 'Dieta', referencia: 'acerto-2017' },
+      { item: 'Soro venoso só até a dieta oral ser aceita; evitar sobrecarga de líquidos', grupo: 'Hidratação', referencia: 'acerto-2017' },
+      { item: 'Dipirona 1 g EV 6/6h em horário fixo; associar outros analgésicos conforme a dor, poupando opioide', grupo: 'Analgesia', referencia: 'acerto-2017' },
+      { item: 'Ondansetrona 4 mg EV até 8/8h se náusea ou vômito (conferir com o protocolo do serviço)', grupo: 'Sintomáticos' },
+      { item: 'Enoxaparina 40 mg SC 1x/dia, conforme o risco de TEV e o protocolo do serviço', grupo: 'Profilaxia de TEV', referencia: 'sbacv-tev' },
+      { item: 'Sentar fora do leito e deambular no pós-operatório imediato; goma de mascar para acelerar o trânsito', grupo: 'Mobilização', referencia: 'acerto-2017' },
+      { item: 'Sinais vitais e dor (escala) 6/6h; diurese; curativo da ferida; retirar sonda vesical o quanto antes', grupo: 'Cuidados de enfermagem' },
+      { item: 'Sem 60% da meta calórica pela via digestiva após 5 dias: discutir nutrição parenteral', grupo: 'Nutrição', referencia: 'acerto-2017' },
+    ],
+  },
+  {
+    id: 'pos-op-videocole',
+    nome: 'Pós-op videocolecistectomia',
+    titulo: 'Exemplo: pós-operatório de videocolecistectomia ou hernioplastia (protocolo ACERTO)',
+    itens: [
+      { item: 'Dieta oral liberada após a recuperação anestésica', grupo: 'Dieta', referencia: 'acerto-2017' },
+      { item: 'Sem soro venoso de manutenção: hidratação oral', grupo: 'Hidratação', referencia: 'acerto-2017' },
+      { item: 'Dipirona 1 g VO 6/6h se dor; evitar opioide', grupo: 'Analgesia', referencia: 'acerto-2017' },
+      { item: 'Ondansetrona 4 mg VO ou EV até 8/8h se náusea (conferir com o protocolo do serviço)', grupo: 'Sintomáticos' },
+      { item: 'Deambulação precoce', grupo: 'Mobilização', referencia: 'acerto-2017' },
+      { item: 'Sinais vitais 6/6h; orientar sinais de alarme na alta (febre, icterícia, dor que piora)', grupo: 'Cuidados de enfermagem' },
+    ],
+  },
+  {
+    id: 'cad',
+    nome: 'CAD',
+    titulo: 'Exemplo: cetoacidose diabética no adulto (internação)',
+    itens: [
+      { item: 'Jejum enquanto houver vômitos ou rebaixamento', grupo: 'Dieta' },
+      { item: 'SF 0,9% 15–20 mL/kg na 1ª hora; depois conforme sódio corrigido e volemia', grupo: 'Hidratação', referencia: 'sbd-cad' },
+      { item: 'Insulina regular EV em bomba 0,1 U/kg/h, sem bólus, só se K ≥3,3 mEq/L', grupo: 'Insulina', referencia: 'sbd-cad' },
+      { item: 'KCl 10–30 mEq/h no soro se K <5,2 mEq/L e diurese presente', grupo: 'Potássio', referencia: 'sbd-cad' },
+      { item: 'Glicemia 200–250 mg/dL: SG 5% e insulina 0,02–0,05 U/kg/h', grupo: 'Insulina', referencia: 'sbd-cad' },
+      { item: 'Bicarbonato só se pH <6,9', grupo: 'Outros', referencia: 'sbd-cad' },
+      { item: 'Glicemia capilar 1/1h; potássio e gasometria venosa a cada 2–4 h', grupo: 'Monitorização', referencia: 'sbd-cad' },
+      { item: 'Resolvida e aceitando dieta: insulina SC pelo menos 2 h antes de desligar a bomba', grupo: 'Transição', referencia: 'sbd-cad' },
+    ],
+  },
+  {
+    id: 'hda-varicosa',
+    nome: 'HDA varicosa',
+    titulo: 'Exemplo: hemorragia digestiva alta varicosa no cirrótico',
+    itens: [
+      { item: 'Jejum; cabeceira elevada; dois acessos venosos calibrosos', grupo: 'Dieta e cuidados' },
+      { item: 'Concentrado de hemácias para Hb entre 7 e 9 g/dL; não transfundir pelo INR', grupo: 'Hemoderivados', referencia: 'sbh-varizes-2017' },
+      { item: 'Terlipressina 2 mg EV, depois 1–2 mg EV 4/4h por 48 h e 1 mg 4/4h até completar 5 dias', grupo: 'Vasoativo', referencia: 'sbh-varizes-2017' },
+      { item: 'Ceftriaxona 1 g EV 1x/dia por até 7 dias', grupo: 'Antibiótico', referencia: 'sbh-varizes-2017' },
+      { item: 'Lactulose 30 mL VO ou por sonda, ajustando para 2–3 evacuações/dia', grupo: 'Prevenção de encefalopatia', referencia: 'hc-ufmg-eh-2024' },
+      { item: 'Endoscopia digestiva alta com ligadura em até 12 h', grupo: 'Procedimento', referencia: 'sbh-varizes-2017' },
+      { item: 'Sinais vitais 1/1h nas primeiras horas; hemograma, coagulograma, função renal e hepática', grupo: 'Monitorização' },
+    ],
+  },
+  {
+    id: 'cirrose-pbe',
+    nome: 'Cirrose com PBE',
+    titulo: 'Exemplo: cirrose com ascite e peritonite bacteriana espontânea',
+    itens: [
+      { item: 'Dieta com cerca de 2 g de sódio; sem restrição de proteína', grupo: 'Dieta', referencia: 'sbh-ascite' },
+      { item: 'Ceftriaxona 1 g EV 12/12h por 5 dias', grupo: 'Antibiótico', referencia: 'fmrp-pbe' },
+      { item: 'Albumina humana 20%: 1,5 g/kg no D1 (máx. 150 g) e 1 g/kg no D3 (máx. 100 g)', grupo: 'Albumina', referencia: 'fmrp-pbe' },
+      { item: 'Suspender diuréticos e nefrotóxicos (AINE, aminoglicosídeo, contraste) se houver piora renal', grupo: 'Rim', referencia: 'hu-ufgd-ira-cirrose-2023' },
+      { item: 'Lactulose 30 mL VO 2–4x/dia se encefalopatia, para 2–3 evacuações/dia', grupo: 'Encefalopatia', referencia: 'hc-ufmg-eh-2024' },
+      { item: 'Peso diário, diurese, creatinina, sódio e potássio diários', grupo: 'Monitorização' },
+    ],
+  },
+  {
+    id: 'pielonefrite',
+    nome: 'Pielonefrite',
+    titulo: 'Exemplo: pielonefrite aguda com critério de internação',
+    itens: [
+      { item: 'Dieta livre conforme aceitação; estimular líquidos', grupo: 'Dieta' },
+      { item: 'Urina I, urocultura e hemoculturas antes da 1ª dose', grupo: 'Exames', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Ceftriaxona 1 g EV 12/12h (ou 2 g 1x/dia)', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Dipirona 1 g EV 6/6h se dor ou febre', grupo: 'Sintomáticos' },
+      { item: 'Reavaliar em 24–48 h; melhorou e aceita VO: passar para oral conforme antibiograma', grupo: 'Plano', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Sem melhora em 48 h: imagem para afastar obstrução ou abscesso', grupo: 'Plano' },
+    ],
+  },
+  {
+    id: 'dpoc-exacerbada',
+    nome: 'DPOC exacerbada',
+    titulo: 'Exemplo: exacerbação de DPOC, internação em enfermaria',
+    itens: [
+      { item: 'Dieta livre conforme aceitação; cabeceira elevada', grupo: 'Dieta' },
+      { item: 'Oxigênio por cateter se hipoxemia, com oximetria contínua (evitar hiperóxia)', grupo: 'Oxigênio' },
+      { item: 'Salbutamol 100 mcg/jato com espaçador, 2–4 jatos (200–400 mcg) a cada 4–6 h; ipratrópio 40 mcg', grupo: 'Broncodilatador', referencia: 'pcdt-dpoc-2025' },
+      { item: 'Prednisona 40 mg VO 1x/dia por 5 dias (sem via oral: hidrocortisona 200 mg EV 6/6h)', grupo: 'Corticoide', referencia: 'pcdt-dpoc-2025' },
+      { item: 'Antibiótico só se indicado pela gravidade ou microbiologia', grupo: 'Antibiótico', referencia: 'pcdt-dpoc-2025' },
+      { item: 'Enoxaparina 40 mg SC 1x/dia', grupo: 'Profilaxia de TEV', referencia: 'sbacv-tev' },
+      { item: 'Fisioterapia respiratória; revisar técnica inalatória e tabagismo antes da alta', grupo: 'Cuidados' },
     ],
   },
 ]
