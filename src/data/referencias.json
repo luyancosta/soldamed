@@ -575,7 +575,7 @@
     "url": "https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/AntimicrobianosnaPrticaClnica_GuiaparaAPS.pdf",
     "verificadoEm": "2026-12-15",
     "area": "Infectologia",
-    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única. Celulite/erisipela: diagnóstico clínico (na dúvida, tratar como celulite); adulto amoxicilina-clavulanato 500/125 mg 8/8h ou cefalexina 1 g 6/6h; criança amox-clav 50–90 mg/kg/dia 8/8h ou cefalexina 100 mg/kg/dia 6/6h (máx. 1 g/dose); 5–7 dias; elevar o membro, tratar porta de entrada (tinea pedis, onicomicose) e condições de base; internar se sepse, progressão rápida, dor desproporcional ou sinais de infecção necrotizante."
+    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única. Celulite/erisipela: diagnóstico clínico (na dúvida, tratar como celulite); adulto amoxicilina-clavulanato 500/125 mg 8/8h ou cefalexina 1 g 6/6h; criança amox-clav 50–90 mg/kg/dia 8/8h ou cefalexina 100 mg/kg/dia 6/6h (máx. 1 g/dose); 5–7 dias; elevar o membro, tratar porta de entrada (tinea pedis, onicomicose) e condições de base; internar se sepse, progressão rápida, dor desproporcional ou sinais de infecção necrotizante. Pielonefrite: suspeita com febre ou Giordano positivo; Urina I e urocultura em todos; internar na sepse, febre alta persistente, dor intensa, sem via oral ou suspeita de obstrução; ciprofloxacino 500 mg VO (400 mg IV) 12/12h, levofloxacino 500–750 mg/dia ou ceftriaxona 1 g 12/12h ou 2 g/dia; melhora esperada em 24–48 h."
   },
   {
     "id": "sbp-diarreia-2023",
@@ -727,5 +727,92 @@
     "area": "Urgência",
     "observacao": "Urgência: sintomas, ECG alterado, arritmia ou K >6,5; ou K >5,5 com insuficiência renal, oligúria, lise celular, sangramento digestivo ou cirurgia de urgência. Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5% em 2–5 min (30 min se digitálico), repetir após 5 min se o ECG seguir alterado. Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) em 10–30 min, até 4/4h; sem glicose se glicemia >250. Salbutamol ou fenoterol 10 gotas + 5 mL SF nebulizados até 4/4h. Bicarbonato de sódio 8,4% 1 mEq/kg em 15–20 min se acidose. Furosemida 40–80 mg EV se hipervolemia. Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não em íleo, pós-operatório, obstrução). Diálise se refratária ou DRC terminal. Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina, trimetoprim. Pseudo-hipercalemia: repetir coleta sem garrote.",
     "pendente": "Protocolo institucional de 2020. Há protocolo Ebserh mais novo (HUAC-UFCG, PRT.UUE.001, versão 30/11/2024) que não pôde ser lido aqui; conferir as doses."
+  },
+  {
+    "id": "pcdt-pep-2024",
+    "titulo": "PCDT para Profilaxia Pós-Exposição de Risco (PEP) à Infecção pelo HIV, IST e Hepatites Virais",
+    "orgao": "Ministério da Saúde",
+    "ano": 2024,
+    "citacao": "Portaria SECTICS/MS nº 14, de 8 de abril de 2024 (texto atualizado em 19/03/2025)",
+    "doi": "",
+    "url": "https://ses.saude.sp.gov.br/resources/crt/assistencia/pcdt/pcdt_pep_interativo_2024.pdf",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "Quatro perguntas: material de risco, exposição de risco, atendimento em até 72 h, pessoa exposta não reagente para HIV. Preferencial (inclusive gestante em qualquer idade gestacional): TDF/3TC 300/300 mg 1x/dia + DTG 50 mg 1x/dia por 28 dias. Sem TDF: AZT/3TC 300/150 12/12h + DTG. Sem DTG: TDF/3TC + darunavir 800 + ritonavir 100 1x/dia. Com rifampicina, carbamazepina, fenitoína ou fenobarbital: DTG 50 mg 12/12h. HIV de novo em 30 dias e na consulta de 12 semanas. Hepatite B: vacina (idealmente em 24 h) e IGHAHB 0,06 mL/kg em situações específicas. Violência sexual: penicilina benzatina 2,4 milhões UI, ceftriaxona 500 mg + azitromicina 1 g, metronidazol (não no 1º trimestre)."
+  },
+  {
+    "id": "pcdt-prep-2025",
+    "titulo": "PCDT para Profilaxia Pré-Exposição (PrEP) Oral à Infecção pelo HIV",
+    "orgao": "Ministério da Saúde",
+    "ano": 2025,
+    "citacao": "Brasília: Ministério da Saúde, 2025. ISBN 978-65-5993-714-1",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/publicacoes_ms/ProtocoloClnicoeDiretrizesTeraputicasparaProfilaxiaPrExposioPrEPOralInfecopeloHIV.pdf",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "A partir de 15 anos e ≥35 kg, sexualmente ativo com vulnerabilidade ao HIV. TDF/FTC 300/200 mg. Diária: 2 comprimidos no 1º dia e depois 1/dia; proteção em 7 dias (mulheres cis, pessoas trans designadas femininas, uso de estradiol) ou 2 h (demais). Sob demanda 2+1+1 só para homens cis, pessoas não binárias designadas masculinas e mulheres trans/travestis sem estradiol, com relações <2x/semana. Contraindicações: HIV reagente, ClCr <60 mL/min. Exames: HIV, sífilis, HBsAg/anti-HBc, anti-HCV, creatinina (obrigatória ≥30 anos ou fator de risco). 1ª dispensação 30 dias; depois a cada 120 dias. Para parar: 7 dias (mulheres cis/estradiol) ou 2 dias após a última exposição."
+  },
+  {
+    "id": "pcdt-hiv-2024",
+    "titulo": "PCDT para Manejo da Infecção pelo HIV em Adultos – Módulo 1: Tratamento",
+    "orgao": "Ministério da Saúde",
+    "ano": 2024,
+    "citacao": "Brasília: Ministério da Saúde, 2024",
+    "doi": "",
+    "url": "https://portal.saude.sp.gov.br/resources/crt/assistencia/pcdt/pcdt_hiv_modulo_1_2024_1.pdf",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "TARV no mesmo dia ou em até 7 dias, sem esperar CD4 e carga viral. Preferencial: TDF/3TC 300/300 + DTG 50 1x/dia. Sem DTG: darunavir/ritonavir ou efavirenz. TDF contraindicado com TFGe <60 (abacavir se HLA-B*5701 negativo, ou zidovudina). TB: DTG 50 mg 12/12h até 15 dias após o fim do tratamento da TB; meningite tuberculosa ou criptocócica: TARV em 4–6 semanas. Carga viral 8 semanas após iniciar; depois a cada 6 meses; falha >200 cópias. Prova tuberculínica/IGRA se CD4 >350; com CD4 <350 avaliar TPT sem testar.",
+    "pendente": "Não foram lidas no texto as seções de terapia dupla (3TC+DTG) e de profilaxia com sulfametoxazol-trimetoprima."
+  },
+  {
+    "id": "pcdt-hepatite-b-2023",
+    "titulo": "PCDT de Hepatite B e Coinfecções",
+    "orgao": "Ministério da Saúde",
+    "ano": 2023,
+    "citacao": "Brasília: Ministério da Saúde, 2023. ISBN 978-65-5993-504-8",
+    "doi": "",
+    "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2023/protocolo-clinico-e-diretrizes-terapeuticas-de-hepatite-b-e-coinfeccoes-2023_.pdf",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "Tratar: HBV-DNA ≥2.000 UI/mL e ALT ≥52 U/L (homem) ou ≥37 U/L (mulher) em 2 medidas com 3 meses de intervalo; HBV-DNA ≥2.000 com ALT normal se elastografia >9 kPa; cirrose ou fibrose avançada; HBeAg reagente >30 anos; história familiar de CHC; coinfecção HIV/HCV/HDV; imunossupressão/quimioterapia; gestante com carga viral alta. TDF 300 mg/dia (inclusive na gestação). Entecavir 0,5 mg/dia em jejum (1 mg na cirrose descompensada; não na gestação, nem após lamivudina). TAF 25 mg/dia se TDF e ETV não puderem. RN de mãe HBsAg+: vacina e IGHAHB nas primeiras 12 h.",
+    "pendente": "A Conitec abriu em 2026 consulta pública (CP 98) para atualizar este PCDT (novos cortes de ALT, APRI, MASLD e diabetes). Trocar quando sair a portaria."
+  },
+  {
+    "id": "pcdt-hepatite-c-2026",
+    "titulo": "PCDT Hepatite C e Coinfecções",
+    "orgao": "Ministério da Saúde",
+    "ano": 2026,
+    "citacao": "Portaria SCTIE/MS nº 39, de 20 de julho de 2026",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/relatorios/portaria/2026/portaria-sctiems-no-39-de-20-de-julho-de-2026/@@display-file/file",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "Anti-HCV de rastreio; confirmar com HCV-RNA. Tratar todos, independentemente da fibrose; genotipagem não é mais exigida. APRI <1 sem cirrose: sofosbuvir 400 mg + daclatasvir 60 mg 1x/dia por 12 semanas. APRI ≥1 ou Child A: sofosbuvir/velpatasvir 1x/dia por 12 semanas. Child B/C: sofosbuvir/velpatasvir 24 semanas. RVS: HCV-RNA indetectável 12 semanas após o fim. Retratamento: SOF/VEL/VOX 12 semanas. APS trata quem tem APRI <1, sem cirrose nem coinfecção HIV/HBV, não gestante, ≥18 anos, ClCr ≥30. Beta-hCG antes; gestação contraindica."
+  },
+  {
+    "id": "pcdt-hanseniase-2022",
+    "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Hanseníase",
+    "orgao": "Ministério da Saúde",
+    "ano": 2022,
+    "citacao": "Portaria SCTIE/MS nº 67, de 7 de julho de 2022",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/20220818_pcdt_hanseniase.pdf",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "Sinais cardinais: lesão de pele com alteração de sensibilidade; espessamento de nervo com alteração sensitiva, motora ou autonômica; baciloscopia ou biópsia positiva. PB: 1–5 lesões e baciloscopia negativa; MB: >5 lesões e/ou baciloscopia positiva (dúvida: tratar como MB). PQT-U adulto >50 kg: mensal supervisionada rifampicina 600 + clofazimina 300 + dapsona 100; diária clofazimina 50 + dapsona 100. 30–50 kg: mensal rifampicina 450 + clofazimina 150 + dapsona 50; diária clofazimina 50 em dias alternados + dapsona 50. <30 kg: por kg. PB 6 meses, MB 12 meses. Reação tipo 1: prednisona 1 mg/kg/dia com redução lenta (≥6 meses), profilaxia de estrongiloidíase. Tipo 2: talidomida 100–400 mg/dia (só ≥18 anos), AAS 100 mg se talidomida + corticoide; pentoxifilina alternativa. Gestação e amamentação não contraindicam a PQT-U; rifampicina reduz o efeito do anticoncepcional oral."
+  },
+  {
+    "id": "ms-leishmaniose-visceral",
+    "titulo": "Leishmaniose visceral: diagnóstico e tratamento (orientações aos profissionais de saúde)",
+    "orgao": "Ministério da Saúde",
+    "ano": 2021,
+    "citacao": "Folder para profissionais de saúde. Brasília: Ministério da Saúde, 2021",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/campanhas-da-saude/2021/leishmanioses/acesse-as-pecas/folder-profissionais-de-saude-leishmaniose-visceral.pdf/@@download/file",
+    "verificadoEm": "2026-12-16",
+    "area": "Infectologia",
+    "observacao": "Antimoniato de N-metil glucamina 20 mg de Sb+5/kg/dia por 20 a 40 dias, EV ou IM, máximo de 3 ampolas/dia; monitorar enzimas hepáticas, função renal, amilase e lipase. Anfotericina B lipossomal 3 mg/kg/dia por 7 dias ou 4 mg/kg/dia por 5 dias para gestantes e quem tem critério de tratamento hospitalar; monitorar função renal, potássio e magnésio. Contraindicações ao antimonial incluem QTc >450 ms, insuficiência cardíaca, HIV e imunossupressão.",
+    "pendente": "Não há PCDT de leishmaniose visceral. A Conitec avaliou em 2026 as formulações lipídicas de anfotericina B e a associação com miltefosina em imunocomprometidos; acompanhar a decisão."
   }
 ]

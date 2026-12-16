@@ -1412,6 +1412,251 @@ export const condicoes: Condicao[] = [
     ferramenta: { rota: '/plantao/hipercalemia', nome: 'Protocolo no Plantão' },
     harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
   },
+  // ───────── Área 6A: infectologia no Brasil ─────────
+  {
+    id: 'hiv-profilaxias',
+    nome: 'HIV: PEP e PrEP',
+    sistema: 'infeccoes',
+    catalogo: 'HIV: PEP e PrEP',
+    resumo: 'PEP: começar o quanto antes, em até 72 h, com tenofovir/lamivudina + dolutegravir por 28 dias. PrEP: tenofovir/entricitabina diária (ou 2+1+1 para quem tem indicação), a partir de 15 anos e 35 kg, com ClCr ≥60.',
+    secoes: [
+      {
+        titulo: 'PEP: quando indicar',
+        itens: [
+          'Quatro perguntas, todas com "sim": o material é de risco? A exposição é de risco? Chegou em até 72 h? A pessoa exposta é não reagente no teste rápido de HIV?',
+          'Fazer teste rápido de HIV antes. Pesquisar também sífilis, hepatites B e C e gravidez.',
+        ],
+      },
+      {
+        titulo: 'PEP: esquema (28 dias)',
+        itens: [
+          'Preferencial, inclusive na gestante: tenofovir/lamivudina (TDF/3TC) 300/300 mg 1x/dia + dolutegravir 50 mg 1x/dia.',
+          'Sem tenofovir: zidovudina/lamivudina 300/150 mg 12/12h + dolutegravir.',
+          'Sem dolutegravir: TDF/3TC + darunavir 800 mg + ritonavir 100 mg 1x/dia.',
+          'Com rifampicina, carbamazepina, fenitoína ou fenobarbital: dolutegravir 50 mg de 12/12h.',
+          'Dispensar o tratamento inteiro. Repetir o teste de HIV em 30 dias e na consulta de 12 semanas.',
+        ],
+      },
+      {
+        titulo: 'PEP: hepatite B e IST',
+        itens: [
+          'HBsAg não reagente e suscetível: vacina contra hepatite B, de preferência nas primeiras 24 h; imunoglobulina (0,06 mL/kg IM) em situações específicas, como violência sexual.',
+          'Violência sexual: penicilina benzatina 2,4 milhões UI, ceftriaxona 500 mg IM + azitromicina 1 g, e metronidazol (não no 1º trimestre). Oferecer anticoncepção de emergência.',
+        ],
+      },
+      {
+        titulo: 'PrEP',
+        itens: [
+          'Para pessoas a partir de 15 anos e ≥35 kg, sexualmente ativas e com maior vulnerabilidade ao HIV.',
+          'Tenofovir/entricitabina (TDF/FTC) 300/200 mg. Diária: 2 comprimidos no 1º dia e depois 1 por dia.',
+          'Proteção: em 7 dias para mulheres cis, pessoas trans designadas femininas e quem usa estradiol; em 2 h para os demais.',
+          'Sob demanda (2+1+1): 2 comprimidos de 2 a 24 h antes, 1 após 24 h e 1 após 48 h. Só para homens cis, pessoas não binárias designadas masculinas e mulheres trans ou travestis sem estradiol, com relações menos de 2 vezes por semana.',
+          'Contraindicações: HIV reagente ou ClCr <60 mL/min. Creatinina obrigatória a partir de 30 anos ou com fator de risco.',
+          'Primeira dispensação para 30 dias; depois, consultas a cada 4 meses com teste de HIV e de IST.',
+          'Para parar: manter 7 dias (mulheres cis e uso de estradiol) ou 2 dias (demais) após a última exposição.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-pep-2024', 'pcdt-prep-2025'],
+    harrison: 'cap. 197 (Doenças causadas pelo HIV)',
+  },
+  {
+    id: 'hiv-tratamento',
+    nome: 'HIV: tratamento inicial',
+    sistema: 'infeccoes',
+    catalogo: 'HIV: tratamento',
+    resumo: 'Iniciar a TARV no mesmo dia ou em até 7 dias, sem esperar CD4 e carga viral, com tenofovir/lamivudina + dolutegravir. Carga viral em 8 semanas; meta indetectável.',
+    secoes: [
+      {
+        titulo: 'Quando e com o quê',
+        itens: [
+          'No mesmo dia do diagnóstico ou em até 7 dias, qualquer que seja o CD4.',
+          'Preferencial: tenofovir/lamivudina 300/300 mg + dolutegravir 50 mg, 1x/dia.',
+          'Sem dolutegravir: darunavir/ritonavir ou efavirenz.',
+          'TFGe <60: não usar tenofovir; usar abacavir (só se HLA-B*5701 negativo) ou zidovudina.',
+        ],
+      },
+      {
+        titulo: 'Tuberculose e meningites',
+        itens: [
+          'Com tuberculose: dolutegravir 50 mg de 12/12h, até 15 dias após terminar o tratamento da TB. A rifampicina contraindica os inibidores de protease.',
+          'Meningite tuberculosa ou criptocócica: iniciar a TARV entre 4 e 6 semanas após o tratamento da infecção.',
+        ],
+      },
+      {
+        titulo: 'Exames e seguimento',
+        itens: [
+          'Iniciais: CD4, carga viral, hemograma, função renal e hepática, glicemia, lipídios, sífilis, hepatites virais, toxoplasmose, Chagas e radiografia de tórax.',
+          'CD4 <200 ou doença avançada: LF-LAM e antígeno criptocócico (CrAg).',
+          'Prova tuberculínica ou IGRA se CD4 >350; com CD4 <350, avaliar tratamento preventivo da TB sem exigir o teste.',
+          'Carga viral 8 semanas após iniciar ou trocar o esquema; depois, a cada 6 meses. Falha virológica: carga viral confirmada >200 cópias/mL.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-hiv-2024'],
+    harrison: 'cap. 197 (Doenças causadas pelo HIV)',
+  },
+  {
+    id: 'hepatite-b',
+    nome: 'Hepatite B crônica',
+    sistema: 'infeccoes',
+    catalogo: 'Hepatite B',
+    resumo: 'Tratar com HBV-DNA ≥2.000 UI/mL e ALT alta, cirrose, fibrose avançada e outras situações do PCDT. Tenofovir (TDF) 300 mg/dia é a 1ª escolha, inclusive na gestação.',
+    secoes: [
+      {
+        titulo: 'Quem tratar',
+        itens: [
+          'HBV-DNA ≥2.000 UI/mL e ALT ≥52 U/L (homem) ou ≥37 U/L (mulher), em 2 dosagens com 3 meses de intervalo.',
+          'HBV-DNA ≥2.000 com ALT normal: tratar se a elastografia mostrar >9 kPa.',
+          'Cirrose ou fibrose avançada, qualquer carga viral.',
+          'Também: HBeAg reagente após os 30 anos, história familiar de hepatocarcinoma, coinfecção com HIV, HCV ou HDV, imunossupressão ou quimioterapia e gestante com carga viral alta.',
+        ],
+      },
+      {
+        titulo: 'Medicamentos',
+        itens: [
+          'Tenofovir (TDF) 300 mg 1x/dia, com ou sem comida. Corrigir a dose se ClCr <50.',
+          'Entecavir 0,5 mg/dia em jejum quando o TDF deve ser evitado (1 mg na cirrose descompensada). Não usar na gestação, na amamentação nem após uso de lamivudina.',
+          'Tenofovir alafenamida (TAF) 25 mg/dia quando nem TDF nem entecavir puderem ser usados.',
+        ],
+      },
+      {
+        titulo: 'Recém-nascido de mãe HBsAg reagente',
+        itens: ['Vacina contra hepatite B e imunoglobulina (IGHAHB) nas primeiras 12 horas, em locais diferentes.'],
+      },
+    ],
+    referencias: ['pcdt-hepatite-b-2023'],
+    harrison: 'cap. 334 (Hepatite crônica)',
+  },
+  {
+    id: 'hepatite-c',
+    nome: 'Hepatite C',
+    sistema: 'infeccoes',
+    catalogo: 'Hepatite C',
+    resumo: 'Todos com HCV-RNA detectável devem ser tratados. Sem cirrose (APRI <1): sofosbuvir + daclatasvir por 12 semanas, na própria APS. Cura confirmada por HCV-RNA indetectável 12 semanas após o fim.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Anti-HCV é o rastreio. Se reagente, confirmar com HCV-RNA.',
+          'APRI = (AST ÷ limite superior da AST) ÷ plaquetas (×10⁹/L) × 100. APRI <1 afasta doença avançada; ≥2 sugere cirrose.',
+          'Genotipagem não é mais necessária.',
+        ],
+      },
+      {
+        titulo: 'Tratamento (PCDT 2026)',
+        itens: [
+          'APRI <1 e sem cirrose: sofosbuvir 400 mg + daclatasvir 60 mg, 1 comprimido de cada 1x/dia, por 12 semanas.',
+          'APRI ≥1 ou cirrose compensada (Child A): sofosbuvir/velpatasvir 1 comprimido 1x/dia por 12 semanas.',
+          'Cirrose descompensada (Child B ou C): sofosbuvir/velpatasvir por 24 semanas.',
+          'Falha: sofosbuvir/velpatasvir/voxilaprevir por 12 semanas, no especialista.',
+          'Antes de iniciar: beta-hCG (a gestação contraindica) e conferir interações medicamentosas.',
+        ],
+      },
+      {
+        titulo: 'Onde tratar',
+        itens: [
+          'APS: APRI <1, sem cirrose, sem coinfecção HIV ou HBV, não gestante, ≥18 anos, ClCr ≥30.',
+          'Encaminhar: coinfecção, gestação, <18 anos, ClCr <30, quimioterapia, transplante, hepatocarcinoma, uso de amiodarona ou certos anticonvulsivantes, falha prévia.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-hepatite-c-2026'],
+    harrison: 'cap. 334 (Hepatite crônica)',
+  },
+  {
+    id: 'hanseniase',
+    nome: 'Hanseníase',
+    sistema: 'infeccoes',
+    catalogo: 'Hanseníase',
+    resumo: 'Diagnóstico clínico pelos sinais cardinais. PQT-U para todos: 6 meses na paucibacilar e 12 na multibacilar, com dose mensal supervisionada. Examinar todos os contatos.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Sinais cardinais: lesão de pele com alteração de sensibilidade (térmica, dolorosa ou tátil); nervo periférico espessado com alteração sensitiva, motora ou autonômica; bacilo na baciloscopia ou biópsia.',
+          'Paucibacilar (PB): 1 a 5 lesões e baciloscopia negativa. Multibacilar (MB): mais de 5 lesões ou baciloscopia positiva. Na dúvida, tratar como MB.',
+        ],
+      },
+      {
+        titulo: 'PQT-U',
+        itens: [
+          'Adulto >50 kg, dose mensal supervisionada: rifampicina 600 mg + clofazimina 300 mg + dapsona 100 mg.',
+          'Adulto >50 kg, dose diária em casa: clofazimina 50 mg + dapsona 100 mg.',
+          '30 a 50 kg (cartela infantil): mensal rifampicina 450 mg + clofazimina 150 mg + dapsona 50 mg; diária clofazimina 50 mg em dias alternados + dapsona 50 mg.',
+          'Duração: PB 6 meses; MB 12 meses.',
+          'Gestação e amamentação não contraindicam a PQT-U. A rifampicina reduz o efeito do anticoncepcional oral.',
+        ],
+      },
+      {
+        titulo: 'Reações hansênicas',
+        itens: [
+          'Tipo 1 (reação reversa): prednisona 1 mg/kg/dia, reduzindo devagar ao longo de pelo menos 6 meses. Fazer profilaxia de estrongiloidíase (albendazol 400 mg/dia por 3 dias ou ivermectina 200 mcg/kg).',
+          'Tipo 2 (eritema nodoso): talidomida 100–400 mg/dia (só ≥18 anos; é teratogênica). Corticoide se neurite, orquite ou episclerite. Com talidomida + corticoide, associar AAS 100 mg/dia.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-hanseniase-2022'],
+    harrison: 'cap. 174 (Hanseníase)',
+  },
+  {
+    id: 'leishmaniose-visceral',
+    nome: 'Leishmaniose visceral (calazar)',
+    sistema: 'infeccoes',
+    resumo: 'Febre prolongada, hepatoesplenomegalia e citopenias em área endêmica. Antimoniato de meglumina é a 1ª escolha na maioria; anfotericina B lipossomal para gestantes, imunossuprimidos e casos graves.',
+    secoes: [
+      {
+        titulo: 'Suspeitar',
+        itens: [
+          'Febre há mais de 2 semanas, esplenomegalia e emagrecimento, com anemia, leucopenia ou plaquetopenia, em quem vive ou viajou para área endêmica.',
+          'Diagnóstico: teste rápido imunocromatográfico, RIFI ou exame parasitológico (aspirado de medula). Testar HIV em todos.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Antimoniato de N-metil glucamina: 20 mg de Sb+5/kg/dia EV ou IM, por 20 a 40 dias; máximo de 3 ampolas/dia. Monitorar ECG, enzimas hepáticas, função renal, amilase e lipase.',
+          'Não usar o antimonial com QTc >450 ms, insuficiência cardíaca, HIV ou imunossupressão.',
+          'Anfotericina B lipossomal: 3 mg/kg/dia por 7 dias ou 4 mg/kg/dia por 5 dias, para gestantes e quem tem critério de tratamento hospitalar. Monitorar função renal, potássio e magnésio.',
+          'Notificação compulsória.',
+        ],
+      },
+    ],
+    referencias: ['ms-leishmaniose-visceral'],
+    harrison: 'cap. 221 (Leishmaniose)',
+  },
+  {
+    id: 'pielonefrite',
+    nome: 'Pielonefrite aguda',
+    sistema: 'infeccoes',
+    catalogo: 'Pielonefrite',
+    resumo: 'ITU com febre ou Giordano positivo. Urocultura sempre. Sem critério de internação: ciprofloxacino VO; internar na sepse, sem via oral ou com suspeita de obstrução.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Sintomas urinários com febre, dor lombar ou Giordano positivo.',
+          'Urina I e urocultura em todos, antes do antibiótico. Ajustar pelo antibiograma.',
+          'Homem com ITU: examinar a próstata e considerar uretrite.',
+        ],
+      },
+      {
+        titulo: 'Internar se',
+        itens: ['Sepse (dar a 1ª dose e seguir o protocolo de sepse), febre alta persistente ou dor intensa, impossibilidade de via oral, suspeita de obstrução urinária ou gestante.'],
+      },
+      {
+        titulo: 'Antibiótico empírico',
+        itens: [
+          'Ambulatorial: ciprofloxacino 500 mg VO 12/12h, ou levofloxacino 500–750 mg 1x/dia.',
+          'Hospitalar: ceftriaxona 1 g EV 12/12h (ou 2 g 1x/dia), ou ciprofloxacino 400 mg EV 12/12h.',
+          'O guia não fixa a duração; 7 dias de fluoroquinolona é o esquema habitual, ajustando pela resposta e pela urocultura.',
+          'Melhora esperada em 24–48 h. Sem melhora, reavaliar e pedir imagem para afastar obstrução ou abscesso.',
+        ],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024'],
+    harrison: 'cap. 130 (Infecções do trato urinário, pielonefrite e prostatite)',
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

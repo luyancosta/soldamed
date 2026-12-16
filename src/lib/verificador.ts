@@ -9,7 +9,8 @@ const INRA = new Set(['sacubitril-valsartana-50'])
 const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'duas estatinas', ids: new Set(['sinvastatina-40', 'atorvastatina-40']) },
   { nome: 'duas sulfonilureias', ids: new Set(['gliclazida-mr-30', 'glibenclamida-5']) },
-  { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20']) },
+  { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15']) },
+  { nome: 'dois remédios com tenofovir', ids: new Set(['tdf-3tc-300-300', 'tdf-ftc-300-200', 'tenofovir-300-hbv']) },
   { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25']) },
   { nome: 'dois betalactâmicos orais', ids: new Set(['amoxicilina-500', 'amoxicilina-clavulanato-875']) },
   { nome: 'dois antibióticos para cistite', ids: new Set(['fosfomicina-3g', 'nitrofurantoina-100']) },
@@ -43,6 +44,12 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
       alertas.push({ nivel: 'grave', texto: `Duplicidade terapêutica: ${c.nome} na mesma receita.` })
   if (ids.has('doxiciclina-100'))
     alertas.push({ nivel: 'atencao', texto: 'Doxiciclina é contraindicada na gestação: confirmar que não há gravidez.' })
+  if (ids.has('rhze-150-75-400-275') && ids.has('dolutegravir-50'))
+    alertas.push({ nivel: 'grave', texto: 'Rifampicina + dolutegravir: o dolutegravir deve ser 50 mg de 12/12h durante a TB e até 15 dias após.' })
+  if (ids.has('pqt-u-adulto'))
+    alertas.push({ nivel: 'atencao', texto: 'PQT-U tem rifampicina: reduz o efeito do anticoncepcional hormonal; orientar método alternativo.' })
+  if (ids.has('ciprofloxacino-500'))
+    alertas.push({ nivel: 'atencao', texto: 'Ciprofloxacino: não usar na gestação; separar de leite, antiácidos, cálcio e ferro.' })
   if (ids.has('rhze-150-75-400-275'))
     alertas.push({ nivel: 'atencao', texto: 'Rifampicina reduz o efeito de anticoncepcional hormonal, varfarina e outros remédios: revisar interações.' })
   if (ids.has('valproato-250'))

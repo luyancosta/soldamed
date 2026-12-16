@@ -1,7 +1,7 @@
 // CID de cada doença com resumo no app.
 // CID-10: tabela DATASUS (códigos conferidos contra src/data/cid10.json nos testes).
 // CID-11: códigos e títulos copiados do navegador oficial da OMS, versão 2026-01 em português
-// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (área 5 em 15/12/2026). A CID-11 entra no SUS a partir de 2027.
+// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5 e 6A em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
 
 export type CodigoCid = { codigo: string; titulo: string }
 export type CidDaCondicao = { cid10: string[]; cid11: CodigoCid[]; nota?: string }
@@ -162,6 +162,25 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
     ],
   },
   hipercalemia: { cid10: ['E87.5'], cid11: [{ codigo: '5C76', titulo: 'Hiperpotassemia' }] },
+  'hiv-profilaxias': {
+    cid10: ['Z20.6', 'Z29.2'],
+    cid11: [{ codigo: 'QC90.6', titulo: 'Contato com ou exposição ao vírus da imunodeficiência humana' }],
+  },
+  'hiv-tratamento': {
+    cid10: ['B24', 'Z21'],
+    cid11: [{ codigo: '1C62', titulo: 'Doença pelo vírus da imunodeficiência humana sem menção de tuberculose ou malária' }],
+  },
+  'hepatite-b': { cid10: ['B18.1'], cid11: [{ codigo: '1E51.0', titulo: 'Hepatite B crônica' }] },
+  'hepatite-c': { cid10: ['B18.2'], cid11: [{ codigo: '1E51.1', titulo: 'Hepatite C crônica' }] },
+  hanseniase: {
+    cid10: ['A30.9', 'A30.0', 'A30.5'],
+    cid11: [
+      { codigo: '1B20.0', titulo: 'Hanseníase paucibacilar' },
+      { codigo: '1B20.1', titulo: 'Hanseníase multibacilar' },
+    ],
+  },
+  'leishmaniose-visceral': { cid10: ['B55.0'], cid11: [{ codigo: '1F54.0', titulo: 'Leishmaniose visceral' }] },
+  pielonefrite: { cid10: ['N10'], cid11: [{ codigo: 'GB51', titulo: 'Pielonefrite aguda' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */
