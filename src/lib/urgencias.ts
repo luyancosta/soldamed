@@ -95,3 +95,20 @@ export function classificarCiwa(itens: number[]) {
   const gravidade = total >= 20 ? 'grave' : total >= 10 ? 'moderada' : 'leve'
   return { total, gravidade, podeAmbulatorio: total <= 15, medicarSeSintomas: total > 8 } as const
 }
+
+/** Wells para TEP (critérios do protocolo HUWC-UFC, 2017). */
+export const WELLS_TEP: { texto: string; pontos: number }[] = [
+  { texto: 'Sinais clínicos de TVP', pontos: 3 },
+  { texto: 'TEP é a hipótese mais provável', pontos: 3 },
+  { texto: 'FC acima de 100 bpm', pontos: 1.5 },
+  { texto: 'Cirurgia nas últimas 4 semanas ou imobilização ≥3 dias', pontos: 1.5 },
+  { texto: 'TVP ou TEP prévios', pontos: 1.5 },
+  { texto: 'Hemoptise', pontos: 1 },
+  { texto: 'Câncer ativo', pontos: 1 },
+]
+export function calcularWellsTep(marcados: Set<number>, idade?: number) {
+  const pontos = [...marcados].reduce((a, i) => a + (WELLS_TEP[i]?.pontos ?? 0), 0)
+  const probabilidade = pontos >= 7 ? 'alta' : pontos >= 2 ? 'intermediária' : 'baixa'
+  const corteDDimero = idade !== undefined && Number.isFinite(idade) && idade > 50 ? Math.round(idade * 10) : 500
+  return { pontos, probabilidade, usarDDimero: pontos < 7, corteDDimero } as const
+}

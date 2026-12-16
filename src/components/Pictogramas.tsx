@@ -158,7 +158,7 @@ export function Pictogramas({ med }: { med: Medicamento }) {
       {med.continuo ? (
         <div className="picto" style={{ background: '#E3EDE6' }}>
           <Calendario />
-          Todo dia
+          {med.semanal ? '1 vez por semana' : 'Todo dia'}
         </div>
       ) : null}
     </div>

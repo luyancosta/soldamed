@@ -2143,6 +2143,167 @@ export const condicoes: Condicao[] = [
     referencias: ['abs-insonia-2023'],
     harrison: 'cap. 27 (Distúrbios do sono)',
   },
+  // ---------- Área 6D: cardio e pulmão 2 ----------
+  {
+    id: 'doenca-coronariana-cronica',
+    nome: 'Doença coronariana crônica',
+    sistema: 'cardio',
+    catalogo: 'Doença coronariana',
+    resumo: 'Angina estável ou doença coronariana já conhecida. Base do tratamento: AAS, estatina de alta intensidade com LDL abaixo de 50, antianginoso (betabloqueador e/ou bloqueador de canal de cálcio) e nitrato sublingual para a crise. PA abaixo de 130/80, sem fumo e com reabilitação.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Angina típica: desconforto que dura minutos, vem com esforço ou emoção e alivia com repouso ou nitrato. Dor súbita e fugaz, ou contínua por horas, tem pouca chance de ser coronariana.',
+          'A probabilidade pré-teste guia a investigação: abaixo de 5%, em geral não testar; 15–85%, teste funcional (ergométrico, cintilografia, eco de estresse) ou anatômico (angiotomografia); acima de 85%, diagnóstico clínico.',
+          'Dor em repouso, prolongada ou que piora rápido é síndrome coronariana aguda: emergência (ver Dor torácica no Plantão).',
+        ],
+      },
+      {
+        titulo: 'Prevenir eventos',
+        itens: [
+          'AAS 75–100 mg/dia. Após stent: AAS + clopidogrel por cerca de 6 meses (3 se alto risco de sangramento), depois um só.',
+          'Estatina de alta intensidade (atorvastatina 40–80 mg, rosuvastatina 20–40 mg): LDL <50 mg/dL e queda >50%; <40 se novo evento em 2 anos. Somar ezetimiba se não atingir.',
+          'IECA (ou BRA) se hipertensão, FEVE <40%, diabetes ou DRC.',
+          'Diabetes: preferir iSGLT2 ou agonista de GLP-1, que reduzem eventos.',
+          'Colchicina 0,5 mg/dia: reservar ao alto risco apesar da terapia otimizada (muitas interações).',
+          'Rivaroxabana 2,5 mg 12/12h + AAS: opção na alta carga isquêmica, pesando o sangramento.',
+        ],
+      },
+      {
+        titulo: 'Aliviar a angina',
+        itens: [
+          'Betabloqueador (alvo FC de repouso 55–60) e/ou bloqueador de canal de cálcio; escolha individual e combinação precoce. Não somar betabloqueador a verapamil ou diltiazem.',
+          'Crise: dinitrato de isossorbida sublingual, sentado, repetindo a cada 5 min até 15 mg em 15 min. Se não passar: emergência.',
+          'Nitrato de longa ação: deixar 10–14 h por dia sem nitrato (evita tolerância). Nunca com sildenafila ou tadalafila.',
+          'Trimetazidina 35 mg 12/12h (TFG <60: 1x/dia; <30: não usar). Ivabradina 5 mg 12/12h (máx. 7,5) só se ritmo sinusal com FC ≥70. Ranolazina 500 mg 12/12h (até 1.000), vigiar QTc.',
+          'Angina vasoespástica: bloqueador de canal de cálcio; evitar betabloqueador.',
+        ],
+      },
+      {
+        titulo: 'Estilo de vida e prevenção',
+        itens: [
+          'Reabilitação cardíaca e exercício (classe I-A): ≥150 min/semana de aeróbico moderado + resistido.',
+          'Parar de fumar; álcool não protege o coração. Peso: cintura <102 cm (homem) e <88 cm (mulher).',
+          'PA alvo <130/80 mmHg, evitando abaixo de 120/70.',
+          'Vacinas: influenza anual e pneumocócica.',
+        ],
+      },
+      {
+        titulo: 'Quando revascularizar',
+        itens: [
+          'Angina limitante apesar do tratamento clínico otimizado.',
+          'Lesão de tronco, doença multiarterial extensa ou FEVE ≤35% elegível a cirurgia: encaminhar ao cardiologista (cirurgia costuma ser preferida nos casos complexos).',
+        ],
+      },
+    ],
+    referencias: ['sbc-scc-2025', 'sbc-dislipidemia'],
+    harrison: 'cap. 267 (Cardiopatia isquêmica)',
+  },
+  {
+    id: 'tromboembolismo-pulmonar',
+    nome: 'Tromboembolismo pulmonar (TEP)',
+    sistema: 'hemato',
+    catalogo: 'Embolia pulmonar (TEP)',
+    resumo: 'Wells e D-dímero decidem quem vai para a angiotomografia. Estratificar pelo choque, ventrículo direito e troponina. Estável: anticoagulante oral direto por pelo menos 3 meses, muitas vezes em casa. Choque: trombólise.',
+    secoes: [
+      {
+        titulo: 'Suspeita e diagnóstico',
+        itens: [
+          'Wells: sinais de TVP 3; TEP como hipótese mais provável 3; FC >100 1,5; cirurgia ou imobilização recente 1,5; TEV prévio 1,5; hemoptise 1; câncer 1 (calculadora no Plantão).',
+          'Baixa (0–1) ou intermediária (2–6): D-dímero. Normal (<500 ng/mL, ou idade × 10 acima de 50 anos) exclui TEP.',
+          'Alta probabilidade (≥7) ou D-dímero alterado: angiotomografia de tórax. Contraste contraindicado: cintilografia V/Q.',
+          'Instável: ecocardiograma à beira do leito; VD normal praticamente afasta TEP como causa do choque.',
+        ],
+      },
+      {
+        titulo: 'Gravidade',
+        itens: [
+          'Alto risco: hipotensão sustentada (>15 min) ou necessidade de vasopressor.',
+          'Intermediário-alto: disfunção de VD na imagem + troponina ou BNP elevados (mortalidade precoce ≈ 9%). Intermediário-baixo: só um dos dois.',
+          'Baixo risco: sem nenhum, com suporte social e acesso garantido ao retorno → pode tratar em casa.',
+        ],
+      },
+      {
+        titulo: 'Anticoagulação',
+        itens: [
+          'DOAC é preferido à varfarina (recomendação forte): rivaroxabana 15 mg 12/12h por 21 dias e depois 20 mg/dia, ou apixabana 10 mg 12/12h por 7 dias e depois 5 mg 12/12h, sem heparina antes.',
+          'Não usar DOAC na síndrome antifosfolípide (varfarina, INR 2–3), na gestação ou amamentação (heparina de baixo peso) e com ClCr ≤30 (exceto apixabana).',
+          'Câncer ativo: DOAC é preferido à heparina de baixo peso; mínimo de 6 meses.',
+          'Instável ou candidato a trombólise: começar com heparina não fracionada.',
+        ],
+      },
+      {
+        titulo: 'Trombólise',
+        itens: [
+          'Alto risco (choque): trombólise sistêmica, alteplase 100 mg EV em 2 h. Contraindicada ou sem resposta: embolectomia.',
+          'Intermediário-alto: não trombolisar de rotina; monitorizar e trombolisar se descompensar.',
+        ],
+      },
+      {
+        titulo: 'Duração',
+        itens: [
+          'Fator transitório maior (cirurgia, trauma, imobilização): 3 meses.',
+          'Não provocado: estender por tempo indefinido após 3 meses, reavaliando o risco de sangramento; dose reduzida é alternativa (rivaroxabana 10 mg/dia ou apixabana 2,5 mg 12/12h).',
+        ],
+      },
+    ],
+    referencias: ['sbpt-tep-2025', 'ufc-tep-2017', 'sbacv-tev'],
+    harrison: 'cap. 273 (Trombose venosa profunda e tromboembolismo pulmonar)',
+    ferramenta: { rota: '/plantao/tep', nome: 'Wells para TEP' },
+  },
+  {
+    id: 'obesidade',
+    nome: 'Obesidade',
+    sistema: 'endocrino',
+    catalogo: 'Obesidade',
+    resumo: 'Doença crônica. Remédio junto com mudança de estilo de vida desde o início se IMC ≥30, ou ≥27 com complicação. Preferir alta potência (semaglutida 2,4 mg ou tirzepatida). Meta clínica: perder pelo menos 10%. Nenhum remédio para obesidade está no SUS.',
+    secoes: [
+      {
+        titulo: 'Avaliação',
+        itens: [
+          'IMC: 25–29,9 sobrepeso; 30–34,9 grau I; 35–39,9 grau II; ≥40 grau III. Medir também a cintura: relação cintura/altura >0,5 indica excesso de gordura (calculadora em Calculadoras).',
+          'Buscar complicações: pré-diabetes e diabetes, hipertensão, dislipidemia, apneia do sono, esteatose (DHGM), artrose, DRC, doença cardiovascular.',
+          'Revisar remédios que engordam e causas secundárias quando houver pista clínica.',
+        ],
+      },
+      {
+        titulo: 'Quando usar remédio (ABESO 2026)',
+        itens: [
+          'IMC ≥30, ou ≥27 com complicação da adiposidade, ou cintura/altura >0,5 com complicação.',
+          'Sempre junto com dieta e atividade física, desde o início; não precisa “tentar só estilo de vida” antes.',
+          'Contraindicado na gestação, amamentação ou em quem tenta engravidar.',
+        ],
+      },
+      {
+        titulo: 'Escolha do remédio',
+        itens: [
+          'Alta potência (perda ≥10% além do placebo), preferidas: semaglutida 2,4 mg/semana e tirzepatida.',
+          'Baixa a média: liraglutida 3 mg/dia, naltrexona + bupropiona, sibutramina. Muito baixa: orlistate 120 mg 3x/dia.',
+          'DCV aterosclerótica sem diabetes: semaglutida 2,4 mg (sibutramina não recomendada). IC com FE preservada: semaglutida ou tirzepatida. Pré-diabetes: metformina, orlistate ou um GLP-1.',
+          'Não usar fórmulas manipuladas, nem associar dois GLP-1, nem sibutramina com naltrexona + bupropiona.',
+        ],
+      },
+      {
+        titulo: 'Seguimento',
+        itens: [
+          'Reavaliar todo mês nos 3 primeiros meses. Sem perda de ≥5% em 12 semanas na dose tolerada: considerar trocar.',
+          'Manter o tratamento a longo prazo, de preferência com o mesmo remédio; parar costuma trazer o peso de volta.',
+          'GLP-1: subir a dose devagar (náusea, vômitos, constipação). Pela bula, não usar com história pessoal ou familiar de carcinoma medular de tireoide ou NEM 2.',
+          'Obesidade grave sem resposta ao tratamento clínico: discutir cirurgia bariátrica pelos critérios do CFM.',
+        ],
+      },
+      {
+        titulo: 'No SUS',
+        itens: [
+          'A Conitec decidiu em 2025 não incorporar liraglutida nem semaglutida para obesidade; o cuidado no SUS segue com equipe multiprofissional e cirurgia bariátrica nos critérios.',
+        ],
+      },
+    ],
+    referencias: ['abeso-farmaco-2026', 'conitec-glp1-obesidade-2025', 'sbc-scc-2025'],
+    harrison: 'caps. 394 e 395 (Obesidade)',
+    ferramenta: { rota: '/calculadoras/peso', nome: 'IMC e cintura/altura' },
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

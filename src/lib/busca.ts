@@ -31,6 +31,8 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Anafilaxia: dose de adrenalina', tipo: 'Plantão · Urgência', rota: '/plantao/anafilaxia', termos: 'adrenalina epinefrina choque anafilatico alergia grave reacao alergica' },
   { titulo: 'Hipercalemia: tratamento de urgência', tipo: 'Plantão · Urgência', rota: '/plantao/hipercalemia', termos: 'potassio hiperpotassemia gluconato calcio insulina glicose solucao polarizante sorcal' },
   { titulo: 'Hiponatremia: limite de correção e NaCl 3%', tipo: 'Plantão · Urgência', rota: '/plantao/hiponatremia', termos: 'sodio hiponatremia salina hipertonica desmielinizacao siadh' },
+  { titulo: 'TEP: escore de Wells e D-dímero', tipo: 'Plantão · Pneumologia', rota: '/plantao/tep', termos: 'embolia pulmonar tep wells d dimero angiotomografia trombolise tromboembolismo' },
+  { titulo: 'IMC e cintura/altura', tipo: 'Calculadora', rota: '/calculadoras/peso', termos: 'imc obesidade sobrepeso peso altura cintura indice massa corporal abeso' },
   { titulo: 'AIT: escore ABCD2', tipo: 'Plantão · Neurologia', rota: '/plantao/ait', termos: 'ataque isquemico transitorio abcd2 avc risco dupla antiagregacao clopidogrel' },
   { titulo: 'Abstinência alcoólica: CIWA-Ar', tipo: 'Plantão · Psiquiatria', rota: '/plantao/abstinencia', termos: 'alcool etilismo abstinencia ciwa delirium tremens diazepam tiamina wernicke' },
   { titulo: 'PHQ-9', tipo: 'Calculadora · Saúde mental', rota: '/calculadoras/phq9', termos: 'depressao rastreio saude mental suicidio' },

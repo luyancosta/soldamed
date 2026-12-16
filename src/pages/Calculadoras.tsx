@@ -3,7 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom'
 import { Campo, Opcoes, Sexo, fmt, num } from '../components/Formulario'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeVoltar } from '../components/Icones'
-import { categoriaTfg, ckdEpi2021, cockcroftGault, GLASGOW, gravidadeGlasgow } from '../lib/escores'
+import { avaliarPeso, categoriaTfg, ckdEpi2021, cockcroftGault, GLASGOW, gravidadeGlasgow } from '../lib/escores'
 import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
 import { useModo } from '../lib/modo'
 import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
@@ -14,6 +14,7 @@ import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao,
 const ABAS = [
   { id: 'renal', nome: 'Função renal' },
   { id: 'glasgow', nome: 'Glasgow' },
+  { id: 'peso', nome: 'IMC e cintura' },
   { id: 'diluicao', nome: 'Diluições' },
   { id: 'gestacao', nome: 'Gestação' },
   { id: 'hidratacao', nome: 'Hidratação pediátrica' },
@@ -23,6 +24,42 @@ const ABAS = [
   { id: 'phq9', nome: 'PHQ-9' },
   { id: 'gad7', nome: 'GAD-7' },
 ]
+
+function Peso() {
+  const [peso, setPeso] = useState('')
+  const [altura, setAltura] = useState('')
+  const [cintura, setCintura] = useState('')
+  const r = avaliarPeso(num(peso) ?? NaN, num(altura) ?? NaN, num(cintura))
+  const indicaPor30 = r ? r.imc >= 30 : false
+  const indicaPor27 = r ? r.imc >= 27 && r.imc < 30 : false
+  return (
+    <>
+      <h2 className="titulo-secao">IMC e cintura/altura</h2>
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Altura" valor={altura} onChange={setAltura} unidade="cm" />
+        <Campo rotulo="Cintura" valor={cintura} onChange={setCintura} unidade="cm" />
+      </div>
+      <div className={`resultado ${r ? (r.imc >= 30 ? 'r-alto' : r.imc >= 25 ? 'r-intermediario' : 'r-baixo') : 'r-intermediario'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{r ? `IMC ${fmt(r.imc)} kg/m² · ${r.classe}` : 'Informe peso e altura'}</div>
+        {r ? (
+          <div style={{ fontSize: 14.5, fontWeight: 600 }}>
+            {r.rca !== undefined ? `Cintura/altura ${fmt(r.rca, 2)}${r.rcaAlta ? ' (acima de 0,5: excesso de gordura abdominal). ' : '. '}` : ''}
+            {indicaPor30
+              ? 'Remédio indicado junto com estilo de vida (IMC ≥30).'
+              : indicaPor27 || r.rcaAlta
+                ? 'Remédio indicado se houver complicação da adiposidade (diabetes, hipertensão, apneia, DHGM, artrose, DCV).'
+                : 'Sem indicação de remédio para obesidade por esses critérios.'}
+          </div>
+        ) : null}
+      </div>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/obesidade" className="botao-link">Resumo de obesidade →</Link>
+        <Fonte id="abeso-farmaco-2026" />
+      </div>
+    </>
+  )
+}
 
 function Renal() {
   const { modo } = useModo()
@@ -422,7 +459,7 @@ export function Calculadoras() {
           <NavLink to="/plantao/dor-toracica" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>HEART ↗</NavLink>
         </nav>
       </header>
-      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
+      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
     </>
   )
 }

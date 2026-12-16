@@ -1,7 +1,7 @@
 // CID de cada doença com resumo no app.
 // CID-10: tabela DATASUS (códigos conferidos contra src/data/cid10.json nos testes).
 // CID-11: códigos e títulos copiados do navegador oficial da OMS, versão 2026-01 em português
-// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5, 6A, 6B e 6C em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
+// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5 e 6A–6D em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
 
 export type CodigoCid = { codigo: string; titulo: string }
 export type CidDaCondicao = { cid10: string[]; cid11: CodigoCid[]; nota?: string }
@@ -222,6 +222,15 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
     ],
   },
   insonia: { cid10: ['F51.0', 'G47.0'], cid11: [{ codigo: '7A00', titulo: 'Insônia crônica' }] },
+  'doenca-coronariana-cronica': {
+    cid10: ['I25.1', 'I20.8', 'I20.9', 'I25.9'],
+    cid11: [
+      { codigo: 'BA52', titulo: 'Aterosclerose coronária' },
+      { codigo: 'BA40.1', titulo: 'Angina estável' },
+    ],
+  },
+  'tromboembolismo-pulmonar': { cid10: ['I26.9', 'I26.0'], cid11: [{ codigo: 'BB00.0', titulo: 'Tromboembolismo pulmonar agudo' }] },
+  obesidade: { cid10: ['E66.0', 'E66.9', 'E66.8'], cid11: [{ codigo: '5B81.01', titulo: 'Obesidade em adultos' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

@@ -139,7 +139,7 @@ function CidBloco({ c, pronto }: { c: (typeof CID_CONDICOES)[string]; pronto: bo
         <div key={k} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 14 }}>
           <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: 'var(--texto-2)', minWidth: 48 }}>CID-10</span>
           <b style={{ minWidth: 52 }}>{k}</b>
-          <span style={{ flex: 1 }}>{desc(k) ?? ''}</span>
+          <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{desc(k) ?? ''}</span>
           <BotaoCopiar texto={desc(k) ? `${k} – ${desc(k)}` : k} rotulo={k} />
         </div>
       ))}
@@ -147,7 +147,7 @@ function CidBloco({ c, pronto }: { c: (typeof CID_CONDICOES)[string]; pronto: bo
         <div key={x.codigo} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 14 }}>
           <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: 'var(--texto-2)', minWidth: 48 }}>CID-11</span>
           <b style={{ minWidth: 52 }}>{x.codigo}</b>
-          <span style={{ flex: 1 }}>{x.titulo}</span>
+          <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{x.titulo}</span>
           <BotaoCopiar texto={`${x.codigo} – ${x.titulo}`} rotulo={x.codigo} />
         </div>
       ))}

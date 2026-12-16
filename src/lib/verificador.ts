@@ -17,6 +17,7 @@ const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'dois antidepressivos ISRS', ids: new Set(['fluoxetina-20', 'sertralina-50', 'escitalopram-10']) },
   { nome: 'dois anticonvulsivantes iniciados juntos (preferir monoterapia)', ids: new Set(['carbamazepina-200', 'valproato-250']) },
   { nome: 'dois sedativos (benzodiazepínico e zolpidem)', ids: new Set(['diazepam-10-saa', 'zolpidem-10']) },
+  { nome: 'dois agonistas de GLP-1 (não associar)', ids: new Set(['semaglutida-24', 'tirzepatida-25']) },
 ]
 const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25', 'espironolactona-25', 'sacubitril-valsartana-50'])
 
@@ -59,7 +60,7 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
     alertas.push({ nivel: 'atencao', texto: 'Carbamazepina reduz o efeito de anticoncepcional hormonal: orientar método alternativo (ex.: DIU).' })
   if (['fluoxetina-20', 'sertralina-50', 'escitalopram-10', 'amitriptilina-25'].some((id) => ids.has(id)))
     alertas.push({ nivel: 'atencao', texto: 'Antidepressivo: avaliar risco de suicídio e afastar transtorno bipolar antes de iniciar.' })
-  const antiagregante = ids.has('aas-100-avc') || ids.has('clopidogrel-75')
+  const antiagregante = ids.has('aas-100-avc') || ids.has('aas-100-dac') || ids.has('clopidogrel-75')
   const anticoagulante = ['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15'].some((id) => ids.has(id))
   if (antiagregante && anticoagulante)
     alertas.push({ nivel: 'grave', texto: 'Antiagregante + anticoagulante: aumenta muito o sangramento. Só manter com indicação específica (ex.: stent recente).' })
@@ -74,6 +75,10 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
     alertas.push({ nivel: 'atencao', texto: 'Donepezila + betabloqueador: risco somado de bradicardia e síncope. Checar FC e ECG.' })
   if (ids.has('diazepam-10-saa') || ids.has('zolpidem-10'))
     alertas.push({ nivel: 'atencao', texto: 'Diazepam e zolpidem exigem Notificação de Receita B (azul).' })
+  if (ids.has('trimetazidina-35') && (ids.has('levodopa-carbidopa-250-25') || ids.has('pramipexol-0125')))
+    alertas.push({ nivel: 'grave', texto: 'Trimetazidina é contraindicada na doença de Parkinson (piora tremor e rigidez). Trocar o antianginoso.' })
+  if (ids.has('isossorbida-5-sl'))
+    alertas.push({ nivel: 'atencao', texto: 'Nitrato: orientar a nunca usar junto com sildenafila, tadalafila ou vardenafila.' })
   if (ids.has('naltrexona-50'))
     alertas.push({ nivel: 'atencao', texto: 'Naltrexona: confirmar 7–10 dias sem opioide e transaminases normais antes de iniciar.' })
   if (ids.has('paracetamol-750') || ids.has('paracetamol-500'))

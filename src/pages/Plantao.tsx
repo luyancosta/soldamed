@@ -8,13 +8,14 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
   { id: 'sepse', nome: 'Sepse' },
   { id: 'cad', nome: 'CAD' },
   { id: 'dor-toracica', nome: 'Dor torácica' },
+  { id: 'tep', nome: 'TEP (Wells)' },
   { id: 'avc', nome: 'AVC' },
   { id: 'ait', nome: 'AIT (ABCD2)' },
   { id: 'pre-eclampsia', nome: 'Pré-eclâmpsia' },
@@ -524,6 +525,40 @@ function Abstinencia() {
   )
 }
 
+function Tep() {
+  const [marc, alternar] = useConjunto()
+  const [idade, setIdade] = useState('')
+  const r = calcularWellsTep(marc, num(idade))
+  return (
+    <>
+      <h2 className="titulo-secao">TEP: escore de Wells</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Hipotensão ou choque: não esperar escore. Ecocardiograma à beira do leito, heparina não fracionada e avaliar trombólise.</div></div>
+      <Checklist itens={WELLS_TEP.map((w) => `${w.texto} (${fmt(w.pontos)})`)} marcados={marc} alternar={alternar} />
+      <Campo rotulo="Idade" valor={idade} onChange={setIdade} unidade="anos" />
+      <div className={`resultado ${r.probabilidade === 'alta' ? 'r-alto' : r.probabilidade === 'intermediária' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">Wells = {fmt(r.pontos)} · probabilidade {r.probabilidade}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600 }}>
+          {r.usarDDimero
+            ? `Pedir D-dímero. Abaixo de ${r.corteDDimero.toLocaleString('pt-BR')} ng/mL exclui TEP; acima, angiotomografia de tórax.`
+            : 'Ir direto para angiotomografia (sem D-dímero). Contraste contraindicado: cintilografia V/Q.'}
+        </div>
+      </div>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Confirmado: gravidade e tratamento</h2>
+        <div><b>Alto risco</b> (hipotensão sustentada): trombólise, alteplase 100 mg EV em 2 h.</div>
+        <div><b>Intermediário-alto</b> (VD disfuncionante + troponina ou BNP): internar e monitorizar; não trombolisar de rotina.</div>
+        <div><b>Estável:</b> rivaroxabana 15 mg 12/12h por 21 dias e depois 20 mg/dia, ou apixabana 10 mg 12/12h por 7 dias e depois 5 mg 12/12h. Baixo risco com suporte: tratar em casa.</div>
+        <div>Sem DOAC na síndrome antifosfolípide, gestação, amamentação ou ClCr ≤30 (exceto apixabana).</div>
+      </section>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/tromboembolismo-pulmonar" className="botao-link">Resumo completo de TEP →</Link>
+        <Fonte id="ufc-tep-2017" />
+        <Fonte id="sbpt-tep-2025" />
+      </div>
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -544,7 +579,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

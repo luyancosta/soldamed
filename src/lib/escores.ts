@@ -63,3 +63,14 @@ export function doseAlteplase(pesoKg: number) {
   const bolus = total * 0.1
   return { total, bolus, infusao: total - bolus }
 }
+
+/** IMC (OMS) e relação cintura/altura; indicação de remédio pela ABESO 2026. */
+export function avaliarPeso(pesoKg: number, alturaCm: number, cinturaCm?: number) {
+  if (!(pesoKg > 0) || !(alturaCm > 50) || alturaCm > 250) return null
+  const m = alturaCm / 100
+  const imc = pesoKg / (m * m)
+  const classe =
+    imc < 18.5 ? 'Baixo peso' : imc < 25 ? 'Peso adequado' : imc < 30 ? 'Sobrepeso' : imc < 35 ? 'Obesidade grau I' : imc < 40 ? 'Obesidade grau II' : 'Obesidade grau III'
+  const rca = cinturaCm && cinturaCm > 0 ? cinturaCm / alturaCm : undefined
+  return { imc, classe, rca, rcaAlta: rca !== undefined && rca > 0.5 }
+}

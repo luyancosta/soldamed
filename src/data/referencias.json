@@ -1038,5 +1038,69 @@
     "verificadoEm": "2026-12-16",
     "area": "Psiquiatria",
     "observacao": "Insônia crônica: ≥3 noites/semana por ≥3 meses. TCC-I multicomponente é padrão-ouro; higiene do sono isolada não. Recomendados: zolpidem (≤4 semanas, idoso 5 mg), zopiclona (idoso 3,75 mg), eszopiclona (idoso ≤2 mg), daridorexanto, lemborexanto, suvorexanto; trazodona 25–150 mg e doxepina 3–6 mg na insônia de manutenção. Não recomendados: benzodiazepínicos, quetiapina (insônia isolada), anti-histamínicos, fitoterápicos, canabinoides; melatonina só idoso (insônia inicial). Polissonografia não é rotina."
+  },
+  {
+    "id": "sbc-scc-2025",
+    "titulo": "Diretriz de Síndrome Coronariana Crônica – 2025",
+    "orgao": "Sociedade Brasileira de Cardiologia",
+    "ano": 2025,
+    "citacao": "Sociedade Brasileira de Cardiologia. Arq Bras Cardiol. 2025;122(9):e20250619",
+    "doi": "10.36660/abc.20250619",
+    "url": "https://www.scielo.br/j/abc/a/GKTmBKCfKXHmSdYCnyJv9PC/",
+    "verificadoEm": "2026-12-16",
+    "area": "Cardiologia",
+    "observacao": "AAS 75–100 mg/dia; estatina de alta intensidade com LDL <50 mg/dL e queda >50% (<40 se 2º evento em 2 anos); ezetimiba se não atingir. Betabloqueador (FC de repouso 55–60) e/ou bloqueador de canal de cálcio, escolha individualizada e combinação precoce; nitrato SL até 15 mg em 15 min; nitrato de longa ação com intervalo de 10–14 h; trimetazidina 35 mg 2x/dia (TFG <60: 1x/dia; <30: não usar); ivabradina 5 → 7,5 mg 2x/dia (só FC ≥70); ranolazina 500 → 1.000 mg 2x/dia. Colchicina 0,5 mg/dia no alto risco apesar da terapia otimizada. IECA/BRA se HAS, FEVE <40%, diabetes ou DRC. PA <130/80 (evitar <120/70). Após stent: AAS + clopidogrel ~6 meses (3 se alto risco de sangramento). Probabilidade pré-teste 15–85%: teste funcional ou anatômico.",
+    "pendente": "As tabelas com classe e nível de evidência não foram lidas (aparecem como imagens)."
+  },
+  {
+    "id": "sbpt-tep-2025",
+    "titulo": "Diretrizes brasileiras para o tratamento farmacológico do tromboembolismo pulmonar (GRADE)",
+    "orgao": "Sociedade Brasileira de Pneumologia e Tisiologia",
+    "ano": 2025,
+    "citacao": "Amado VM, Fernandes CJCS, Salibe-Filho W, et al. J Bras Pneumol. 2025;e20240314",
+    "doi": "10.36416/1806-3756/e20240314",
+    "url": "https://jornaldepneumologia.com.br/details/4090/en-US",
+    "verificadoEm": "2026-12-16",
+    "area": "Pneumologia",
+    "observacao": "DOAC por pelo menos 3–6 meses em vez de varfarina (forte). Evitar DOAC na síndrome antifosfolípide (varfarina), gestação e amamentação (HBPM) e ClCr ≤30 (exceto apixabana). TEP não provocado: anticoagulação estendida após 3 meses, dose reduzida é alternativa; fator transitório maior: parar em 3 meses. Baixo risco: tratamento em casa. Risco intermediário-alto (disfunção de VD + troponina ou BNP): não trombolisar de rotina. Alto risco: trombólise sistêmica (alteplase 100 mg em 2 h). Câncer: DOAC preferido à HBPM, mínimo 6 meses.",
+    "pendente": "Volume da revista não confirmado."
+  },
+  {
+    "id": "ufc-tep-2017",
+    "titulo": "Protocolo embolia pulmonar: suspeita clínica e tratamento",
+    "orgao": "HUWC-UFC / Hospital de Messejana",
+    "ano": 2017,
+    "citacao": "Mendonça ATB, Lima NA. Rev Med UFC. 2017;57(3):77-86",
+    "doi": "10.20513/2447-6595.2017v57n3p77-86",
+    "url": "https://periodicos.ufc.br/revistademedicinadaufc/article/download/20125/30752/48679",
+    "verificadoEm": "2026-12-16",
+    "area": "Pneumologia",
+    "observacao": "Wells: sinais de TVP 3; TEP mais provável 3; FC >100 1,5; cirurgia ou imobilização recente 1,5; TEV prévio 1,5; hemoptise 1; câncer 1. Baixa 0–1, intermediária 2–6, alta ≥7. D-dímero só na baixa ou intermediária (corte 500 ou idade × 10 acima de 50 anos). Alta probabilidade: angiotomografia. Instável: ecocardiograma à beira do leito. Alto risco = hipotensão sustentada; intermediário = disfunção de VD ou troponina.",
+    "pendente": "Protocolo de 2017; usado só para o escore de Wells e o fluxo diagnóstico."
+  },
+  {
+    "id": "abeso-farmaco-2026",
+    "titulo": "Diretriz brasileira de tratamento farmacológico da obesidade",
+    "orgao": "ABESO",
+    "ano": 2026,
+    "citacao": "Gerchman F, et al. ABESO. 5ª ed. São Paulo: Scientific; 2026",
+    "doi": "",
+    "url": "https://www.intramed.net/content/diretriz-abeso-2026-o-novo-paradigma-no-tratamento-farmacologico-da-obesidade",
+    "verificadoEm": "2026-12-16",
+    "area": "Endocrinologia",
+    "observacao": "Remédio com IMC ≥30, ou ≥27 com complicação da adiposidade (ou cintura/altura >0,5 com complicação), junto com estilo de vida desde o início. Alta potência (≥10%): semaglutida 2,4 mg e tirzepatida, preferidas. Baixa a média: liraglutida 3 mg, naltrexona + bupropiona, sibutramina. Muito baixa: orlistate 120 mg 3x/dia. DCV aterosclerótica sem diabetes: semaglutida 2,4 mg; IC com FE preservada: semaglutida ou tirzepatida; sibutramina não recomendada na DCV. Sem perda ≥5% em 12 semanas: considerar trocar. Manutenção prolongada. Não usar fórmulas manipuladas nem associar GLP-1 entre si.",
+    "pendente": "Texto completo não lido: recomendações conferidas pelo resumo publicado em maio de 2026. A titulação das canetas segue a bula."
+  },
+  {
+    "id": "conitec-glp1-obesidade-2025",
+    "titulo": "Liraglutida e semaglutida para obesidade: decisão de não incorporação ao SUS",
+    "orgao": "Ministério da Saúde (Conitec)",
+    "ano": 2025,
+    "citacao": "Relatórios de Recomendação nº 1032 (liraglutida) e nº 1033 (semaglutida); Portaria SECTICS/MS nº 67, de 15/09/2025",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/relatorios/2025/sociedade/relatorio-para-sociedade-com-decisao-final-no-552",
+    "verificadoEm": "2026-12-16",
+    "area": "Endocrinologia",
+    "observacao": "Liraglutida (obesidade com DM2) e semaglutida (obesidade grau II e III sem diabetes, ≥45 anos, com DCV) não foram incorporadas ao SUS em 2025."
   }
 ]
