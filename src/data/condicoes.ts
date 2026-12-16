@@ -1844,6 +1844,305 @@ export const condicoes: Condicao[] = [
     ferramenta: { rota: '/plantao/hiponatremia', nome: 'Calcular no Plantão' },
     harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
   },
+  // ---------- Área 6C: neuro e psiquiatria 2 ----------
+  {
+    id: 'prevencao-secundaria-avc',
+    nome: 'AVC isquêmico e AIT: prevenção secundária',
+    sistema: 'neuro',
+    catalogo: 'AVC (prevenção)',
+    resumo: 'Depois de AVC isquêmico ou AIT: antiagregante (dupla por até 21 dias no AVC menor ou AIT de alto risco), anticoagulante se a causa for cardioembólica, estatina com LDL abaixo de 70, PA abaixo de 140/90 e fim do tabagismo. O risco de recorrência é maior nas primeiras semanas.',
+    secoes: [
+      {
+        titulo: 'AIT: urgência, não ambulatório',
+        itens: [
+          'AIT é déficit focal que some por completo. Sem tratamento, o risco de AVC é de cerca de 10% na 1ª semana e 15% em 1 mês: investigar no mesmo dia.',
+          'ABCD2 estima o risco em 7 dias: ≤4 pontos ≈ 0,4%; 5 ≈ 12%; 6 ≈ 31% (calculadora no Plantão).',
+          'Investigar a causa: imagem do encéfalo, estudo de vasos do pescoço (Doppler ou angiotomografia), ECG e monitorização para fibrilação atrial, ecocardiograma, glicemia e perfil lipídico.',
+        ],
+      },
+      {
+        titulo: 'Antiagregante (causa não cardioembólica)',
+        itens: [
+          'Antiagregante para todos (classe I-A): AAS 100–300 mg/dia ou clopidogrel 75 mg/dia.',
+          'AVC menor ou AIT de alto risco (nos estudos: NIHSS ≤3 ou ABCD2 ≥4, começando em até 24 h): AAS + clopidogrel por até 21 dias, depois um só.',
+          'Estenose intracraniana grave sintomática: AAS + clopidogrel por até 90 dias pode ser razoável.',
+          'Não somar antiagregante ao anticoagulante sem indicação específica (ex.: stent coronário recente).',
+        ],
+      },
+      {
+        titulo: 'Fibrilação atrial e outras fontes cardioembólicas',
+        itens: [
+          'Anticoagular (classe I-A). DOAC é preferido à varfarina; varfarina com INR 2–3 se DOAC impossível. Doses no resumo de fibrilação atrial.',
+          'Quando começar (resumo TelessaúdeRS): AVC pequeno logo; moderado após 5–7 dias; extenso após cerca de 2 semanas, sempre afastando sangramento na imagem.',
+          'Idade avançada sozinha não contraindica anticoagulação.',
+        ],
+      },
+      {
+        titulo: 'Fatores de risco',
+        itens: [
+          'Estatina independentemente do LDL basal, preferindo alta potência (atorvastatina 40–80 mg ou rosuvastatina 20–40 mg); meta LDL <70 mg/dL.',
+          'PA alvo abaixo de 140/90 mmHg depois da fase aguda; qualquer classe serve, betabloqueador é menos favorecido.',
+          'Diabetes: metformina e mudança de estilo de vida; somar agonista de GLP-1 para reduzir eventos vasculares.',
+          'Parar de fumar, reduzir álcool e sal; exercício supervisionado além da reabilitação.',
+        ],
+      },
+      {
+        titulo: 'Carótida e forame oval',
+        itens: [
+          'Estenose carotídea sintomática ≥70%: endarterectomia, de preferência nas 2 primeiras semanas. 50–69%: individualizar. <50%: tratamento clínico.',
+          'AVC criptogênico em <60 anos com forame oval patente grande ou shunt importante: discutir fechamento com a cardiologia.',
+        ],
+      },
+    ],
+    referencias: ['abn-reabilitacao-avc-2022', 'telessauders-avc-2016', 'sbc-fa-2025'],
+    harrison: 'caps. 419 (Doenças cerebrovasculares) e 420 (AVC isquêmico)',
+    ferramenta: { rota: '/plantao/ait', nome: 'ABCD2 do AIT' },
+  },
+  {
+    id: 'doenca-alzheimer',
+    nome: 'Demência: doença de Alzheimer',
+    sistema: 'neuro',
+    catalogo: 'Demência',
+    resumo: 'Diagnóstico clínico com informante, exame cognitivo, imagem e exames para causas reversíveis (B12, TSH). Anticolinesterásico na fase leve a moderada, memantina na moderada a grave; donepezila serve da leve à grave e pode somar com memantina.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Anamnese com o paciente e um informante; exame cognitivo breve (MEEM) e estadiamento pela CDR.',
+          'Tomografia ou, de preferência, ressonância para afastar outras causas, sobretudo doença cerebrovascular.',
+          'Exames para causas tratáveis: vitamina B12 e TSH, entre outros. Rever remédios que pioram a cognição (anticolinérgicos, benzodiazepínicos).',
+          'Biomarcadores (líquor, PET) não estão disponíveis no SUS.',
+        ],
+      },
+      {
+        titulo: 'Remédios (PCDT 2025)',
+        itens: [
+          'Donepezila: 5 mg/dia, subir para 10 mg após 4–6 semanas. Leve, moderada e grave.',
+          'Galantamina LP: 8 mg/dia por 4 semanas, depois 16 mg (máx. 24 mg). Leve a moderada. Máx. 16 mg se insuficiência renal ou hepática moderada.',
+          'Rivastigmina: 3 mg/dia, +3 mg a cada 2 semanas até 12 mg/dia, com as refeições. Adesivo: 4,6 mg/24 h por 4 semanas, depois 9,5 mg/24 h.',
+          'Memantina: 5 mg/dia, +5 mg por semana até 20 mg/dia (10 mg 2x) na 4ª semana. Moderada e grave. ClCr 5–29: máx. 10 mg/dia.',
+          'Grave (CDR 3): memantina ou donepezila, sozinhas ou juntas.',
+        ],
+      },
+      {
+        titulo: 'Cuidados com anticolinesterásicos',
+        itens: [
+          'Contraindicados em bradicardia sintomática, BAV de 2º ou 3º grau, doença do nó sinusal, insuficiência cardíaca grave e asma ou DPOC grave descompensadas.',
+          'Efeitos comuns: náusea, diarreia, perda de peso, bradicardia, síncope. Atenção a úlcera péptica e convulsões.',
+        ],
+      },
+      {
+        titulo: 'Seguimento e suspensão',
+        itens: [
+          'Reavaliar em 3–4 meses e depois a cada 6 meses com MEEM, CDR e efeitos adversos.',
+          'Suspender anticolinesterásico sem benefício após 6 meses ou intolerância (pode trocar dentro da classe).',
+        ],
+      },
+      {
+        titulo: 'Sintomas comportamentais',
+        itens: [
+          'Cerca de 90% terão algum (agitação, apatia, depressão, psicose). Começar sem remédio: achar o gatilho (dor, infecção, constipação, ambiente), treinar o cuidador, rotina e atividades.',
+          'Remédio para esses sintomas pode piorar desfechos: usar só quando o não farmacológico falhar, na menor dose e por pouco tempo.',
+          'Cuidar do cuidador: psicoeducação e terapia cognitivo-comportamental.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-alzheimer-2025'],
+    harrison: 'caps. 25 (Demência) e 423 (Doença de Alzheimer)',
+  },
+  {
+    id: 'doenca-parkinson',
+    nome: 'Doença de Parkinson',
+    sistema: 'neuro',
+    catalogo: 'Parkinson',
+    resumo: 'Bradicinesia com tremor de repouso ou rigidez, sem sinais de alarme. Começar com levodopa (sempre a escolha acima de 70 anos ou com déficit cognitivo), pramipexol ou rasagilina. Na psicose, clozapina; nunca haloperidol.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico (MDS)',
+        itens: [
+          'Parkinsonismo = bradicinesia + tremor de repouso e/ou rigidez. Boa resposta à levodopa reforça o diagnóstico.',
+          'Sinais de alarme (pensar em parkinsonismo atípico ou secundário): piora rápida com cadeira de rodas em 5 anos, quedas precoces, disfunção bulbar ou autonômica grave precoce, sinais piramidais, quadro simétrico desde o início.',
+          'Sempre revisar remédios que causam parkinsonismo: metoclopramida, haloperidol e outros antipsicóticos, flunarizina, cinarizina.',
+        ],
+      },
+      {
+        titulo: 'Tratamento inicial (PCDT 2025)',
+        itens: [
+          'Levodopa + carbidopa: começar com 250/25 mg/dia divididos em pelo menos 2 tomadas; máx. 2.000 mg/dia de levodopa. Levodopa + benserazida: 200/50 mg/dia; dose média eficaz 600–750 mg/dia.',
+          'Pramipexol: 0,375 mg/dia em 3 tomadas, subir a cada 5–7 dias até no máx. 4,5 mg/dia. Preferido em mais jovens (menos complicação motora).',
+          'Rasagilina 1 mg/dia: opção inicial; não associar a fluoxetina ou fluvoxamina.',
+          'Mais de 70 anos, comorbidades ou déficit cognitivo: levodopa.',
+        ],
+      },
+      {
+        titulo: 'Fase avançada',
+        itens: [
+          'Flutuação (wearing-off): fracionar a levodopa ou associar entacapona 200 mg em cada dose (máx. 2 g/dia).',
+          'Discinesia: amantadina 100 mg 12/12h (até 200–400 mg/dia); não suspender de forma abrupta.',
+          'Biperideno e triexifenidil: só para tremor em jovens; evitar em idosos (confusão, retenção urinária).',
+        ],
+      },
+      {
+        titulo: 'Efeitos adversos e psicose',
+        itens: [
+          'Agonista dopaminérgico: perguntar sobre jogo, compras e sexualidade compulsivos (transtorno do controle de impulsos), sonolência súbita, alucinações e hipotensão postural.',
+          'Psicose: reduzir antes os remédios menos essenciais; se persistir, clozapina 12,5 mg/dia (média 25–37,5 mg, habitualmente até 50 mg), com hemograma semanal por 18 semanas e depois mensal.',
+          'Antipsicóticos típicos (haloperidol, clorpromazina) são contraindicados; risperidona, olanzapina e outros pioram o parkinsonismo.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-parkinson-2025'],
+    harrison: 'cap. 427 (Doença de Parkinson)',
+  },
+  {
+    id: 'transtorno-bipolar',
+    nome: 'Transtorno bipolar',
+    sistema: 'psiquiatria',
+    catalogo: 'Bipolar',
+    resumo: 'Mania: estabilizador de humor + antipsicótico (1ª escolha lítio + risperidona). Depressão bipolar: monoterapia com lítio, quetiapina ou lamotrigina; antidepressivo nunca sozinho. Lítio é a base da manutenção, com litemia e exames de rotina.',
+    secoes: [
+      {
+        titulo: 'Quando pensar',
+        itens: [
+          'Todo paciente com depressão deve ser perguntado sobre episódio prévio de euforia ou irritabilidade com menos sono, aceleração e gastos ou riscos excessivos.',
+          'Avaliar risco de suicídio, uso de álcool e outras substâncias, e causas clínicas (tireoide, corticoide, estimulantes).',
+        ],
+      },
+      {
+        titulo: 'Mania ou episódio misto',
+        itens: [
+          'Estabilizador + antipsicótico. 1º: lítio + risperidona. 2º: valproato + olanzapina. 3º: carbamazepina + haloperidol, ou quetiapina. Clozapina após falha de 2 combinações.',
+          'Reavaliar a resposta em 2 semanas. Agitação: preferir via oral; IM se necessário, com dose menor em idosos.',
+        ],
+      },
+      {
+        titulo: 'Depressão bipolar',
+        itens: [
+          'Monoterapia: 1º lítio, 2º quetiapina (300–600 mg/dia), 3º lamotrigina.',
+          'Fluoxetina só associada (olanzapina, lítio ou valproato), nunca sozinha; vigiar virada maníaca. Retirar o antidepressivo 6–8 semanas após a remissão.',
+        ],
+      },
+      {
+        titulo: 'Doses e níveis (PCDT)',
+        itens: [
+          'Lítio: 300 mg à noite, +300 mg a cada 2 dias até 900 mg, depois ajustar (máx. 1.800 mg). Litemia 0,6–1,2 mEq/L, 12 h após a última dose e 5–7 dias após dose estável. Acima de 1,5 já há risco de toxicidade.',
+          'Valproato: 250 mg à noite, +250 mg a cada 2 dias até 750 mg (máx. 2.000 mg); nível 50–125 mcg/mL.',
+          'Lamotrigina: 25 mg/dia, +25 mg a cada 2 semanas; 100 mg na 5ª semana; alvo 100–200 mg (máx. 300 mg). Subir devagar reduz o risco de exantema grave.',
+          'Risperidona 1–6 mg; olanzapina 5–20 mg; quetiapina 600–800 mg na mania.',
+        ],
+      },
+      {
+        titulo: 'Exames',
+        itens: [
+          'Antes de tudo: peso, altura, cintura, PA, glicemia, perfil lipídico e hemograma.',
+          'Lítio: TSH, creatinina e ureia antes; depois creatinina, ureia, TSH, cálcio e litemia periódicos.',
+          'Valproato: função hepática, hemograma e nível sérico. Antipsicótico: glicemia, lipídios, peso e PA aos 3, 6 e 12 meses.',
+          'Toxicidade do lítio: tremor grosseiro, vômitos, diarreia, ataxia, confusão. Desidratação, AINE, IECA/BRA e tiazídico elevam a litemia.',
+        ],
+      },
+      {
+        titulo: 'Mulher em idade fértil',
+        itens: [
+          'Valproato é teratogênico e absolutamente contraindicado na gestação. Carbamazepina: contraindicada no 1º trimestre. Lítio: contraindicação relativa.',
+          'Orientar contracepção e pedir teste de gravidez se houver dúvida.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-tab-2016'],
+    harrison: 'cap. 444 (Transtornos psiquiátricos)',
+  },
+  {
+    id: 'alcool',
+    nome: 'Álcool: abstinência e dependência',
+    sistema: 'psiquiatria',
+    catalogo: 'Álcool',
+    resumo: 'Na abstinência, classificar pela CIWA-Ar: até 15 e sem complicações prévias pode tratar em casa com diazepam por 4 dias; grave, interna. Tiamina para todos, antes de glicose. Depois da desintoxicação, naltrexona ajuda a manter a abstinência.',
+    secoes: [
+      {
+        titulo: 'Abstinência: gravidade (CIWA-Ar)',
+        itens: [
+          'Leve até 9; moderada 10–19; grave 20 ou mais. Convulsão e delirium tremens são as formas mais graves (calculadora no Plantão).',
+          'Ambulatorial se CIWA-Ar ≤15 e sem: abstinência prévia com convulsão ou delirium, cirrose descompensada, gestação, uso atual de benzodiazepínico, psicose, ideação suicida ou incapacidade de tomar remédio por via oral.',
+        ],
+      },
+      {
+        titulo: 'Tratamento em casa (HC-UFMG)',
+        itens: [
+          'Diazepam 10 mg: 6/6h no 1º dia, 8/8h no 2º, 12/12h no 3º e à noite no 4º (o protocolo prevê 5 doses extras se necessário).',
+          'Tiamina 300 mg/dia VO + complexo B. Reavaliar nos primeiros dias e orientar a família a levar à emergência se piorar (confusão, tremor intenso, convulsão).',
+        ],
+      },
+      {
+        titulo: 'Internado',
+        itens: [
+          'Benzodiazepínico guiado por sintomas: medicar quando CIWA-Ar >8. Diazepam 5–10 mg VO repetido até sedação leve, com despertar fácil. EV em convulsão, delirium ou sem via oral.',
+          'Hepatopatia grave ou idoso frágil: lorazepam (meia-vida curta).',
+          'Refratário a altas doses: fenobarbital, em ambiente monitorado. Delirium tremens de difícil controle: haloperidol 5 mg IM como adjuvante ao benzodiazepínico.',
+          'Tiamina 300 mg parenteral nos primeiros dias, antes de soro glicosado. Repor potássio, magnésio e fósforo; hidratar.',
+        ],
+      },
+      {
+        titulo: 'Encefalopatia de Wernicke',
+        itens: [
+          'Suspeitar com confusão, ataxia ou oftalmoplegia; a tríade completa é incomum, então não esperar os três sinais. É emergência.',
+          'Tiamina 1,5 g/dia parenteral por 3–5 dias.',
+        ],
+      },
+      {
+        titulo: 'Dependência: manter a abstinência',
+        itens: [
+          'Rastrear com AUDIT e fazer intervenção breve; casos moderados a graves, articular com CAPS AD.',
+          'Naltrexona 50 mg/dia VO por até 12 semanas (pode repetir ciclo). Não usar com opioide (7–10 dias sem opioide antes), em hepatite aguda ou insuficiência hepática, gestação ou amamentação.',
+          'Antes da naltrexona: TGO, TGP, GGT e sorologias para hepatite; >2x o normal contraindica. Repetir enzimas todo mês.',
+        ],
+      },
+    ],
+    referencias: ['hcufmg-saa-2023', 'hcfmb-sarad-2025', 'sms-sp-naltrexona-2026'],
+    harrison: 'cap. 445 (Álcool e transtornos por uso de álcool)',
+    ferramenta: { rota: '/plantao/abstinencia', nome: 'CIWA-Ar (abstinência)' },
+  },
+  {
+    id: 'insonia',
+    nome: 'Insônia crônica',
+    sistema: 'psiquiatria',
+    catalogo: 'Insônia',
+    resumo: 'Dificuldade de iniciar ou manter o sono 3 ou mais noites por semana por 3 meses, com prejuízo de dia. Primeira linha é a terapia cognitivo-comportamental para insônia (TCC-I). Remédio por pouco tempo; benzodiazepínico e quetiapina não são recomendados.',
+    secoes: [
+      {
+        titulo: 'Avaliação',
+        itens: [
+          'Diagnóstico clínico; diário do sono ajuda. Investigar depressão, ansiedade, dor, noctúria, apneia do sono, pernas inquietas, álcool, cafeína e remédios (corticoide, estimulantes, ISRS à noite).',
+          'Polissonografia não é rotina: pedir se suspeita de apneia ou outro distúrbio do sono, falha do tratamento ou percepção muito distorcida do sono.',
+        ],
+      },
+      {
+        titulo: 'TCC-I (padrão-ouro)',
+        itens: [
+          'Multicomponente: restrição do tempo de cama, controle de estímulos (cama só para dormir; levantar se não dormir), reestruturação de crenças sobre o sono, relaxamento e higiene do sono.',
+          'Funciona presencial ou on-line. Higiene do sono sozinha não basta.',
+        ],
+      },
+      {
+        titulo: 'Remédios recomendados (ABS 2023)',
+        itens: [
+          'Dificuldade para iniciar o sono: zolpidem (até 4 semanas, de preferência intermitente; retirar aos poucos). Idoso: 5 mg. Exige Notificação de Receita B (azul) desde 2024.',
+          'Dificuldade para manter o sono: trazodona 25–150 mg ou doxepina 3–6 mg perto de deitar; zolpidem de liberação controlada.',
+          'Também recomendados: zopiclona (idoso 3,75 mg), eszopiclona (idoso ≤2 mg) e antagonistas de orexina (daridorexanto, lemborexanto, suvorexanto).',
+          'Melatonina: só para insônia inicial no idoso.',
+        ],
+      },
+      {
+        titulo: 'Não recomendados',
+        itens: [
+          'Benzodiazepínicos, anti-histamínicos (prometazina, hidroxizina, difenidramina), valeriana, passiflora e canabinoides.',
+          'Quetiapina só se outro transtorno psiquiátrico justificar. Mirtazapina sem consenso; pode ajudar com depressão associada.',
+          'Trazodona: evitar na gestação, amamentação e em menores de 18 anos.',
+        ],
+      },
+    ],
+    referencias: ['abs-insonia-2023'],
+    harrison: 'cap. 27 (Distúrbios do sono)',
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

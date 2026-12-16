@@ -1,7 +1,7 @@
 // CID de cada doença com resumo no app.
 // CID-10: tabela DATASUS (códigos conferidos contra src/data/cid10.json nos testes).
 // CID-11: códigos e títulos copiados do navegador oficial da OMS, versão 2026-01 em português
-// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5, 6A e 6B em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
+// (icd.who.int/browse/2026-01/mms/pt), em 14/12/2026 (áreas 5, 6A, 6B e 6C em 15–16/12/2026). A CID-11 entra no SUS a partir de 2027.
 
 export type CodigoCid = { codigo: string; titulo: string }
 export type CidDaCondicao = { cid10: string[]; cid11: CodigoCid[]; nota?: string }
@@ -197,6 +197,31 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
     nota: 'Na CID-11 há código por estágio: GB60.0 a GB60.2.',
   },
   hiponatremia: { cid10: ['E87.1'], cid11: [{ codigo: '5C72', titulo: 'Hiposmolalidade ou hiponatremia' }] },
+  'prevencao-secundaria-avc': {
+    cid10: ['I63.9', 'G45.9', 'Z86.7'],
+    cid11: [
+      { codigo: '8B11', titulo: 'Acidente cerebral isquêmico' },
+      { codigo: '8B10', titulo: 'Ataque isquêmico transitório' },
+    ],
+  },
+  'doenca-alzheimer': {
+    cid10: ['G30.1', 'G30.0', 'G30.9', 'F00.1'],
+    cid11: [
+      { codigo: '8A20', titulo: 'Doença de Alzheimer' },
+      { codigo: '6D80', titulo: 'Demência devida à doença de Alzheimer' },
+    ],
+  },
+  'doenca-parkinson': { cid10: ['G20'], cid11: [{ codigo: '8A00.0', titulo: 'Doença de Parkinson' }] },
+  'transtorno-bipolar': { cid10: ['F31.1', 'F31.9'], cid11: [{ codigo: '6A60', titulo: 'Transtorno bipolar tipo I' }] },
+  alcool: {
+    cid10: ['F10.3', 'F10.4', 'F10.2', 'E51.2'],
+    cid11: [
+      { codigo: '6C40.4', titulo: 'Abstinência de álcool' },
+      { codigo: '6C40.2', titulo: 'Dependência de álcool' },
+      { codigo: '5B5A.10', titulo: 'Encefalopatia de Wernicke' },
+    ],
+  },
+  insonia: { cid10: ['F51.0', 'G47.0'], cid11: [{ codigo: '7A00', titulo: 'Insônia crônica' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

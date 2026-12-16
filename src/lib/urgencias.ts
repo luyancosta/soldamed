@@ -69,3 +69,29 @@ export function correcaoHiponatremia(na: number, pesoKg: number, mulher: boolean
     bolusMl: cronica ? 100 : 150,
   }
 }
+
+/** ABCD2 do AIT. Risco de AVC em 7 dias pelo resumo do TelessaúdeRS (2016). */
+export type EntradaAbcd2 = {
+  idade60: boolean
+  pa140x90: boolean
+  clinica: 'fraqueza' | 'fala' | 'outro'
+  duracao: 'ate10' | '10a59' | '60mais'
+  diabetes: boolean
+}
+export function calcularAbcd2(e: EntradaAbcd2) {
+  const pontos =
+    (e.idade60 ? 1 : 0) +
+    (e.pa140x90 ? 1 : 0) +
+    (e.clinica === 'fraqueza' ? 2 : e.clinica === 'fala' ? 1 : 0) +
+    (e.duracao === '60mais' ? 2 : e.duracao === '10a59' ? 1 : 0) +
+    (e.diabetes ? 1 : 0)
+  const risco7d = pontos >= 6 ? '≈ 31%' : pontos === 5 ? '≈ 12%' : '≈ 0,4%'
+  return { pontos, risco7d, altoRisco: pontos >= 4 }
+}
+
+/** CIWA-Ar: 9 itens de 0 a 7 e orientação de 0 a 4 (máx. 67). Faixas do HC-UFMG (2023). */
+export function classificarCiwa(itens: number[]) {
+  const total = itens.reduce((a, b) => a + b, 0)
+  const gravidade = total >= 20 ? 'grave' : total >= 10 ? 'moderada' : 'leve'
+  return { total, gravidade, podeAmbulatorio: total <= 15, medicarSeSintomas: total > 8 } as const
+}

@@ -114,7 +114,8 @@ const UNIDADE = {
 /** "1 comprimido", "4 jatos"… */
 export function rotuloUnidade(med: Medicamento) {
   const [um, varios] = UNIDADE[med.unidade ?? 'comprimido']
-  return `${med.comprimidos} ${med.comprimidos === 1 ? um : varios}`
+  const n = med.comprimidos === 0.5 ? '½' : String(med.comprimidos).replace('.', ',')
+  return `${n} ${med.comprimidos <= 1 ? um : varios}`
 }
 
 const icone: Record<Periodo, () => React.JSX.Element> = { manha: Sol, tarde: SolPoente, noite: Lua }

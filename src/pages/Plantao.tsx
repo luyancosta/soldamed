@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
+import { calcularAbcd2, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -16,10 +16,12 @@ const ABAS = [
   { id: 'cad', nome: 'CAD' },
   { id: 'dor-toracica', nome: 'Dor torácica' },
   { id: 'avc', nome: 'AVC' },
+  { id: 'ait', nome: 'AIT (ABCD2)' },
   { id: 'pre-eclampsia', nome: 'Pré-eclâmpsia' },
   { id: 'anafilaxia', nome: 'Anafilaxia' },
   { id: 'hipercalemia', nome: 'Hipercalemia' },
   { id: 'hiponatremia', nome: 'Hiponatremia' },
+  { id: 'abstinencia', nome: 'Abstinência alcoólica' },
 ]
 
 function Curb65() {
@@ -426,6 +428,102 @@ function Hiponatremia() {
   )
 }
 
+function Ait() {
+  const [marc, alternar] = useConjunto()
+  const [clinica, setClinica] = useState<number | null>(null)
+  const [duracao, setDuracao] = useState<number | null>(null)
+  const pronto = clinica !== null && duracao !== null
+  const r = calcularAbcd2({
+    idade60: marc.has(0),
+    pa140x90: marc.has(1),
+    diabetes: marc.has(2),
+    clinica: clinica === 0 ? 'fraqueza' : clinica === 1 ? 'fala' : 'outro',
+    duracao: duracao === 0 ? '60mais' : duracao === 1 ? '10a59' : 'ate10',
+  })
+  return (
+    <>
+      <h2 className="titulo-secao">AIT: escore ABCD2</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Déficit ainda presente é AVC até prova em contrário: siga o protocolo de AVC agudo. AIT pede investigação no mesmo dia, qualquer que seja o escore.</div></div>
+      <Checklist itens={['Idade ≥60 anos', 'PA ≥140/90 mmHg na primeira medida', 'Diabetes']} marcados={marc} alternar={alternar} />
+      <Opcoes titulo="Clínica" opcoes={['Fraqueza unilateral (2)', 'Alteração da fala sem fraqueza (1)', 'Outros sintomas (0)']} valor={clinica} onChange={setClinica} />
+      <Opcoes titulo="Duração" opcoes={['60 minutos ou mais (2)', '10 a 59 minutos (1)', 'Menos de 10 minutos (0)']} valor={duracao} onChange={setDuracao} />
+      <div className={`resultado ${pronto ? (r.pontos >= 5 ? 'r-alto' : r.altoRisco ? 'r-intermediario' : 'r-baixo') : 'r-intermediario'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{pronto ? `ABCD2 = ${r.pontos} · risco de AVC em 7 dias ${r.risco7d}` : 'Marque a clínica e a duração'}</div>
+        {pronto ? (
+          <div style={{ fontSize: 14.5, fontWeight: 600 }}>
+            {r.altoRisco ? 'AIT de alto risco (≥4): AAS + clopidogrel por até 21 dias se começar em até 24 h e sem fonte cardioembólica; estatina; investigar a causa.' : 'Antiagregante e estatina; investigar a causa (vasos do pescoço, ECG, eco) com rapidez.'}
+          </div>
+        ) : null}
+      </div>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/prevencao-secundaria-avc" className="botao-link">Prevenção secundária do AVC →</Link>
+        <Fonte id="telessauders-avc-2016" />
+        <Fonte id="abn-reabilitacao-avc-2022" />
+      </div>
+    </>
+  )
+}
+
+const ITENS_CIWA: { nome: string; max: number; zero: string; topo: string }[] = [
+  { nome: 'Náusea e vômitos', max: 7, zero: 'nenhum', topo: 'náusea constante e vômitos frequentes' },
+  { nome: 'Tremor', max: 7, zero: 'sem tremor', topo: 'intenso, mesmo com os braços estendidos' },
+  { nome: 'Sudorese', max: 7, zero: 'sem suor visível', topo: 'encharcado' },
+  { nome: 'Ansiedade', max: 7, zero: 'tranquilo', topo: 'pânico' },
+  { nome: 'Agitação', max: 7, zero: 'atividade normal', topo: 'anda de um lado para o outro o tempo todo' },
+  { nome: 'Alterações táteis (coceira, formigamento, insetos)', max: 7, zero: 'nenhuma', topo: 'alucinação contínua' },
+  { nome: 'Alterações auditivas', max: 7, zero: 'nenhuma', topo: 'alucinação contínua' },
+  { nome: 'Alterações visuais (luz, cores)', max: 7, zero: 'nenhuma', topo: 'alucinação contínua' },
+  { nome: 'Cefaleia ou cabeça pesada', max: 7, zero: 'nenhuma', topo: 'extremamente intensa' },
+  { nome: 'Orientação', max: 4, zero: 'orientado', topo: 'desorientado no espaço ou quanto a pessoas' },
+]
+
+function Abstinencia() {
+  const [valores, setValores] = useState<number[]>(ITENS_CIWA.map(() => 0))
+  const r = classificarCiwa(valores)
+  const mudar = (i: number, v: number) => setValores(valores.map((x, j) => (j === i ? v : x)))
+  return (
+    <>
+      <h2 className="titulo-secao">Abstinência alcoólica: CIWA-Ar</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Convulsão, delirium, febre ou rebaixamento: tratar como grave, independentemente da soma. Tiamina antes de glicose.</div></div>
+      <div className="grade-2">
+        {ITENS_CIWA.map((it, i) => (
+          <label key={it.nome} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
+            {it.nome}
+            <select className="campo" aria-label={it.nome} value={valores[i]} onChange={(e) => mudar(i, Number(e.target.value))}>
+              {Array.from({ length: it.max + 1 }, (_, v) => (
+                <option key={v} value={v}>
+                  {v === 0 ? `0 · ${it.zero}` : v === it.max ? `${v} · ${it.topo}` : v}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      <div className={`resultado ${r.gravidade === 'grave' ? 'r-alto' : r.gravidade === 'moderada' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">CIWA-Ar = {r.total} · abstinência {r.gravidade}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600 }}>
+          {r.gravidade === 'grave'
+            ? 'Internar: diazepam guiado por sintomas (EV se delirium ou convulsão), reavaliar 15 min após dose EV e depois a cada hora.'
+            : r.podeAmbulatorio
+              ? 'Pode ser tratada em casa se não houve convulsão ou delirium em abstinência prévia, sem cirrose descompensada, gestação, uso de benzodiazepínico, psicose ou ideação suicida.'
+              : 'Acima de 15: tratar internado, com benzodiazepínico quando CIWA-Ar >8.'}
+        </div>
+      </div>
+      <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
+        <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Doses (HC-UFMG)</h2>
+        <div><b>Em casa:</b> diazepam 10 mg 6/6h no 1º dia, 8/8h no 2º, 12/12h no 3º, à noite no 4º.</div>
+        <div><b>Internado:</b> diazepam 5–10 mg VO repetido até sedação leve; lorazepam se hepatopatia. Refratário: fenobarbital.</div>
+        <div><b>Tiamina:</b> 300 mg parenteral nos primeiros dias; suspeita de Wernicke 1,5 g/dia por 3–5 dias.</div>
+        <div>Hidratar e repor potássio, magnésio e fósforo.</div>
+      </section>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/alcool" className="botao-link">Resumo completo: álcool →</Link>
+        <Fonte id="hcufmg-saa-2023" />
+      </div>
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -446,7 +544,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

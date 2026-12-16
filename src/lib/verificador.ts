@@ -16,6 +16,7 @@ const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'dois antibióticos para cistite', ids: new Set(['fosfomicina-3g', 'nitrofurantoina-100']) },
   { nome: 'dois antidepressivos ISRS', ids: new Set(['fluoxetina-20', 'sertralina-50', 'escitalopram-10']) },
   { nome: 'dois anticonvulsivantes iniciados juntos (preferir monoterapia)', ids: new Set(['carbamazepina-200', 'valproato-250']) },
+  { nome: 'dois sedativos (benzodiazepínico e zolpidem)', ids: new Set(['diazepam-10-saa', 'zolpidem-10']) },
 ]
 const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25', 'espironolactona-25', 'sacubitril-valsartana-50'])
 
@@ -58,6 +59,23 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
     alertas.push({ nivel: 'atencao', texto: 'Carbamazepina reduz o efeito de anticoncepcional hormonal: orientar método alternativo (ex.: DIU).' })
   if (['fluoxetina-20', 'sertralina-50', 'escitalopram-10', 'amitriptilina-25'].some((id) => ids.has(id)))
     alertas.push({ nivel: 'atencao', texto: 'Antidepressivo: avaliar risco de suicídio e afastar transtorno bipolar antes de iniciar.' })
+  const antiagregante = ids.has('aas-100-avc') || ids.has('clopidogrel-75')
+  const anticoagulante = ['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15'].some((id) => ids.has(id))
+  if (antiagregante && anticoagulante)
+    alertas.push({ nivel: 'grave', texto: 'Antiagregante + anticoagulante: aumenta muito o sangramento. Só manter com indicação específica (ex.: stent recente).' })
+  if (ids.has('aas-100-avc') && ids.has('clopidogrel-75'))
+    alertas.push({ nivel: 'atencao', texto: 'AAS + clopidogrel no AVC/AIT: por até 21 dias. Marcar na receita a data de parar um deles.' })
+  if (ids.has('litio-300')) {
+    alertas.push({ nivel: 'atencao', texto: 'Lítio: pedir litemia 5–7 dias após dose estável (alvo 0,6–1,2 mEq/L), TSH, creatinina e cálcio.' })
+    if (temIeca || temBra || ids.has('hctz-25'))
+      alertas.push({ nivel: 'grave', texto: 'Lítio com IECA, BRA ou tiazídico: a litemia sobe e pode intoxicar. Evitar ou reduzir a dose e repetir a litemia.' })
+  }
+  if (ids.has('donepezila-5') && ['carvedilol-3125', 'metoprolol-succinato-25', 'propranolol-40', 'propranolol-40-varizes'].some((id) => ids.has(id)))
+    alertas.push({ nivel: 'atencao', texto: 'Donepezila + betabloqueador: risco somado de bradicardia e síncope. Checar FC e ECG.' })
+  if (ids.has('diazepam-10-saa') || ids.has('zolpidem-10'))
+    alertas.push({ nivel: 'atencao', texto: 'Diazepam e zolpidem exigem Notificação de Receita B (azul).' })
+  if (ids.has('naltrexona-50'))
+    alertas.push({ nivel: 'atencao', texto: 'Naltrexona: confirmar 7–10 dias sem opioide e transaminases normais antes de iniciar.' })
   if (ids.has('paracetamol-750') || ids.has('paracetamol-500'))
     alertas.push({ nivel: 'atencao', texto: 'Paracetamol: orientar a não somar com antigripais que também têm paracetamol (máx. 4 g/dia).' })
   if ([...ids].some((id) => MEXEM_POTASSIO.has(id)))
