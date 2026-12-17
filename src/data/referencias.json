@@ -1203,5 +1203,43 @@
     "verificadoEm": "2026-12-17",
     "area": "Gastroenterologia",
     "observacao": "Adultos e acima de 6 anos: 10 a 20 mg, 3 a 5 vezes ao dia. Contraindicado em glaucoma não tratado, obstruções e miastenia gravis."
+  },
+  {
+    "id": "sp-albendazol-2025",
+    "titulo": "Albendazol – Componente Básico, Farmácia Dose Certa (SES-SP)",
+    "orgao": "Secretaria de Estado da Saúde de São Paulo (Coordenadoria de Assistência Farmacêutica)",
+    "ano": 2025,
+    "citacao": "Ficha do albendazol 400 mg, atualizada em 12/06/2025 (dose única; teníase e estrongiloidíase por 3 dias; giardíase por 5 dias)",
+    "doi": "",
+    "url": "https://saude.sp.gov.br/resources/ses/perfil/gestor/assistencia-farmaceutica/medicamentos-das-unidades-farmacia-dose-certa/albendazol_v5.pdf",
+    "verificadoEm": "2026-12-17",
+    "area": "Infectologia",
+    "observacao": "Adultos e crianças acima de 2 anos: 400 mg em dose única; teníase e estrongiloidíase: 3 dias; giardíase: 5 dias. Gestantes: após o primeiro trimestre."
+  },
+  {
+    "id": "ms-oseltamivir-2022",
+    "titulo": "Uso racional dos medicamentos fosfato de oseltamivir e zanamivir (cartilha)",
+    "orgao": "Ministério da Saúde (SCTIE)",
+    "ano": 2022,
+    "citacao": "Ministério da Saúde, cartilha de uso racional de fosfato de oseltamivir e zanamivir para influenza (2022), reforçando o Protocolo de Tratamento de Influenza 2017",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/composicao/sctie/daf/publicacoes/2022-0015-cartilha-uso-racional-de-medicamento-fosfato-de-oseltamivir-e-zanamivir.pdf",
+    "verificadoEm": "2026-12-17",
+    "area": "Infectologia",
+    "observacao": "Adultos: 75 mg de 12 em 12 horas por 5 dias (protocolo de influenza 2017). O protocolo de 2017 é antigo: conferir se há versão mais recente do MS.",
+    "pendente": "Protocolo de influenza de 2017 é a base; conferir se o MS publicou versão mais recente."
+  },
+  {
+    "id": "telessaude-diarreia-2023",
+    "titulo": "Manejo da diarreia aguda em adultos na Atenção Primária (TelessaúdeRS-UFRGS)",
+    "orgao": "TelessaúdeRS-UFRGS (adaptado do Ministério da Saúde, 2023)",
+    "ano": 2023,
+    "citacao": "TelessaúdeRS-UFRGS, perguntas sobre manejo da diarreia aguda em adultos na APS, baseado em documentos do Ministério da Saúde de 2023",
+    "doi": "",
+    "url": "https://www.ufrgs.br/telessauders/perguntas/qual-o-manejo-da-diarreia-aguda-em-adultos-e-criancas-maiores-de-5-anos-na-atencao-primaria-saude-aps/",
+    "verificadoEm": "2026-12-17",
+    "area": "Gastroenterologia",
+    "observacao": "Adultos: pelo menos 200 mL de líquido, preferencialmente SRO, após cada evacuação diarreica. Manter a alimentação habitual.",
+    "pendente": "Fonte secundária (TelessaúdeRS): conferir o texto do Ministério da Saúde de 2023."
   }
 ]
