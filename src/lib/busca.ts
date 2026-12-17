@@ -29,6 +29,7 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Antibióticos em pediatria', tipo: 'Calculadora · Pediatria', rota: '/calculadoras/antibioticos', termos: 'amoxicilina cefalexina azitromicina clavulanato crianca dose peso ml suspensao' },
   { titulo: 'Pré-eclâmpsia: sulfato de magnésio', tipo: 'Plantão · Obstetrícia', rota: '/plantao/pre-eclampsia', termos: 'eclampsia mgso4 zuspan pritchard hidralazina nifedipino crise hipertensiva gestante' },
   { titulo: 'Anafilaxia: dose de adrenalina', tipo: 'Plantão · Urgência', rota: '/plantao/anafilaxia', termos: 'adrenalina epinefrina choque anafilatico alergia grave reacao alergica' },
+  { titulo: 'Arritmias: adenosina, verapamil e amiodarona', tipo: 'Plantão · Urgência', rota: '/plantao/arritmias', termos: 'adenosina verapamil amiodarona taquicardia supraventricular tsv taquicardia ventricular cardioversao arritmia' },
   { titulo: 'Hipercalemia: tratamento de urgência', tipo: 'Plantão · Urgência', rota: '/plantao/hipercalemia', termos: 'potassio hiperpotassemia gluconato calcio insulina glicose solucao polarizante sorcal' },
   { titulo: 'Hiponatremia: limite de correção e NaCl 3%', tipo: 'Plantão · Urgência', rota: '/plantao/hiponatremia', termos: 'sodio hiponatremia salina hipertonica desmielinizacao siadh' },
   { titulo: 'TEP: escore de Wells e D-dímero', tipo: 'Plantão · Pneumologia', rota: '/plantao/tep', termos: 'embolia pulmonar tep wells d dimero angiotomografia trombolise tromboembolismo' },

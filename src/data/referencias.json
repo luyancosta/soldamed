@@ -1140,5 +1140,18 @@
     "area": "Ginecologia e obstetrícia",
     "observacao": "Levonorgestrel 1,5 mg em dose única, preferido ao método de Yuzpe. Janela de 72 h: conferir no manual mais recente do MS, pois esta edição é de 2011.",
     "pendente": true
+  },
+  {
+    "id": "hcrp-taquiarritmia",
+    "titulo": "Protocolo de taquiarritmias: adenosina, verapamil e amiodarona",
+    "orgao": "HC-FMRP-USP (Hospital das Clínicas de Ribeirão Preto)",
+    "ano": 0,
+    "citacao": "Protocolo do serviço de cardiologia do HCRP-USP (revista de qualidade)",
+    "doi": "",
+    "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/200/200.pdf",
+    "verificadoEm": "2026-12-17",
+    "area": "Cardiologia",
+    "pendente": true,
+    "observacao": "Adenosina 6 mg, 12 mg e 12 mg com flush; verapamil 2,5–5 mg lento, repetir 5–10 mg após 15–30 min, máximo 20 mg; amiodarona 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. Conferir contra a diretriz SBC de arritmias ou ressuscitação antes de publicar."
   }
 ]

@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -23,6 +23,7 @@ const ABAS = [
   { id: 'hipercalemia', nome: 'Hipercalemia' },
   { id: 'hiponatremia', nome: 'Hiponatremia' },
   { id: 'abstinencia', nome: 'Abstinência alcoólica' },
+  { id: 'arritmias', nome: 'Arritmias' },
 ]
 
 function Curb65() {
@@ -525,6 +526,30 @@ function Abstinencia() {
   )
 }
 
+function Arritmias() {
+  const total = totalAmiodaronaMg().toLocaleString('pt-BR')
+  return (
+    <>
+      <h2 className="titulo-secao">Arritmias: taquicardia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Instável (hipotensão, rebaixamento do nível de consciência, dor torácica ou dispneia de origem cardíaca): cardioversão elétrica sincronizada imediata. Não esperar medicamento.</div></div>
+      <div className="rotulo">QRS estreito e regular (taquicardia supraventricular), estável</div>
+      <ul>
+        <li>Manobras vagais primeiro.</li>
+        <li>Adenosina {ADENOSINA_MG[0]} mg em bolus rápido, seguida de 20 mL de soro fisiológico, com o braço elevado. Preferir veia proximal.</li>
+        <li>Sem reversão em 1 a 2 minutos: adenosina {ADENOSINA_MG[1]} mg. Pode repetir {ADENOSINA_MG[2]} mg, no máximo, por aplicação de {ADENOSINA_MG[1]} mg.</li>
+        <li>Verapamil 2,5 a 5 mg IV lento; pode repetir 5 a 10 mg após 15 a 30 minutos; teto de {VERAPAMIL_TETO_MG} mg. Não usar com hipotensão, insuficiência cardíaca, choque ou bloqueio AV.</li>
+      </ul>
+      <div className="rotulo">QRS largo e regular (considerar taquicardia ventricular até prova em contrário), estável</div>
+      <ul>
+        <li>Amiodarona {AMIODARONA_IV.ataqueMg} mg IV em 10 minutos, diluída em 100 mL de SG5%.</li>
+        <li>Manutenção: {AMIODARONA_IV.fase1.mgPorMin} mg/min por {AMIODARONA_IV.fase1.horas} horas, depois {AMIODARONA_IV.fase2.mgPorMin} mg/min por {AMIODARONA_IV.fase2.horas} horas. Total em 24 horas: {total} mg.</li>
+        <li>Não usar verapamil nem outros bloqueadores do nó AV em QRS largo. A amiodarona pode causar hipotensão, sobretudo na dose de ataque.</li>
+      </ul>
+      <Fonte id="hcrp-taquiarritmia" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -579,7 +604,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

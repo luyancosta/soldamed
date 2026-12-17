@@ -112,3 +112,17 @@ export function calcularWellsTep(marcados: Set<number>, idade?: number) {
   const corteDDimero = idade !== undefined && Number.isFinite(idade) && idade > 50 ? Math.round(idade * 10) : 500
   return { pontos, probabilidade, usarDDimero: pontos < 7, corteDDimero } as const
 }
+
+/** Adenosina IV em taquicardia supraventricular de QRS estreito: 6 mg, depois 12 mg, depois 12 mg. */
+export const ADENOSINA_MG = [6, 12, 12] as const
+
+/** Verapamil IV em taquicardia supraventricular: 2,5–5 mg lento; repetir 5–10 mg após 15–30 min; teto de 20 mg. */
+export const VERAPAMIL_TETO_MG = 20
+
+/** Amiodarona IV: ataque de 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. */
+export const AMIODARONA_IV = { ataqueMg: 150, fase1: { mgPorMin: 1, horas: 6 }, fase2: { mgPorMin: 0.5, horas: 18 } } as const
+
+export function totalAmiodaronaMg(): number {
+  const { ataqueMg, fase1, fase2 } = AMIODARONA_IV
+  return ataqueMg + fase1.mgPorMin * fase1.horas * 60 + fase2.mgPorMin * fase2.horas * 60
+}
