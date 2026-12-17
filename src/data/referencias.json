@@ -1153,5 +1153,55 @@
     "area": "Cardiologia",
     "pendente": true,
     "observacao": "Adenosina 6 mg, 12 mg e 12 mg com flush; verapamil 2,5–5 mg lento, repetir 5–10 mg após 15–30 min, máximo 20 mg; amiodarona 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. Conferir contra a diretriz SBC de arritmias ou ressuscitação antes de publicar."
+  },
+  {
+    "id": "bula-loratadina",
+    "titulo": "Loratadina 10 mg comprimido – bula padrão",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2025,
+    "citacao": "Bula padrão de loratadina 10 mg (genéricos e de referência, atualizada conforme bula padrão de 2025)",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Pneumologia",
+    "observacao": "Adultos e acima de 12 anos ou acima de 30 kg: 10 mg uma vez ao dia. Doença grave do fígado ou dos rins: começar com 10 mg em dias alternados."
+  },
+  {
+    "id": "bula-metoclopramida",
+    "titulo": "Metoclopramida 10 mg (Plasil) – bula",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 0,
+    "citacao": "Bula de metoclopramida 10 mg comprimidos (Plasil e genéricos); data da bula não confirmada",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Gastroenterologia",
+    "observacao": "Adultos: 10 mg por dose, até 3 vezes ao dia; dose máxima de 30 mg por dia; duração máxima recomendada de 5 dias. Conferir a data da bula.",
+    "pendente": true
+  },
+  {
+    "id": "bula-diclofenaco",
+    "titulo": "Diclofenaco sódico 50 mg – bula e parecer da Anvisa",
+    "orgao": "Anvisa (Bulário Eletrônico e parecer de medicamentos isentos de prescrição)",
+    "ano": 0,
+    "citacao": "Bulas de diclofenaco sódico 50 mg (genéricos e de referência) e parecer GESEF/GGMED/Anvisa sobre prescrição obrigatória; data não confirmada",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Reumatologia",
+    "observacao": "Adultos: 50 mg 2 a 3 vezes ao dia; não passar de 100 mg por dia se o tratamento durar mais de 4 semanas. Parecer da Anvisa: venda sob prescrição pelo risco cardiovascular.",
+    "pendente": true
+  },
+  {
+    "id": "bula-butilbrometo",
+    "titulo": "Butilbrometo de escopolamina 10 mg (Buscopan) – bula",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2025,
+    "citacao": "Bula de butilbrometo de escopolamina 10 mg drágea e gotas (Buscopan e genéricos)",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Gastroenterologia",
+    "observacao": "Adultos e acima de 6 anos: 10 a 20 mg, 3 a 5 vezes ao dia. Contraindicado em glaucoma não tratado, obstruções e miastenia gravis."
   }
 ]
