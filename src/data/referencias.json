@@ -1241,5 +1241,54 @@
     "area": "Gastroenterologia",
     "observacao": "Adultos: pelo menos 200 mL de líquido, preferencialmente SRO, após cada evacuação diarreica. Manter a alimentação habitual.",
     "pendente": "Fonte secundária (TelessaúdeRS): conferir o texto do Ministério da Saúde de 2023."
+  },
+  {
+    "id": "bula-macrogol",
+    "titulo": "Peg-Lax (macrogol 3350) – bula",
+    "orgao": "Anvisa (Bulário Eletrônico) e bula profissional",
+    "ano": 2025,
+    "citacao": "Bula do Peg-Lax (macrogol 3350, envelope de 17 g), atualizada em 2025",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Gastroenterologia",
+    "observacao": "Constipação ocasional: 1 envelope de 17 g ao dia, dissolvido em 200 mL de água. Não usar em menores de 2 anos."
+  },
+  {
+    "id": "bula-tansulosina",
+    "titulo": "Cloridrato de tansulosina 0,4 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2023,
+    "citacao": "Bulas de cloridrato de tansulosina 0,4 mg (Tamsulon, Hproz, Eurofarma e genéricos), aprovadas pela Anvisa em 2023",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Cirurgia",
+    "observacao": "HPB: 0,4 mg, 1 vez ao dia, após o café da manhã. Avisar o oftalmologista antes de cirurgia de catarata."
+  },
+  {
+    "id": "bula-aciclovir-hsv",
+    "titulo": "Aciclovir 200 mg comprimido – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2026,
+    "citacao": "Bula profissional de aciclovir 200 mg comprimido (Novartis e genéricos), versão de 2026",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Dermatologia",
+    "observacao": "Herpes simples em adultos: 200 mg 5 vezes ao dia, a cada 4 horas, durante 5 dias; dose dobrada em imunossuprimidos."
+  },
+  {
+    "id": "bula-betaistina",
+    "titulo": "Dicloridrato de betaistina 16 mg (Betaserc) – bula",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2018,
+    "citacao": "Bula do Betaserc (Abbott) aprovada pela Anvisa em 17/08/2018, e genéricos e similares",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Neurologia",
+    "observacao": "Adultos: 24 a 48 mg por dia, em 2 ou 3 tomadas; a melhora pode levar semanas. Não recomendado para menores de 18 anos.",
+    "pendente": "Bula de 2018 (versão do Betaserc): conferir se há atualização na Anvisa."
   }
 ]
