@@ -1126,7 +1126,7 @@
     "verificadoEm": "2026-12-17",
     "area": "Dermatologia",
     "observacao": "Adultos sem imunocomprometimento: aciclovir 800 mg VO 5x/dia por 7 dias; efeito maior se iniciado nas primeiras 24 h; antiviral em até 72 h do rash reduz neuralgia pós-herpética. Imunocomprometido: aciclovir EV. A página não cita valaciclovir.",
-    "pendente": true
+    "pendente": "Data da página não confirmada."
   },
   {
     "id": "ms-anticoncepcao-emergencia-2011",
@@ -1139,7 +1139,7 @@
     "verificadoEm": "2026-12-17",
     "area": "Ginecologia e obstetrícia",
     "observacao": "Levonorgestrel 1,5 mg em dose única, preferido ao método de Yuzpe. Janela de 72 h: conferir no manual mais recente do MS, pois esta edição é de 2011.",
-    "pendente": true
+    "pendente": "Edição de 2011: conferir se há manual mais recente do MS e a janela de 72 h."
   },
   {
     "id": "hcrp-taquiarritmia",
@@ -1151,7 +1151,7 @@
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/200/200.pdf",
     "verificadoEm": "2026-12-17",
     "area": "Cardiologia",
-    "pendente": true,
+    "pendente": "Conferir as doses contra a diretriz SBC de arritmias ou ressuscitação.",
     "observacao": "Adenosina 6 mg, 12 mg e 12 mg com flush; verapamil 2,5–5 mg lento, repetir 5–10 mg após 15–30 min, máximo 20 mg; amiodarona 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. Conferir contra a diretriz SBC de arritmias ou ressuscitação antes de publicar."
   },
   {
@@ -1177,7 +1177,7 @@
     "verificadoEm": "2026-12-17",
     "area": "Gastroenterologia",
     "observacao": "Adultos: 10 mg por dose, até 3 vezes ao dia; dose máxima de 30 mg por dia; duração máxima recomendada de 5 dias. Conferir a data da bula.",
-    "pendente": true
+    "pendente": "Data da bula não confirmada."
   },
   {
     "id": "bula-diclofenaco",
@@ -1190,7 +1190,7 @@
     "verificadoEm": "2026-12-17",
     "area": "Reumatologia",
     "observacao": "Adultos: 50 mg 2 a 3 vezes ao dia; não passar de 100 mg por dia se o tratamento durar mais de 4 semanas. Parecer da Anvisa: venda sob prescrição pelo risco cardiovascular.",
-    "pendente": true
+    "pendente": "Data não confirmada; conferir o risco cardiovascular na diretriz vigente."
   },
   {
     "id": "bula-butilbrometo",
