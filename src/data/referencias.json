@@ -1102,5 +1102,43 @@
     "verificadoEm": "2026-12-16",
     "area": "Endocrinologia",
     "observacao": "Liraglutida (obesidade com DM2) e semaglutida (obesidade grau II e III sem diabetes, ≥45 anos, com DCV) não foram incorporadas ao SUS em 2025."
+  },
+  {
+    "id": "bula-ibuprofeno",
+    "titulo": "Ibuprofeno comprimido 600 mg – bula padrão",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2025,
+    "citacao": "Bula de ibuprofeno 600 mg comprimido revestido (genéricos e de referência)",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-17",
+    "area": "Reumatologia",
+    "observacao": "Adultos: 600 mg, 3 ou 4 vezes ao dia, ajustado ao caso. Não exceder 2.400 mg por dia sem orientação médica."
+  },
+  {
+    "id": "ms-herpes-zoster-2026",
+    "titulo": "Herpes (Cobreiro) – tratamento",
+    "orgao": "Ministério da Saúde (Saúde de A a Z)",
+    "ano": 2026,
+    "citacao": "Ministério da Saúde, página Herpes (Cobreiro): tratamento. Data da página não confirmada",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/herpes/tratamento",
+    "verificadoEm": "2026-12-17",
+    "area": "Dermatologia",
+    "observacao": "Adultos sem imunocomprometimento: aciclovir 800 mg VO 5x/dia por 7 dias; efeito maior se iniciado nas primeiras 24 h; antiviral em até 72 h do rash reduz neuralgia pós-herpética. Imunocomprometido: aciclovir EV. A página não cita valaciclovir.",
+    "pendente": true
+  },
+  {
+    "id": "ms-anticoncepcao-emergencia-2011",
+    "titulo": "Anticoncepção de emergência: perguntas e respostas para profissionais de saúde (2ª ed.)",
+    "orgao": "Ministério da Saúde",
+    "ano": 2011,
+    "citacao": "Série Direitos Sexuais e Direitos Reprodutivos, Ministério da Saúde, Brasília, 2011",
+    "doi": "",
+    "url": "https://bvsms.saude.gov.br/",
+    "verificadoEm": "2026-12-17",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "Levonorgestrel 1,5 mg em dose única, preferido ao método de Yuzpe. Janela de 72 h: conferir no manual mais recente do MS, pois esta edição é de 2011.",
+    "pendente": true
   }
 ]
