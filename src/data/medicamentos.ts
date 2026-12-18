@@ -3,6 +3,14 @@
 
 export type Periodo = 'manha' | 'tarde' | 'noite'
 
+/** Receituário exigido pela Portaria SVS/MS 344/1998 (listas atualizadas pela Anvisa). */
+export type TipoReceita = 'controle-especial' | 'notificacao-b'
+
+export const ROTULO_RECEITA: Record<TipoReceita, string> = {
+  'controle-especial': 'Receita de Controle Especial (2 vias)',
+  'notificacao-b': 'Notificação de Receita B (azul)',
+}
+
 export type Medicamento = {
   id: string
   nome: string
@@ -24,6 +32,8 @@ export type Medicamento = {
   intervaloHoras?: number
   /** Duração do tratamento, em dias (pictograma do calendário). */
   dias?: number
+  /** Receituário especial exigido (sem o campo = receita comum). */
+  receita?: TipoReceita
   porque: {
     classe: string
     doseUsual: string
@@ -805,6 +815,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Enxaqueca: 25 mg à noite. Depressão: início 25 mg, faixa 75–300 mg/dia.',
       atencao: 'Sonolência, boca seca e constipação. ECG antes se dose ≥100 mg/dia ou risco cardíaco. Perigosa em superdosagem.',
     },
+    receita: 'controle-especial',
     referencia: 'sbce-profilaxia-2022',
   },
   {
@@ -821,6 +832,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Início 200 mg/dia, aumentar 200 mg/dia por semana; máximo 1.800 mg/dia.',
       atencao: 'Indutor enzimático: reduz o efeito de anticoncepcional hormonal. Pode causar hiponatremia e reações de pele graves.',
     },
+    receita: 'controle-especial',
     referencia: 'pcdt-epilepsia-2018',
   },
   {
@@ -839,6 +851,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Início 250 mg/dia, aumentar 250 mg a cada 3 dias; máximo 3.000 mg/dia.',
       atencao: 'Evitar em mulher em idade fértil (malformações). Se inevitável, menor dose eficaz, de preferência até 500–600 mg/dia.',
     },
+    receita: 'controle-especial',
     referencia: 'pcdt-epilepsia-2018',
   },
   {
@@ -857,6 +870,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Início 10–20 mg/dia; faixa 20–80 mg/dia.',
       atencao: 'Avaliar risco de suicídio em toda consulta. Inibe CYP2D6 (interações). Manter 6–9 meses após a resposta; retirar de forma gradual.',
     },
+    receita: 'controle-especial',
     referencia: 'telessauders-depressao',
   },
   {
@@ -874,6 +888,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Início 25 mg/dia; faixa 50–200 mg/dia.',
       atencao: 'Náusea e insônia no início são comuns. Avaliar risco de suicídio. Opção de 1ª linha na amamentação.',
     },
+    receita: 'controle-especial',
     referencia: 'telessauders-depressao',
   },
   {
@@ -891,6 +906,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Início 5–10 mg/dia; faixa 10–20 mg/dia.',
       atencao: 'Na ansiedade, manter pelo menos 1 ano após a remissão e retirar devagar. Benzodiazepínico só como 2ª linha, com cautela.',
     },
+    receita: 'controle-especial',
     referencia: 'telessauders-ansiedade',
   },
   // ---------- Área 4: GO clínica ----------
@@ -1401,6 +1417,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '5 mg/dia; 10 mg/dia após 4–6 semanas. Doença de Alzheimer leve, moderada ou grave.',
       atencao: 'Contraindicada em bradicardia sintomática, BAV de 2º ou 3º grau e doença do nó sinusal. Náusea, diarreia e bradicardia são comuns.',
     },
+    receita: 'controle-especial',
     referencia: 'pcdt-alzheimer-2025',
   },
   {
@@ -1417,6 +1434,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '5 mg/dia, +5 mg por semana até 20 mg/dia (10 mg 2x). Doença de Alzheimer moderada ou grave; pode somar à donepezila.',
       atencao: 'ClCr 30–49: começar com 10 mg/dia; ClCr 5–29: máximo 10 mg/dia; <5: não usar.',
     },
+    receita: 'controle-especial',
     referencia: 'pcdt-alzheimer-2025',
   },
   {
@@ -1451,6 +1469,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '0,375 mg/dia em 3 tomadas, subindo a cada 5–7 dias até no máximo 4,5 mg/dia. Preferido em pacientes mais jovens.',
       atencao: 'Perguntar sobre jogo, compras, comida ou sexo compulsivos, sonolência súbita (cuidado ao dirigir), alucinações e tontura ao levantar.',
     },
+    receita: 'controle-especial',
     referencia: 'pcdt-parkinson-2025',
   },
   {
@@ -1467,6 +1486,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '300 mg à noite, +300 mg a cada 2 dias até 900 mg; máx. 1.800 mg/dia. Litemia 0,6–1,2 mEq/L, 12 h após a dose.',
       atencao: 'Toxicidade acima de 1,5 mEq/L (tremor grosseiro, vômitos, diarreia, ataxia, confusão). AINE, IECA/BRA, tiazídico e desidratação elevam o nível. Pedir TSH, creatinina e cálcio.',
     },
+    receita: 'controle-especial',
     referencia: 'pcdt-tab-2016',
   },
   {
@@ -1484,6 +1504,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '10 mg 6/6h → 8/8h → 12/12h → à noite, em 4 dias (o protocolo prevê até 5 doses extras).',
       atencao: 'Exige Notificação de Receita B (azul). Não usar em casa se houve convulsão ou delirium em abstinência prévia, cirrose descompensada ou gestação. Hepatopatia grave: preferir lorazepam.',
     },
+    receita: 'notificacao-b',
     referencia: 'hcufmg-saa-2023',
   },
   {
@@ -1517,6 +1538,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '50 mg/dia por até 12 semanas; pode repetir o ciclo.',
       atencao: 'Exigir 7–10 dias sem opioide. Contraindicada em hepatite aguda ou insuficiência hepática, gestação, amamentação e <18 anos. TGO/TGP/GGT antes e todo mês; >2x o normal contraindica.',
     },
+    receita: 'controle-especial',
     referencia: 'sms-sp-naltrexona-2026',
   },
   {
@@ -1533,6 +1555,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '25–150 mg perto de deitar.',
       atencao: 'Sonolência, tontura e queda de pressão ao levantar (cuidado com quedas em idosos). Evitar na gestação, amamentação e em <18 anos. Associar sempre à TCC-I.',
     },
+    receita: 'controle-especial',
     referencia: 'abs-insonia-2023',
   },
   {
@@ -1550,6 +1573,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '10 mg ao deitar; idoso 5 mg. Uso curto (≤4 semanas) e de preferência intermitente.',
       atencao: 'Exige Notificação de Receita B (azul) desde 1º/08/2024. Risco de sonambulismo, comportamentos complexos e dependência; retirar aos poucos. Não somar a álcool ou benzodiazepínico.',
     },
+    receita: 'notificacao-b',
     referencia: 'abs-insonia-2023',
   },
   // ---------- Área 6D: cardio e pulmão 2 ----------
@@ -2115,6 +2139,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Adultos e acima de 12 anos: 50 a 100 mg a cada 4 a 6 horas; máximo de 400 mg por dia (bula).',
       atencao: 'Exige Receita de Controle Especial em 2 vias (Lista A2, preparações com até 100 mg por unidade). Risco de convulsão, maior acima de 400 mg por dia. Pode causar dependência física e psíquica. Na insuficiência renal ou hepática, aumentar o intervalo entre as doses.',
     },
+    receita: 'controle-especial',
     referencia: 'bula-tramadol',
   },
   {
@@ -2199,6 +2224,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Dor neuropática em adultos (a partir de 18 anos): dose eficaz de 900 a 3.600 mg por dia, em 3 tomadas, após titulação a partir de 300 mg (bula).',
       atencao: 'Exige Receita de Controle Especial em 2 vias (Lista C1). Ajustar pela função renal: clearance 50 a 79 mL/min, 600 a 1.800 mg/dia; 30 a 49, 300 a 900 mg/dia; 15 a 29, 150 a 600 mg/dia; abaixo de 15, 150 a 300 mg/dia (bula).',
     },
+    receita: 'controle-especial',
     referencia: 'bula-gabapentina',
   },
   {
@@ -2238,6 +2264,170 @@ export const medicamentos: Medicamento[] = [
     },
     referencia: 'bula-dexclorfeniramina',
   },
+  {
+    id: 'atenolol-50',
+    nome: 'Atenolol 50 mg',
+    categoria: 'Hipertensão',
+    quantidade: '30 comprimidos',
+    posologia: 'Tomar 1 comprimido 1 vez ao dia, sempre no mesmo horário.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Betabloqueador cardiosseletivo.',
+      doseUsual: 'Hipertensão: 50 a 100 mg em dose única diária; o efeito pleno aparece em 1 a 2 semanas (bula).',
+      atencao: 'Ajustar na insuficiência renal: clearance de 15 a 35 mL/min, 50 mg ao dia; abaixo de 15 mL/min, 25 mg ao dia ou 50 mg em dias alternados; em hemodiálise, 50 mg após cada sessão (bula).',
+    },
+    referencia: 'bula-atenolol',
+  },
+  {
+    id: 'hidralazina-25',
+    nome: 'Cloridrato de hidralazina 25 mg',
+    categoria: 'Hipertensão',
+    quantidade: '60 comprimidos',
+    posologia: 'Tomar 1 comprimido de 25 mg de 12 em 12 horas, todos os dias.',
+    periodos: ['manha', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Vasodilatador arterial direto.',
+      doseUsual: 'Adultos: começar com 25 mg 2 vezes ao dia; manutenção de 50 a 200 mg por dia (bula).',
+      atencao: 'Na bula, é usada junto com outros anti-hipertensivos na hipertensão moderada a grave. Na disfunção renal (clearance abaixo de 30 mL/min) ou hepática, reduzir a dose ou aumentar o intervalo.',
+    },
+    referencia: 'bula-hidralazina',
+  },
+  {
+    id: 'fenitoina-100',
+    nome: 'Fenitoína 100 mg',
+    categoria: 'Epilepsia',
+    quantidade: '90 comprimidos',
+    posologia: 'Tomar 1 comprimido de 100 mg de 8 em 8 horas, todos os dias. Não parar por conta própria.',
+    periodos: ['manha', 'tarde', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Anticonvulsivante (bloqueador de canais de sódio).',
+      doseUsual: 'Adultos: 100 mg 3 vezes ao dia; manutenção usual de 300 a 400 mg por dia; máximo de 600 mg por dia (bula; SES-SP).',
+      atencao: 'Exige Receita de Controle Especial em 2 vias (Lista C1). Não suspender de forma abrupta. Pode causar complicações hematológicas, algumas graves, e hiperglicemia.',
+    },
+    receita: 'controle-especial',
+    referencia: 'bula-fenitoina',
+  },
+  {
+    id: 'fenobarbital-100',
+    nome: 'Fenobarbital 100 mg',
+    categoria: 'Epilepsia',
+    quantidade: '30 comprimidos',
+    posologia: 'Tomar 1 comprimido 1 vez ao dia, sempre no mesmo horário (por exemplo, à noite). A dose é ajustada pelo peso e pela resposta. Não parar por conta própria.',
+    periodos: ['noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Anticonvulsivante barbitúrico.',
+      doseUsual: 'Adultos: 2 a 3 mg/kg/dia em dose única ou fracionada (bula); máximo de 250 mg por dia (SES-SP).',
+      atencao: 'Exige Receita de Controle Especial em 2 vias (Lista B1, adendo 2, que vale para barbitúricos anticonvulsivantes). O uso prolongado pode causar dependência: retirar aos poucos. Reduzir a dose em idosos, alcoolistas e na insuficiência renal ou hepática. Contraindicado na porfiria, na insuficiência respiratória grave, na insuficiência hepática ou renal grave e na lactação.',
+    },
+    receita: 'controle-especial',
+    referencia: 'bula-fenobarbital',
+  },
+  {
+    id: 'oxibutinina-5',
+    nome: 'Cloridrato de oxibutinina 5 mg',
+    categoria: 'Bexiga hiperativa e incontinência',
+    quantidade: '60 comprimidos',
+    posologia: 'Tomar 1 comprimido de 5 mg de 12 em 12 horas, sem mastigar.',
+    periodos: ['manha', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Antimuscarínico (relaxa o músculo da bexiga).',
+      doseUsual: 'Adultos: 5 mg 2 a 3 vezes ao dia; máximo de 4 comprimidos (20 mg) por dia. Idosos: mesma dose, com cautela (bula).',
+      atencao: 'Contraindicada na obstrução ou retenção urinária e em sangramento ativo. Pode causar angioedema (lábios, língua, laringe), às vezes já na primeira dose. Não usar em menores de 5 anos.',
+    },
+    referencia: 'bula-oxibutinina',
+  },
+  {
+    id: 'finasterida-5',
+    nome: 'Finasterida 5 mg',
+    categoria: 'Hiperplasia prostática (HPB)',
+    quantidade: '30 comprimidos',
+    posologia: 'Tomar 1 comprimido ao dia, com ou sem alimento, de forma contínua.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Inibidor da 5-alfa-redutase (reduz o volume da próstata).',
+      doseUsual: 'HPB: 5 mg 1 vez ao dia (bula).',
+      atencao: 'Contraindicada em mulheres e crianças. Grávidas ou mulheres que possam engravidar não devem manusear comprimidos quebrados. Se a parceira estiver grávida ou quiser engravidar, usar preservativo. Reduz o PSA, o que deve ser considerado na interpretação. Orientar a procurar o médico se houver alteração de humor ou depressão.',
+    },
+    referencia: 'bula-finasterida',
+  },
+  {
+    id: 'levonorgestrel-etinilestradiol',
+    nome: 'Levonorgestrel 0,15 mg + etinilestradiol 0,03 mg',
+    categoria: 'Contracepção',
+    quantidade: '1 cartela (21 comprimidos)',
+    posologia: 'Tomar 1 comprimido por dia, sempre no mesmo horário, por 21 dias. Depois, pausa de 7 dias e nova cartela no 8º dia. Começar no 1º dia da menstruação; se começar entre o 2º e o 7º dia, usar preservativo nos primeiros 7 dias.',
+    periodos: ['noite'],
+    comprimidos: 1,
+    continuo: false,
+    dias: 21,
+    porque: {
+      classe: 'Contraceptivo oral combinado (estrogênio + progestágeno).',
+      doseUsual: '1 comprimido ao dia por 21 dias, com pausa de 7 dias entre as cartelas (bula).',
+      atencao: 'Não iniciar se houver suspeita de gravidez. A menstruação costuma vir 2 a 3 dias após o último comprimido. Indutores enzimáticos, como a carbamazepina, reduzem o efeito. Antes de prescrever, conferir as contraindicações ao estrogênio na bula.',
+    },
+    referencia: 'bula-levonorgestrel-etinilestradiol',
+  },
+  {
+    id: 'medroxiprogesterona-150',
+    nome: 'Acetato de medroxiprogesterona 150 mg/mL (injetável trimestral)',
+    categoria: 'Contracepção',
+    quantidade: '1 ampola',
+    posologia: 'Aplicar 1 ampola (150 mg) por via intramuscular profunda, no glúteo ou no deltoide, a cada 3 meses (12 a 13 semanas). Agitar bem antes de aplicar.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    unidade: 'ampola',
+    porque: {
+      classe: 'Contraceptivo injetável só de progestágeno, de ação prolongada.',
+      doseUsual: '150 mg IM a cada 12 a 13 semanas, no máximo a cada 13 semanas (91 dias) (bula).',
+      atencao: 'Se passarem mais de 91 dias da última aplicação, excluir gravidez antes de aplicar. Em amamentação exclusiva, aplicar só a partir da 6ª semana pós-parto. O uso prolongado pode reduzir a densidade mineral óssea.',
+    },
+    referencia: 'bula-medroxiprogesterona',
+  },
+  {
+    id: 'propiltiouracila-100',
+    nome: 'Propiltiouracila 100 mg',
+    categoria: 'Tireoide',
+    quantidade: '90 comprimidos',
+    posologia: 'Tomar 1 comprimido de 8 em 8 horas. O médico ajusta a dose conforme os exames da tireoide.',
+    periodos: ['manha', 'tarde', 'noite'],
+    comprimidos: 1,
+    continuo: true,
+    porque: {
+      classe: 'Antitireoidiano (tionamida); também inibe a conversão de T4 em T3.',
+      doseUsual: 'Adultos: início com 100 mg de 8 em 8 horas (300 mg/dia); em casos graves ou bócios grandes, até 600 mg/dia; manutenção de 100 a 200 mg/dia, em doses fracionadas (bula).',
+      atencao: 'Procurar o médico na hora se surgir febre, dor de garganta, manchas na pele, dor de cabeça ou mal-estar. Pode alterar o tempo de protrombina: monitorar, sobretudo antes de cirurgias. Na gestação, a bula admite o uso com critério e na menor dose possível. A bula contraindica na amamentação.',
+    },
+    referencia: 'bula-propiltiouracila',
+  },
+  {
+    id: 'terbinafina-250',
+    nome: 'Cloridrato de terbinafina 250 mg',
+    categoria: 'Micoses de pele e unhas',
+    quantidade: '28 comprimidos',
+    posologia: 'Tomar 1 comprimido ao dia, sempre no mesmo horário, com água, com ou sem comida. A duração depende do local: unhas, 6 a 12 semanas; pé, 2 a 6 semanas; corpo e virilha, 2 a 4 semanas.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: false,
+    porque: {
+      classe: 'Antifúngico alilamina (via oral).',
+      doseUsual: 'Adultos: 250 mg 1 vez ao dia. Onicomicose: 6 a 12 semanas; tinea pedis: 2 a 6 semanas; tinea corporis e cruris: 2 a 4 semanas; tinea capitis: 4 semanas (bula).',
+      atencao: 'Contraindicada em doença hepática crônica ou ativa. Por via oral, não funciona na pitiríase versicolor. Se tiver tontura, não dirigir.',
+    },
+    referencia: 'bula-terbinafina',
+  },
 ]
 
 export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
@@ -2250,12 +2440,12 @@ export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'gastro', nome: 'Gastro', condicoes: ['Refluxo (DRGE)', 'Cirrose', 'Náuseas e vômitos', 'Cólica abdominal', 'Diarreia aguda', 'Constipação'] },
   { id: 'neuro', nome: 'Neurologia', condicoes: ['Enxaqueca', 'Epilepsia', 'AVC (prevenção)', 'Demência', 'Parkinson', 'Vertigem', 'Dor neuropática'] },
   { id: 'psiquiatria', nome: 'Saúde mental', condicoes: ['Depressão', 'Ansiedade', 'Bipolar', 'Álcool', 'Insônia'] },
-  { id: 'gestacao', nome: 'Gestação', condicoes: ['Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação', 'Contracepção de emergência'] },
+  { id: 'gestacao', nome: 'Gestação', condicoes: ['Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação', 'Contracepção de emergência', 'Contracepção'] },
   { id: 'pediatria', nome: 'Pediatria', condicoes: [] },
   { id: 'hemato', nome: 'Sangue', condicoes: ['Anemia ferropriva', 'Trombose venosa (TVP)', 'Embolia pulmonar (TEP)'] },
   { id: 'reumato', nome: 'Reumatologia e ossos', condicoes: ['Gota', 'Osteoporose', 'Dor e inflamação'] },
-  { id: 'pele', nome: 'Pele', condicoes: ['Escabiose', 'Erisipela e celulite', 'Herpes-zóster', 'Herpes simples (labial e genital)', 'Prurido', 'Impetigo'] },
-  { id: 'urologia', nome: 'Urologia', condicoes: ['Hiperplasia prostática (HPB)'] },
+  { id: 'pele', nome: 'Pele', condicoes: ['Escabiose', 'Erisipela e celulite', 'Herpes-zóster', 'Herpes simples (labial e genital)', 'Prurido', 'Impetigo', 'Micoses de pele e unhas'] },
+  { id: 'urologia', nome: 'Urologia', condicoes: ['Hiperplasia prostática (HPB)', 'Bexiga hiperativa e incontinência'] },
   { id: 'urgencia', nome: 'Urgências clínicas', condicoes: [] },
 ]
 

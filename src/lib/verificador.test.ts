@@ -20,3 +20,14 @@ describe('verificador', () => {
     expect(textoDaReceita([med('losartana-50')])).toMatch(/^1\) Losartana 50 mg/)
   })
 })
+
+describe('verificador: receituários especiais', () => {
+  it('avisa controle especial e notificação B', () => {
+    const a = verificarPrescricao([med('sertralina-50'), med('zolpidem-10')])
+    expect(a.some((x) => /Receita de Controle Especial em 2 vias: Sertralina/.test(x.texto))).toBe(true)
+    expect(a.some((x) => /Notificação de Receita B \(azul\): Zolpidem/.test(x.texto))).toBe(true)
+  })
+  it('receita comum não ganha aviso de receituário', () => {
+    expect(verificarPrescricao([med('losartana-50')]).some((x) => /Controle Especial|Notificação/.test(x.texto))).toBe(false)
+  })
+})

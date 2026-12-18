@@ -52,3 +52,21 @@ describe('verificador com o catálogo novo', () => {
     expect(a.filter((x) => x.nivel === 'grave')).toEqual([])
   })
 })
+
+describe('receituários especiais', () => {
+  const tipo = (id: string) => medicamentos.find((m) => m.id === id)?.receita
+  it('Lista C1, fenobarbital (B1, adendo 2) e tramadol (A2, adendo 3) saem em Receita de Controle Especial', () => {
+    for (const id of ['amitriptilina-25', 'carbamazepina-200', 'valproato-250', 'fluoxetina-20', 'sertralina-50', 'escitalopram-10', 'litio-300', 'trazodona-50', 'naltrexona-50', 'donepezila-5', 'memantina-10', 'pramipexol-0125', 'gabapentina-300', 'fenitoina-100', 'fenobarbital-100', 'tramadol-50'])
+      expect(tipo(id), id).toBe('controle-especial')
+  })
+  it('Lista B1 (diazepam, zolpidem) exige Notificação de Receita B', () => {
+    expect(tipo('diazepam-10-saa')).toBe('notificacao-b')
+    expect(tipo('zolpidem-10')).toBe('notificacao-b')
+  })
+  it('o texto de atenção não contradiz o tipo de receita marcado', () => {
+    for (const m of medicamentos) {
+      if (/Receita de Controle Especial/.test(m.porque.atencao)) expect(m.receita, m.id).toBe('controle-especial')
+      if (/Notificação de Receita B/.test(m.porque.atencao)) expect(m.receita, m.id).toBe('notificacao-b')
+    }
+  })
+})

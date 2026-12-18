@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { condicoes } from '../data/condicoes'
-import { daCondicao, medicamentos, modelosEnfermaria, SISTEMAS, type Medicamento, type ModeloEnfermaria } from '../data/medicamentos'
+import { daCondicao, medicamentos, modelosEnfermaria, ROTULO_RECEITA, SISTEMAS, type Medicamento, type ModeloEnfermaria, type TipoReceita } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { verificarPrescricao } from '../lib/verificador'
-import { foiEditado, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, mover, restaurar, salvarRascunho, textoReceita, type ItemReceita } from '../lib/receita'
+import { foiEditado, grupoDe, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, moverNoGrupo, restaurar, salvarRascunho, separarPorReceita, textoReceita, type Grupo, type ItemReceita } from '../lib/receita'
 
 /** Catálogo navegável: Sistema → condição → medicamentos (como no Cuidado Para Todos). */
 function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicionar: (m: Medicamento) => void }) {
@@ -51,6 +51,7 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
                       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
                         <span style={{ fontWeight: 650 }}>{m.nome}</span>
                         <span className="texto-2" style={{ fontSize: 'var(--fs-xs)', fontWeight: 500 }}>{m.porque.classe}</span>
+                        {m.receita ? <SeloReceita tipo={m.receita} /> : null}
                       </span>
                     </button>
                   )
@@ -74,6 +75,63 @@ function TextoAuto({ valor, onChange, rotulo, placeholder }: { valor: string; on
   return <textarea ref={ref} className="campo receita-corpo" rows={2} value={valor} aria-label={rotulo} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
 }
 
+function SeloReceita({ tipo }: { tipo: TipoReceita }) {
+  return <span className={`selo ${tipo === 'notificacao-b' ? 'selo-azul' : 'selo-receita'}`}>{tipo === 'notificacao-b' ? 'Notificação B (azul)' : 'Controle especial'}</span>
+}
+
+type Cabecalho = { estabelecimento: string; nome: string; crm: string; uf: string; telefone: string; paciente: string; documento: string }
+
+const linha = (v: string, vazio = '______________________________') => v.trim() || vazio
+
+/** Receita de Controle Especial no modelo da Anvisa (RDC 1000/2025): uma página por via. */
+function ReceitaControleEspecial({ cab, itens }: { cab: Cabecalho; itens: ItemReceita[] }) {
+  return (
+    <div className="so-impressao">
+      {[1, 2].map((via) => (
+        <section key={via} className="rce-via" aria-label={`Receita de Controle Especial, ${via}ª via`}>
+          <h2 className="rce-titulo">RECEITA DE CONTROLE ESPECIAL</h2>
+          <div className="rce-caixa">
+            <b>IDENTIFICAÇÃO DO EMITENTE</b>
+            <div>Nome completo: {linha(cab.nome)}</div>
+            <div>CRM: {cab.crm.trim() || 'PARA VALIDAÇÃO (sem CRM)'} · UF: {linha(cab.uf, '____')}</div>
+            {cab.estabelecimento.trim() ? <div>Estabelecimento: {cab.estabelecimento.trim()}</div> : null}
+            {cab.telefone.trim() ? <div>Telefone: {cab.telefone.trim()}</div> : null}
+          </div>
+          <div className="rce-caixa">
+            <b>IDENTIFICAÇÃO DO PACIENTE</b>
+            <div>Nome completo: {linha(cab.paciente)}</div>
+            <div>CPF ou, se estrangeiro, passaporte nº: {linha(cab.documento)}</div>
+          </div>
+          <div className="rce-prescricao">
+            {itens.map((it, i) => (
+              <div key={it.uid} className="rce-item">
+                <b>{i + 1}) {it.titulo.trim()}</b>
+                {it.corpo.trim() ? <div style={{ whiteSpace: 'pre-wrap' }}>{it.corpo.trim()}</div> : null}
+              </div>
+            ))}
+          </div>
+          <div>DATA: ____/____/________</div>
+          <div className="rce-assinatura">IDENTIFICAÇÃO E ASSINATURA DO PRESCRITOR: ______________________________________</div>
+          <div className="rce-caixa">
+            <b>IDENTIFICAÇÃO DO COMPRADOR</b>
+            <div>Nome completo: ______________________________________________</div>
+            <div>CPF ou, se estrangeiro, passaporte nº: ____________________________</div>
+            <div>Endereço completo: __________________________________________</div>
+            <div>Cidade: ______________________ UF: ____ Telefone: _______________</div>
+          </div>
+          <div className="rce-via-texto">1ª via - Retenção pela Farmácia / 2ª via - Paciente <b>({via}ª via)</b></div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+const GRUPOS: { chave: Grupo; titulo: string }[] = [
+  { chave: 'comum', titulo: 'Receita comum' },
+  { chave: 'controle-especial', titulo: 'Receita de Controle Especial (2 vias)' },
+  { chave: 'notificacao-b', titulo: 'Notificação de Receita B (azul)' },
+]
+
 function CartaoItem({ it, n, total, onMudar, onRemover, onMover }: { it: ItemReceita; n: number; total: number; onMudar: (x: ItemReceita) => void; onRemover: () => void; onMover: (d: -1 | 1) => void }) {
   const { modo } = useModo()
   const [abrir, setAbrir] = useState<boolean | null>(null)
@@ -88,6 +146,17 @@ function CartaoItem({ it, n, total, onMudar, onRemover, onMover }: { it: ItemRec
       </div>
       <TextoAuto valor={it.corpo} rotulo={`Item ${n}: como usar`} placeholder="Como usar: quantas vezes, por quantos dias…" onChange={(v) => onMudar({ ...it, corpo: v })} />
       {it.med && it.pictos ? <Pictogramas med={it.med} /> : null}
+      {it.med && it.receita ? <div className="nao-imprimir"><SeloReceita tipo={it.receita} /></div> : null}
+      {!it.med ? (
+        <label className="nao-imprimir" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 'var(--fs-sm)' }}>
+          Tipo de receita
+          <select className="campo" style={{ width: 'auto', minHeight: 44 }} value={it.receita ?? ''} onChange={(e) => onMudar({ ...it, receita: (e.target.value || undefined) as TipoReceita | undefined })}>
+            <option value="">Comum</option>
+            <option value="controle-especial">Controle especial (2 vias)</option>
+            <option value="notificacao-b">Notificação B (azul)</option>
+          </select>
+        </label>
+      ) : null}
       {editado ? (
         <div className="aviso aviso-pequi nao-imprimir" style={{ padding: '8px 12px' }}>
           <IconeAlerta cor="#8A5A00" />
@@ -108,6 +177,12 @@ function CartaoItem({ it, n, total, onMudar, onRemover, onMover }: { it: ItemRec
           <div><b>Dose usual:</b> {it.med.porque.doseUsual}</div>
           <div><b>Atenção:</b> {it.med.porque.atencao}</div>
           <Fonte id={it.med.referencia} />
+          {it.med.receita ? (
+            <>
+              <div><b>Receita:</b> {ROTULO_RECEITA[it.med.receita]}</div>
+              <Fonte id="anvisa-portaria-344-listas" />
+            </>
+          ) : null}
         </div>
       ) : null}
     </article>
@@ -196,8 +271,8 @@ export function Prescricao() {
   const [orientacoes, setOrientacoes] = useState(rascunho?.orientacoes ?? '')
   useEffect(() => salvarRascunho(itens, orientacoes), [itens, orientacoes])
   const [busca, setBusca] = useState('')
-  const [cab, setCab] = useState({ estabelecimento: '', nome: '', crm: '' })
-  const [especial, setEspecial] = useState(false)
+  // Cabeçalho e dados do paciente ficam só na memória desta tela (não vão para o rascunho nem para a nuvem).
+  const [cab, setCab] = useState<Cabecalho>({ estabelecimento: '', nome: '', crm: '', uf: '', telefone: '', paciente: '', documento: '' })
   const [copiado, setCopiado] = useState(false)
 
   const meds = useMemo(() => medsDaReceita(itens), [itens])
@@ -210,6 +285,8 @@ export function Prescricao() {
     ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || [m.categoria, ...(m.outras ?? [])].some((c) => c.toLowerCase().includes(termo)))
     : []
   const naReceita = useMemo(() => new Set(meds.map((m) => m.id)), [meds])
+  const separados = useMemo(() => separarPorReceita(itens), [itens])
+  const temEspeciais = itens.some((it) => grupoDe(it) !== 'comum')
 
   async function copiar() {
     try {
@@ -235,10 +312,12 @@ export function Prescricao() {
 
         {aba === 'amb' ? (
           <>
-            <div className="so-impressao">
-              <h2 style={{ fontFamily: 'var(--display)' }}>{especial ? 'RECEITUÁRIO DE CONTROLE ESPECIAL' : 'RECEITUÁRIO'}</h2>
-              <p>Estabelecimento: {cab.estabelecimento || '—'}<br />Profissional: {cab.nome || '—'} · CRM: {cab.crm || 'PARA VALIDAÇÃO (sem CRM)'}</p>
-            </div>
+            {separados.comum.length || !separados.controleEspecial.length ? (
+              <div className="so-impressao">
+                <h2 style={{ fontFamily: 'var(--display)' }}>RECEITUÁRIO</h2>
+                <p>Estabelecimento: {cab.estabelecimento || '—'}<br />Profissional: {cab.nome || '—'} · CRM: {cab.crm || 'PARA VALIDAÇÃO (sem CRM)'}{cab.uf ? `/${cab.uf}` : ''}{cab.paciente.trim() ? <><br />Paciente: {cab.paciente.trim()}</> : null}</p>
+              </div>
+            ) : null}
 
             <div className="duas-colunas">
             <div className="coluna nao-imprimir">
@@ -247,11 +326,16 @@ export function Prescricao() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 10 }}>
               <label>Estabelecimento<input className="campo" style={{ marginTop: 4 }} value={cab.estabelecimento} onChange={(e) => setCab({ ...cab, estabelecimento: e.target.value })} /></label>
               <label>Nome do profissional<input className="campo" style={{ marginTop: 4 }} value={cab.nome} onChange={(e) => setCab({ ...cab, nome: e.target.value })} /></label>
-              <label>CRM<input className="campo" style={{ marginTop: 4 }} inputMode="numeric" value={cab.crm} onChange={(e) => setCab({ ...cab, crm: e.target.value })} /></label>
-              <label style={{ display: 'flex', gap: 8, alignItems: 'center', minHeight: 44 }}>
-                <input type="checkbox" style={{ width: 24, height: 24 }} checked={especial} onChange={(e) => setEspecial(e.target.checked)} /> Controle especial
-              </label>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <label style={{ flex: 2 }}>CRM<input className="campo" style={{ marginTop: 4 }} inputMode="numeric" value={cab.crm} onChange={(e) => setCab({ ...cab, crm: e.target.value })} /></label>
+                <label style={{ flex: 1 }}>UF<input className="campo" style={{ marginTop: 4 }} maxLength={2} autoCapitalize="characters" value={cab.uf} onChange={(e) => setCab({ ...cab, uf: e.target.value.toUpperCase() })} /></label>
+              </div>
+              <label>Telefone (opcional)<input className="campo" style={{ marginTop: 4 }} inputMode="tel" value={cab.telefone} onChange={(e) => setCab({ ...cab, telefone: e.target.value })} /></label>
               <small className="texto-2">Sem CRM, a receita sai marcada "para validação" (uso de internos).</small>
+              <span className="secao-titulo" style={{ marginTop: 4 }}>Paciente</span>
+              <label>Nome completo<input className="campo" style={{ marginTop: 4 }} autoComplete="off" value={cab.paciente} onChange={(e) => setCab({ ...cab, paciente: e.target.value })} /></label>
+              <label>CPF ou passaporte (só na receita de controle especial)<input className="campo" style={{ marginTop: 4 }} autoComplete="off" value={cab.documento} onChange={(e) => setCab({ ...cab, documento: e.target.value })} /></label>
+              <small className="texto-2">Os dados do paciente ficam só nesta tela: não são salvos no aparelho nem enviados. Somem ao fechar a página.</small>
               </div>
             </details>
 
@@ -287,9 +371,33 @@ export function Prescricao() {
               </div>
             ) : null}
 
-            {itens.map((it, i) => (
-              <CartaoItem key={it.uid} it={it} n={i + 1} total={itens.length} onMudar={mudar} onMover={(d) => setItens((v) => mover(v, i, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
-            ))}
+            {GRUPOS.map((g) => {
+              const lista = itens.filter((x) => grupoDe(x) === g.chave)
+              if (!lista.length) return null
+              return (
+                <div key={g.chave} className={g.chave === 'comum' ? 'grupo-receita' : 'grupo-receita nao-imprimir'}>
+                  {temEspeciais ? <h3 className="secao-titulo nao-imprimir" style={{ margin: '4px 0 0' }}>{g.titulo}</h3> : null}
+                  {g.chave === 'controle-especial' ? (
+                    <div className="aviso aviso-pequi">
+                      <IconeAlerta cor="#8A5A00" />
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        <span>Estes itens saem numa <b>Receita de Controle Especial</b> separada, em 2 vias (1ª via retida pela farmácia, 2ª via com o paciente). Preencha no cabeçalho o nome completo e o CPF (ou passaporte) do paciente, obrigatórios desde a RDC 1000/2025.</span>
+                        <Fonte id="anvisa-rdc-1000-2025" />
+                      </div>
+                    </div>
+                  ) : null}
+                  {g.chave === 'notificacao-b' ? (
+                    <div className="aviso aviso-vermelho" role="note">
+                      <IconeAlerta cor="#A3141B" />
+                      <div>Estes itens exigem <b>Notificação de Receita B (azul)</b>, um talonário numerado fornecido pela Vigilância Sanitária. O app não emite a notificação: eles <b>não saem na impressão</b>. Transcreva para o talonário.</div>
+                    </div>
+                  ) : null}
+                  {lista.map((it, i) => (
+                    <CartaoItem key={it.uid} it={it} n={i + 1} total={lista.length} onMudar={mudar} onMover={(d) => setItens((v) => moverNoGrupo(v, it.uid, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
+                  ))}
+                </div>
+              )
+            })}
 
             <div className="nao-imprimir" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setItens((v) => [...v, itemLivre()])}>+ Escrever item</button>
@@ -323,6 +431,7 @@ export function Prescricao() {
             </div>
             </div>
             </div>
+            {separados.controleEspecial.length ? <ReceitaControleEspecial cab={cab} itens={separados.controleEspecial} /> : null}
           </>
         ) : (
           <Enfermaria />

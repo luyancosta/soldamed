@@ -387,6 +387,14 @@ details > summary { cursor: pointer; min-height: var(--alvo); display: flex; ali
   .orientacoes-receita { border: 0; padding: 4pt 0; }
   .item-receita { border: 0; padding: 4pt 0; }
   .orientacoes-receita:has(textarea:placeholder-shown) { display: none; }
+  /* Receita de Controle Especial: cada via numa página. */
+  .rce-via { break-before: page; display: flex; flex-direction: column; gap: 8pt; font-size: 11pt; color: #000; }
+  .rce-titulo { text-align: center; font-size: 15pt; margin: 0 0 4pt; letter-spacing: 0.5pt; }
+  .rce-caixa { border: 1px solid #000; padding: 6pt 8pt; display: flex; flex-direction: column; gap: 3pt; }
+  .rce-prescricao { min-height: 120pt; display: flex; flex-direction: column; gap: 8pt; padding: 4pt 0; }
+  .rce-item { font-size: 12pt; }
+  .rce-assinatura { margin: 14pt 0 4pt; }
+  .rce-via-texto { text-align: center; font-size: 10pt; }
 }
 
 /* Utilitários de visibilidade e ajustes de marca */
@@ -432,6 +440,9 @@ textarea.campo.editor-texto { min-height: 60vh; height: auto; font-family: ui-mo
 .selo { font-size: 12px; font-weight: 700; border-radius: var(--r-full); padding: 2px 10px; white-space: nowrap; flex-shrink: 0; }
 .selo-ok { background: var(--verde-claro); color: var(--verde); }
 .selo-conferir { background: var(--pequi-claro); color: var(--pequi-texto); border: 1px solid #f0d38a; }
+.selo-receita { background: var(--vermelho-claro); color: var(--vermelho-escuro); border: 1px solid #f2b8bb; align-self: flex-start; }
+.selo-azul { background: #e3ecfb; color: #1d3f8a; border: 1px solid #b9cdf2; align-self: flex-start; }
+.grupo-receita { display: flex; flex-direction: column; gap: var(--e-3, 12px); }
 .diretriz-pendente summary { min-height: 36px; font-size: var(--fs-sm); font-weight: 700; color: var(--pequi-texto); }
 .diretriz-pendente p { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: #3d3a33; }
 .diretriz-usos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--texto-2); font-weight: 600; }

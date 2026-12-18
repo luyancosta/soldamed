@@ -2,7 +2,7 @@
 // reescrito à vontade, como no Cuidado Para Todos. O texto editado é o que sai
 // na impressão e no "Copiar texto". O verificador continua olhando o remédio de origem.
 
-import type { Medicamento } from '../data/medicamentos'
+import type { Medicamento, TipoReceita } from '../data/medicamentos'
 
 export type ItemReceita = {
   uid: string
@@ -14,6 +14,8 @@ export type ItemReceita = {
   corpo: string
   /** Mostrar os pictogramas na impressão. */
   pictos: boolean
+  /** Receituário especial (vem do catálogo; no item escrito à mão, quem prescreve marca). */
+  receita?: TipoReceita
 }
 
 let contador = 0
@@ -22,7 +24,7 @@ const uid = () => `i${Date.now().toString(36)}${(contador++).toString(36)}`
 export const tituloPadrao = (m: Medicamento) => `${m.nome} ------ ${m.quantidade}`
 
 export function itemDoCatalogo(m: Medicamento): ItemReceita {
-  return { uid: uid(), med: m, titulo: tituloPadrao(m), corpo: m.posologia, pictos: true }
+  return { uid: uid(), med: m, titulo: tituloPadrao(m), corpo: m.posologia, pictos: true, receita: m.receita }
 }
 
 export function itemLivre(): ItemReceita {
@@ -40,18 +42,52 @@ export function restaurar(it: ItemReceita): ItemReceita {
   return it.med ? { ...it, titulo: tituloPadrao(it.med), corpo: it.med.posologia, pictos: true } : it
 }
 
-/** Texto corrido da receita, na ordem, com as orientações gerais no fim. */
+/** Grupo do item na tela e na impressão. */
+export type Grupo = 'comum' | TipoReceita
+export const grupoDe = (it: ItemReceita): Grupo => it.receita ?? 'comum'
+
+const preenchido = (it: ItemReceita) => Boolean(it.titulo.trim() || it.corpo.trim())
+
+/** Separa os itens preenchidos pelo receituário em que precisam sair. */
+export function separarPorReceita(itens: ItemReceita[]) {
+  const ok = itens.filter(preenchido)
+  return {
+    comum: ok.filter((it) => grupoDe(it) === 'comum'),
+    controleEspecial: ok.filter((it) => grupoDe(it) === 'controle-especial'),
+    notificacaoB: ok.filter((it) => grupoDe(it) === 'notificacao-b'),
+  }
+}
+
+const numerar = (lista: ItemReceita[]) =>
+  lista.map((it, i) => `${i + 1}) ${it.titulo.trim()}${it.corpo.trim() ? `\n${it.corpo.trim()}` : ''}`).join('\n\n')
+
+/** Texto corrido: receita comum, depois controle especial e notificação B à parte; orientações no fim. */
 export function textoReceita(itens: ItemReceita[], orientacoes = ''): string {
-  const corpo = itens
-    .filter((it) => it.titulo.trim() || it.corpo.trim())
-    .map((it, i) => `${i + 1}) ${it.titulo.trim()}${it.corpo.trim() ? `\n${it.corpo.trim()}` : ''}`)
-    .join('\n\n')
+  const { comum, controleEspecial, notificacaoB } = separarPorReceita(itens)
+  const partes: string[] = []
+  if (comum.length) partes.push(numerar(comum))
+  if (controleEspecial.length) partes.push(`Receita de Controle Especial (2 vias):\n${numerar(controleEspecial)}`)
+  if (notificacaoB.length) partes.push(`Emitir à parte, em Notificação de Receita B (azul):\n${numerar(notificacaoB)}`)
   const extra = orientacoes.trim()
-  return extra ? `${corpo}${corpo ? '\n\n' : ''}Orientações:\n${extra}` : corpo
+  if (extra) partes.push(`Orientações:\n${extra}`)
+  return partes.join('\n\n')
 }
 
 /** Remédios de catálogo presentes (para o verificador). */
 export const medsDaReceita = (itens: ItemReceita[]) => itens.flatMap((it) => (it.med ? [it.med] : []))
+
+/** Sobe ou desce o item dentro do próprio grupo (comum, controle especial, notificação B). */
+export function moverNoGrupo(itens: ItemReceita[], uidItem: string, delta: -1 | 1): ItemReceita[] {
+  const i = itens.findIndex((x) => x.uid === uidItem)
+  if (i < 0) return itens
+  const g = grupoDe(itens[i])
+  let j = i + delta
+  while (j >= 0 && j < itens.length && grupoDe(itens[j]) !== g) j += delta
+  if (j < 0 || j >= itens.length) return itens
+  const n = [...itens]
+  ;[n[i], n[j]] = [n[j], n[i]]
+  return n
+}
 
 /** Troca dois itens de lugar (subir/descer). */
 export function mover(itens: ItemReceita[], i: number, delta: -1 | 1): ItemReceita[] {
@@ -64,11 +100,11 @@ export function mover(itens: ItemReceita[], i: number, delta: -1 | 1): ItemRecei
 
 // Rascunho só na aba aberta (sessionStorage): some ao fechar o navegador.
 const CHAVE = 'soldamed.receita.v1'
-type Rascunho = { itens: { id: string | null; titulo: string; corpo: string; pictos: boolean }[]; orientacoes: string }
+type Rascunho = { itens: { id: string | null; titulo: string; corpo: string; pictos: boolean; receita?: TipoReceita }[]; orientacoes: string }
 
 export function salvarRascunho(itens: ItemReceita[], orientacoes: string) {
   try {
-    const r: Rascunho = { itens: itens.map((it) => ({ id: it.med?.id ?? null, titulo: it.titulo, corpo: it.corpo, pictos: it.pictos })), orientacoes }
+    const r: Rascunho = { itens: itens.map((it) => ({ id: it.med?.id ?? null, titulo: it.titulo, corpo: it.corpo, pictos: it.pictos, receita: it.receita })), orientacoes }
     globalThis.sessionStorage?.setItem(CHAVE, JSON.stringify(r))
   } catch {
     /* armazenamento indisponível: segue só na memória */
@@ -80,7 +116,11 @@ export function lerRascunho(catalogo: Medicamento[]): { itens: ItemReceita[]; or
     const bruto = globalThis.sessionStorage?.getItem(CHAVE)
     if (!bruto) return null
     const r = JSON.parse(bruto) as Rascunho
-    const itens = r.itens.map((x) => ({ uid: uid(), med: catalogo.find((m) => m.id === x.id) ?? null, titulo: x.titulo, corpo: x.corpo, pictos: x.pictos }))
+    const itens = r.itens.map((x) => {
+      const med = catalogo.find((m) => m.id === x.id) ?? null
+      // Do catálogo, vale sempre a regra atual; no item escrito à mão, vale o que foi marcado.
+      return { uid: uid(), med, titulo: x.titulo, corpo: x.corpo, pictos: x.pictos, receita: med ? med.receita : x.receita }
+    })
     return { itens, orientacoes: r.orientacoes ?? '' }
   } catch {
     return null

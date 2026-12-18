@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { medicamentos } from '../data/medicamentos'
-import { foiEditado, itemDoCatalogo, itemLivre, medsDaReceita, mover, restaurar, textoReceita } from './receita'
+import { foiEditado, itemDoCatalogo, itemLivre, medsDaReceita, mover, moverNoGrupo, restaurar, separarPorReceita, textoReceita } from './receita'
 
 const med = (id: string) => medicamentos.find((m) => m.id === id)!
 
@@ -33,5 +33,37 @@ describe('receita editável', () => {
     const b = itemDoCatalogo(med('hctz-25'))
     expect(mover([a, b], 0, 1).map((x) => x.uid)).toEqual([b.uid, a.uid])
     expect(mover([a, b], 0, -1)).toEqual([a, b])
+  })
+})
+
+describe('receitas especiais (Portaria 344)', () => {
+  it('controlados do catálogo já nascem marcados', () => {
+    expect(itemDoCatalogo(med('sertralina-50')).receita).toBe('controle-especial')
+    expect(itemDoCatalogo(med('diazepam-10-saa')).receita).toBe('notificacao-b')
+    expect(itemDoCatalogo(med('losartana-50')).receita).toBeUndefined()
+  })
+  it('separa receita comum, controle especial e notificação B', () => {
+    const lista = [itemDoCatalogo(med('losartana-50')), itemDoCatalogo(med('fluoxetina-20')), itemDoCatalogo(med('zolpidem-10')), itemLivre()]
+    const s = separarPorReceita(lista)
+    expect(s.comum.map((x) => x.med?.id)).toEqual(['losartana-50'])
+    expect(s.controleEspecial.map((x) => x.med?.id)).toEqual(['fluoxetina-20'])
+    expect(s.notificacaoB.map((x) => x.med?.id)).toEqual(['zolpidem-10'])
+  })
+  it('texto copiado traz cada receituário numa seção, com numeração própria', () => {
+    const t = textoReceita([itemDoCatalogo(med('losartana-50')), itemDoCatalogo(med('gabapentina-300'))])
+    expect(t).toMatch(/^1\) Losartana/)
+    expect(t).toContain('Receita de Controle Especial (2 vias):\n1) Gabapentina')
+  })
+  it('item escrito à mão pode ser marcado como controle especial', () => {
+    const livre = { ...itemLivre(), titulo: 'Clonazepam 2 mg', corpo: 'Tomar 1 à noite.', receita: 'notificacao-b' as const }
+    expect(separarPorReceita([livre]).notificacaoB).toHaveLength(1)
+    expect(textoReceita([livre])).toContain('Notificação de Receita B')
+  })
+  it('subir e descer respeitam o grupo', () => {
+    const a = itemDoCatalogo(med('losartana-50'))
+    const b = itemDoCatalogo(med('fluoxetina-20'))
+    const c = itemDoCatalogo(med('hctz-25'))
+    expect(moverNoGrupo([a, b, c], c.uid, -1).map((x) => x.uid)).toEqual([c.uid, b.uid, a.uid])
+    expect(moverNoGrupo([a, b, c], b.uid, -1)).toEqual([a, b, c])
   })
 })
