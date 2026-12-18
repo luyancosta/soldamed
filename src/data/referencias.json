@@ -1340,7 +1340,7 @@
     "url": "https://consultas.anvisa.gov.br/#/bulario/",
     "verificadoEm": "2026-12-18",
     "area": "Infectologia",
-    "observacao": "Cistite não complicada: 1 comprimido a cada 12 horas, por 3 dias. Alergia a sulfa é contraindicação.",
+    "observacao": "Cistite não complicada: 800/160 mg a cada 12 horas por 3 dias (bula; diretriz IDSA 2011). Diretrizes mais recentes (2025) também aceitam nitrofurantoína como 1ª linha.",
     "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
   },
   {
@@ -1348,12 +1348,12 @@
     "titulo": "Cefuroxima axetila 500 mg – bula profissional",
     "orgao": "Anvisa (Bulário Eletrônico)",
     "ano": 2026,
-    "citacao": "Bula profissional da cefuroxima axetila (comprimidos 500 mg), Bulário Eletrônico da Anvisa",
+    "citacao": "Bulas profissionais da axetilcefuroxima (Eurofarma, Mefex e Totacef), Bulário Eletrônico da Anvisa",
     "doi": "",
     "url": "https://consultas.anvisa.gov.br/#/bulario/",
     "verificadoEm": "2026-12-18",
     "area": "Infectologia",
-    "observacao": "Infecções de vias aéreas superiores: 500 mg a cada 12 horas, por 10 dias. Cuidado com alergia a betalactâmicos.",
-    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
+    "observacao": "Bula da axetilcefuroxima 250 mg: amigdalite, faringite e sinusite, 250 mg a cada 12 horas por 10 dias. O esquema de 500 mg a cada 12 horas aparece em diretrizes de sinusite em alergia à penicilina. Alergia a cefalosporina é contraindicação.",
+    "pendente": "Dose de 500 mg vs 250 mg para faringite e sinusite: conferir a diretriz vigente da SBI/ABORL-CCF antes de publicar."
   }
 ]
