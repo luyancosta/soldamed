@@ -183,3 +183,68 @@ export function rifampicinaHib(pesoKg: number | undefined, faixa: FaixaContato) 
   const mg = faixa === 'menor1mes' ? 10 * pesoKg : Math.min(20 * pesoKg, RIFAMPICINA_MAX)
   return { mgDose: mg, intervaloHoras: 24, dias: 4 }
 }
+
+// ---------------------------------------------------------------------------
+// IAM com supra de ST: fibrinólise (Projeto Infarto SOCESP 2024; Linha de cuidado SMS-SP 2024)
+/** Tenecteplase em bolus por faixa de peso; a partir de 75 anos, metade da dose. Frasco de 50 mg em 10 mL (5 mg/mL). */
+export function doseTenecteplase(pesoKg: number | undefined, idade75: boolean) {
+  if (!pesoKg || !(pesoKg > 0)) return null
+  const base = pesoKg < 60 ? 30 : pesoKg < 70 ? 35 : pesoKg < 80 ? 40 : pesoKg < 90 ? 45 : 50
+  const mg = idade75 ? base / 2 : base
+  return { base, mg, ml: mg / 5 }
+}
+/** AAS, clopidogrel e enoxaparina junto com o fibrinolítico. */
+export function adjuvantesFibrinolise(pesoKg: number | undefined, idade75: boolean) {
+  if (!pesoKg || !(pesoKg > 0)) return null
+  return {
+    aasMg: 200,
+    clopidogrelMg: idade75 ? 75 : 300,
+    enoxaparinaBolusEvMg: idade75 ? 0 : 30,
+    enoxaparinaScMg: idade75 ? Math.min(0.75 * pesoKg, 75) : Math.min(pesoKg, 100),
+  }
+}
+/** Alteplase acelerada no IAM: 15 mg em bolus + 0,75 mg/kg em 30 min (máx. 50) + 0,5 mg/kg em 60 min (máx. 35). */
+export function alteplaseIam(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0)) return null
+  const fase1 = Math.min(0.75 * pesoKg, 50)
+  const fase2 = Math.min(0.5 * pesoKg, 35)
+  return { bolus: 15, fase1, fase2, total: 15 + fase1 + fase2 }
+}
+
+// ---------------------------------------------------------------------------
+// Hipocalemia: reposição de KCl (Einstein 2024; HC-FMRP-USP)
+export const KCL = {
+  /** KCl 19,1%: 1 mL = 2,5 mEq; ampola de 10 mL = 25 mEq. */
+  meqPorMl: 2.5,
+  meqPorAmpola: 25,
+  periferica: { maxMeqH: 10, maxMeqL: 50 },
+  central: { maxMeqH: 20, maxMeqHUti: 40, maxMeqL: 100 },
+}
+export function planoKcl(meq: number | undefined, via: 'periferica' | 'central') {
+  if (!meq || !(meq > 0)) return null
+  const lim = KCL[via]
+  return {
+    ampolas: meq / KCL.meqPorAmpola,
+    mlKcl: meq / KCL.meqPorMl,
+    horasMin: meq / lim.maxMeqH,
+    volumeMinMl: Math.ceil((meq / lim.maxMeqL) * 1000),
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hipernatremia: déficit de água livre e queda esperada com SG 5% (Adrogué-Madias)
+export function hipernatremia(na: number | undefined, pesoKg: number | undefined, mulher: boolean, idoso: boolean) {
+  if (na === undefined || !(na > 145 && na < 200)) return null
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const fracao = (mulher ? 0.5 : 0.6) - (idoso ? 0.1 : 0)
+  const act = fracao * pesoKg
+  const quedaPorLitroSg5 = na / (act + 1)
+  return {
+    act,
+    deficitL: act * (na / 140 - 1),
+    quedaPorLitroSg5,
+    /** Litros de SG 5% que baixam ~10 mEq/L (teto em 24 h), sem contar as perdas que continuam. */
+    litrosAte10: 10 / quedaPorLitroSg5,
+    meta24h: na - 10,
+  }
+}

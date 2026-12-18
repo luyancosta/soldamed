@@ -211,7 +211,7 @@ export default function App() {
             <p style={{ margin: 0 }}>Uso exclusivo de estudantes de medicina e médicos, para estudo e apoio. Não substitui a avaliação e a conduta médica.</p>
             <p style={{ margin: '4px 0 0' }}>
               © 2026 {LEGAL.responsavel} · {LEGAL.cidade} · <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> ·{' '}
-              <Link to="/termos">Termos de uso</Link> · <Link to="/privacidade">Privacidade</Link>
+              <Link to="/termos">Termos de uso</Link> · <Link to="/privacidade">Privacidade</Link> · Versão {__APP_VERSION__}
             </p>
           </footer>
           </div>

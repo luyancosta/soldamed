@@ -34,6 +34,10 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Edema agudo de pulmão: VNI, nitrato e furosemida', tipo: 'Plantão · Urgência', rota: '/plantao/eap', termos: 'edema agudo pulmao eap insuficiencia cardiaca descompensada furosemida nitroglicerina nitroprussiato vni cpap bipap' },
   { titulo: 'Crise adrenal: hidrocortisona e volume', tipo: 'Plantão · Urgência', rota: '/plantao/crise-adrenal', termos: 'crise adrenal addisoniana insuficiencia adrenal hidrocortisona choque hiponatremia' },
   { titulo: 'Meningite bacteriana: antibiótico e quimioprofilaxia', tipo: 'Plantão · Urgência', rota: '/plantao/meningite', termos: 'meningite bacteriana ceftriaxona dexametasona rifampicina quimioprofilaxia meningococo haemophilus puncao lombar' },
+  { titulo: 'IAM com supra: fibrinólise (tenecteplase)', tipo: 'Plantão · Urgência', rota: '/plantao/iam-supra', termos: 'iam infarto supra st iamcsst fibrinolise trombolise tenecteplase tnk alteplase enoxaparina clopidogrel' },
+  { titulo: 'Dissecção aguda de aorta: metas e betabloqueador', tipo: 'Plantão · Urgência', rota: '/plantao/disseccao-aorta', termos: 'disseccao aorta sindrome aortica aguda metoprolol esmolol nitroprussiato stanford' },
+  { titulo: 'Hipocalemia: reposição de KCl', tipo: 'Plantão · Urgência', rota: '/plantao/hipocalemia', termos: 'hipocalemia hipopotassemia potassio baixo kcl cloreto de potassio reposicao' },
+  { titulo: 'Hipernatremia: déficit de água livre', tipo: 'Plantão · Urgência', rota: '/plantao/hipernatremia', termos: 'hipernatremia sodio alto deficit agua livre soro glicosado desidratacao' },
   { titulo: 'Hipercalemia: tratamento de urgência', tipo: 'Plantão · Urgência', rota: '/plantao/hipercalemia', termos: 'potassio hiperpotassemia gluconato calcio insulina glicose solucao polarizante sorcal' },
   { titulo: 'Hiponatremia: limite de correção e NaCl 3%', tipo: 'Plantão · Urgência', rota: '/plantao/hiponatremia', termos: 'sodio hiponatremia salina hipertonica desmielinizacao siadh' },
   { titulo: 'TEP: escore de Wells e D-dímero', tipo: 'Plantão · Pneumologia', rota: '/plantao/tep', termos: 'embolia pulmonar tep wells d dimero angiotomografia trombolise tromboembolismo' },
@@ -76,7 +80,9 @@ export function buscar(consulta: string, limite = 12): ResultadoBusca[] {
     const alvo = normalizar(`${r.titulo} ${r.termos}`)
     const titulo = normalizar(r.titulo)
     if (!palavras.every((p) => alvo.includes(p))) return null
-    const pontos = palavras.reduce((s, p) => s + (titulo.includes(p) ? 2 : 1), 0)
+    // Título de referência pesa menos: a ferramenta do app vem antes da fonte que a embasa.
+    const pesoTitulo = r.tipo.startsWith('Diretriz ·') ? 1 : 2
+    const pontos = palavras.reduce((s, p) => s + (titulo.includes(p) ? pesoTitulo : 1), 0)
     return { r, pontos }
   })
     .filter((x): x is { r: ResultadoBusca; pontos: number } => x !== null)

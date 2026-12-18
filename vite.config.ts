@@ -1,8 +1,13 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
 import { VitePWA } from 'vite-plugin-pwa'
 
+/** Versão do app (package.json), mostrada no rodapé. Atualizar a cada publicação. */
+const versao = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')).version as string
+
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(versao) },
   base: './',
   plugins: [
     react(),

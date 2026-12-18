@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -28,6 +28,10 @@ const ABAS = [
   { id: 'eap', nome: 'Edema agudo de pulmão' },
   { id: 'crise-adrenal', nome: 'Crise adrenal' },
   { id: 'meningite', nome: 'Meningite' },
+  { id: 'iam-supra', nome: 'IAM com supra' },
+  { id: 'disseccao-aorta', nome: 'Dissecção de aorta' },
+  { id: 'hipocalemia', nome: 'Hipocalemia' },
+  { id: 'hipernatremia', nome: 'Hipernatremia' },
 ]
 
 function Curb65() {
@@ -706,6 +710,178 @@ function Meningite() {
   )
 }
 
+function IamSupra() {
+  const [peso, setPeso] = useState('')
+  const [idade, setIdade] = useState<number | null>(0)
+  const v75 = idade === 1
+  const tnk = doseTenecteplase(num(peso), v75)
+  const adj = adjuvantesFibrinolise(num(peso), v75)
+  const alt = alteplaseIam(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">IAM com supra de ST: fibrinólise</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Angioplastia primária é a escolha se a hemodinâmica estiver a até 120 minutos. Fibrinolítico: sintomas há até 12 horas e transferência acima de 120 minutos. Dar o kit em até 10 minutos após o ECG.</div></div>
+      <div className="rotulo">ECG</div>
+      <ul>
+        <li>Supra de ST (ponto J) ≥ 1 mm em 2 derivações contíguas.</li>
+        <li>Em V2–V3: homens ≥ 2,5 mm abaixo de 40 anos e ≥ 2 mm a partir de 40; mulheres ≥ 1,5 mm.</li>
+        <li>Bloqueio de ramo esquerdo ou direito novo.</li>
+      </ul>
+      <Opcoes titulo="Idade" opcoes={['Menos de 75 anos', '75 anos ou mais']} valor={idade} onChange={setIdade} />
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {tnk && adj ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+          <div className="resultado-rotulo">Tenecteplase: {fmt(tnk.mg)} mg ({fmt(tnk.ml)} mL) IV em bolus{v75 ? `, metade dos ${tnk.base} mg da faixa de peso` : ''}</div>
+          <div style={{ fontSize: 14.5, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <span>AAS {adj.aasMg} mg VO + clopidogrel {adj.clopidogrelMg} mg VO.</span>
+            <span>Enoxaparina: {v75 ? 'sem bolus; ' : `${adj.enoxaparinaBolusEvMg} mg IV em bolus + `}{fmt(adj.enoxaparinaScMg)} mg SC de 12/12h nas 2 primeiras doses (teto de {v75 ? 75 : 100} mg por dose).</span>
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">Tenecteplase por peso</div>
+      <ul>
+        <li>Menos de 60 kg: 30 mg · 60 a 69 kg: 35 mg · 70 a 79 kg: 40 mg · 80 a 89 kg: 45 mg · 90 kg ou mais: 50 mg (frasco de 50 mg em 10 mL).</li>
+        <li>75 anos ou mais: metade da dose.</li>
+      </ul>
+      <div className="rotulo">Sem tenecteplase: alteplase acelerada</div>
+      <ul>
+        <li>15 mg IV em bolus + 0,75 mg/kg em 30 minutos (máx. 50 mg) + 0,5 mg/kg em 60 minutos (máx. 35 mg); total de até 100 mg.{alt ? ` Para este peso: ${fmt(alt.fase1)} mg e depois ${fmt(alt.fase2)} mg (total ${fmt(alt.total)} mg).` : ''}</li>
+      </ul>
+      <div className="rotulo">Contraindicações absolutas</div>
+      <ul>
+        <li>Hemorragia intracraniana prévia; neoplasia ou lesão vascular estrutural do SNC; AVC isquêmico há menos de 6 meses.</li>
+        <li>Suspeita de dissecção de aorta.</li>
+        <li>Sangramento ativo (exceto menstruação); sangramento digestivo há menos de 30 dias; punção em local não compressível há menos de 24 horas; coagulopatia.</li>
+        <li>TCE ou trauma de face há menos de 30 dias; cirurgia do SNC há menos de 2 meses.</li>
+      </ul>
+      <div className="rotulo">Contraindicações relativas</div>
+      <ul>
+        <li>PA ≥ 180/110 mmHg refratária; RCP prolongada ou traumática; AIT há até 6 meses; úlcera péptica ativa; cirurgia de grande porte há até 3 semanas.</li>
+        <li>Gestação, ou parto ou aborto há menos de 7 dias; anticoagulante oral; endocardite.</li>
+        <li>Maior risco de sangramento: 75 anos ou mais, baixo peso, sexo feminino.</li>
+      </ul>
+      <div className="rotulo">Depois do fibrinolítico</div>
+      <ul>
+        <li>Queda do supra ≥ 50% em 60 a 90 minutos: cateterismo entre 2 e 24 horas. Sem essa queda: cateterismo de resgate, urgente.</li>
+        <li>Encaminhar ao centro de referência logo após a tenecteplase.</li>
+        <li>Até o cateterismo ou a alta (no máximo até o 8º dia): AAS 100 mg/dia, clopidogrel 75 mg/dia e enoxaparina 1 mg/kg SC de 12/12h (0,75 mg/kg a partir de 75 anos; clearance abaixo de 30: 1 mg/kg/dia).</li>
+      </ul>
+      <Fonte id="socesp-iam-2024" />
+      <Fonte id="sms-sp-iam-2024" />
+    </>
+  )
+}
+
+function DisseccaoAorta() {
+  return (
+    <>
+      <h2 className="titulo-secao">Dissecção aguda de aorta</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>A suspeita contraindica fibrinolítico, mesmo com supra de ST (o flap pode ocluir o óstio coronário). Não usar D-dímero para descartar.</div></div>
+      <div className="rotulo">Metas</div>
+      <ul>
+        <li>Frequência cardíaca abaixo de 60 bpm e PAS abaixo de 120 mmHg.</li>
+        <li>Analgesia com opioide.</li>
+      </ul>
+      <div className="rotulo">1. Betabloqueador primeiro</div>
+      <ul>
+        <li>Metoprolol IV (1 mg/mL): 1 mL por vez, observando a pressão e a congestão, até a FC desejada; máximo de 15 mg.</li>
+        <li>Esmolol em infusão contínua, se disponível.</li>
+        <li>Na meta, iniciar betabloqueador oral de ação mais longa para evitar rebote.</li>
+      </ul>
+      <div className="rotulo">2. Só depois, vasodilatador</div>
+      <ul>
+        <li>Nitroprussiato 0,5 a 10 mcg/kg/min, em SG 5% protegido da luz.</li>
+        <li>Vasodilatar antes do betabloqueador pode acelerar a FC e fazer a dissecção progredir.</li>
+      </ul>
+      <div className="rotulo">Tipo A ou tipo B</div>
+      <ul>
+        <li>Stanford A (aorta ascendente): cirurgia de urgência.</li>
+        <li>Stanford B: tratamento clínico; cirurgia se houver dor que não cede, isquemia de membro, acometimento renal com insuficiência renal, progressão da dissecção ou expansão da aorta.</li>
+      </ul>
+      <Fonte id="hcrp-sindromes-aorticas" />
+      <Fonte id="hcrp-eap" />
+    </>
+  )
+}
+
+function Hipocalemia() {
+  const [meq, setMeq] = useState('20')
+  const [via, setVia] = useState<number | null>(0)
+  const v = via === 1 ? 'central' : 'periferica'
+  const p = planoKcl(num(meq), v)
+  return (
+    <>
+      <h2 className="titulo-secao">Hipocalemia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>K abaixo de 3,5 mEq/L; grave abaixo de 3,0. Via oral é a preferencial. EV se grave ou com sintomas, com ECG contínuo e potássio a cada 2 a 4 horas. Corrigir também o magnésio baixo.</div></div>
+      <div className="rotulo">Via oral</div>
+      <ul>
+        <li>Xarope de KCl 6% (15 mL = 12 mEq): 10 a 20 mL, 3 vezes ao dia.</li>
+        <li>Comprimido de KCl (6 mEq): 1 a 2 comprimidos, 3 vezes ao dia.</li>
+        <li>Passar para a via oral quando o K subir acima de 3,0.</li>
+      </ul>
+      <div className="rotulo">Via EV (KCl 19,1%: 1 mL = {fmt(KCL.meqPorMl)} mEq; ampola de 10 mL = {KCL.meqPorAmpola} mEq)</div>
+      <ul>
+        <li>KCl concentrado é medicamento de alto risco: sempre diluído em soro fisiológico, nunca em bolus.</li>
+        <li>Veia periférica: até {KCL.periferica.maxMeqH} mEq/h e {KCL.periferica.maxMeqL} mEq/L.</li>
+        <li>Veia central: até {KCL.central.maxMeqH} mEq/h e {KCL.central.maxMeqL} mEq/L; na UTI, até {KCL.central.maxMeqHUti} mEq/h com bomba de infusão e ECG contínuo.</li>
+        <li>Bomba de infusão se a concentração passar de 40 mEq/L ou a velocidade passar de 10 mEq/h.</li>
+      </ul>
+      <Opcoes titulo="Acesso" opcoes={['Veia periférica', 'Veia central']} valor={via} onChange={setVia} />
+      <Campo rotulo="Potássio a repor" valor={meq} onChange={setMeq} unidade="mEq" />
+      {p ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+          <div className="resultado-rotulo">{fmt(p.mlKcl)} mL de KCl 19,1% ({fmt(p.ampolas)} ampola{p.ampolas > 1 ? 's' : ''})</div>
+          <div style={{ fontSize: 14.5, fontWeight: 600 }}>Diluir em pelo menos {p.volumeMinMl} mL de soro fisiológico e correr em no mínimo {fmt(p.horasMin)} h.</div>
+        </div>
+      ) : null}
+      <Fonte id="einstein-hipopotassemia-2024" />
+      <Fonte id="hcrp-hipocalemia" />
+    </>
+  )
+}
+
+function Hipernatremia() {
+  const [na, setNa] = useState('')
+  const [peso, setPeso] = useState('')
+  const [mulher, setMulher] = useState(false)
+  const [marc, alternar] = useConjunto()
+  const r = hipernatremia(num(na), num(peso), mulher, marc.has(0))
+  return (
+    <>
+      <h2 className="titulo-secao">Hipernatremia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Choque ou hipovolemia: primeiro soro fisiológico ou Ringer lactato para restaurar o volume. Só depois corrigir a água livre.</div></div>
+      <div className="grade-2">
+        <Campo rotulo="Sódio" valor={na} onChange={setNa} unidade="mEq/L" />
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      </div>
+      <div className="abas" role="radiogroup" aria-label="Sexo">
+        <button role="radio" aria-checked={!mulher} onClick={() => setMulher(false)}>Homem</button>
+        <button role="radio" aria-checked={mulher} onClick={() => setMulher(true)}>Mulher</button>
+      </div>
+      <Checklist itens={['Idoso']} marcados={marc} alternar={alternar} />
+      <div className="resultado r-intermediario" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">{r ? `Não baixar de ${fmt(r.meta24h, 0)} mEq/L nas primeiras 24 h` : 'Informe sódio (>145) e peso'}</div>
+        {r ? (
+          <div style={{ fontSize: 14.5, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <span>Déficit de água livre: cerca de {fmt(r.deficitL)} L (água corporal {fmt(r.act)} L).</span>
+            <span>Cada litro de SG 5% baixa cerca de {fmt(r.quedaPorLitroSg5)} mEq/L: em 24 h, cerca de {fmt(r.litrosAte10)} L, mais o volume das perdas que continuam.</span>
+            <span>Estimativa: conferir sempre com o sódio dosado.</span>
+          </div>
+        ) : null}
+      </div>
+      <ul>
+        <li>Crônica ou de tempo desconhecido: baixar no máximo 10 a 12 mEq/L em 24 horas (cerca de 0,5 mEq/L por hora). Queda rápida causa edema cerebral.</li>
+        <li>Água livre: SG 5% EV ou água pela boca ou pela sonda, quando possível.</li>
+        <li>Dosar o sódio com frequência e fazer exame neurológico seriado. Tratar a causa (perdas, diabetes insípido, falta de acesso à água).</li>
+      </ul>
+      <Fonte id="afya-hipernatremia-2019" />
+      <Fonte id="acta-disturbios-he-2018" />
+      <Fonte id="msd-hipernatremia" />
+      <Fonte id="acta-hiponatremia-2018" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -760,7 +936,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )
