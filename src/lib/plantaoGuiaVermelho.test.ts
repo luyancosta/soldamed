@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, faixaDopamina, furosemidaUsuario, hipernatremia, planoKcl, rifampicinaHib, rifampicinaMeningococo } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -82,5 +82,93 @@ describe('hipernatremia', () => {
   })
   it('fora da faixa: sem cálculo', () => {
     expect(hipernatremia(140, 70, false, false)).toBeNull()
+  })
+})
+
+describe('Glasgow-Blatchford (ureia em mg/dL convertida para mmol/L)', () => {
+  const base = { ureiaMgDl: 30, hb: 14, mulher: false, pas: 120, fc100: false, melena: false, sincope: false, hepatopatia: false, ic: false }
+  it('tudo normal = 0', () => expect(glasgowBlatchford(base)).toBe(0))
+  it('ureia: 39 mg/dL ≈ 6,5 mmol/L = 2; 48 = 3; 60 = 4; 150 = 6', () => {
+    expect(glasgowBlatchford({ ...base, ureiaMgDl: 39.1 })).toBe(2)
+    expect(glasgowBlatchford({ ...base, ureiaMgDl: 48.1 })).toBe(3)
+    expect(glasgowBlatchford({ ...base, ureiaMgDl: 60.1 })).toBe(4)
+    expect(glasgowBlatchford({ ...base, ureiaMgDl: 150.2 })).toBe(6)
+  })
+  it('hemoglobina por sexo e PAS', () => {
+    expect(glasgowBlatchford({ ...base, hb: 12.5 })).toBe(1)
+    expect(glasgowBlatchford({ ...base, hb: 11 })).toBe(3)
+    expect(glasgowBlatchford({ ...base, hb: 11, mulher: true })).toBe(1)
+    expect(glasgowBlatchford({ ...base, hb: 9, mulher: true })).toBe(6)
+    expect(glasgowBlatchford({ ...base, pas: 105 })).toBe(1)
+    expect(glasgowBlatchford({ ...base, pas: 95 })).toBe(2)
+    expect(glasgowBlatchford({ ...base, pas: 85 })).toBe(3)
+  })
+  it('máximo = 23', () => {
+    expect(glasgowBlatchford({ ureiaMgDl: 200, hb: 8, mulher: false, pas: 80, fc100: true, melena: true, sincope: true, hepatopatia: true, ic: true })).toBe(23)
+  })
+})
+
+describe('terlipressina (bula)', () => {
+  it('manutenção por peso', () => {
+    expect(terlipressina(50)!.manutencaoMg).toBe(1)
+    expect(terlipressina(70)!.manutencaoMg).toBe(1.5)
+    expect(terlipressina(71)!.manutencaoMg).toBe(2)
+    expect(terlipressina(70)!.maxDiaMg).toEqual({ min: 8.4, max: 10.5 })
+    expect(terlipressina(80)!.totalDia4hMg).toBe(12)
+  })
+})
+
+describe('MASCC', () => {
+  it('máximo 26; sem sintomas escolhidos não calcula', () => {
+    expect(mascc(0, new Set([0, 1, 2, 3, 4, 5]))).toBe(26)
+    expect(mascc(2, new Set())).toBe(0)
+    expect(mascc(null, new Set([0]))).toBeNull()
+  })
+})
+
+describe('dengue C/D (MS 2024)', () => {
+  it('70 kg', () => {
+    const r = hidratacaoDengue(70)!
+    expect(r.c1aHoraMl).toBe(700)
+    expect(r.cFaseMaxMl).toBe(1400)
+    expect(r.manut6hMl).toBe(1750)
+    expect(r.manut6hMlH).toBe(292)
+    expect(r.manut8hMlH).toBe(219)
+    expect(r.dBolusMl).toBe(1400)
+    expect(r.albuminaG).toEqual({ min: 35, max: 70 })
+    expect(r.crioUnidades).toEqual({ min: 7, max: 14 })
+  })
+})
+
+describe('hemorragia intraparenquimatosa', () => {
+  it('ABC/2', () => expect(volumeAbc2(4, 3, 5)).toBe(30))
+  it('escore ICH', () => {
+    expect(escoreIch({ gcs: 15, volumeMl: 10, intraventricular: false, infratentorial: false, idade80: false })).toBe(0)
+    expect(escoreIch({ gcs: 4, volumeMl: 30, intraventricular: true, infratentorial: true, idade80: true })).toBe(6)
+    expect(escoreIch({ gcs: 12, volumeMl: 29.9, intraventricular: true, infratentorial: false, idade80: false })).toBe(2)
+    expect(escoreIch({ gcs: 2, volumeMl: 10, intraventricular: false, infratentorial: false, idade80: false })).toBeNull()
+  })
+  it('CCP pelo INR (25/35/50 UI/kg; teto 5.000 UI)', () => {
+    expect(ccpVarfarina(70, 2.5)).toEqual({ uiKg: 25, ui: 1750 })
+    expect(ccpVarfarina(70, 4)).toEqual({ uiKg: 35, ui: 2450 })
+    expect(ccpVarfarina(70, 6)).toEqual({ uiKg: 50, ui: 3500 })
+    expect(ccpVarfarina(120, 8)).toEqual({ uiKg: 50, ui: 5000 })
+    expect(ccpVarfarina(70, 1.5)).toBeNull()
+    expect(ccpXa(80)).toEqual({ uiKg: 50, ui: 4000 })
+  })
+})
+
+describe('vancomicina na NF e WFNS', () => {
+  it('vancomicina 70 kg e teto', () => {
+    expect(vancomicinaNf(70)).toEqual({ ataqueMg: { min: 1400, max: 1750 }, manutencaoMg: { min: 1050, max: 1400 } })
+    expect(vancomicinaNf(150)).toEqual({ ataqueMg: { min: 3000, max: 3000 }, manutencaoMg: { min: 2000, max: 2000 } })
+  })
+  it('WFNS', () => {
+    expect(wfns(15, false)).toBe(1)
+    expect(wfns(15, true)).toBeNull()
+    expect(wfns(14, false)).toBe(2)
+    expect(wfns(13, true)).toBe(3)
+    expect(wfns(7, false)).toBe(4)
+    expect(wfns(6, true)).toBe(5)
   })
 })

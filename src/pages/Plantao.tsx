@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -32,6 +32,12 @@ const ABAS = [
   { id: 'disseccao-aorta', nome: 'Dissecção de aorta' },
   { id: 'hipocalemia', nome: 'Hipocalemia' },
   { id: 'hipernatremia', nome: 'Hipernatremia' },
+  { id: 'hda-varicosa', nome: 'HDA varicosa' },
+  { id: 'hda-nao-varicosa', nome: 'HDA não varicosa' },
+  { id: 'neutropenia-febril', nome: 'Neutropenia febril' },
+  { id: 'dengue-grave', nome: 'Dengue C e D' },
+  { id: 'hemorragia-cerebral', nome: 'Hemorragia intraparenquimatosa' },
+  { id: 'hsa', nome: 'Hemorragia subaracnoide' },
 ]
 
 function Curb65() {
@@ -882,6 +888,316 @@ function Hipernatremia() {
   )
 }
 
+const ESTILO_RES = { flexDirection: 'column', alignItems: 'flex-start', gap: 4 } as const
+const ESTILO_LINHAS = { fontSize: 14.5, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 2 } as const
+
+function HdaVaricosa() {
+  const [peso, setPeso] = useState('')
+  const t = terlipressina(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">HDA varicosa</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Na suspeita (cirrose ou sinais de hipertensão portal), começar o vasoativo e o antibiótico antes da endoscopia.</div></div>
+      <div className="rotulo">Primeiras medidas</div>
+      <ul>
+        <li>Dois acessos venosos calibrosos; intubar se o sangramento for volumoso ou a consciência estiver rebaixada.</li>
+        <li>Transfusão restritiva: concentrado de hemácias se Hb abaixo de 7 g/dL, com alvo entre 7 e 9. Excesso de volume aumenta a pressão portal.</li>
+      </ul>
+      <div className="rotulo">Vasoativo (2 a 5 dias)</div>
+      <ul>
+        <li>Terlipressina: 1 a 2 mg IV lento como dose inicial, depois a dose de manutenção abaixo a cada 4 horas, até 24 horas sem sangrar (pode ir a 2 ou 3 dias).</li>
+        <li>Octreotida: 50 mcg IV em bolus e depois 50 mcg/h em infusão contínua.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {t ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Terlipressina: {fmt(t.manutencaoMg)} mg IV a cada 4 h ({fmt(t.frascos)} frasco{t.frascos > 1 ? 's' : ''} de 1 mg)</div>
+          <div style={ESTILO_LINHAS}>
+            <span>Teto diário da bula: {fmt(t.maxDiaMg.min)} a {fmt(t.maxDiaMg.max)} mg (120 a 150 mcg/kg/dia).</span>
+            {t.totalDia4hMg > t.maxDiaMg.max ? <span>A cada 4 h somam {fmt(t.totalDia4hMg)} mg/dia, acima desse teto para este peso: conferir o intervalo com o protocolo local.</span> : null}
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Terlipressina é contraindicada na gestação, no choque séptico com baixo débito e em IAM ou AVC nos últimos 3 meses. Monitorar ECG (QT), sódio e potássio.</li>
+      </ul>
+      <div className="rotulo">Antibiótico e endoscopia</div>
+      <ul>
+        <li>Ceftriaxona 1 g IV 1 vez ao dia por até 7 dias (previne infecção e ressangramento no cirrótico).</li>
+        <li>Endoscopia em até 12 horas, após estabilizar; a ligadura elástica é preferida à escleroterapia.</li>
+        <li>Sangramento que não para: balão (Sengstaken-Blakemore) como ponte e TIPS de resgate.</li>
+      </ul>
+      <Fonte id="bula-terlipressina" />
+      <Fonte id="hupaa-ufal-eda-2025" />
+      <Fonte id="afya-cirrose-emergencia-2019" />
+      <Fonte id="msd-varizes" />
+    </>
+  )
+}
+
+function HdaNaoVaricosa() {
+  const [ureia, setUreia] = useState('')
+  const [hb, setHb] = useState('')
+  const [pas, setPas] = useState('')
+  const [mulher, setMulher] = useState(false)
+  const [marc, alternar] = useConjunto()
+  const u = num(ureia), h = num(hb), p = num(pas)
+  const gbs = u !== undefined && h !== undefined && p !== undefined
+    ? glasgowBlatchford({ ureiaMgDl: u, hb: h, mulher, pas: p, fc100: marc.has(0), melena: marc.has(1), sincope: marc.has(2), hepatopatia: marc.has(3), ic: marc.has(4) })
+    : null
+  return (
+    <>
+      <h2 className="titulo-secao">HDA não varicosa</h2>
+      <div className="rotulo">Escore de Glasgow-Blatchford</div>
+      <div className="grade-2">
+        <Campo rotulo="Ureia" valor={ureia} onChange={setUreia} unidade="mg/dL" />
+        <Campo rotulo="Hemoglobina" valor={hb} onChange={setHb} unidade="g/dL" />
+      </div>
+      <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
+      <div className="abas" role="radiogroup" aria-label="Sexo">
+        <button role="radio" aria-checked={!mulher} onClick={() => setMulher(false)}>Homem</button>
+        <button role="radio" aria-checked={mulher} onClick={() => setMulher(true)}>Mulher</button>
+      </div>
+      <Checklist itens={['FC ≥ 100 bpm', 'Melena', 'Síncope', 'Doença hepática', 'Insuficiência cardíaca']} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${gbs === null ? 'r-intermediario' : gbs <= 1 ? 'r-baixo' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{gbs === null ? 'Informe ureia, hemoglobina e PA sistólica' : `${gbs} ponto${gbs === 1 ? '' : 's'} (máximo 23)`}</div>
+        {gbs !== null ? (
+          <div style={ESTILO_LINHAS}><span>{gbs <= 1 ? 'Muito baixo risco: pode ter manejo e endoscopia ambulatoriais.' : 'Internar e fazer endoscopia em até 24 horas.'}</span></div>
+        ) : null}
+      </div>
+      <ul>
+        <li>Use a ureia do laboratório (mg/dL); o app converte para mmol/L, a unidade do escore original. Se o laudo trouxer BUN, multiplique por 2,14.</li>
+      </ul>
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Cristaloide para estabilizar. Transfundir se Hb ≤ 7 g/dL (alvo 7 a 9); com doença cardiovascular, se Hb ≤ 8 (alvo ≥ 10).</li>
+        <li>IBP EV em dose alta: omeprazol ou pantoprazol 80 mg em bolus e depois 8 mg/h. Antes da endoscopia ele pode ser iniciado, mas não deve atrasá-la. Após terapia endoscópica, manter por 72 horas (alternativa: bolus EV 2 vezes ao dia).</li>
+        <li>Sangramento grave ou ativo: eritromicina 250 mg IV de 30 a 120 minutos antes da endoscopia, para esvaziar o estômago. Evitar se QT longo ou alergia a macrolídeo.</li>
+        <li>Endoscopia em até 24 horas, após ressuscitação; fazer antes de 12 horas não melhora o desfecho.</li>
+        <li>Ácido tranexâmico não é recomendado.</li>
+      </ul>
+      <Fonte id="esge-hdanv-2021" />
+      <Fonte id="hupaa-ufal-eda-2025" />
+      <Fonte id="blatchford-2000" />
+    </>
+  )
+}
+
+function NeutropeniaFebril() {
+  const [sint, setSint] = useState<number | null>(null)
+  const [marc, alternar] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const m = mascc(sint, marc)
+  const v = vancomicinaNf(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Neutropenia febril</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Antibiótico em até 1 hora da chegada, sem esperar exames. Colher hemoculturas e urocultura e pedir raio X de tórax sem atrasar a dose.</div></div>
+      <ul>
+        <li>Febre ≥ 37,8 °C com neutrófilos abaixo de 500/mm³, ou abaixo de 1.000/mm³ com queda prevista para menos de 500 em 48 horas.</li>
+      </ul>
+      <Opcoes titulo="Escore MASCC: carga de sintomas" opcoes={['Nenhum ou leves (5)', 'Moderados (3)', 'Graves (0)']} valor={sint} onChange={setSint} />
+      <Checklist itens={MASCC_ITENS.map((i) => `${i.texto} (${i.pontos})`)} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${m === null ? 'r-intermediario' : m >= 21 ? 'r-baixo' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{m === null ? 'Escolha a carga de sintomas' : `MASCC ${m}: ${m >= 21 ? 'baixo risco' : 'alto risco'}`}</div>
+      </div>
+      <div className="rotulo">Esquema empírico</div>
+      <ul>
+        <li>MASCC ≥ 21: amoxicilina-clavulanato 875/125 mg 12/12h + ciprofloxacino 500 mg 8/8h, ou levofloxacino 750 mg 1 vez ao dia.</li>
+        <li>MASCC abaixo de 21, estável: cefepime 2 g IV 8/8h ou piperacilina-tazobactam 4,5 g IV 6/6h. Colonização prévia por ESBL: meropenem 1 g IV 8/8h.</li>
+        <li>MASCC abaixo de 21, instável: meropenem 2 g IV 8/8h (infusão em 3 horas) + vancomicina, com ou sem equinocandina (anidulafungina 200 mg e depois 100 mg/dia, ou micafungina 100 mg/dia).</li>
+        <li>No protocolo do Einstein todos são internados; o MASCC orienta o esquema. Ajustar as doses pela função renal.</li>
+      </ul>
+      <div className="rotulo">Vancomicina</div>
+      <ul>
+        <li>Indicada se instabilidade, mucosite grave, infecção de pele ou de cateter, pneumonia ou colonização por germe resistente (como MRSA).</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {v ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Ataque: {v.ataqueMg.min} a {v.ataqueMg.max} mg IV</div>
+          <div style={ESTILO_LINHAS}><span>Manutenção: {v.manutencaoMg.min} a {v.manutencaoMg.max} mg IV a cada 12 h, com função renal normal (teto de 3 g no ataque e 2 g por dose).</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Antifúngico empírico se neutropenia por 10 dias ou mais, ou paciente oncohematológico em choque séptico.</li>
+      </ul>
+      <Fonte id="einstein-neutropenia-febril-2023" />
+      <Fonte id="ebserh-uftm-neutropenia-2025" />
+    </>
+  )
+}
+
+function DengueGrave() {
+  const [peso, setPeso] = useState('')
+  const d = hidratacaoDengue(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Dengue grupos C e D</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Mesmos volumes para adultos e crianças. Soro fisiológico 0,9%. Não usar AAS, anti-inflamatório nem corticoide.</div></div>
+      <div className="rotulo">Grupo C: sinais de alarme</div>
+      <ul>
+        <li>Dor abdominal intensa e contínua; vômitos persistentes; ascite, derrame pleural ou pericárdico; hipotensão postural ou lipotímia.</li>
+        <li>Hepatomegalia acima de 2 cm do rebordo costal; sangramento de mucosa; letargia ou irritabilidade; hematócrito subindo.</li>
+      </ul>
+      <div className="rotulo">Grupo D: sinais de choque</div>
+      <ul>
+        <li>Taquicardia; extremidades frias; pulso fraco e filiforme; enchimento capilar acima de 2 s; pressão de pulso abaixo de 20 mmHg; taquipneia; diurese abaixo de 1,5 mL/kg/h; hipotensão e cianose (tardias).</li>
+        <li>Também é grave: sangramento grave ou comprometimento grave de órgão (AST ou ALT acima de 1.000, alteração da consciência, miocardite).</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {d ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Grupo C: {d.c1aHoraMl} mL na 1ª hora · Grupo D: {d.dBolusMl} mL em até 20 min</div>
+          <div style={ESTILO_LINHAS}>
+            <span>Manutenção: {d.manut6hMl} mL em 6 h ({d.manut6hMlH} mL/h) e depois {d.manut8hMl} mL em 8 h ({d.manut8hMlH} mL/h).</span>
+            <span>Albumina: {fmt(d.albuminaG.min)} a {fmt(d.albuminaG.max)} g · Hemácias: {d.hemaciasMl.min} a {d.hemaciasMl.max} mL/dia · Plasma: {d.plasmaMl} mL · Crioprecipitado: {d.crioUnidades.min} a {d.crioUnidades.max} U.</span>
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">Grupo C</div>
+      <ul>
+        <li>10 mL/kg na 1ª hora e reavaliar (sinais vitais, PA, diurese; desejável 1 mL/kg/h). Na 2ª hora, 10 mL/kg/h até o hematócrito, colhido 2 horas após o início.</li>
+        <li>Sem melhora: repetir a fase até 3 vezes (máximo de 20 mL/kg em 2 horas por fase), com hematócrito a cada 2 horas. Ainda sem melhora: conduzir como grupo D.</li>
+        <li>Com melhora: manutenção de 25 mL/kg em 6 horas e depois 25 mL/kg em 8 horas. Internação mínima de 48 horas.</li>
+      </ul>
+      <div className="rotulo">Grupo D</div>
+      <ul>
+        <li>20 mL/kg em até 20 minutos, até 3 vezes. Reavaliar a cada 15 a 30 minutos e hematócrito a cada 2 horas, com monitorização contínua. Melhorou: voltar à fase do grupo C.</li>
+        <li>Preferir UTI por pelo menos 48 horas.</li>
+        <li>Hematócrito subindo com choque persistente: albumina 0,5 a 1 g/kg (sem albumina, coloide sintético 10 mL/kg/h).</li>
+        <li>Hemorragia: hemácias 10 a 15 mL/kg/dia. Coagulopatia: plasma 10 mL/kg, vitamina K EV e crioprecipitado 1 U para cada 5 a 10 kg.</li>
+        <li>Suspender diuréticos e vasodilatadores durante a ressuscitação.</li>
+      </ul>
+      <div className="rotulo">Alta do grupo C (todos)</div>
+      <ul>
+        <li>48 horas de estabilidade hemodinâmica; 24 horas sem febre; melhora clínica visível; hematócrito normal e estável por 24 horas; plaquetas subindo.</li>
+      </ul>
+      <Fonte id="ms-dengue-2024" />
+    </>
+  )
+}
+
+function HemorragiaCerebral() {
+  const [a, setA] = useState('')
+  const [b, setB] = useState('')
+  const [c, setC] = useState('')
+  const [gcs, setGcs] = useState('')
+  const [marc, alternar] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const [inr, setInr] = useState('')
+  const vol = volumeAbc2(num(a), num(b), num(c))
+  const g = num(gcs)
+  const ich = g !== undefined && vol !== null ? escoreIch({ gcs: g, volumeMl: vol, intraventricular: marc.has(0), infratentorial: marc.has(1), idade80: marc.has(2) }) : null
+  const ccp = ccpVarfarina(num(peso), num(inr))
+  const xa = ccpXa(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Hemorragia intraparenquimatosa</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>A maior parte da expansão do hematoma acontece nas primeiras horas: baixar a pressão e reverter o anticoagulante logo.</div></div>
+      <div className="rotulo">Pressão arterial</div>
+      <ul>
+        <li>Meta de PAS por volta de 140 mmHg (130 a 150), alcançada em até 60 minutos e mantida sem oscilações. Baixar abaixo de 130 pode fazer mal.</li>
+        <li>Opção: nitroprussiato 1 ampola em 250 mL de SG 5%, começando em 10 mL/h e titulando com PA a cada 5 minutos.</li>
+      </ul>
+      <div className="rotulo">Reversão do anticoagulante</div>
+      <ul>
+        <li>Varfarina: vitamina K 5 a 10 mg IV (diluída em 50 mL ou mais, em 30 minutos ou mais) + complexo protrombínico (CCP) pelo INR. Sem CCP: plasma 10 a 15 mL/kg.</li>
+        <li>Dabigatrana: idarucizumabe 5 g IV em 10 minutos.</li>
+        <li>Rivaroxabana ou apixabana, sem antídoto específico: CCP 50 UI/kg (máximo 5.000 UI).</li>
+      </ul>
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="INR" valor={inr} onChange={setInr} unidade="" />
+      </div>
+      {ccp || xa ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          {ccp ? <div className="resultado-rotulo">Varfarina: CCP {ccp.uiKg} UI/kg = {ccp.ui} UI</div> : <div className="resultado-rotulo">Informe o INR (2 ou mais) para a dose na varfarina</div>}
+          {xa ? <div style={ESTILO_LINHAS}><span>Anti-Xa: CCP {xa.uiKg} UI/kg = {xa.ui} UI.</span></div> : null}
+        </div>
+      ) : null}
+      <ul>
+        <li>CCP pelo INR: 2 a 3,9 → 25 UI/kg; 4 a 5,9 → 35 UI/kg; 6 ou mais → 50 UI/kg; teto de 5.000 UI.</li>
+      </ul>
+      <div className="rotulo">Escore ICH (mortalidade em 30 dias)</div>
+      <div className="grade-2">
+        <Campo rotulo="Maior diâmetro (A)" valor={a} onChange={setA} unidade="cm" />
+        <Campo rotulo="Diâmetro perpendicular (B)" valor={b} onChange={setB} unidade="cm" />
+      </div>
+      <div className="grade-2">
+        <Campo rotulo="Altura (C)" valor={c} onChange={setC} unidade="cm" />
+        <Campo rotulo="Glasgow" valor={gcs} onChange={setGcs} unidade="" />
+      </div>
+      <Checklist itens={['Inundação ventricular', 'Origem infratentorial (cerebelo ou tronco)', 'Idade ≥ 80 anos']} marcados={marc} alternar={alternar} />
+      <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{ich === null ? 'Informe A, B, C e Glasgow' : `ICH ${ich}: mortalidade de ${MORTALIDADE_ICH[ich]} em 30 dias`}</div>
+        {vol !== null ? <div style={ESTILO_LINHAS}><span>Volume (ABC/2): {fmt(vol)} mL{vol >= 30 ? ' (30 mL ou mais: 1 ponto)' : ''}.</span></div> : null}
+      </div>
+      <ul>
+        <li>C = número de cortes da TC com sangue × espessura do corte. O escore não decide sozinho a conduta nem a limitação de suporte.</li>
+      </ul>
+      <div className="rotulo">Demais cuidados</div>
+      <ul>
+        <li>Glicemia entre 110 e 140 mg/dL (diabético: 140 a 180). Tratar temperatura acima de 37,5 °C.</li>
+        <li>Neurocirurgia: avaliar cedo. Hematoma cerebelar com piora neurológica, compressão do tronco ou hidrocefalia: retirada de urgência.</li>
+        <li>Crise convulsiva: tratar. Anticonvulsivante profilático não é recomendado.</li>
+        <li>Trombose venosa: compressão pneumática desde o início; heparina ou enoxaparina 40 mg SC só após 48 horas com hematoma estável na TC.</li>
+      </ul>
+      <Fonte id="aha-hic-2022" />
+      <Fonte id="hec-avch-2023" />
+      <Fonte id="hc-ufmg-anticoagulacao-2023" />
+      <Fonte id="hemphill-ich-2001" />
+      <Fonte id="afya-hic-2025" />
+    </>
+  )
+}
+
+function Hsa() {
+  const [gcs, setGcs] = useState('')
+  const [marc, alternar] = useConjunto()
+  const g = num(gcs)
+  const w = g !== undefined ? wfns(g, marc.has(0)) : null
+  return (
+    <>
+      <h2 className="titulo-secao">Hemorragia subaracnoide</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Cefaleia súbita que chega ao máximo em segundos, com ou sem perda de consciência: TC sem contraste já.</div></div>
+      <div className="rotulo">Diagnóstico</div>
+      <ul>
+        <li>TC sem contraste nas primeiras 6 horas tem sensibilidade muito alta.</li>
+        <li>TC negativa e suspeita mantida: punção lombar (muitas hemácias, xantocromia). Não fazer se houver suspeita de hipertensão intracraniana.</li>
+        <li>Confirmar o aneurisma por angiotomografia ou angiografia.</li>
+      </ul>
+      <div className="rotulo">Escala WFNS</div>
+      <div className="grade-2">
+        <Campo rotulo="Glasgow" valor={gcs} onChange={setGcs} unidade="" />
+      </div>
+      <Checklist itens={['Déficit motor']} marcados={marc} alternar={alternar} />
+      <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{g === undefined ? 'Informe o Glasgow' : w === null ? (g === 15 && marc.has(0) ? 'A WFNS original não classifica Glasgow 15 com déficit' : 'Glasgow entre 3 e 15') : `WFNS grau ${['I', 'II', 'III', 'IV', 'V'][w - 1]}`}</div>
+      </div>
+      <ul>
+        <li>I: Glasgow 15 sem déficit · II: 13 ou 14 sem déficit · III: 13 ou 14 com déficit · IV: 7 a 12 · V: 3 a 6.</li>
+        <li>Hunt-Hess: 1 assintomático ou cefaleia mínima; 2 cefaleia moderada a forte com rigidez de nuca; 3 sonolência com déficit mínimo; 4 confusão com hemiparesia moderada a grave; 5 coma profundo.</li>
+      </ul>
+      <div className="rotulo">Até tratar o aneurisma</div>
+      <ul>
+        <li>Tratar a pressão se PAM acima de 130 ou PAS acima de 160 mmHg; manter euvolemia e evitar hipotensão.</li>
+        <li>Nimodipino 60 mg VO ou por sonda a cada 4 horas, da admissão até o 21º dia.</li>
+        <li>Suspender anticoagulantes e antiagregantes. Analgesia, repouso e laxativo.</li>
+        <li>Hidrocefalia aguda: derivação ventricular externa.</li>
+        <li>Tratamento do aneurisma (clipagem ou embolização) de preferência nas primeiras 24 horas.</li>
+      </ul>
+      <div className="rotulo">Depois</div>
+      <ul>
+        <li>Isquemia tardia por vasoespasmo é mais comum entre o 4º e o 10º dia. Manter euvolemia, tratar febre e glicemia entre 80 e 200 mg/dL.</li>
+        <li>Hipertensão induzida profilática não é recomendada.</li>
+      </ul>
+      <Fonte id="msd-hsa" />
+      <Fonte id="hcfmb-hsa-vasoespasmo-2024" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -936,7 +1252,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

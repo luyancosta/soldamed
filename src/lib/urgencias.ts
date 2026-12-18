@@ -248,3 +248,129 @@ export function hipernatremia(na: number | undefined, pesoKg: number | undefined
     meta24h: na - 10,
   }
 }
+
+// ---------------------------------------------------------------------------
+// HDA: escore de Glasgow-Blatchford (Blatchford, Lancet 2000; ESGE 2021: ≤1 = muito baixo risco)
+// A tabela original usa ureia em mmol/L. O laboratório brasileiro dá ureia em mg/dL:
+// 1 mmol/L de ureia = 6,006 mg/dL (não confundir com BUN: ureia mg/dL = BUN × 2,14).
+export const UREIA_MG_POR_MMOL = 6.006
+export type EntradaBlatchford = {
+  ureiaMgDl: number; hb: number; mulher: boolean; pas: number
+  fc100: boolean; melena: boolean; sincope: boolean; hepatopatia: boolean; ic: boolean
+}
+export function glasgowBlatchford(e: EntradaBlatchford): number | null {
+  const ok = (v: number, min: number, max: number) => Number.isFinite(v) && v >= min && v <= max
+  if (!ok(e.ureiaMgDl, 1, 1000) || !ok(e.hb, 1, 25) || !ok(e.pas, 30, 300)) return null
+  const u = e.ureiaMgDl / UREIA_MG_POR_MMOL
+  let p = u >= 25 ? 6 : u >= 10 ? 4 : u >= 8 ? 3 : u >= 6.5 ? 2 : 0
+  if (e.mulher) p += e.hb < 10 ? 6 : e.hb < 12 ? 1 : 0
+  else p += e.hb < 10 ? 6 : e.hb < 12 ? 3 : e.hb < 13 ? 1 : 0
+  p += e.pas < 90 ? 3 : e.pas < 100 ? 2 : e.pas < 110 ? 1 : 0
+  p += (e.fc100 ? 1 : 0) + (e.melena ? 1 : 0) + (e.sincope ? 2 : 0) + (e.hepatopatia ? 2 : 0) + (e.ic ? 2 : 0)
+  return p
+}
+
+// ---------------------------------------------------------------------------
+// HDA varicosa: terlipressina (bula Glypressin) e octreotida
+/** Manutenção a cada 4 h pela bula: até 50 kg 1 mg; 50 a 70 kg 1,5 mg; acima de 70 kg 2 mg. */
+export function terlipressina(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const manutencaoMg = pesoKg <= 50 ? 1 : pesoKg <= 70 ? 1.5 : 2
+  return {
+    manutencaoMg,
+    frascos: manutencaoMg, // frasco de 1 mg
+    /** Teto diário padrão da bula: 120 a 150 mcg/kg/dia. */
+    maxDiaMg: { min: Math.round(pesoKg * 0.12 * 10) / 10, max: Math.round(pesoKg * 0.15 * 10) / 10 },
+    /** Soma de 6 doses de manutenção por dia (a cada 4 h). */
+    totalDia4hMg: manutencaoMg * 6,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Neutropenia febril: escore MASCC (máx. 26; ≥ 21 = baixo risco)
+export const MASCC_SINTOMAS = [5, 3, 0] as const // nenhum ou leves / moderados / graves
+export const MASCC_ITENS = [
+  { texto: 'Sem hipotensão (PAS > 90 mmHg)', pontos: 5 },
+  { texto: 'Sem DPOC', pontos: 4 },
+  { texto: 'Tumor sólido, ou neoplasia hematológica sem infecção fúngica prévia', pontos: 4 },
+  { texto: 'Sem desidratação que exija hidratação venosa', pontos: 3 },
+  { texto: 'Estava fora do hospital quando a febre começou', pontos: 3 },
+  { texto: 'Idade abaixo de 60 anos', pontos: 2 },
+] as const
+export function mascc(sintomas: number | null, marcados: Set<number>): number | null {
+  if (sintomas === null || sintomas < 0 || sintomas >= MASCC_SINTOMAS.length) return null
+  let total: number = MASCC_SINTOMAS[sintomas]
+  MASCC_ITENS.forEach((it, i) => { if (marcados.has(i)) total += it.pontos })
+  return total
+}
+
+// ---------------------------------------------------------------------------
+// Dengue grupos C e D (MS, Dengue: diagnóstico e manejo clínico, 6ª ed., 2024)
+export function hidratacaoDengue(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const r = (x: number) => Math.round(x)
+  return {
+    /** Grupo C: 10 mL/kg de SF 0,9% na 1ª hora (máx. 20 mL/kg em 2 h por fase; até 3 fases). */
+    c1aHoraMl: r(10 * pesoKg),
+    cFaseMaxMl: r(20 * pesoKg),
+    /** Manutenção: 25 mL/kg em 6 h e depois 25 mL/kg em 8 h. */
+    manut6hMl: r(25 * pesoKg),
+    manut6hMlH: r((25 * pesoKg) / 6),
+    manut8hMl: r(25 * pesoKg),
+    manut8hMlH: r((25 * pesoKg) / 8),
+    /** Grupo D: 20 mL/kg de SF 0,9% em até 20 min, até 3 vezes. */
+    dBolusMl: r(20 * pesoKg),
+    albuminaG: { min: Math.round(0.5 * pesoKg * 10) / 10, max: Math.round(pesoKg * 10) / 10 },
+    hemaciasMl: { min: r(10 * pesoKg), max: r(15 * pesoKg) },
+    plasmaMl: r(10 * pesoKg),
+    crioUnidades: { min: Math.ceil(pesoKg / 10), max: Math.ceil(pesoKg / 5) },
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hemorragia intraparenquimatosa: volume ABC/2 e escore ICH (Hemphill, Stroke 2001)
+export function volumeAbc2(a: number | undefined, b: number | undefined, c: number | undefined): number | null {
+  if (!a || !b || !c || !(a > 0 && b > 0 && c > 0) || a > 30 || b > 30 || c > 30) return null
+  return (a * b * c) / 2
+}
+export type EntradaIch = { gcs: number; volumeMl: number; intraventricular: boolean; infratentorial: boolean; idade80: boolean }
+export function escoreIch(e: EntradaIch): number | null {
+  if (!Number.isInteger(e.gcs) || e.gcs < 3 || e.gcs > 15) return null
+  if (!Number.isFinite(e.volumeMl) || e.volumeMl < 0) return null
+  const g = e.gcs <= 4 ? 2 : e.gcs <= 12 ? 1 : 0
+  return g + (e.volumeMl >= 30 ? 1 : 0) + (e.intraventricular ? 1 : 0) + (e.infratentorial ? 1 : 0) + (e.idade80 ? 1 : 0)
+}
+/** Mortalidade em 30 dias na coorte original. */
+export const MORTALIDADE_ICH = ['0%', '13%', '26%', '72%', 'acima de 90%', '100%', '100%'] as const
+
+// ---------------------------------------------------------------------------
+// Reversão de anticoagulante em sangramento grave (HC-UFMG/Ebserh, protocolo 029, 2023)
+export const CCP_MAX_UI = 5000
+export function ccpVarfarina(pesoKg: number | undefined, inr: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300) || !inr || !(inr >= 2 && inr < 20)) return null
+  const uiKg = inr < 4 ? 25 : inr < 6 ? 35 : 50
+  return { uiKg, ui: Math.min(Math.round(uiKg * pesoKg), CCP_MAX_UI) }
+}
+export function ccpXa(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { uiKg: 50, ui: Math.min(Math.round(50 * pesoKg), CCP_MAX_UI) }
+}
+
+/** Vancomicina na neutropenia febril (Einstein 2023): ataque 20–25 mg/kg (máx. 3 g); manutenção 15–20 mg/kg (máx. 2 g por dose). */
+export function vancomicinaNf(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const lim = (x: number, max: number) => Math.min(Math.round(x), max)
+  return {
+    ataqueMg: { min: lim(20 * pesoKg, 3000), max: lim(25 * pesoKg, 3000) },
+    manutencaoMg: { min: lim(15 * pesoKg, 2000), max: lim(20 * pesoKg, 2000) },
+  }
+}
+
+// ---------------------------------------------------------------------------
+// HSA: escala WFNS (Glasgow + déficit motor)
+export function wfns(gcs: number, deficitMotor: boolean): 1 | 2 | 3 | 4 | 5 | null {
+  if (!Number.isInteger(gcs) || gcs < 3 || gcs > 15) return null
+  if (gcs === 15) return deficitMotor ? null : 1 // a escala original não classifica Glasgow 15 com déficit
+  if (gcs >= 13) return deficitMotor ? 3 : 2
+  return gcs >= 7 ? 4 : 5
+}
