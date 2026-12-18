@@ -1898,6 +1898,43 @@ export const medicamentos: Medicamento[] = [
     },
     referencia: 'bula-betaistina',
   },
+  {
+    id: 'hidroxizina-25',
+    nome: 'Cloridrato de hidroxizina 25 mg',
+    categoria: 'Prurido',
+    outras: ['Ansiedade'],
+    quantidade: '30 comprimidos',
+    posologia: 'Tomar 1 comprimido de 25 mg de 8 em 8 horas, se necessário para coceira. Causa sonolência: não dirigir nem operar máquinas enquanto estiver usando.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    seNecessario: true,
+    intervaloHoras: 8,
+    porque: {
+      classe: 'Anti-histamínico H1 de primeira geração, com efeito sedativo e ansiolítico leve.',
+      doseUsual: 'Adultos: 25 a 100 mg por dia, em doses divididas (bula; a dose depende da indicação).',
+      atencao: 'Sonolência importante. Evitar álcool e outros sedativos. Cuidado com glaucoma de ângulo fechado, retenção urinária e idosos (risco de quedas e confusão).',
+    },
+    referencia: 'bula-hidroxizina',
+  },
+  {
+    id: 'ondansetrona-8',
+    nome: 'Cloridrato de ondansetrona 8 mg',
+    categoria: 'Náuseas e vômitos',
+    quantidade: '10 comprimidos',
+    posologia: 'Tomar 1 comprimido de 8 mg de 8 em 8 horas, se necessário, para náusea ou vômito. Pode ser tomado com ou sem comida.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    seNecessario: true,
+    intervaloHoras: 8,
+    porque: {
+      classe: 'Antagonista dos receptores 5-HT3 (antiemético).',
+      doseUsual: 'Adultos: 4 a 8 mg a cada 8 horas por via oral, conforme a indicação (bula).',
+      atencao: 'Pode causar prisão de ventre e dor de cabeça. Cuidado com o intervalo QT: evitar em arritmias e usar com cautela com outros fármacos que prolongam o QT. Se houver dor abdominal intensa, avaliar a causa da náusea antes de repetir.',
+    },
+    referencia: 'bula-ondansetrona',
+  },
 ]
 
 export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
@@ -1914,7 +1951,7 @@ export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'pediatria', nome: 'Pediatria', condicoes: [] },
   { id: 'hemato', nome: 'Sangue', condicoes: ['Anemia ferropriva', 'Trombose venosa (TVP)', 'Embolia pulmonar (TEP)'] },
   { id: 'reumato', nome: 'Reumatologia e ossos', condicoes: ['Gota', 'Osteoporose', 'Dor e inflamação'] },
-  { id: 'pele', nome: 'Pele', condicoes: ['Escabiose', 'Erisipela e celulite', 'Herpes-zóster', 'Herpes simples (labial e genital)'] },
+  { id: 'pele', nome: 'Pele', condicoes: ['Escabiose', 'Erisipela e celulite', 'Herpes-zóster', 'Herpes simples (labial e genital)', 'Prurido'] },
   { id: 'urologia', nome: 'Urologia', condicoes: ['Hiperplasia prostática (HPB)'] },
   { id: 'urgencia', nome: 'Urgências clínicas', condicoes: [] },
 ]

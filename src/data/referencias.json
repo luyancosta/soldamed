@@ -1290,5 +1290,31 @@
     "area": "Neurologia",
     "observacao": "Adultos: 24 a 48 mg por dia, em 2 ou 3 tomadas; a melhora pode levar semanas. Não recomendado para menores de 18 anos.",
     "pendente": "Bula de 2018 (versão do Betaserc): conferir se há atualização na Anvisa."
+  },
+  {
+    "id": "bula-hidroxizina",
+    "titulo": "Cloridrato de hidroxizina 25 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2026,
+    "citacao": "Bula profissional do cloridrato de hidroxizina (comprimidos 25 mg), Bulário Eletrônico da Anvisa",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Dermatologia",
+    "observacao": "Prurido: 25 mg de 8 em 8 horas, conforme a bula. Sedação importante; idosos com maior risco de confusão e quedas.",
+    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a dose para cada indicação."
+  },
+  {
+    "id": "bula-ondansetrona",
+    "titulo": "Cloridrato de ondansetrona 8 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2026,
+    "citacao": "Bula profissional da ondansetrona (comprimidos 8 mg), Bulário Eletrônico da Anvisa",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Gastroenterologia",
+    "observacao": "Náuseas e vômitos: 4 a 8 mg a cada 8 horas por via oral. Cuidado com QT prolongado.",
+    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação sobre QT."
   }
 ]
