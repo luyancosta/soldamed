@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -24,6 +24,10 @@ const ABAS = [
   { id: 'hiponatremia', nome: 'Hiponatremia' },
   { id: 'abstinencia', nome: 'Abstinência alcoólica' },
   { id: 'arritmias', nome: 'Arritmias' },
+  { id: 'bradicardia', nome: 'Bradicardia' },
+  { id: 'eap', nome: 'Edema agudo de pulmão' },
+  { id: 'crise-adrenal', nome: 'Crise adrenal' },
+  { id: 'meningite', nome: 'Meningite' },
 ]
 
 function Curb65() {
@@ -550,6 +554,158 @@ function Arritmias() {
   )
 }
 
+function Bradicardia() {
+  const [peso, setPeso] = useState('')
+  const dop = faixaDopamina(num(peso))
+  const a = BRADICARDIA.atropina
+  return (
+    <>
+      <h2 className="titulo-secao">Bradicardia com pulso</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Tratar quando há sinais de instabilidade causados pela bradicardia: rebaixamento da consciência, congestão pulmonar, choque ou dor torácica. Em geral aparecem com FC ≤ 50 bpm.</div></div>
+      <div className="rotulo">1. Atropina</div>
+      <ul>
+        <li>{fmt(a.doseMg)} mg IV em bolus a cada {a.intervaloMin} minutos, até {a.maxMg} mg ({dosesAtropinaAteMaximo()} doses). Doses menores que 0,5 mg podem piorar a bradicardia.</li>
+        <li>É ponte para o marca-passo: o efeito dura pouco. Cautela na síndrome coronariana aguda.</li>
+        <li>A SBC (2019) usa 0,5 mg por dose; a AHA (2025) passou a usar 1 mg, com o mesmo máximo de 3 mg.</li>
+      </ul>
+      <div className="rotulo">2. Sem resposta: marca-passo transcutâneo ou infusão</div>
+      <ul>
+        <li>Marca-passo transcutâneo: analgesia e sedação se preciso; frequência inicial de 60 bpm; corrente 2 mA acima do limiar de captura consistente.</li>
+        <li>Dopamina {BRADICARDIA.dopamina.min} a {BRADICARDIA.dopamina.max} mcg/kg/min, titulando pela resposta.</li>
+        <li>Adrenalina {BRADICARDIA.adrenalina.min} a {BRADICARDIA.adrenalina.max} mcg/min, titulando pela resposta.</li>
+        <li>Chamar o cardiologista e preparar marca-passo transvenoso provisório.</li>
+      </ul>
+      <Campo rotulo="Peso (para a dopamina)" valor={peso} onChange={setPeso} unidade="kg" />
+      {dop ? (
+        <div className="resultado r-baixo" aria-live="polite">
+          <div className="resultado-rotulo">Dopamina: {fmt(dop.min, 0)} a {fmt(dop.max, 0)} mcg/min</div>
+        </div>
+      ) : null}
+      <div className="rotulo">Causas reversíveis</div>
+      <ul>
+        <li>Remédios: betabloqueador, bloqueador de canal de cálcio, amiodarona, digoxina, clonidina, lítio, fenitoína.</li>
+        <li>Hipercalemia, hipotermia, hipotireoidismo, hipertensão intracraniana.</li>
+        <li>Isquemia (IAM), miocardite, doença de Chagas, endocardite.</li>
+      </ul>
+      <Fonte id="sbc-rcp-2019" />
+      <Fonte id="hcrp-bradicardia" />
+    </>
+  )
+}
+
+function EdemaPulmao() {
+  const [oral, setOral] = useState('')
+  const usuario = furosemidaUsuario(num(oral))
+  return (
+    <>
+      <h2 className="titulo-secao">Edema agudo de pulmão</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sentar o paciente, oxigênio, monitorização e acesso venoso. Procurar a causa: crise hipertensiva, síndrome coronariana aguda, arritmia, valvopatia.</div></div>
+      <div className="rotulo">Ventilação não invasiva (VNI)</div>
+      <ul>
+        <li>CPAP de 5 a 10 cmH₂O, ou BiPAP com EPAP de 5 a 10 e IPAP até 15.</li>
+        <li>Reavaliar em 30 a 120 minutos, pela clínica e pela gasometria.</li>
+        <li>Não usar se: parada respiratória iminente, instabilidade hemodinâmica, rebaixamento da consciência (exceto por retenção de CO₂), paciente que não colabora, trauma de face, incapaz de proteger a via aérea, secreção excessiva.</li>
+      </ul>
+      <div className="rotulo">Vasodilatador (só com pressão adequada)</div>
+      <ul>
+        <li>Nitroglicerina IV {EAP.nitroglicerinaMcgMin[0]} a {EAP.nitroglicerinaMcgMin[1]} mcg/min, diluída em SF. Escolha se houver suspeita de síndrome coronariana aguda.</li>
+        <li>Nitroprussiato {fmt(EAP.nitroprussiatoMcgKgMin[0])} a {EAP.nitroprussiatoMcgKgMin[1]} mcg/kg/min, em SG 5%, com frasco e equipo protegidos da luz. Melhor opção no EAP hipertensivo.</li>
+      </ul>
+      <div className="rotulo">Diurético</div>
+      <ul>
+        <li>Furosemida IV: {EAP.furosemidaVirgemMg[0]} a {EAP.furosemidaVirgemMg[1]} mg se não usa diurético; se já usa, 1 a 2 vezes a dose oral diária.</li>
+        <li>Meta de diurese acima de 100 a 150 mL/h nas primeiras 6 horas.</li>
+        <li>Morfina {EAP.morfinaMg[0]} a {EAP.morfinaMg[1]} mg IV: não é de rotina.</li>
+      </ul>
+      <Campo rotulo="Dose oral diária de furosemida que já usa" valor={oral} onChange={setOral} unidade="mg/dia" />
+      {usuario ? (
+        <div className="resultado r-baixo" aria-live="polite">
+          <div className="resultado-rotulo">Furosemida IV: {fmt(usuario.min, 0)} a {fmt(usuario.max, 0)} mg</div>
+        </div>
+      ) : null}
+      <Fonte id="sbc-ic-2026" />
+      <Fonte id="hcrp-eap" />
+    </>
+  )
+}
+
+function CriseAdrenal() {
+  const c = CRISE_ADRENAL
+  return (
+    <>
+      <h2 className="titulo-secao">Crise adrenal</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Suspeita (hipotensão ou choque que não melhora com volume, dor abdominal, náuseas e vômitos, síncope, hiponatremia, hipercalemia, insuficiência adrenal conhecida): tratar na hora, sem esperar exame.</div></div>
+      <div className="rotulo">1. Hidrocortisona</div>
+      <ul>
+        <li>{c.hidrocortisonaBolusMg} mg IV em bolus, imediatamente.</li>
+        <li>Depois, {c.manutencaoMgDia[0]} a {c.manutencaoMgDia[1]} mg por dia, divididos em {c.tomadasPorDia} doses (ex.: 50 mg de 6/6h).</li>
+        <li>Se precisar colher cortisol, começar com dexametasona, que não interfere na dosagem (a hidrocortisona invalida o exame). Não atrasar o tratamento por isso.</li>
+      </ul>
+      <div className="rotulo">2. Volume e glicose</div>
+      <ul>
+        <li>Soro fisiológico 0,9%: {c.soroPrimeiraHoraL} litro na primeira hora, com monitorização cardíaca; em geral {c.soro24hL[0]} a {c.soro24hL[1]} litros nas primeiras 24 horas.</li>
+        <li>Glicose (SG 5% ou 10%), sobretudo se houver hipoglicemia.</li>
+        <li>Depois de estabilizar, manter salina mais lenta por 24 a 48 horas e procurar o fator desencadeante, como infecção.</li>
+      </ul>
+      <Fonte id="ebserh-crise-adrenal" />
+      <Fonte id="hcrp-insuficiencia-adrenal" />
+    </>
+  )
+}
+
+const FAIXAS: { id: FaixaContato; nome: string }[] = [
+  { id: 'menor1mes', nome: 'Menor de 1 mês' },
+  { id: 'ate17', nome: '1 mês a 17 anos' },
+  { id: 'adulto', nome: '18 anos ou mais' },
+]
+
+function Meningite() {
+  const [peso, setPeso] = useState('')
+  const [faixa, setFaixa] = useState<number | null>(2)
+  const f = FAIXAS[faixa ?? 2].id
+  const mening = rifampicinaMeningococo(num(peso), f)
+  const hib = rifampicinaHib(num(peso), f)
+  return (
+    <>
+      <h2 className="titulo-secao">Meningite bacteriana</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não atrasar o antibiótico esperando a TC. Colher sangue e líquor para cultura. Notificação compulsória em até 24 horas.</div></div>
+      <div className="rotulo">TC de crânio antes da punção se</div>
+      <ul>
+        <li>Mais de 60 anos, imunossupressão ou doença do sistema nervoso central.</li>
+        <li>Convulsão na última semana, alteração da consciência, déficit focal ou papiledema.</li>
+      </ul>
+      <div className="rotulo">Antibiótico empírico (adulto)</div>
+      <ul>
+        <li>Comunitária: ceftriaxona 2 g IV de 12/12h.</li>
+        <li>Mais de 60 anos, imunossupressão ou neoplasia (pensar em Listeria): associar ampicilina 2 g IV de 4/4h.</li>
+        <li>Pós-trauma: oxacilina 2 g IV de 4/4h + ceftriaxona 2 g IV de 12/12h; fratura exposta com terra ou água suja, associar metronidazol 500 mg de 8/8h.</li>
+        <li>Hospitalar ou após neurocirurgia: vancomicina 30 a 60 mg/kg/dia em 2 a 3 doses + meropenem 2 g IV de 8/8h ou cefepime 2 g IV de 8/8h.</li>
+        <li>Onde há pneumococo resistente, protocolos como o do Einstein já associam vancomicina ao empírico.</li>
+      </ul>
+      <div className="rotulo">Dexametasona</div>
+      <ul>
+        <li>4 mg IV de 6/6h, junto com a primeira dose do antibiótico, se houver hipertensão intracraniana grave, petéquias ou outros sinais de vasculite, ou choque. Reavaliar a suspensão em 4 dias.</li>
+      </ul>
+      <div className="rotulo">Quimioprofilaxia dos contatos próximos (rifampicina)</div>
+      <Opcoes titulo="Idade do contato" opcoes={FAIXAS.map((x) => x.nome)} valor={faixa} onChange={setFaixa} />
+      <Campo rotulo="Peso do contato" valor={peso} onChange={setPeso} unidade="kg" />
+      <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <div className="resultado-rotulo">Meningococo: {mening ? `${fmt(mening.mgDose, 0)} mg de 12/12h por 2 dias` : f === 'menor1mes' ? '5 mg/kg de 12/12h por 2 dias' : '10 mg/kg (máx. 600 mg) de 12/12h por 2 dias'}</div>
+        <div style={{ fontSize: 14.5, fontWeight: 600 }}>Haemophilus influenzae b: {hib ? `${fmt(hib.mgDose, 0)} mg 1 vez ao dia por 4 dias` : f === 'menor1mes' ? '10 mg/kg 1 vez ao dia por 4 dias' : '20 mg/kg (máx. 600 mg) 1 vez ao dia por 4 dias'}</div>
+      </div>
+      <ul>
+        <li>Iniciar de preferência nas primeiras 24 horas; depois de 10 dias da exposição, o benefício é mínimo (no Hib, até 30 dias).</li>
+        <li>Meningococo, alternativas em dose única: ceftriaxona IM (125 mg abaixo de 12 anos; 250 mg a partir de 12 anos), primeira escolha na gestante; ciprofloxacino 500 mg VO a partir de 18 anos, não na gestante.</li>
+        <li>Rifampicina é compatível com a amamentação.</li>
+        <li>O paciente tratado com ceftriaxona ou cefotaxima não precisa de quimioprofilaxia.</li>
+      </ul>
+      <Fonte id="hcrp-meningite" />
+      <Fonte id="ms-nt-154-2024" />
+      <Fonte id="einstein-meningite" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -604,7 +760,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

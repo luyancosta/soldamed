@@ -126,3 +126,60 @@ export function totalAmiodaronaMg(): number {
   const { ataqueMg, fase1, fase2 } = AMIODARONA_IV
   return ataqueMg + fase1.mgPorMin * fase1.horas * 60 + fase2.mgPorMin * fase2.horas * 60
 }
+
+// ---------------------------------------------------------------------------
+// Bradicardia com pulso (SBC, Atualização da Diretriz de RCP 2019)
+export const BRADICARDIA = {
+  atropina: { doseMg: 0.5, intervaloMin: '3 a 5', maxMg: 3 },
+  /** mcg/kg/min */
+  dopamina: { min: 2, max: 20 },
+  /** mcg/min */
+  adrenalina: { min: 2, max: 10 },
+}
+/** Número de doses de atropina até a dose máxima. */
+export const dosesAtropinaAteMaximo = () => Math.round(BRADICARDIA.atropina.maxMg / BRADICARDIA.atropina.doseMg)
+/** Faixa de dopamina em mcg/min para o peso informado. */
+export function faixaDopamina(pesoKg?: number) {
+  if (!pesoKg || !(pesoKg > 0)) return null
+  return { min: BRADICARDIA.dopamina.min * pesoKg, max: BRADICARDIA.dopamina.max * pesoKg }
+}
+
+// ---------------------------------------------------------------------------
+// Edema agudo de pulmão (SBC IC 2026; protocolo HC-FMRP-USP)
+export const EAP = {
+  furosemidaVirgemMg: [20, 40] as const,
+  nitroglicerinaMcgMin: [5, 200] as const,
+  nitroprussiatoMcgKgMin: [0.5, 10] as const,
+  morfinaMg: [1, 3] as const,
+}
+/** Quem já usa furosemida: dose IV de 1 a 2 vezes a dose oral diária. */
+export function furosemidaUsuario(doseOralDiariaMg?: number) {
+  if (!doseOralDiariaMg || !(doseOralDiariaMg > 0)) return null
+  return { min: doseOralDiariaMg, max: 2 * doseOralDiariaMg }
+}
+
+// ---------------------------------------------------------------------------
+// Crise adrenal (protocolos HU Brasil/Ebserh e HC-FMRP-USP)
+export const CRISE_ADRENAL = {
+  hidrocortisonaBolusMg: 100,
+  manutencaoMgDia: [100, 200] as const,
+  tomadasPorDia: 4,
+  soroPrimeiraHoraL: 1,
+  soro24hL: [4, 6] as const,
+}
+
+// ---------------------------------------------------------------------------
+// Meningite: quimioprofilaxia de contatos próximos (MS, Nota Técnica Conjunta 154/2024)
+export type FaixaContato = 'menor1mes' | 'ate17' | 'adulto'
+const RIFAMPICINA_MAX = 600
+export function rifampicinaMeningococo(pesoKg: number | undefined, faixa: FaixaContato) {
+  if (!pesoKg || !(pesoKg > 0)) return null
+  const mg = faixa === 'menor1mes' ? 5 * pesoKg : Math.min(10 * pesoKg, RIFAMPICINA_MAX)
+  return { mgDose: mg, intervaloHoras: 12, dias: 2 }
+}
+export function rifampicinaHib(pesoKg: number | undefined, faixa: FaixaContato) {
+  if (faixa === 'adulto') return { mgDose: RIFAMPICINA_MAX, intervaloHoras: 24, dias: 4 }
+  if (!pesoKg || !(pesoKg > 0)) return null
+  const mg = faixa === 'menor1mes' ? 10 * pesoKg : Math.min(20 * pesoKg, RIFAMPICINA_MAX)
+  return { mgDose: mg, intervaloHoras: 24, dias: 4 }
+}
