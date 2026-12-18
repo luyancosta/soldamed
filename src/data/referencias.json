@@ -1355,5 +1355,44 @@
     "area": "Infectologia",
     "observacao": "Bula da axetilcefuroxima 250 mg: amigdalite, faringite e sinusite, 250 mg a cada 12 horas por 10 dias. O esquema de 500 mg a cada 12 horas aparece em diretrizes de sinusite em alergia à penicilina. Alergia a cefalosporina é contraindicação.",
     "pendente": "Dose de 500 mg vs 250 mg para faringite e sinusite: conferir a diretriz vigente da SBI/ABORL-CCF antes de publicar."
+  },
+  {
+    "id": "bula-prometazina",
+    "titulo": "Cloridrato de prometazina 25 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2025,
+    "citacao": "Bulas de cloridrato de prometazina 25 mg (Fenergan, Profergan, Pamergan e genéricos) e protocolo de dispensação da SES-SP",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Dermatologia",
+    "observacao": "Alergias e náusea: doses por tomada e máximo de 150 mg por dia no protocolo da SES-SP. Contraindicado abaixo de 2 anos.",
+    "pendente": "Conferir a posologia na bula vigente: o intervalo de 2 a 6 comprimidos por dia veio do protocolo estadual, não da bula."
+  },
+  {
+    "id": "bula-domperidona",
+    "titulo": "Domperidona 10 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2025,
+    "citacao": "Bulas de domperidona 10 mg (EMS, Eurofarma/Domperix, Multilab, Ranbaxy) e relatório do PRAC da EMA sobre restrição de dose",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Gastroenterologia",
+    "observacao": "10 mg até 3 vezes ao dia, máximo de 40 mg por dia; náusea aguda por no máximo 1 semana. A EMA restringiu a dose máxima em adultos.",
+    "pendente": "Conferir a versão vigente da bula e eventual restrição da Anvisa. Verificar a orientação sobre QT."
+  },
+  {
+    "id": "bula-dimenidrinato",
+    "titulo": "Dimenidrinato 50 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2025,
+    "citacao": "Bulas de dimenidrinato (Dramin Capsgel, Neodrin, Dimenidrinato Capsgel)",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Neurologia",
+    "observacao": "Adultos acima de 12 anos: 50 a 100 mg a cada 4 a 6 horas, até 400 mg por dia.",
+    "pendente": "Fontes divergem sobre a concentração do comprimido (50 mg ou 100 mg). Conferir a caixa e a bula vigente antes de publicar."
   }
 ]
