@@ -1316,5 +1316,44 @@
     "area": "Gastroenterologia",
     "observacao": "Náuseas e vômitos: 4 a 8 mg a cada 8 horas por via oral. Cuidado com QT prolongado.",
     "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação sobre QT."
+  },
+  {
+    "id": "bula-loperamida",
+    "titulo": "Cloridrato de loperamida 2 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2026,
+    "citacao": "Bula profissional da loperamida (cápsulas e comprimidos 2 mg), Bulário Eletrônico da Anvisa",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Gastroenterologia",
+    "observacao": "Diarreia aguda: dose inicial de 4 mg, depois 2 mg após cada evacuação líquida. Não usar em menores de 2 anos.",
+    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
+  },
+  {
+    "id": "bula-sulfametoxazol-trimetoprima",
+    "titulo": "Sulfametoxazol + trimetoprima 800/160 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2026,
+    "citacao": "Bula profissional do sulfametoxazol + trimetoprima (comprimidos 800/160 mg), Bulário Eletrônico da Anvisa",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Infectologia",
+    "observacao": "Cistite não complicada: 1 comprimido a cada 12 horas, por 3 dias. Alergia a sulfa é contraindicação.",
+    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
+  },
+  {
+    "id": "bula-cefuroxima",
+    "titulo": "Cefuroxima axetila 500 mg – bula profissional",
+    "orgao": "Anvisa (Bulário Eletrônico)",
+    "ano": 2026,
+    "citacao": "Bula profissional da cefuroxima axetila (comprimidos 500 mg), Bulário Eletrônico da Anvisa",
+    "doi": "",
+    "url": "https://consultas.anvisa.gov.br/#/bulario/",
+    "verificadoEm": "2026-12-18",
+    "area": "Infectologia",
+    "observacao": "Infecções de vias aéreas superiores: 500 mg a cada 12 horas, por 10 dias. Cuidado com alergia a betalactâmicos.",
+    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
   }
 ]
