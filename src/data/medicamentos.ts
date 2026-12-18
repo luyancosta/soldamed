@@ -3,13 +3,17 @@
 
 export type Periodo = 'manha' | 'tarde' | 'noite'
 
-/** Receituário exigido pela Portaria SVS/MS 344/1998 (listas atualizadas pela Anvisa). */
-export type TipoReceita = 'controle-especial' | 'notificacao-b'
+/** Receituário exigido: Portaria SVS/MS 344/1998 (controlados) ou RDC 471/2021 com a IN 360/2025 (retenção: antimicrobianos e GLP-1). */
+export type TipoReceita = 'controle-especial' | 'notificacao-b' | 'retencao'
 
 export const ROTULO_RECEITA: Record<TipoReceita, string> = {
   'controle-especial': 'Receita de Controle Especial (2 vias)',
   'notificacao-b': 'Notificação de Receita B (azul)',
+  retencao: 'Receita com retenção (2 vias)',
 }
+
+/** Agonistas de GLP-1: receita com retenção válida por 90 dias (antimicrobianos: 10 dias). */
+export const GLP1 = new Set(['semaglutida-24', 'tirzepatida-25'])
 
 export type Medicamento = {
   id: string
@@ -341,6 +345,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '3 g em dose única.',
       atencao: 'Só para cistite não complicada em mulher não gestante. Febre, dor lombar ou sintomas que não melhoram: reavaliar (pielonefrite).',
     },
+    receita: 'retencao',
     referencia: 'febrasgo-itu',
   },
   {
@@ -360,6 +365,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '100 mg, 4 vezes ao dia, por 7 dias.',
       atencao: 'Só para cistite não complicada. Evitar na função renal reduzida (ver bula). A urina pode ficar mais escura.',
     },
+    receita: 'retencao',
     referencia: 'febrasgo-itu',
   },
   // ---------- Insuficiência cardíaca (ICFEr: quatro pilares) ----------
@@ -599,6 +605,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '500 mg 8/8h; 5 dias na PAC leve.',
       atencao: 'Perguntar alergia a penicilina. Reavaliar em 48–72 h; procurar atendimento se falta de ar, confusão ou piora.',
     },
+    receita: 'retencao',
     referencia: 'sbpt-pac-2018',
   },
   {
@@ -617,6 +624,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '875/125 mg 12/12h; 5–7 dias.',
       atencao: 'Diarreia é comum. Perguntar alergia a penicilina.',
     },
+    receita: 'retencao',
     referencia: 'sbpt-pac-2018',
   },
   {
@@ -635,6 +643,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'PAC: 500 mg 1x/dia. Gonorreia/clamídia: 1 g dose única (ver PCDT-IST).',
       atencao: 'Cuidado com outros remédios que alargam o QT. Para IST, ajustar a posologia para dose única.',
     },
+    receita: 'retencao',
     referencia: 'sbpt-pac-2018',
   },
   // ---------- Sífilis e IST ----------
@@ -654,6 +663,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Recente (primária, secundária, latente ≤1 ano): 2,4 milhões UI dose única. Tardia ou duração ignorada: 2,4 milhões UI/semana por 3 semanas (intervalo máximo 14 dias; 7 na gestante).',
       atencao: 'Tratar as parcerias dos últimos 90 dias com 2,4 milhões UI. VDRL a cada 3 meses (mensal na gestante). Avisar sobre reação febril nas primeiras horas.',
     },
+    receita: 'retencao',
     referencia: 'pcdt-ist-2022',
   },
   {
@@ -673,6 +683,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Sífilis recente: 100 mg 12/12h por 15 dias; tardia: 30 dias. Clamídia: 7 dias.',
       atencao: 'Contraindicada na gestação. Pode causar fotossensibilidade e lesão no esôfago se tomada deitado.',
     },
+    receita: 'retencao',
     referencia: 'pcdt-ist-2022',
   },
   {
@@ -691,6 +702,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Vaginose: 500 mg 12/12h por 7 dias. Tricomoníase: 2 g dose única ou 500 mg 12/12h por 7 dias.',
       atencao: 'Efeito tipo antabuse com álcool. Na tricomoníase, tratar as parcerias.',
     },
+    receita: 'retencao',
     referencia: 'pcdt-ist-2022',
   },
   {
@@ -727,6 +739,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '500 mg IM dose única + azitromicina 1 g VO dose única.',
       atencao: 'Tratar as parcerias e oferecer testes para HIV, sífilis e hepatites.',
     },
+    receita: 'retencao',
     referencia: 'pcdt-ist-2022',
   },
   // ---------- Tuberculose ----------
@@ -745,6 +758,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '20–35 kg: 2 comp; 36–50 kg: 3; 51–70 kg: 4; >70 kg: 5. Depois, 4 meses de RH conforme o peso.',
       atencao: 'Urina e lágrima ficam alaranjadas. Rifampicina corta o efeito do anticoncepcional. Função hepática no início e em 15 dias; teste de HIV; notificar.',
     },
+    receita: 'retencao',
     referencia: 'ms-tb-2019',
   },
   // ---------- Área 3: gastro, neuro e psiquiatria ----------
@@ -991,6 +1005,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '500 mg 6/6h por 5–7 dias (cistite ou bacteriúria assintomática na gestante).',
       atencao: 'Pedir urocultura antes e ajustar pelo antibiograma. Urocultura de controle depois do tratamento.',
     },
+    receita: 'retencao',
     referencia: 'hcfmusp-antimicrobianos-aps-2024',
   },
   // ───────── Área 5 ─────────
@@ -1146,6 +1161,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Adulto 1 g 6/6h por 5–7 dias. Criança 100 mg/kg/dia de 6/6h (máx. 1 g/dose).',
       atencao: 'Piora rápida, febre alta, dor desproporcional ou bolhas escuras: procurar emergência (infecção grave).',
     },
+    receita: 'retencao',
     referencia: 'hcfmusp-antimicrobianos-aps-2024',
   },
   {
@@ -1164,6 +1180,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Adulto 500/125 mg 8/8h por 5–7 dias. Criança 50–90 mg/kg/dia (de amoxicilina) de 8/8h.',
       atencao: 'Não usar em alérgico à penicilina. Diarreia é comum.',
     },
+    receita: 'retencao',
     referencia: 'hcfmusp-antimicrobianos-aps-2024',
   },
   // ───────── Área 6A ─────────
@@ -1283,6 +1300,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Adulto >50 kg. Paucibacilar: 6 cartelas; multibacilar: 12 cartelas.',
       atencao: 'A clofazimina escurece a pele e a urina (volta ao normal depois). A rifampicina reduz o efeito do anticoncepcional oral e deixa a urina avermelhada.',
     },
+    receita: 'retencao',
     referencia: 'pcdt-hanseniase-2022',
   },
   {
@@ -1301,6 +1319,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '500 mg VO 12/12h (400 mg EV 12/12h). Ajustar pela urocultura.',
       atencao: 'Não usar na gestação. Risco de tendinite. Sem melhora em 48 h ou com piora: voltar ao serviço.',
     },
+    receita: 'retencao',
     referencia: 'hcfmusp-antimicrobianos-aps-2024',
   },
   // ───────── Área 6B ─────────
@@ -1643,6 +1662,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '2,4 mg/semana após titulação de 16 semanas (bula). 1ª escolha na DCV aterosclerótica sem diabetes.',
       atencao: 'Náusea, vômitos e constipação na subida da dose. Não usar com história pessoal ou familiar de carcinoma medular de tireoide ou NEM 2, nem na gestação. Não está no SUS.',
     },
+    receita: 'retencao',
     referencia: 'abeso-farmaco-2026',
   },
   {
@@ -1661,6 +1681,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: '2,5 mg/semana por 4 semanas, +2,5 mg a cada 4 semanas até 5–15 mg (bula).',
       atencao: 'Mesmos cuidados dos GLP-1 (carcinoma medular de tireoide, NEM 2, gestação). Pode reduzir a eficácia do anticoncepcional oral na subida de dose. Não está no SUS.',
     },
+    receita: 'retencao',
     referencia: 'abeso-farmaco-2026',
   },
   {
@@ -1992,6 +2013,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Adultos: 1 comprimido de 800/160 mg a cada 12 horas por 3 dias em cistite não complicada (conferir a orientação vigente).',
       atencao: 'Alergia a sulfa é contraindicação. Risco de hipercalemia e de piora da função renal. Não usar no final da gestação. Suspender em caso de erupção cutânea.',
     },
+    receita: 'retencao',
     referencia: 'bula-sulfametoxazol-trimetoprima',
   },
   {
@@ -2010,6 +2032,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Adultos: a bula da axetilcefuroxima 250 mg indica 250 mg a cada 12 horas por 10 dias para amigdalite, faringite e sinusite. O esquema de 500 mg a cada 12 horas aparece em diretrizes de sinusite em caso de alergia à penicilina.',
       atencao: 'Alergia a cefalosporinas é contraindicação. Em alergia à penicilina, usar só por indicação médica. Pode causar diarreia; procurar atendimento se a diarreia for intensa ou com sangue. Ajustar na insuficiência renal.',
     },
+    receita: 'retencao',
     referencia: 'bula-cefuroxima',
   },
   {
@@ -2206,6 +2229,7 @@ export const medicamentos: Medicamento[] = [
       doseUsual: 'Crianças, adultos e idosos: aplicar na área afetada até 3 vezes ao dia, por no máximo 10 dias (bula). Indicada em impetigo, foliculite e furunculose.',
       atencao: 'Descartar o que sobrar no fim do tratamento. Se não houver melhora em 3 a 5 dias, reavaliar: pode ser preciso antibiótico por via oral.',
     },
+    receita: 'retencao',
     referencia: 'bula-mupirocina',
   },
   {

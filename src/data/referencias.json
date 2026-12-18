@@ -1669,5 +1669,16 @@
     "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/sncr/modelos-de-receituarios/receita-de-controle-especial.pdf",
     "verificadoEm": "2026-12-18",
     "observacao": "Receita de Controle Especial: identificação do emitente (nome, conselho e UF); paciente com nome completo e CPF ou passaporte; prescrição; data; identificação e assinatura do prescritor; comprador (nome, CPF ou passaporte, endereço, cidade, UF, telefone); 1ª via retida pela farmácia e 2ª via com o paciente. O layout pode variar, desde que tenha todos os campos e o título Receita de Controle Especial."
+  },
+  {
+    "id": "anvisa-in-360-2025",
+    "titulo": "RDC nº 471/2021 (alterada pela RDC nº 973/2025) e IN nº 360/2025 – medicamentos de uso sob prescrição com retenção da receita",
+    "orgao": "Anvisa",
+    "ano": 2025,
+    "citacao": "Anvisa. RDC nº 471, de 23/02/2021; RDC nº 973/2025; Instrução Normativa nº 360, de 23/04/2025 (lista de antimicrobianos e de agonistas de GLP-1 com retenção de receita)",
+    "doi": "",
+    "url": "https://www.legisweb.com.br/legislacao/?id=477175",
+    "verificadoEm": "2026-12-18",
+    "observacao": "Receita em 2 vias, com nome completo, idade e sexo do paciente; emitente com nome, inscrição no conselho, endereço completo e telefone; data de emissão. A farmácia retém a 2ª via e devolve a 1ª ao paciente. Validade: 10 dias para antimicrobianos e 90 dias para agonistas de GLP-1 (semaglutida, liraglutida, tirzepatida e outros). A lista não se aplica a antimicrobianos de uso exclusivo hospitalar; não há exceção para uso tópico (a mupirocina está na lista). Não estão na lista: secnidazol, fluconazol, ivermectina, albendazol, aciclovir, oseltamivir, terbinafina e clotrimazol. O CPF do paciente não é obrigatório nessas receitas."
   }
 ]

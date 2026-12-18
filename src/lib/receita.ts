@@ -2,7 +2,7 @@
 // reescrito à vontade, como no Cuidado Para Todos. O texto editado é o que sai
 // na impressão e no "Copiar texto". O verificador continua olhando o remédio de origem.
 
-import type { Medicamento, TipoReceita } from '../data/medicamentos'
+import { GLP1, type Medicamento, type TipoReceita } from '../data/medicamentos'
 
 export type ItemReceita = {
   uid: string
@@ -55,17 +55,29 @@ export function separarPorReceita(itens: ItemReceita[]) {
     comum: ok.filter((it) => grupoDe(it) === 'comum'),
     controleEspecial: ok.filter((it) => grupoDe(it) === 'controle-especial'),
     notificacaoB: ok.filter((it) => grupoDe(it) === 'notificacao-b'),
+    retencao: ok.filter((it) => grupoDe(it) === 'retencao'),
   }
+}
+
+/** Validade da receita com retenção (RDC 471/2021; IN 360/2025): 10 dias antimicrobiano, 90 dias GLP-1. */
+export function validadeRetencao(itens: ItemReceita[]): string {
+  const glp1 = itens.filter((it) => it.med && GLP1.has(it.med.id)).length
+  const antimicrobiano = itens.filter((it) => it.med && !GLP1.has(it.med.id)).length
+  const livres = itens.filter((it) => !it.med).length
+  if (!livres && glp1 && !antimicrobiano) return '90 dias a contar da emissão (agonista de GLP-1)'
+  if (!livres && antimicrobiano && !glp1) return '10 dias a contar da emissão (antimicrobiano)'
+  return 'antimicrobianos, 10 dias; agonistas de GLP-1, 90 dias (a contar da emissão)'
 }
 
 const numerar = (lista: ItemReceita[]) =>
   lista.map((it, i) => `${i + 1}) ${it.titulo.trim()}${it.corpo.trim() ? `\n${it.corpo.trim()}` : ''}`).join('\n\n')
 
-/** Texto corrido: receita comum, depois controle especial e notificação B à parte; orientações no fim. */
+/** Texto corrido: receita comum, depois retenção, controle especial e notificação B à parte; orientações no fim. */
 export function textoReceita(itens: ItemReceita[], orientacoes = ''): string {
-  const { comum, controleEspecial, notificacaoB } = separarPorReceita(itens)
+  const { comum, controleEspecial, notificacaoB, retencao } = separarPorReceita(itens)
   const partes: string[] = []
   if (comum.length) partes.push(numerar(comum))
+  if (retencao.length) partes.push(`Receita com retenção (2 vias; validade: ${validadeRetencao(retencao)}):\n${numerar(retencao)}`)
   if (controleEspecial.length) partes.push(`Receita de Controle Especial (2 vias):\n${numerar(controleEspecial)}`)
   if (notificacaoB.length) partes.push(`Emitir à parte, em Notificação de Receita B (azul):\n${numerar(notificacaoB)}`)
   const extra = orientacoes.trim()
@@ -76,7 +88,7 @@ export function textoReceita(itens: ItemReceita[], orientacoes = ''): string {
 /** Remédios de catálogo presentes (para o verificador). */
 export const medsDaReceita = (itens: ItemReceita[]) => itens.flatMap((it) => (it.med ? [it.med] : []))
 
-/** Sobe ou desce o item dentro do próprio grupo (comum, controle especial, notificação B). */
+/** Sobe ou desce o item dentro do próprio grupo (comum, retenção, controle especial, notificação B). */
 export function moverNoGrupo(itens: ItemReceita[], uidItem: string, delta: -1 | 1): ItemReceita[] {
   const i = itens.findIndex((x) => x.uid === uidItem)
   if (i < 0) return itens

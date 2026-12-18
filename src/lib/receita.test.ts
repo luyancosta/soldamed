@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { medicamentos } from '../data/medicamentos'
-import { foiEditado, itemDoCatalogo, itemLivre, medsDaReceita, mover, moverNoGrupo, restaurar, separarPorReceita, textoReceita } from './receita'
+import { foiEditado, itemDoCatalogo, itemLivre, medsDaReceita, mover, moverNoGrupo, restaurar, separarPorReceita, textoReceita, validadeRetencao } from './receita'
 
 const med = (id: string) => medicamentos.find((m) => m.id === id)!
 
@@ -65,5 +65,21 @@ describe('receitas especiais (Portaria 344)', () => {
     const c = itemDoCatalogo(med('hctz-25'))
     expect(moverNoGrupo([a, b, c], c.uid, -1).map((x) => x.uid)).toEqual([c.uid, b.uid, a.uid])
     expect(moverNoGrupo([a, b, c], b.uid, -1)).toEqual([a, b, c])
+  })
+})
+
+describe('receita com retenção (RDC 471/2021; IN 360/2025)', () => {
+  it('antimicrobiano e GLP-1 vão para a receita com retenção', () => {
+    const s = separarPorReceita([itemDoCatalogo(med('amoxicilina-500')), itemDoCatalogo(med('semaglutida-24')), itemDoCatalogo(med('losartana-50'))])
+    expect(s.retencao.map((x) => x.med?.id)).toEqual(['amoxicilina-500', 'semaglutida-24'])
+    expect(s.comum.map((x) => x.med?.id)).toEqual(['losartana-50'])
+  })
+  it('validade: 10 dias antimicrobiano, 90 dias GLP-1', () => {
+    expect(validadeRetencao([itemDoCatalogo(med('azitromicina-500'))])).toContain('10 dias')
+    expect(validadeRetencao([itemDoCatalogo(med('tirzepatida-25'))])).toContain('90 dias')
+    expect(validadeRetencao([itemDoCatalogo(med('azitromicina-500')), itemDoCatalogo(med('tirzepatida-25'))])).toContain('10 dias; agonistas de GLP-1, 90 dias')
+  })
+  it('texto copiado traz a seção de retenção com a validade', () => {
+    expect(textoReceita([itemDoCatalogo(med('cefalexina-500'))])).toMatch(/^Receita com retenção \(2 vias; validade: 10 dias/)
   })
 })

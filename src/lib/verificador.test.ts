@@ -31,3 +31,9 @@ describe('verificador: receituários especiais', () => {
     expect(verificarPrescricao([med('losartana-50')]).some((x) => /Controle Especial|Notificação/.test(x.texto))).toBe(false)
   })
 })
+
+describe('verificador: retenção de receita', () => {
+  it('avisa antimicrobiano com retenção', () => {
+    expect(verificarPrescricao([med('amoxicilina-500')]).some((x) => /Receita com retenção em 2 vias: Amoxicilina 500 mg/.test(x.texto))).toBe(true)
+  })
+})
