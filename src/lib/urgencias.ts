@@ -374,3 +374,108 @@ export function wfns(gcs: number, deficitMotor: boolean): 1 | 2 | 3 | 4 | 5 | nu
   if (gcs >= 13) return deficitMotor ? 3 : 2
   return gcs >= 7 ? 4 : 5
 }
+
+// ---------------------------------------------------------------------------
+// IAM sem supra (SBC 2021; HC-FMRP-USP; SMS-SP 2025)
+export type RiscoScassst = 'muito-alto' | 'alto' | 'intermediario' | 'baixo'
+export const TEMPO_CATETERISMO: Record<RiscoScassst, string> = {
+  'muito-alto': 'Cateterismo imediato, em até 2 horas',
+  alto: 'Cateterismo precoce, em até 24 horas',
+  intermediario: 'Cateterismo em até 72 horas',
+  baixo: 'Sem estratégia invasiva de rotina: estratificar com teste não invasivo',
+}
+export function riscoScassst(muitoAlto: number, alto: number, intermediario: number): RiscoScassst {
+  return muitoAlto > 0 ? 'muito-alto' : alto > 0 ? 'alto' : intermediario > 0 ? 'intermediario' : 'baixo'
+}
+/** Enoxaparina na SCA sem supra: 1 mg/kg 12/12h (máx. 150 mg); ≥ 75 anos 0,75 mg/kg 12/12h; ClCr 15–30: 1 mg/kg 24/24h; ClCr < 15: HNF. */
+export function enoxaparinaScassst(pesoKg: number | undefined, idade75: boolean, clcr: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  if (clcr !== undefined && !(clcr >= 0 && clcr < 300)) return null
+  if (clcr !== undefined && clcr < 15) return { usarHnf: true as const }
+  const lim = (x: number) => Math.min(Math.round(x), 150)
+  if (clcr !== undefined && clcr <= 30) return { usarHnf: false as const, mg: lim(pesoKg), intervalo: '24/24h' }
+  return { usarHnf: false as const, mg: lim((idade75 ? 0.75 : 1) * pesoKg), intervalo: '12/12h' }
+}
+/** HNF (HC-FMRP-USP): bolus 60–70 UI/kg (máx. 4.000 UI) e 12 UI/kg/h (máx. 1.000 UI/h); TTPa 1,5 a 2,5. */
+export function hnfScassst(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return {
+    bolusUi: { min: Math.min(Math.round(60 * pesoKg), 4000), max: Math.min(Math.round(70 * pesoKg), 4000) },
+    infusaoUiH: Math.min(Math.round(12 * pesoKg), 1000),
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fibrilação atrial (Diretriz Brasileira de FA 2025, SOBRAC/SBC)
+/** CHA₂DS₂-VA: sexo feminino deixou de pontuar. idade: 0 (< 65), 1 (65–74), 2 (≥ 75). */
+export function cha2ds2va(e: { ic: boolean; has: boolean; idade: 0 | 1 | 2; dm: boolean; avc: boolean; vascular: boolean }): number {
+  return (e.ic ? 1 : 0) + (e.has ? 1 : 0) + e.idade + (e.dm ? 1 : 0) + (e.avc ? 2 : 0) + (e.vascular ? 1 : 0)
+}
+export type EntradaDoac = { idade?: number; pesoKg?: number; creatinina?: number; clcr?: number }
+/** Dose de cada ACOD pelos critérios da Tabela 8 da diretriz. null = faltam dados para aquele fármaco. */
+export function dosesDoac(e: EntradaDoac) {
+  const tem = (v: number | undefined) => v !== undefined && Number.isFinite(v) && v > 0
+  let apixabana: string | null = null
+  if (tem(e.idade) && tem(e.pesoKg) && tem(e.creatinina)) {
+    const n = (e.idade! >= 80 ? 1 : 0) + (e.pesoKg! <= 60 ? 1 : 0) + (e.creatinina! >= 1.5 ? 1 : 0)
+    apixabana = n >= 2 ? '2,5 mg 12/12h' : '5 mg 12/12h'
+  }
+  let rivaroxabana: string | null = null
+  let edoxabana: string | null = null
+  if (tem(e.clcr)) {
+    rivaroxabana = e.clcr! < 15 ? 'sem dose na diretriz (ClCr < 15)' : e.clcr! < 50 ? '15 mg 1x/dia' : '20 mg 1x/dia'
+    if (tem(e.pesoKg)) edoxabana = e.clcr! < 15 ? 'sem dose na diretriz (ClCr < 15)' : e.clcr! <= 50 || e.pesoKg! <= 60 ? '30 mg 1x/dia' : '60 mg 1x/dia'
+  }
+  const dabigatrana = tem(e.idade) ? (e.idade! >= 80 ? '110 mg 12/12h' : '150 mg 12/12h') : null
+  return { apixabana, rivaroxabana, edoxabana, dabigatrana }
+}
+/** Esmolol: bolus 500 mcg/kg em 1 min; manutenção 10–40 mcg/kg/min. */
+export function esmolol(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { bolusMg: Math.round(0.5 * pesoKg), infusaoMgH: { min: Math.round((10 * pesoKg * 60) / 1000), max: Math.round((40 * pesoKg * 60) / 1000) } }
+}
+
+// ---------------------------------------------------------------------------
+// Fratura exposta (Einstein 2022; HC-UFTM 2025; SAMU-ES)
+export function antibioticoFraturaExposta(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { cefazolinaG: pesoKg > 120 ? 3 : 2, gentamicinaMg: Math.round(3 * pesoKg) }
+}
+
+// ---------------------------------------------------------------------------
+// Torção testicular: escore TWIST (0–7)
+export const TWIST_ITENS = [
+  { texto: 'Aumento de volume do testículo', pontos: 2 },
+  { texto: 'Testículo endurecido', pontos: 2 },
+  { texto: 'Reflexo cremastérico ausente', pontos: 1 },
+  { texto: 'Náusea ou vômito', pontos: 1 },
+  { texto: 'Testículo alto', pontos: 1 },
+] as const
+export function twist(marcados: Set<number>) {
+  const pontos = TWIST_ITENS.reduce((s, it, i) => s + (marcados.has(i) ? it.pontos : 0), 0)
+  const risco = pontos >= 5 ? 'alto' : pontos >= 3 ? 'intermediario' : 'baixo'
+  return { pontos, risco } as const
+}
+
+// ---------------------------------------------------------------------------
+// Síndrome serotoninérgica: critérios de Hunter (com exposição a serotoninérgico)
+export type AchadosHunter = {
+  clonusEspontaneo: boolean; clonusInduzivel: boolean; clonusOcular: boolean
+  agitacao: boolean; diaforese: boolean; tremor: boolean; hiperreflexia: boolean
+  hipertonia: boolean; temperaturaAcima38: boolean
+}
+export function criteriosHunter(a: AchadosHunter): boolean {
+  const agitOuSuor = a.agitacao || a.diaforese
+  return a.clonusEspontaneo
+    || (a.clonusInduzivel && agitOuSuor)
+    || (a.clonusOcular && agitOuSuor)
+    || (a.tremor && a.hiperreflexia)
+    || (a.hipertonia && a.temperaturaAcima38 && (a.clonusOcular || a.clonusInduzivel))
+}
+
+// ---------------------------------------------------------------------------
+// Síndrome neuroléptica maligna: dantroleno 1–2 mg/kg IV, pode repetir
+export function dantroleno(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { min: Math.round(pesoKg), max: Math.round(2 * pesoKg) }
+}

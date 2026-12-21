@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -38,6 +38,14 @@ const ABAS = [
   { id: 'dengue-grave', nome: 'Dengue C e D' },
   { id: 'hemorragia-cerebral', nome: 'Hemorragia intraparenquimatosa' },
   { id: 'hsa', nome: 'Hemorragia subaracnoide' },
+  { id: 'iam-sem-supra', nome: 'IAM sem supra' },
+  { id: 'fibrilacao-atrial', nome: 'Fibrilação atrial' },
+  { id: 'pericardite', nome: 'Pericardite' },
+  { id: 'isquemia-mesenterica', nome: 'Isquemia mesentérica' },
+  { id: 'fratura-exposta', nome: 'Fratura exposta' },
+  { id: 'snm', nome: 'Síndrome neuroléptica maligna' },
+  { id: 'serotoninergica', nome: 'Síndrome serotoninérgica' },
+  { id: 'torcao-testicular', nome: 'Torção testicular' },
 ]
 
 function Curb65() {
@@ -1198,6 +1206,331 @@ function Hsa() {
   )
 }
 
+const MUITO_ALTO_SCA = ['Instabilidade hemodinâmica ou choque cardiogênico', 'Angina refratária ou recorrente', 'Arritmia ventricular maligna ou parada cardíaca', 'Complicação mecânica do infarto', 'Insuficiência cardíaca aguda', 'Infra de ST > 1 mm em 6 derivações com supra em aVR e/ou V1']
+const ALTO_SCA = ['Troponina com curva de infarto', 'Alteração dinâmica de ST ou onda T', 'GRACE acima de 140', 'Parada cardíaca revertida, sem supra e sem choque']
+const INTERMEDIARIO_SCA = ['Diabetes', 'Doença renal crônica (TFG < 60)', 'FE < 40% ou insuficiência cardíaca', 'Angina pós-infarto', 'Angioplastia ou revascularização prévia', 'GRACE entre 109 e 140']
+
+function IamSemSupra() {
+  const [ma, alternarMa] = useConjunto()
+  const [al, alternarAl] = useConjunto()
+  const [im, alternarIm] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const [clcr, setClcr] = useState('')
+  const [idade, setIdade] = useState<number | null>(0)
+  const risco = riscoScassst(ma.size, al.size, im.size)
+  const enox = enoxaparinaScassst(num(peso), idade === 1, num(clcr))
+  const hnf = hnfScassst(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">IAM sem supra de ST</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>ECG em até 10 minutos. Troponina ultrassensível na chegada e de novo em 1 a 2 horas. Para estratificar a dor torácica, use o escore HEART na aba Dor torácica.</div></div>
+      <div className="rotulo">Quando fazer o cateterismo</div>
+      <div className="rotulo">Muito alto risco</div>
+      <Checklist itens={MUITO_ALTO_SCA} marcados={ma} alternar={alternarMa} />
+      <div className="rotulo">Alto risco</div>
+      <Checklist itens={ALTO_SCA} marcados={al} alternar={alternarAl} />
+      <div className="rotulo">Risco intermediário</div>
+      <Checklist itens={INTERMEDIARIO_SCA} marcados={im} alternar={alternarIm} />
+      <div className={`resultado ${risco === 'baixo' ? 'r-baixo' : risco === 'intermediario' ? 'r-intermediario' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{TEMPO_CATETERISMO[risco]}</div>
+      </div>
+      <div className="rotulo">Antiagregação</div>
+      <ul>
+        <li>AAS 300 mg mastigado e depois 100 mg/dia.</li>
+        <li>Clopidogrel 300 mg (600 mg se o cateterismo for precoce) e depois 75 mg/dia, ou ticagrelor 180 mg e depois 90 mg de 12/12h.</li>
+        <li>Prasugrel (manutenção 10 mg/dia; 5 mg se abaixo de 60 kg ou acima de 75 anos) só para quem vai à angioplastia e nunca teve AVC ou AIT.</li>
+      </ul>
+      <div className="rotulo">Anticoagulação</div>
+      <Opcoes titulo="Idade" opcoes={['Menos de 75 anos', '75 anos ou mais']} valor={idade} onChange={setIdade} />
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Clearance de creatinina" valor={clcr} onChange={setClcr} unidade="mL/min" />
+      </div>
+      {enox ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{enox.usarHnf ? 'Clearance abaixo de 15: usar heparina não fracionada' : `Enoxaparina ${enox.mg} mg SC de ${enox.intervalo}`}</div>
+          {hnf ? <div style={ESTILO_LINHAS}><span>HNF: bolus de {hnf.bolusUi.min === hnf.bolusUi.max ? hnf.bolusUi.min : `${hnf.bolusUi.min} a ${hnf.bolusUi.max}`} UI IV e {hnf.infusaoUiH} UI/h, com TTPa entre 1,5 e 2,5 vezes o controle.</span></div> : null}
+        </div>
+      ) : null}
+      <ul>
+        <li>Enoxaparina: 1 mg/kg de 12/12h (máximo 150 mg por dose); 75 anos ou mais: 0,75 mg/kg de 12/12h; clearance de 15 a 30: 1 mg/kg de 24/24h. Manter até a angioplastia, por 8 dias ou até a alta.</li>
+        <li>HNF é preferida com clearance abaixo de 15 e acima de 150 kg.</li>
+      </ul>
+      <div className="rotulo">Anti-isquêmicos e estatina</div>
+      <ul>
+        <li>Nitrato sublingual (dinitrato de isossorbida 5 mg a cada 10 a 15 minutos, até 15 mg). Nitroglicerina IV se angina refratária, hipertensão ou congestão. Não usar com IAM de VD, PAS abaixo de 90 ou inibidor de PDE-5 nas últimas 24 a 48 horas.</li>
+        <li>Betabloqueador oral nas primeiras 24 horas, se não houver contraindicação. Evitar IV se houver risco de choque.</li>
+        <li>Morfina só para dor que persiste apesar do tratamento anti-isquêmico.</li>
+        <li>Estatina nas primeiras 24 horas (atorvastatina 40 mg).</li>
+      </ul>
+      <Fonte id="sbc-scassst-2021" />
+      <Fonte id="sms-sp-sca-2025" />
+      <Fonte id="hcrp-scassst-2017" />
+    </>
+  )
+}
+
+function FibrilacaoAtrial() {
+  const [idadeFx, setIdadeFx] = useState<number | null>(null)
+  const [marc, alternar] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const [idade, setIdade] = useState('')
+  const [cr, setCr] = useState('')
+  const [clcr, setClcr] = useState('')
+  const score = idadeFx === null ? null : cha2ds2va({ ic: marc.has(0), has: marc.has(1), idade: idadeFx as 0 | 1 | 2, dm: marc.has(2), avc: marc.has(3), vascular: marc.has(4) })
+  const es = esmolol(num(peso))
+  const doac = dosesDoac({ idade: num(idade), pesoKg: num(peso), creatinina: num(cr), clcr: num(clcr) })
+  return (
+    <>
+      <h2 className="titulo-secao">Fibrilação atrial e flutter</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Instável: cardioversão elétrica sincronizada imediata, 200 J bifásico.</div></div>
+      <div className="rotulo">Controle da frequência (meta abaixo de 80 bpm em repouso; até 110 é aceitável sem sintomas)</div>
+      <ul>
+        <li>Metoprolol 2,5 a 5 mg IV em bolus, até 4 doses.</li>
+        <li>Esmolol: 500 mcg/kg IV em 1 minuto e depois 10 a 40 mcg/kg/min (1 a 10 se houver disfunção ventricular).</li>
+        <li>Deslanosídeo 0,8 a 1,6 mg IV ou IM em 1 a 4 doses.</li>
+        <li>Amiodarona 300 mg IV em SG 5% em 30 a 60 minutos e depois 900 a 1.200 mg em 24 horas.</li>
+        <li>Diltiazem IV tem pouca disponibilidade no Brasil.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {es ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Esmolol: bolus de {es.bolusMg} mg IV</div>
+          <div style={ESTILO_LINHAS}><span>Manutenção: {es.infusaoMgH.min} a {es.infusaoMgH.max} mg/h.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Cardioversão no paciente estável</div>
+      <ul>
+        <li>Início há menos de 24 horas e baixo risco embólico: anticoagular (ACOD, enoxaparina 1 mg/kg ou heparina 60 a 70 UI/kg IV) e cardioverter.</li>
+        <li>24 horas ou mais, ou início desconhecido: ecocardiograma transesofágico sem trombo, ou 3 semanas de anticoagulação eficaz antes.</li>
+        <li>Anticoagular por pelo menos 4 semanas depois da cardioversão, em todos.</li>
+        <li>Química: amiodarona 150 a 300 mg IV em 15 a 30 minutos e depois 900 mg em 24 horas, ou propafenona 450 a 600 mg VO em dose única.</li>
+        <li>Propafenona não deve ser usada com hipertrofia ventricular acima de 13 mm, disfunção ventricular ou cardiopatia isquêmica. No "pill in the pocket", 600 mg (450 mg abaixo de 70 kg), com betabloqueador ou antagonista de cálcio antes e a primeira dose no hospital.</li>
+      </ul>
+      <div className="rotulo">CHA₂DS₂-VA (sexo feminino não pontua mais)</div>
+      <Opcoes titulo="Faixa de idade" opcoes={['Menos de 65 anos (0)', '65 a 74 anos (1)', '75 anos ou mais (2)']} valor={idadeFx} onChange={setIdadeFx} />
+      <Checklist itens={['Insuficiência cardíaca ou disfunção de VE (1)', 'Hipertensão (1)', 'Diabetes (1)', 'AVC, AIT ou embolia prévia (2)', 'Doença vascular (1)']} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${score === null ? 'r-intermediario' : score >= 2 ? 'r-alto' : score === 1 ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{score === null ? 'Escolha a faixa de idade' : `${score} ponto${score === 1 ? '' : 's'}: ${score >= 2 ? 'anticoagulação recomendada' : score === 1 ? 'decisão individualizada' : 'anticoagulação não necessária'}`}</div>
+      </div>
+      <div className="rotulo">Dose do anticoagulante</div>
+      <ul>
+        <li>ACOD é preferido. Varfarina (INR 2 a 3) na estenose mitral moderada ou grave e na prótese mecânica.</li>
+        <li>HAS-BLED 3 ou mais indica alto risco de sangramento, mas não contraindica a anticoagulação: corrigir o que for modificável.</li>
+      </ul>
+      <div className="grade-2">
+        <Campo rotulo="Idade do paciente" valor={idade} onChange={setIdade} unidade="anos" />
+        <Campo rotulo="Creatinina" valor={cr} onChange={setCr} unidade="mg/dL" />
+      </div>
+      <Campo rotulo="Clearance de creatinina" valor={clcr} onChange={setClcr} unidade="mL/min" />
+      <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+        <div style={ESTILO_LINHAS}>
+          <span>Apixabana: {doac.apixabana ?? 'informe idade, peso e creatinina'}</span>
+          <span>Rivaroxabana: {doac.rivaroxabana ?? 'informe o clearance'}</span>
+          <span>Edoxabana: {doac.edoxabana ?? 'informe clearance e peso'}</span>
+          <span>Dabigatrana: {doac.dabigatrana ?? 'informe a idade'}{doac.dabigatrana?.startsWith('150') ? ' (110 mg se usa verapamil ou tem risco aumentado de sangramento)' : ''}</span>
+        </div>
+      </div>
+      <Fonte id="sbc-fa-2025" />
+    </>
+  )
+}
+
+function Pericardite() {
+  const [dx, alternarDx] = useConjunto()
+  const [risco, alternarRisco] = useConjunto()
+  return (
+    <>
+      <h2 className="titulo-secao">Pericardite aguda</h2>
+      <div className="rotulo">Diagnóstico: 2 ou mais dos 4</div>
+      <Checklist itens={['Dor torácica característica', 'Atrito pericárdico', 'Alteração de ECG compatível', 'Derrame pericárdico']} marcados={dx} alternar={alternarDx} />
+      <div className={`resultado ${dx.size >= 2 ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{dx.size >= 2 ? 'Critérios de pericardite aguda presentes' : `${dx.size} de 4: abaixo de 2, considerar outros diagnósticos`}</div>
+      </div>
+      <ul>
+        <li>ECG: supra de ST côncavo e difuso com infra de PR; sem infra recíproco, exceto em aVR e V1.</li>
+      </ul>
+      <div className="rotulo">Internar se houver</div>
+      <Checklist itens={['Derrame moderado ou grande', 'Febre', 'Início subagudo', 'Imunossupressão', 'Trauma recente', 'Uso de anticoagulante oral', 'Sem resposta ao AAS ou anti-inflamatório', 'Miopericardite (troponina elevada)']} marcados={risco} alternar={alternarRisco} />
+      <div className={`resultado ${risco.size > 0 ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{risco.size > 0 ? 'Internar' : 'Sem sinal de alto risco: tratamento ambulatorial é possível'}</div>
+      </div>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Ibuprofeno 600 a 800 mg VO de 6/6h ou 8/8h, ou AAS 325 a 650 mg VO de 4/4h a 6/6h, até melhorar a dor e a inflamação.</li>
+        <li>Associar colchicina 0,5 mg 1 ou 2 vezes ao dia por 3 meses: reduz a recorrência.</li>
+        <li>Corticoide em dose baixa (prednisona 0,2 a 0,5 mg/kg/dia) fica para casos selecionados; não é a primeira escolha.</li>
+        <li>Evitar exercício intenso, incluindo esporte competitivo, por pelo menos 1 mês e até sumirem os sintomas, a inflamação e as alterações do ECG.</li>
+      </ul>
+      <Fonte id="msd-pericardite" />
+    </>
+  )
+}
+
+function IsquemiaMesenterica() {
+  return (
+    <>
+      <h2 className="titulo-secao">Isquemia mesentérica aguda</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Dor abdominal súbita e intensa com abdome ainda flácido (dor desproporcional ao exame). A necrose pode começar em 6 horas.</div></div>
+      <div className="rotulo">Quem tem mais risco</div>
+      <ul>
+        <li>Embolia: fibrilação atrial, cardiopatia. Trombose arterial: aterosclerose. Não oclusiva: baixo débito, hipovolemia, vasopressor. Venosa: estado de hipercoagulabilidade.</li>
+      </ul>
+      <div className="rotulo">Exames</div>
+      <ul>
+        <li>Angiotomografia bifásica logo na suspeita; não atrasar por causa da função renal.</li>
+        <li>Lactato alto ajuda, mas lactato normal não exclui. Raio X serve para afastar outras causas.</li>
+      </ul>
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Jejum, ressuscitação volêmica e antibiótico de amplo espectro.</li>
+        <li>Anticoagulação plena: é o tratamento principal na trombose venosa e também está indicada na embolia arterial.</li>
+        <li>Oclusão arterial: revascularização imediata da mesentérica superior (embolectomia, angioplastia com stent ou trombólise). Não oclusiva: papaverina intra-arterial pelo cateter da angiografia.</li>
+        <li>Sinais de peritonite em qualquer momento: laparotomia imediata, com ressecção da alça necrosada. Se a viabilidade for duvidosa, nova laparotomia programada (second look).</li>
+      </ul>
+      <Fonte id="msd-isquemia-mesenterica" />
+      <Fonte id="afya-ima-2024" />
+    </>
+  )
+}
+
+function FraturaExposta() {
+  const [peso, setPeso] = useState('')
+  const a = antibioticoFraturaExposta(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Fratura exposta</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antibiótico o mais cedo possível, de preferência na 1ª hora, e profilaxia do tétano. Na dúvida se é exposta, começar o antibiótico.</div></div>
+      <div className="rotulo">Na emergência</div>
+      <ul>
+        <li>ATLS primeiro. Alinhar e imobilizar, sem reduzir. Curativo estéril.</li>
+        <li>Remover só sujeira grosseira: irrigação e desbridamento são feitos no centro cirúrgico, não na sala de emergência.</li>
+        <li>Checar pulsos: lesão arterial exige ortopedia e cirurgia vascular juntas.</li>
+        <li>É cirurgia de urgência para desbridamento e fixação, assim que o paciente tiver condições.</li>
+      </ul>
+      <div className="rotulo">Gustilo e Anderson</div>
+      <ul>
+        <li>I: ferida menor que 1 cm, baixa energia e pouca contaminação. II: 1 a 10 cm, energia e contaminação moderadas. III: acima de 10 cm, alta energia ou contaminação grosseira.</li>
+        <li>IIIA: dá para cobrir o osso; IIIB: não dá; IIIC: lesão arterial que precisa de reparo.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {a ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Tipo I: cefazolina {a.cefazolinaG} g IV</div>
+          <div style={ESTILO_LINHAS}><span>Tipos II e III: clindamicina 600 mg IV + gentamicina {a.gentamicinaMg} mg IV 1 vez ao dia.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Antibiótico</div>
+      <ul>
+        <li>Tipo I: cefazolina 2 g IV (3 g acima de 120 kg); na cirurgia 1 g de 4/4h; depois 1 g de 8/8h. Alergia a betalactâmico: clindamicina 600 mg IV de 6/6h ou vancomicina 1 g IV de 12/12h.</li>
+        <li>Tipos II e III: clindamicina 600 mg IV de 6/6h + gentamicina 3 mg/kg IV 1 vez ao dia, ou ciprofloxacino 400 mg IV de 12/12h no lugar da gentamicina.</li>
+        <li>Outro esquema usado: tipo II com cefazolina 2 g de 8/8h; tipo III com cefazolina + gentamicina.</li>
+      </ul>
+      <div className="rotulo">Tétano</div>
+      <ul>
+        <li>Menos de 3 doses ou histórico incerto: vacina e imunoglobulina.</li>
+        <li>3 doses ou mais: última há menos de 5 anos, nada; entre 5 e 10 anos ou há mais de 10, vacina (sem imunoglobulina).</li>
+      </ul>
+      <Fonte id="einstein-fratura-exposta-2022" />
+      <Fonte id="hc-uftm-profilaxia-2025" />
+      <Fonte id="sesa-es-samu-fratura-2018" />
+      <Fonte id="acta-fraturas-expostas" />
+    </>
+  )
+}
+
+function Snm() {
+  const [peso, setPeso] = useState('')
+  const d = dantroleno(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Síndrome neuroléptica maligna</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antagonista dopaminérgico nas últimas 72 horas (antipsicótico típico ou atípico, metoclopramida, prometazina, domperidona) ou suspensão de levodopa ou agonista dopaminérgico. Instala-se em dias.</div></div>
+      <div className="rotulo">Quadro</div>
+      <ul>
+        <li>Febre, rigidez muscular intensa, alteração do nível de consciência e instabilidade autonômica.</li>
+        <li>DSM-5: rigidez grave e febre, com pelo menos 2 de: sudorese, disfagia, tremor, incontinência, alteração da consciência, mutismo, taquicardia, leucocitose ou CPK elevada.</li>
+        <li>Sem exame confirmatório. CPK alta e rabdomiólise vêm da rigidez.</li>
+      </ul>
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Suspender o fármaco. UTI, resfriamento rápido, hidratação e correção dos eletrólitos.</li>
+        <li>Benzodiazepínico para agitação e rigidez leve.</li>
+        <li>Bromocriptina 2,5 a 10 mg VO ou por sonda de 8/8h, ou amantadina.</li>
+        <li>Dantroleno IV 1 a 2 mg/kg, repetível, se a rigidez progride ou persiste ou se a hipertermia é importante.</li>
+        <li>Refratário, sobretudo com catatonia: eletroconvulsoterapia.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {d ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Dantroleno: {d.min} a {d.max} mg IV por dose</div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Mortalidade com tratamento: cerca de 5% em 30 dias.</li>
+      </ul>
+      <Fonte id="msd-snm" />
+      <Fonte id="afya-snm-2017" />
+      <Fonte id="afya-snm-2024" />
+    </>
+  )
+}
+
+const ACHADOS_HUNTER = ['Clônus espontâneo', 'Clônus induzível', 'Clônus ocular', 'Agitação', 'Sudorese', 'Tremor', 'Hiperreflexia', 'Hipertonia', 'Temperatura acima de 38 °C'] as const
+
+function Serotoninergica() {
+  const [marc, alternar] = useConjunto()
+  const h = criteriosHunter({ clonusEspontaneo: marc.has(0), clonusInduzivel: marc.has(1), clonusOcular: marc.has(2), agitacao: marc.has(3), diaforese: marc.has(4), tremor: marc.has(5), hiperreflexia: marc.has(6), hipertonia: marc.has(7), temperaturaAcima38: marc.has(8) })
+  return (
+    <>
+      <h2 className="titulo-secao">Síndrome serotoninérgica</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Começa em horas (em geral até 6 horas) após iniciar ou aumentar um serotoninérgico. Combinação clássica: ISRS com tramadol; a mais perigosa envolve IMAO.</div></div>
+      <div className="rotulo">Critérios de Hunter (paciente com serotoninérgico)</div>
+      <Checklist itens={[...ACHADOS_HUNTER]} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${h ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{h ? 'Preenche os critérios de Hunter' : 'Ainda não preenche os critérios de Hunter'}</div>
+      </div>
+      <ul>
+        <li>Basta um: clônus espontâneo; clônus induzível ou ocular com agitação ou sudorese; tremor com hiperreflexia; ou hipertonia com temperatura acima de 38 °C e clônus ocular ou induzível.</li>
+        <li>Diferença da síndrome neuroléptica maligna: aqui há clônus e hiperreflexia e o início é em horas; lá, rigidez e evolução em dias.</li>
+      </ul>
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Suspender todos os serotoninérgicos. Benzodiazepínico para agitação e tremor. Internar a maioria; quadros leves melhoram em 24 a 72 horas.</li>
+        <li>Grave (hipertermia, rigidez): UTI, resfriamento, sedação e bloqueio neuromuscular com intubação.</li>
+        <li>Instabilidade autonômica: drogas de ação curta (nitroprussiato, esmolol).</li>
+        <li>Sintomas que persistem: ciproeptadina 12 mg VO ou macerada por sonda, depois 2 mg a cada 2 horas se continuar; manutenção 8 mg de 6/6h. A evidência é fraca.</li>
+      </ul>
+      <Fonte id="msd-serotoninergica" />
+      <Fonte id="aafp-serotoninergica-2010" />
+    </>
+  )
+}
+
+function TorcaoTesticular() {
+  const [marc, alternar] = useConjunto()
+  const t = twist(marc)
+  return (
+    <>
+      <h2 className="titulo-secao">Torção testicular</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Emergência: o testículo é salvo em mais de 90% dos casos tratados nas primeiras 6 horas, e quase nunca depois de 12 a 24 horas. Suspeita forte não espera exame.</div></div>
+      <div className="rotulo">Escore TWIST</div>
+      <Checklist itens={TWIST_ITENS.map((i) => `${i.texto} (${i.pontos})`)} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${t.risco === 'alto' ? 'r-alto' : t.risco === 'intermediario' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">TWIST {t.pontos}: {t.risco === 'alto' ? 'alto risco, cirurgia sem esperar ultrassom' : t.risco === 'intermediario' ? 'risco intermediário, ultrassom com Doppler' : 'baixo risco, reavaliar e pensar em outras causas'}</div>
+      </div>
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Analgesia IV. Chamar a urologia ou a cirurgia pediátrica já.</li>
+        <li>Detorção manual enquanto aguarda: girar o testículo para fora, como quem abre um livro (o esquerdo no sentido horário, olhando de frente). Pode precisar de mais de uma volta; o alívio da dor orienta.</li>
+        <li>Exploração cirúrgica urgente se a detorção falhar. Mesmo com sucesso, fixar os dois testículos depois: o defeito costuma ser bilateral.</li>
+      </ul>
+      <Fonte id="om-cirurgia-pediatrica-twist" />
+      <Fonte id="msd-torcao" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -1252,7 +1585,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

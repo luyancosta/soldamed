@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -171,4 +171,63 @@ describe('vancomicina na NF e WFNS', () => {
     expect(wfns(7, false)).toBe(4)
     expect(wfns(6, true)).toBe(5)
   })
+})
+
+describe('IAM sem supra', () => {
+  it('risco pelo critério mais grave', () => {
+    expect(riscoScassst(1, 1, 1)).toBe('muito-alto')
+    expect(riscoScassst(0, 2, 0)).toBe('alto')
+    expect(riscoScassst(0, 0, 1)).toBe('intermediario')
+    expect(riscoScassst(0, 0, 0)).toBe('baixo')
+  })
+  it('enoxaparina por idade, peso e ClCr', () => {
+    expect(enoxaparinaScassst(80, false, 90)).toEqual({ usarHnf: false, mg: 80, intervalo: '12/12h' })
+    expect(enoxaparinaScassst(80, true, 90)).toEqual({ usarHnf: false, mg: 60, intervalo: '12/12h' })
+    expect(enoxaparinaScassst(80, true, 25)).toEqual({ usarHnf: false, mg: 80, intervalo: '24/24h' })
+    expect(enoxaparinaScassst(80, false, 10)).toEqual({ usarHnf: true })
+    expect(enoxaparinaScassst(170, false, undefined)).toEqual({ usarHnf: false, mg: 150, intervalo: '12/12h' })
+  })
+  it('HNF com tetos', () => {
+    expect(hnfScassst(70)).toEqual({ bolusUi: { min: 4000, max: 4000 }, infusaoUiH: 840 })
+    expect(hnfScassst(50)).toEqual({ bolusUi: { min: 3000, max: 3500 }, infusaoUiH: 600 })
+  })
+})
+
+describe('fibrilação atrial (SBC/SOBRAC 2025)', () => {
+  it('CHA2DS2-VA sem sexo; máximo 8', () => {
+    expect(cha2ds2va({ ic: false, has: false, idade: 0, dm: false, avc: false, vascular: false })).toBe(0)
+    expect(cha2ds2va({ ic: true, has: true, idade: 2, dm: true, avc: true, vascular: true })).toBe(8)
+    expect(cha2ds2va({ ic: false, has: true, idade: 1, dm: false, avc: false, vascular: false })).toBe(2)
+  })
+  it('doses de ACOD', () => {
+    expect(dosesDoac({ idade: 82, pesoKg: 58, creatinina: 1.0, clcr: 40 })).toEqual({ apixabana: '2,5 mg 12/12h', rivaroxabana: '15 mg 1x/dia', edoxabana: '30 mg 1x/dia', dabigatrana: '110 mg 12/12h' })
+    expect(dosesDoac({ idade: 82, pesoKg: 70, creatinina: 1.0, clcr: 60 })).toEqual({ apixabana: '5 mg 12/12h', rivaroxabana: '20 mg 1x/dia', edoxabana: '60 mg 1x/dia', dabigatrana: '110 mg 12/12h' })
+    expect(dosesDoac({ idade: 60, pesoKg: 70, creatinina: 1.0, clcr: 50 }).edoxabana).toBe('30 mg 1x/dia')
+    expect(dosesDoac({ idade: 60 }).apixabana).toBeNull()
+  })
+  it('esmolol 70 kg', () => expect(esmolol(70)).toEqual({ bolusMg: 35, infusaoMgH: { min: 42, max: 168 } }))
+})
+
+describe('fratura exposta, TWIST, Hunter, dantroleno', () => {
+  it('cefazolina 2 g até 120 kg; 3 g acima; gentamicina 3 mg/kg', () => {
+    expect(antibioticoFraturaExposta(80)).toEqual({ cefazolinaG: 2, gentamicinaMg: 240 })
+    expect(antibioticoFraturaExposta(130)).toEqual({ cefazolinaG: 3, gentamicinaMg: 390 })
+  })
+  it('TWIST', () => {
+    expect(twist(new Set([2, 3]))).toEqual({ pontos: 2, risco: 'baixo' })
+    expect(twist(new Set([0, 2]))).toEqual({ pontos: 3, risco: 'intermediario' })
+    expect(twist(new Set([0, 1, 4]))).toEqual({ pontos: 5, risco: 'alto' })
+    expect(twist(new Set([0, 1, 2, 3, 4])).pontos).toBe(7)
+  })
+  const nada = { clonusEspontaneo: false, clonusInduzivel: false, clonusOcular: false, agitacao: false, diaforese: false, tremor: false, hiperreflexia: false, hipertonia: false, temperaturaAcima38: false }
+  it('Hunter', () => {
+    expect(criteriosHunter(nada)).toBe(false)
+    expect(criteriosHunter({ ...nada, clonusEspontaneo: true })).toBe(true)
+    expect(criteriosHunter({ ...nada, clonusInduzivel: true })).toBe(false)
+    expect(criteriosHunter({ ...nada, clonusInduzivel: true, diaforese: true })).toBe(true)
+    expect(criteriosHunter({ ...nada, tremor: true, hiperreflexia: true })).toBe(true)
+    expect(criteriosHunter({ ...nada, hipertonia: true, temperaturaAcima38: true })).toBe(false)
+    expect(criteriosHunter({ ...nada, hipertonia: true, temperaturaAcima38: true, clonusOcular: true })).toBe(true)
+  })
+  it('dantroleno 1–2 mg/kg', () => expect(dantroleno(70)).toEqual({ min: 70, max: 140 }))
 })
