@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, alvarado, morfinaColica } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -446,5 +446,40 @@ describe('insulina no internado (SBD 2026)', () => {
     expect(nphCorticoide(70, 20)).toEqual({ uKg: 0.2, unidades: 14 })
     expect(nphCorticoide(70, 60)).toEqual({ uKg: 0.4, unidades: 28 })
     expect(nphCorticoide(70, 5)).toBeNull()
+  })
+})
+
+describe('abdome', () => {
+  it('BISAP: ureia equivalente a BUN 25 e corte de 3 pontos', () => {
+    expect(BISAP_UREIA_MG_DL).toBe(53.5)
+    expect(bisap(new Set([0, 1]))).toEqual({ pontos: 2, alto: false })
+    expect(bisap(new Set([0, 2, 4]))).toEqual({ pontos: 3, alto: true })
+  })
+  it('hidratação na pancreatite: 10 mL/kg e 1,5 mL/kg/h', () => {
+    expect(hidratacaoPancreatite(70)).toEqual({ bolusMl: 700, mlH: 105 })
+  })
+  it('Tokyo 2018: colecistite grau II com 1 critério, colangite com 2', () => {
+    expect(grauTokyo('colecistite', false, 1)).toBe(2)
+    expect(grauTokyo('colangite', false, 1)).toBe(1)
+    expect(grauTokyo('colangite', false, 2)).toBe(2)
+    expect(grauTokyo('colecistite', true, 0)).toBe(3)
+  })
+  it('albumina na PBE e na paracentese', () => {
+    expect(albuminaPbe(70)).toEqual({ dia1G: 105, dia3G: 70 })
+    expect(albuminaParacentese(4)).toEqual({ indicada: false, minG: 0, maxG: 0 })
+    expect(albuminaParacentese(8)).toEqual({ indicada: true, minG: 48, maxG: 64 })
+  })
+  it('Oakland: exemplo de baixo e alto risco', () => {
+    expect(oakland({ idade: 30, masculino: false, hdbPrevia: false, sangueToque: false, fc: 65, pas: 165, hb: 16.5 })).toEqual({ pontos: 0, altaPrecoce: true })
+    expect(oakland({ idade: 75, masculino: true, hdbPrevia: true, sangueToque: true, fc: 115, pas: 85, hb: 6.5 })).toEqual({ pontos: 35, altaPrecoce: false })
+    expect(oakland({ idade: 50, masculino: true, hdbPrevia: false, sangueToque: true, fc: 80, pas: 135, hb: 13.5 }).pontos).toBe(10)
+  })
+  it('Alvarado', () => {
+    expect(alvarado(new Set([0, 1, 2, 3, 4, 5, 6, 7]))).toEqual({ pontos: 10, faixa: 'muito-provavel' })
+    expect(alvarado(new Set([3, 6, 7]))).toEqual({ pontos: 5, faixa: 'possivel' })
+    expect(alvarado(new Set([1]))).toEqual({ pontos: 1, faixa: 'improvavel' })
+  })
+  it('morfina 0,1 mg/kg', () => {
+    expect(morfinaColica(70)).toBe(7)
   })
 })

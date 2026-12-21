@@ -754,3 +754,65 @@ export function nphCorticoide(pesoKg: number | undefined, prednisonaMg: number |
   const uKg = Math.min(0.4, Math.floor(prednisonaMg / 10) * 0.1)
   return { uKg: Math.round(uKg * 10) / 10, unidades: Math.round(pesoKg * uKg) }
 }
+
+// ---------------------------------------------------------------------------
+// Abdome
+/** BISAP (Wu 2008): 1 ponto por item; 3 ou mais = maior mortalidade. Ureia > 53,5 mg/dL equivale a BUN > 25. */
+export const BISAP_UREIA_MG_DL = Math.round(8.9 * UREIA_MG_POR_MMOL * 10) / 10
+export function bisap(marcados: Set<number>) {
+  const pontos = [0, 1, 2, 3, 4].filter((i) => marcados.has(i)).length
+  return { pontos, alto: pontos >= 3 }
+}
+/** Hidratação moderada na pancreatite: bolus de 10 mL/kg se hipovolêmico e 1,5 mL/kg/h de Ringer lactato. */
+export function hidratacaoPancreatite(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { bolusMl: Math.round(pesoKg * 10), mlH: Math.round(pesoKg * 1.5) }
+}
+/** Tokyo 2018: grau III se disfunção orgânica; grau II na colecistite com 1 critério e na colangite com 2. */
+export function grauTokyo(tipo: 'colecistite' | 'colangite', disfuncaoOrganica: boolean, criteriosGrauII: number) {
+  if (disfuncaoOrganica) return 3
+  if (tipo === 'colecistite' ? criteriosGrauII >= 1 : criteriosGrauII >= 2) return 2
+  return 1
+}
+/** PBE: albumina 1,5 g/kg no 1º dia e 1 g/kg no 3º. Frasco de albumina 20% ou 25% com 50 mL = 10 ou 12,5 g. */
+export function albuminaPbe(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { dia1G: Math.round(pesoKg * 1.5), dia3G: Math.round(pesoKg) }
+}
+/** Paracentese de grande volume: acima de 5 L, 6 a 8 g de albumina por litro retirado. */
+export function albuminaParacentese(litros: number | undefined) {
+  if (!litros || !(litros > 0 && litros <= 30)) return null
+  if (litros <= 5) return { indicada: false, minG: 0, maxG: 0 }
+  return { indicada: true, minG: Math.round(litros * 6), maxG: Math.round(litros * 8) }
+}
+/** Escore de Oakland (hemorragia digestiva baixa); 8 ou menos = alta precoce segura provável. */
+export type EntradaOakland = { idade: number; masculino: boolean; hdbPrevia: boolean; sangueToque: boolean; fc: number; pas: number; hb: number }
+export function oakland(e: EntradaOakland) {
+  const idade = e.idade >= 70 ? 2 : e.idade >= 40 ? 1 : 0
+  const fc = e.fc >= 110 ? 3 : e.fc >= 90 ? 2 : e.fc >= 70 ? 1 : 0
+  const pas = e.pas >= 160 ? 0 : e.pas >= 130 ? 2 : e.pas >= 120 ? 3 : e.pas >= 90 ? 4 : 5
+  const hb = e.hb >= 16 ? 0 : e.hb >= 13 ? 4 : e.hb >= 11 ? 8 : e.hb >= 9 ? 13 : e.hb >= 7 ? 17 : 22
+  const pontos = idade + (e.masculino ? 1 : 0) + (e.hdbPrevia ? 1 : 0) + (e.sangueToque ? 1 : 0) + fc + pas + hb
+  return { pontos, altaPrecoce: pontos <= 8 }
+}
+/** Escore de Alvarado (0–10). */
+export const ALVARADO_ITENS = [
+  { texto: 'Dor migratória para a fossa ilíaca direita', pontos: 1 },
+  { texto: 'Anorexia', pontos: 1 },
+  { texto: 'Náusea ou vômito', pontos: 1 },
+  { texto: 'Dor à palpação da fossa ilíaca direita', pontos: 2 },
+  { texto: 'Descompressão brusca dolorosa', pontos: 1 },
+  { texto: 'Febre (37,3 °C ou mais)', pontos: 1 },
+  { texto: 'Leucocitose (acima de 10.000)', pontos: 2 },
+  { texto: 'Desvio à esquerda (neutrófilos acima de 75%)', pontos: 1 },
+] as const
+export function alvarado(marcados: Set<number>) {
+  const pontos = ALVARADO_ITENS.reduce((s, it, i) => s + (marcados.has(i) ? it.pontos : 0), 0)
+  const faixa = pontos >= 9 ? 'muito-provavel' : pontos >= 7 ? 'provavel' : pontos >= 5 ? 'possivel' : 'improvavel'
+  return { pontos, faixa } as const
+}
+/** Cólica nefrética: morfina 0,1 mg/kg IV (protocolo HC-UFMG). */
+export function morfinaColica(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return Math.round(pesoKg * 0.1 * 10) / 10
+}

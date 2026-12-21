@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -66,6 +66,13 @@ const ABAS = [
   { id: 'magnesio', nome: 'Magnésio' },
   { id: 'intoxicacao-alcoolica', nome: 'Intoxicação alcoólica' },
   { id: 'insulina-hospitalar', nome: 'Insulina no internado' },
+  { id: 'pancreatite', nome: 'Pancreatite aguda' },
+  { id: 'colecistite-colangite', nome: 'Colecistite e colangite' },
+  { id: 'encefalopatia-hepatica', nome: 'Encefalopatia hepática' },
+  { id: 'pbe-ascite', nome: 'Ascite e PBE' },
+  { id: 'hdb', nome: 'HDB' },
+  { id: 'apendicite', nome: 'Apendicite' },
+  { id: 'colica-nefretica', nome: 'Cólica nefrética' },
 ]
 
 function Curb65() {
@@ -2524,6 +2531,267 @@ function InsulinaHospitalar() {
   )
 }
 
+function Pancreatite() {
+  const [marc, alternar] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const b = bisap(marc)
+  const h = hidratacaoPancreatite(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Pancreatite aguda</h2>
+      <ul>
+        <li>Diagnóstico com 2 de 3: dor abdominal compatível; amilase ou lipase acima de 3 vezes o normal; imagem característica.</li>
+        <li>Gravidade (Atlanta revisado): leve, sem falência orgânica nem complicação; moderadamente grave, com complicação local ou sistêmica ou falência que some em até 48 horas; grave, com falência orgânica que passa de 48 horas.</li>
+      </ul>
+      <div className="rotulo">BISAP (nas primeiras 24 horas)</div>
+      <Checklist itens={[`Ureia acima de ${fmt(BISAP_UREIA_MG_DL)} mg/dL (BUN acima de 25)`, 'Alteração do estado mental (Glasgow abaixo de 15)', 'SRIS (2 ou mais critérios)', 'Idade acima de 60 anos', 'Derrame pleural na imagem']} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${b.alto ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">BISAP {b.pontos}: {b.alto ? 'maior risco de morte (acima de 15%)' : 'menor risco de morte (abaixo de 2%)'}</div>
+      </div>
+      <div className="rotulo">Conduta</div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {h ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Ringer lactato {h.mlH} mL/h (1,5 mL/kg/h)</div>
+          <div style={ESTILO_LINHAS}><span>Hipovolêmico: bolus de {h.bolusMl} mL (10 mL/kg) antes. Reavaliar com frequência; hidratação agressiva piorou desfechos.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Analgesia com opioide parenteral em dose adequada; antiemético se precisar.</li>
+        <li>Dieta precoce: na leve, via oral pobre em gordura assim que tolerar. Sem via oral, enteral antes de parenteral.</li>
+        <li>Sem antibiótico profilático, qualquer que seja a gravidade. Antibiótico só para infecção fora do pâncreas ou necrose infectada.</li>
+        <li>Biliar com colangite: CPRE precoce. Biliar leve: colecistectomia antes da alta.</li>
+      </ul>
+      <Fonte id="msd-pancreatite" />
+      <Fonte id="wu-bisap-2008" />
+    </>
+  )
+}
+
+const DISFUNCAO_TOKYO = ['Hipotensão com dopamina 5 mcg/kg/min ou mais, ou qualquer dose de noradrenalina', 'Alteração da consciência', 'PaO2/FiO2 abaixo de 300', 'Oligúria ou creatinina acima de 2,0', 'INR acima de 1,5', 'Plaquetas abaixo de 100.000']
+const GRAU2_COLECISTITE = ['Leucócitos acima de 18.000', 'Massa palpável dolorosa no hipocôndrio direito', 'Sintomas há mais de 72 horas', 'Inflamação local acentuada (gangrena, enfisema, abscesso pericolecístico ou hepático, peritonite biliar)']
+const GRAU2_COLANGITE = ['Leucócitos acima de 12.000 ou abaixo de 4.000', 'Febre de 39 °C ou mais', 'Idade de 75 anos ou mais', 'Bilirrubina total de 5 mg/dL ou mais', 'Albumina abaixo de 0,7 × o limite inferior']
+
+function ColecistiteColangite() {
+  const [tipo, setTipo] = useState<number | null>(null)
+  const [disf, alternarDisf] = useConjunto()
+  const [g2, alternarG2] = useConjunto()
+  const t = tipo === 0 ? 'colecistite' : tipo === 1 ? 'colangite' : null
+  const grau = t ? grauTokyo(t, disf.size > 0, g2.size) : null
+  return (
+    <>
+      <h2 className="titulo-secao">Colecistite e colangite (Tokyo 2018)</h2>
+      <Opcoes titulo="Quadro" opcoes={['Colecistite aguda: Murphy ou dor no hipocôndrio direito + febre, leucocitose ou PCR alta + imagem', 'Colangite aguda: febre e inflamação + icterícia ou enzimas canaliculares altas + dilatação ou causa na imagem']} valor={tipo} onChange={setTipo} />
+      {t ? (
+        <>
+          <div className="rotulo">Disfunção orgânica (grau III)</div>
+          <Checklist itens={DISFUNCAO_TOKYO} marcados={disf} alternar={alternarDisf} />
+          <div className="rotulo">{t === 'colecistite' ? 'Grau II: qualquer um' : 'Grau II: dois ou mais'}</div>
+          <Checklist itens={t === 'colecistite' ? GRAU2_COLECISTITE : GRAU2_COLANGITE} marcados={g2} alternar={alternarG2} />
+          <div className={`resultado ${grau === 3 ? 'r-alto' : grau === 2 ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+            <div className="resultado-rotulo">{t === 'colecistite' ? 'Colecistite' : 'Colangite'} grau {grau}</div>
+            <div style={ESTILO_LINHAS}><span>{t === 'colecistite'
+              ? grau === 1 ? 'Colecistectomia laparoscópica precoce.' : grau === 2 ? 'Colecistectomia precoce em centro experiente; risco cirúrgico alto: drenagem (colecistostomia).' : 'Suporte orgânico e drenagem da vesícula; cirurgia precoce só se a disfunção reverter rápido, em centro experiente.'
+              : grau === 1 ? 'Antibiótico; drenagem biliar se não responder.' : grau === 2 ? 'Antibiótico e drenagem biliar precoce.' : 'Suporte orgânico, antibiótico e drenagem biliar de urgência assim que estabilizar.'}</span></div>
+          </div>
+        </>
+      ) : null}
+      <ul>
+        <li>Antibiótico contra gram-negativos e anaeróbios (por exemplo, ceftriaxona ou ciprofloxacino com metronidazol), guiado pela microbiologia local; indicado nos graus II e III.</li>
+        <li>Colecistite: operar de preferência em até 7 dias do início, na mesma internação.</li>
+        <li>Sepse de foco biliar: seguir a aba Sepse.</li>
+      </ul>
+      <Fonte id="medway-colecistite-tg18" />
+      <Fonte id="cochrane-colangite-tg18" />
+      <Fonte id="afya-colangite-2025" />
+      <Fonte id="hcpa-colecistite-2025" />
+    </>
+  )
+}
+
+function EncefalopatiaHepatica() {
+  const [grau, setGrau] = useState<number | null>(null)
+  return (
+    <>
+      <h2 className="titulo-secao">Encefalopatia hepática</h2>
+      <Opcoes
+        titulo="West Haven"
+        opcoes={[
+          'I: euforia ou ansiedade, sono invertido, atenção curta; orientado, sem asterixe',
+          'II: letargia, desorientação leve no tempo, comportamento inadequado, asterixe',
+          'III: sonolência a semiestupor, confusão grosseira, desorientado no tempo e no espaço',
+          'IV: coma, sem resposta à dor',
+        ]}
+        valor={grau}
+        onChange={setGrau}
+      />
+      {grau !== null ? (
+        <div className={`resultado ${grau >= 2 ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Grau {['I', 'II', 'III', 'IV'][grau]}</div>
+          <div style={ESTILO_LINHAS}><span>{grau >= 2 ? 'Graus III e IV: de preferência UTI (risco de aspiração), cabeceira a 35–45°, jejum e Glasgow.' : 'Tratar o fator desencadeante e iniciar lactulose.'}</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Procurar o desencadeante</div>
+      <ul>
+        <li>Constipação, infecção (fazer paracentese diagnóstica se houver ascite), sangramento digestivo, distúrbio eletrolítico, desidratação, remédios (diurético, sedativo, neuroléptico), trombose de porta, carcinoma hepatocelular.</li>
+      </ul>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Lactulose 30 a 45 mL, 2 a 4 vezes ao dia, para 2 a 3 evacuações pastosas por dia. Sem via oral: enema de lactulose.</li>
+        <li>Sem melhora: metronidazol 250 mg de 8/8h VO ou IV (protocolo HC-UFMG). Rifaximina pode ser associada à lactulose.</li>
+        <li>Não restringir proteína: proteína animal 0,5 g/kg/dia + vegetal 0,5 a 0,7 g/kg/dia; 35 kcal/kg/dia.</li>
+        <li>Depois do primeiro episódio, manter lactulose (profilaxia secundária). Cirrótico com sangramento digestivo: lactulose como profilaxia primária.</li>
+      </ul>
+      <Fonte id="hc-ufmg-encefalopatia-2024" />
+      <Fonte id="msd-encefalopatia" />
+    </>
+  )
+}
+
+function PbeAscite() {
+  const [pmn, setPmn] = useState('')
+  const [peso, setPeso] = useState('')
+  const [litros, setLitros] = useState('')
+  const n = num(pmn)
+  const alb = albuminaPbe(num(peso))
+  const par = albuminaParacentese(num(litros))
+  return (
+    <>
+      <h2 className="titulo-secao">Ascite e peritonite bacteriana espontânea</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Paracentese diagnóstica em todo cirrótico com ascite que interna ou piora (febre, dor, encefalopatia, piora renal).</div></div>
+      <Campo rotulo="Polimorfonucleares no líquido ascítico" valor={pmn} onChange={setPmn} unidade="/mm³" />
+      {n !== undefined ? (
+        <div className={`resultado ${n > 250 ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{n > 250 ? 'PBE: tratar' : 'Abaixo de 250: não é PBE'}</div>
+          {n <= 250 ? <div style={ESTILO_LINHAS}><span>Cultura positiva com contagem baixa (bacterascite): repetir a paracentese.</span></div> : null}
+        </div>
+      ) : null}
+      <div className="rotulo">Tratamento da PBE</div>
+      <ul>
+        <li>Ceftriaxona ou cefotaxima IV por pelo menos 5 dias e até o líquido ter menos de 250 PMN. Ceftriaxona nos estudos: 2 g de 24/24h ou 1 g de 12/12h.</li>
+        <li>Adquirida no hospital: piperacilina-tazobactam com daptomicina, ou meropenem.</li>
+        <li>Flora mista na cultura sugere perfuração (peritonite secundária).</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {alb ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Albumina: {alb.dia1G} g no 1º dia e {alb.dia3G} g no 3º dia</div>
+          <div style={ESTILO_LINHAS}><span>1,5 g/kg e 1 g/kg: reduz síndrome hepatorrenal e melhora a sobrevida.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Paracentese de alívio</div>
+      <Campo rotulo="Volume retirado" valor={litros} onChange={setLitros} unidade="L" />
+      {par ? (
+        <div className={`resultado ${par.indicada ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{par.indicada ? `Albumina ${par.minG} a ${par.maxG} g` : 'Até 5 L: albumina não obrigatória'}</div>
+          {par.indicada ? <div style={ESTILO_LINHAS}><span>6 a 8 g por litro retirado, quando passa de 5 L.</span></div> : null}
+        </div>
+      ) : null}
+      <ul>
+        <li>Ascite: dieta com 2 g de sódio por dia + espironolactona com diurético de alça. Refratária: espironolactona 400 mg e furosemida 160 mg por dia sem resposta.</li>
+        <li>GASA de 1,1 g/dL ou mais com proteína baixa sugere hipertensão portal.</li>
+        <li>Profilaxia após PBE (recorre em até 70% em 1 ano): quinolona como norfloxacino ou ciprofloxacino.</li>
+      </ul>
+      <Fonte id="msd-pbe" />
+      <Fonte id="msd-ascite" />
+      <Fonte id="ceftriaxona-pbe-2014" />
+    </>
+  )
+}
+
+function Hdb() {
+  const [idade, setIdade] = useState('')
+  const [sexo, setSexo] = useState<number | null>(null)
+  const [extra, alternarExtra] = useConjunto()
+  const [fc, setFc] = useState('')
+  const [pas, setPas] = useState('')
+  const [hb, setHb] = useState('')
+  const i = num(idade), f = num(fc), p = num(pas), h = num(hb)
+  const o = i !== undefined && sexo !== null && f !== undefined && p !== undefined && h !== undefined ? oakland({ idade: i, masculino: sexo === 1, hdbPrevia: extra.has(0), sangueToque: extra.has(1), fc: f, pas: p, hb: h }) : null
+  return (
+    <>
+      <h2 className="titulo-secao">Hemorragia digestiva baixa</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Instável, úlcera, hipertensão portal ou uso de antiagregante ou anticoagulante: pensar em fonte alta e fazer endoscopia digestiva alta antes da colonoscopia.</div></div>
+      <ul>
+        <li>Estabilizar: monitorizar, acesso venoso e cristaloide. Transfundir para manter hemoglobina de 7 ou mais (8 ou mais se cardiopata).</li>
+      </ul>
+      <div className="rotulo">Escore de Oakland</div>
+      <Campo rotulo="Idade" valor={idade} onChange={setIdade} unidade="anos" />
+      <Opcoes titulo="Sexo" opcoes={['Feminino', 'Masculino']} valor={sexo} onChange={setSexo} />
+      <Checklist itens={['Hemorragia digestiva baixa prévia', 'Sangue no toque retal']} marcados={extra} alternar={alternarExtra} />
+      <Campo rotulo="Frequência cardíaca" valor={fc} onChange={setFc} unidade="bpm" />
+      <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
+      <Campo rotulo="Hemoglobina" valor={hb} onChange={setHb} unidade="g/dL" />
+      {o ? (
+        <div className={`resultado ${o.altaPrecoce ? 'r-baixo' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Oakland {o.pontos}: {o.altaPrecoce ? 'alta precoce provavelmente segura (cerca de 95%)' : 'internar'}</div>
+          {o.altaPrecoce ? <div style={ESTILO_LINHAS}><span>Investigação ambulatorial.</span></div> : null}
+        </div>
+      ) : null}
+      <div className="rotulo">Internado</div>
+      <ul>
+        <li>Colonoscopia na internação, com preparo (de preferência anterógrado); fazer em até 24 horas não mostrou benefício claro.</li>
+        <li>Instável com sangramento contínuo: angiotomografia antes; arteriografia com embolização se persistir.</li>
+        <li>Varfarina e DOAC: não suspender no sangramento leve e autolimitado (Oakland até 8); instável: suspender e reverter. Retomar por volta do 7º dia.</li>
+        <li>AAS de prevenção secundária: não suspender de vez; se parado, voltar em até 5 dias. Dupla antiagregação: não suspender sem falar com a cardiologia.</li>
+        <li>Ácido tranexâmico não é rotina. Cirurgia só quando nenhum outro método achar a fonte.</li>
+      </ul>
+      <Fonte id="rev-med-ufc-hdb-2025" />
+    </>
+  )
+}
+
+function Apendicite() {
+  const [marc, alternar] = useConjunto()
+  const a = alvarado(marc)
+  return (
+    <>
+      <h2 className="titulo-secao">Apendicite aguda: escore de Alvarado</h2>
+      <Checklist itens={ALVARADO_ITENS.map((i) => `${i.texto} (${i.pontos})`)} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${a.faixa === 'muito-provavel' || a.faixa === 'provavel' ? 'r-alto' : a.faixa === 'possivel' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">Alvarado {a.pontos}: {a.faixa === 'muito-provavel' ? 'muito provável' : a.faixa === 'provavel' ? 'provável' : a.faixa === 'possivel' ? 'possível' : 'improvável'}</div>
+        <div style={ESTILO_LINHAS}><span>{a.faixa === 'muito-provavel' || a.faixa === 'provavel' ? 'Chamar a cirurgia.' : a.faixa === 'possivel' ? 'Imagem (ultrassom ou tomografia) ou observação com reavaliação.' : 'Pensar em outros diagnósticos; reavaliar se persistir.'}</span></div>
+      </div>
+      <ul>
+        <li>O escore ajuda, mas não substitui o exame seriado; individualizar em criança, idoso e gestante.</li>
+      </ul>
+      <Fonte id="alvarado-1986" />
+      <Fonte id="medway-alvarado" />
+    </>
+  )
+}
+
+function ColicaNefretica() {
+  const [peso, setPeso] = useState('')
+  const m = morfinaColica(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Cólica nefrética</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Urgência urológica: infecção com obstrução, anúria, piora da função renal, dor ou vômito que não cedem, obstrução em rim único ou transplantado.</div></div>
+      <div className="rotulo">Analgesia</div>
+      <ul>
+        <li>Primeiro dipirona 1 g IV ou anti-inflamatório (cetoprofeno 100 mg IV de 12/12h), exceto renal crônico, úlcera e gestante.</li>
+        <li>Sem alívio: morfina 2 a 5 mg IV ou tramadol 100 mg IV.</li>
+        <li>Náusea: metoclopramida 10 mg, ondansetrona 8 mg ou dimenidrinato 30 mg IV.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {m !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Morfina até {fmt(m)} mg IV a cada 4 horas</div>
+          <div style={ESTILO_LINHAS}><span>0,1 mg/kg (tabela padronizada do HC-UFMG).</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Imagem: tomografia sem contraste é o padrão-ouro; ultrassom como alternativa e obrigatório na gestante.</li>
+        <li>Terapia expulsiva: tansulosina 0,4 mg/dia para cálculo ureteral acima de 5 mm e cálculo distal; evitar na gestação e no puerpério. O benefício é pequeno nas metanálises recentes.</li>
+        <li>Alta: sem sinal de infecção, dor controlada sem medicação IV e aceitando dieta. Prescrever analgésico, anti-inflamatório e opioide de resgate.</li>
+      </ul>
+      <Fonte id="hc-ufmg-colica-2024" />
+      <Fonte id="afya-litiase-2024" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -2578,7 +2846,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )
