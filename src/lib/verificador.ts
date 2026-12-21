@@ -9,7 +9,7 @@ const INRA = new Set(['sacubitril-valsartana-50'])
 const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'duas estatinas', ids: new Set(['sinvastatina-40', 'atorvastatina-40']) },
   { nome: 'duas sulfonilureias', ids: new Set(['gliclazida-mr-30', 'glibenclamida-5']) },
-  { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15']) },
+  { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15', 'varfarina-5']) },
   { nome: 'dois remédios com tenofovir', ids: new Set(['tdf-3tc-300-300', 'tdf-ftc-300-200', 'tenofovir-300-hbv']) },
   { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25']) },
   { nome: 'dois betalactâmicos orais', ids: new Set(['amoxicilina-500', 'amoxicilina-clavulanato-875']) },
@@ -61,7 +61,7 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
   if (['fluoxetina-20', 'sertralina-50', 'escitalopram-10', 'amitriptilina-25'].some((id) => ids.has(id)))
     alertas.push({ nivel: 'atencao', texto: 'Antidepressivo: avaliar risco de suicídio e afastar transtorno bipolar antes de iniciar.' })
   const antiagregante = ids.has('aas-100-avc') || ids.has('aas-100-dac') || ids.has('clopidogrel-75')
-  const anticoagulante = ['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15'].some((id) => ids.has(id))
+  const anticoagulante = ['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15', 'varfarina-5'].some((id) => ids.has(id))
   if (antiagregante && anticoagulante)
     alertas.push({ nivel: 'grave', texto: 'Antiagregante + anticoagulante: aumenta muito o sangramento. Só manter com indicação específica (ex.: stent recente).' })
   if (ids.has('aas-100-avc') && ids.has('clopidogrel-75'))
