@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, tamanhoPneumotorax, doseHemocomponentes } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, tamanhoPneumotorax, doseHemocomponentes, amoxicilinaOma, alternativasOma, clorpromazinaEnxaqueca, gravidadeCadPediatrica, planoCadPediatrica, potassioCadPediatrica } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -513,5 +513,43 @@ describe('infecções e trauma', () => {
     expect(d).toMatchObject({ hemaciasMl: { min: 200, max: 300 }, plaquetasMl: { min: 100, max: 200 }, plaquetasMaxUnidade: 0.5, plasmaMl: { min: 200, max: 300 }, plasmaSangramentoMl: 400, crio: { unidades: { min: 2, max: 4 } } })
     expect(doseHemocomponentes(60, true)).toMatchObject({ plaquetasMaxUnidade: 1, plasmaSangramentoMl: 1000 })
     expect(doseHemocomponentes(4, true)).toMatchObject({ crio: { unidades: null, ml: { min: 20, max: 40 } } })
+  })
+})
+
+describe('consultório e pronto atendimento', () => {
+  it('amoxicilina na OMA: usual 40–50 mg/kg/dia de 8/8h', () => {
+    expect(amoxicilinaOma(15, false)).toMatchObject({ diaMin: 600, diaMax: 750, doseMin: 200, doseMax: 250, intervaloH: 8, mlMin: 4, mlMax: 5, noTeto: false })
+  })
+  it('amoxicilina na OMA: dose alta 80–90 mg/kg/dia de 12/12h, teto de 4 g', () => {
+    expect(amoxicilinaOma(12, true)).toMatchObject({ diaMin: 960, diaMax: 1080, doseMin: 480, doseMax: 540, intervaloH: 12 })
+    expect(amoxicilinaOma(50, true)).toMatchObject({ diaMin: 4000, diaMax: 4000, doseMin: 2000, noTeto: true })
+    expect(amoxicilinaOma(40, false)).toMatchObject({ diaMax: 1500, doseMax: 500, noTeto: true })
+  })
+  it('alternativas na OMA', () => {
+    expect(alternativasOma(14)).toEqual({ cefuroximaDose: 210, ceftriaxona: 700, azitroD1: 140, azitroD2a5: 70 })
+    expect(alternativasOma(60)).toEqual({ cefuroximaDose: 500, ceftriaxona: 1000, azitroD1: 500, azitroD2a5: 250 })
+  })
+  it('clorpromazina na enxaqueca: 0,1–0,25 mg/kg', () => {
+    expect(clorpromazinaEnxaqueca(80)).toEqual({ mgMin: 8, mgMax: 20, mlMin: 1.6, mlMax: 4 })
+  })
+  it('gravidade da CAD pediátrica', () => {
+    expect(gravidadeCadPediatrica(7.25, 15)).toBe('leve')
+    expect(gravidadeCadPediatrica(7.15, 12)).toBe('moderada')
+    expect(gravidadeCadPediatrica(7.22, 8)).toBe('moderada')
+    expect(gravidadeCadPediatrica(7.05, undefined)).toBe('grave')
+    expect(gravidadeCadPediatrica(7.35, 20)).toBeNull()
+  })
+  it('plano da CAD pediátrica: 20 kg, moderada', () => {
+    const pl = planoCadPediatrica(20, 'moderada')!
+    expect(pl).toMatchObject({ bolusMin: 200, bolusMax: 400, bolusUsado: 200, deficitMin: 1000, deficitMax: 1400, manutencao24h: 1500 })
+    expect(pl.fase2MlHMin).toBe(100) // (1000 + 1500 − 200) / 23
+    expect(pl.fase2MlHMax).toBe(117) // (1400 + 1500 − 200) / 23
+    expect(pl).toMatchObject({ insulinaUhMin: 1, insulinaUhMax: 2, insulinaMlhMin: 10, insulinaMlhMax: 20, kMaxMeqH: 10, manitolMlMin: 50, manitolMlMax: 100 })
+  })
+  it('potássio na CAD pediátrica', () => {
+    expect(potassioCadPediatrica(6)).toMatchObject({ conduta: 'aguardar' })
+    expect(potassioCadPediatrica(4.2)).toMatchObject({ meqL: '40', adiarInsulina: false })
+    expect(potassioCadPediatrica(3.2)).toMatchObject({ meqL: '50 a 60', adiarInsulina: false })
+    expect(potassioCadPediatrica(2.8)).toMatchObject({ adiarInsulina: true })
   })
 })

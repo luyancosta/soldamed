@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes, amoxicilinaOma, alternativasOma, clorpromazinaEnxaqueca, gravidadeCadPediatrica, planoCadPediatrica, potassioCadPediatrica, DEFICIT_CAD_PED } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -80,6 +80,15 @@ const ABAS = [
   { id: 'pneumotorax', nome: 'Pneumotórax' },
   { id: 'epistaxe', nome: 'Epistaxe' },
   { id: 'hemocomponentes', nome: 'Hemocomponentes' },
+  { id: 'otite-media', nome: 'Otite média aguda' },
+  { id: 'orquiepididimite', nome: 'Orquiepididimite' },
+  { id: 'calazio-hordeolo', nome: 'Calázio e hordéolo' },
+  { id: 'queimadura-solar', nome: 'Queimadura solar' },
+  { id: 'enxaqueca', nome: 'Enxaqueca no PS' },
+  { id: 'lombalgia', nome: 'Lombalgia' },
+  { id: 'crise-panico', nome: 'Crise de pânico' },
+  { id: 'acatisia', nome: 'Acatisia' },
+  { id: 'cad-pediatrica', nome: 'CAD na criança' },
 ]
 
 function Curb65() {
@@ -3058,6 +3067,332 @@ function Hemocomponentes() {
   )
 }
 
+function OtiteMediaAguda() {
+  const [peso, setPeso] = useState('')
+  const [dose, setDose] = useState<number | null>(null)
+  const p = num(peso)
+  const am = dose === null ? null : amoxicilinaOma(p, dose === 1)
+  const alt = alternativasOma(p)
+  return (
+    <>
+      <h2 className="titulo-secao">Otite média aguda (criança)</h2>
+      <ul>
+        <li>Diagnóstico pela otoscopia: abaulamento da membrana timpânica é o sinal mais forte; otorreia recente sem otite externa também vale. Hiperemia sozinha não fecha diagnóstico.</li>
+        <li>Antibiótico já: menor de 6 meses com abaulamento; abaulamento com dor importante e febre acima de 39 °C; abaulamento bilateral abaixo de 2 anos; otorreia mucopurulenta recente.</li>
+        <li>Abaulamento unilateral, sobretudo acima de 2 anos e sem sinal de gravidade: pode observar 48 horas com analgésico e antitérmico, ou deixar a receita para começar se não melhorar.</li>
+        <li>Sinais de gravidade: dor intensa que não cede com analgésico, dor por mais de 48 horas, febre de 39 °C ou mais, otorreia recente, toxemia ou prostração.</li>
+      </ul>
+      <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
+      <Opcoes titulo="Dose de amoxicilina" opcoes={['Usual: 40 a 50 mg/kg/dia (SBP)', 'Alta: 80 a 90 mg/kg/dia (Einstein 2025)']} valor={dose} onChange={setDose} />
+      {am ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Amoxicilina {am.doseMin === am.doseMax ? am.doseMin : `${am.doseMin} a ${am.doseMax}`} mg VO de {am.intervaloH}/{am.intervaloH}h</div>
+          <div style={ESTILO_LINHAS}>
+            <span>{am.diaMin === am.diaMax ? am.diaMin : `${am.diaMin} a ${am.diaMax}`} mg/dia{am.noTeto ? ` (limitado ao máximo de ${dose === 1 ? '4 g' : '1,5 g'}/dia)` : ''}.</span>
+            <span>Suspensão 250 mg/5 mL: {am.mlMin === am.mlMax ? fmt(am.mlMin) : `${fmt(am.mlMin)} a ${fmt(am.mlMax)}`} mL por dose.</span>
+            <span>10 dias abaixo de 2 anos ou com sinal de gravidade; 7 dias acima de 2 anos sem gravidade.</span>
+          </div>
+        </div>
+      ) : null}
+      {alt ? (
+        <>
+          <div className="rotulo">Alternativas</div>
+          <ul>
+            <li>Amoxicilina-clavulanato na mesma dose de amoxicilina: falha, amoxicilina nos últimos 30 dias ou conjuntivite purulenta.</li>
+            <li>Alergia leve, não IgE, à penicilina: axetilcefuroxima {alt.cefuroximaDose} mg VO de 12/12h (30 mg/kg/dia, máximo 1 g/dia).</li>
+            <li>Falha ou recusa da via oral: ceftriaxona {alt.ceftriaxona} mg IM ou IV 1 vez ao dia por 3 dias (50 mg/kg/dia, máximo 1 g).</li>
+            <li>Anafilaxia a betalactâmico (última opção): azitromicina {alt.azitroD1} mg no 1º dia e {alt.azitroD2a5} mg/dia do 2º ao 5º.</li>
+          </ul>
+        </>
+      ) : null}
+      <ul>
+        <li>Reavaliar em 48 a 72 horas. Sem melhora: amoxicilina-clavulanato ou ceftriaxona.</li>
+        <li>Analgesia com dipirona, paracetamol ou ibuprofeno. Evitar gotas otológicas se houver suspeita de perfuração.</li>
+        <li>Suspeita de complicação (mastoidite, meningite, abscesso cerebral, labirintite, paralisia facial): otorrino com urgência; internar mastoidite, meningite e abscesso.</li>
+      </ul>
+      <Fonte id="einstein-oma-2025" />
+      <Fonte id="sbp-oma-2023" />
+      <Fonte id="usp-protocolo-otites" />
+    </>
+  )
+}
+
+function Orquiepididimite() {
+  const [perfil, setPerfil] = useState<number | null>(null)
+  return (
+    <>
+      <h2 className="titulo-secao">Orquiepididimite</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Antes de tudo, afastar torção testicular: dor súbita, testículo contralateral horizontalizado (sinal de Angel), reflexo cremastérico ausente. Se a dor não estiver claramente restrita ao epidídimo, sobretudo abaixo de 30 anos, Doppler imediato. <Link className="botao-link" to="/plantao/torcao-testicular">Abrir torção testicular</Link></div></div>
+      <ul>
+        <li>Orquiepididimite: dor de início gradual, sintomas urinários, sinal de Prehn positivo (alívio ao elevar o testículo) e reflexo cremastérico presente.</li>
+        <li>Abaixo de 35 anos predominam gonococo e clamídia; acima de 35, bacilos gram-negativos, em geral com alteração urológica, sonda ou procedimento recente.</li>
+      </ul>
+      <Opcoes titulo="Origem provável" opcoes={['IST: adulto jovem sexualmente ativo', 'Entérica: acima de 35 anos, sonda, procedimento urológico ou sexo anal insertivo']} valor={perfil} onChange={setPerfil} />
+      {perfil !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{perfil === 0 ? 'Ceftriaxona 500 mg IM dose única + doxiciclina 100 mg VO de 12/12h por 14 dias' : 'Levofloxacino 500 mg VO 1 vez ao dia por 10 a 14 dias + ceftriaxona 1 g IM ou IV dose única'}</div>
+          <div style={ESTILO_LINHAS}><span>{perfil === 0 ? 'Doxiciclina é a preferida quando se suspeita de gonococo ou clamídia. Encaminhar à APS.' : 'Levofloxacino com dose única de ceftriaxona é o preferido no sexo anal ou com suspeita de entéricos.'}</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Suporte: repouso relativo, elevação do escroto (suspensório ou cueca justa), gelo e anti-inflamatório.</li>
+        <li>Suspeita de sepse: antibiótico IV (cefalosporina de 3ª geração, como ceftriaxona) até saber o agente.</li>
+        <li>Abscesso ou piocele: drenagem cirúrgica.</li>
+        <li>Criança sem atividade sexual: em geral viral, só sintomáticos.</li>
+      </ul>
+      <Fonte id="curitiba-escroto-agudo-2022" />
+      <Fonte id="einstein-orquiepididimite" />
+      <Fonte id="msd-epididimite" />
+    </>
+  )
+}
+
+function CalazioHordeolo() {
+  return (
+    <>
+      <h2 className="titulo-secao">Calázio e hordéolo (terçol)</h2>
+      <ul>
+        <li>Os dois começam com pálpebra vermelha, inchada e dolorida. Depois de 1 a 2 dias o hordéolo fica dolorido na borda da pálpebra; o calázio vira um nódulo endurecido no meio da pálpebra. Nos 2 primeiros dias podem ser indistinguíveis.</li>
+        <li>Calázio: obstrução não infecciosa da glândula meibomiana. Hordéolo: em geral infeccioso.</li>
+      </ul>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Compressas mornas por 5 a 10 minutos, 2 ou 3 vezes ao dia. Os dois tendem a melhorar sozinhos.</li>
+        <li>Hordéolo externo que não cede: incisão com lâmina de ponta fina.</li>
+        <li>Hordéolo interno: antibiótico oral e, se preciso, incisão e drenagem. Antibiótico tópico costuma não funcionar.</li>
+        <li>Com celulite pré-septal: antibiótico sistêmico.</li>
+        <li>Calázio grande, incômodo ou que persiste por semanas apesar das compressas: incisão e curetagem ou corticoide intralesional (triancinolona).</li>
+        <li>Calázio crônico que não responde: biópsia para afastar tumor de pálpebra.</li>
+      </ul>
+      <Fonte id="msd-calazio" />
+    </>
+  )
+}
+
+function QueimaduraSolar() {
+  return (
+    <>
+      <h2 className="titulo-secao">Queimadura solar</h2>
+      <ul>
+        <li>Surge 1 a 24 horas após a exposição, com pico em geral entre 12 e 24 horas (até 72 nas graves). Vai de eritema com descamação até dor, edema e bolhas.</li>
+        <li>Área extensa pode dar febre, calafrios, fraqueza e até choque, como numa queimadura térmica.</li>
+      </ul>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Compressas frias e anti-inflamatório não esteroide por via oral.</li>
+        <li>Aloe vera ou outras loções à base de água. Evitar produtos com vaselina nas queimaduras graves.</li>
+        <li>Corticoide tópico não mostrou benefício claro.</li>
+        <li>Benzocaína ou difenidramina tópicas: pouco e só em pele íntegra, pelo risco de dermatite de contato.</li>
+        <li>Áreas com bolhas: tratar como queimadura de espessura parcial, com curativo estéril e sulfadiazina de prata.</li>
+      </ul>
+      <div className="rotulo">Prevenção</div>
+      <ul>
+        <li>Evitar o sol do meio do dia; roupas que cubram, chapéu, óculos escuros e protetor solar.</li>
+        <li>A pele recém-descamada fica muito sensível ao sol por semanas.</li>
+      </ul>
+      <Fonte id="msd-queimadura-solar" />
+    </>
+  )
+}
+
+const SNOOP_ITENS = [
+  'Sistêmico: toxemia, rigidez de nuca, rash, câncer, HIV ou imunossupressão',
+  'Neurológico: déficit focal, edema de papila ou convulsão',
+  'Início depois dos 50 anos',
+  'Início súbito ("a pior dor da vida") ou primeira cefaleia',
+  'Mudança de padrão, piora progressiva ou refratariedade',
+]
+
+function EnxaquecaPs() {
+  const [alertas, alternar] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const c = clorpromazinaEnxaqueca(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Crise de enxaqueca no PS</h2>
+      <div className="rotulo">Sinais de cefaleia secundária (SNOOP)</div>
+      <Checklist itens={SNOOP_ITENS} marcados={alertas} alternar={alternar} />
+      {alertas.size > 0 ? (
+        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Sinal de alerta presente: investigar cefaleia secundária antes de tratar como enxaqueca.</div></div>
+      ) : null}
+      <div className="rotulo">Crise com menos de 72 horas</div>
+      <ul>
+        <li>Leito em ambiente escuro e silencioso. Se vômitos: dimenidrato 30 mg IV em 100 mL de SF 0,9% ou 50 mg IM. Desidratado: SF 0,9% IV.</li>
+        <li>Dipirona 1 g IV e cetoprofeno 100 mg IV (em 100 mL de SF) ou IM.</li>
+        <li>Sem melhora em 1 hora: sumatriptano 6 mg SC, repetindo em 2 horas se preciso (bula: intervalo mínimo de 1 hora e máximo de 12 mg em 24 horas). Nunca IV.</li>
+        <li>Opioide não é indicado na crise de enxaqueca.</li>
+        <li>Alternativa (Einstein): dipirona 1 g + metoclopramida 10 mg (ou ondansetrona 8 mg) + dexametasona 10 mg; refratário em 1 hora, droperidol 2,5 mg IV ou clorpromazina 25 mg IM. Hidratar antes das drogas que baixam a pressão.</li>
+      </ul>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sumatriptano é contraindicado em doença coronariana, angina, IAM prévio, AVC ou AIT, doença vascular periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, uso de ergotamina ou IMAO e insuficiência hepática grave.</div></div>
+      <div className="rotulo">Estado migranoso (mais de 72 horas)</div>
+      <ul>
+        <li>SF 0,9% 500 mL aberto, o esquema acima e dexametasona 10 mg IV lenta.</li>
+        <li>Sem melhora: clorpromazina IM; repetir em 1 hora se a dor persistir, até 3 doses. Sem resposta, regular para hospital com neurologia.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {c ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Clorpromazina {fmt(c.mgMin)} a {fmt(c.mgMax)} mg IM</div>
+          <div style={ESTILO_LINHAS}>
+            <span>0,1 a 0,25 mg/kg; ampola de 25 mg/5 mL: {fmt(c.mlMin)} a {fmt(c.mlMax)} mL.</span>
+            <span>Não repetir se houver hipotensão ou sinal extrapiramidal; orientar a não levantar de repente.</span>
+          </div>
+        </div>
+      ) : null}
+      <Fonte id="abn-sbce-cefaleia-urgencia" />
+      <Fonte id="einstein-enxaqueca" />
+      <Fonte id="bula-sumatriptano" />
+    </>
+  )
+}
+
+const LOMBALGIA_GRAVIDADE = [
+  'Anestesia em sela, retenção ou incontinência urinária ou fecal',
+  'Déficit motor progressivo',
+  'Hipotensão, massa abdominal pulsátil, sopro abdominal ou pulsos fracos nas pernas (aneurisma roto?)',
+]
+const LOMBALGIA_ALERTA = [
+  'Primeiro episódio antes dos 20 ou depois dos 50 anos',
+  'Câncer atual ou prévio, ou suspeita',
+  'Perda de peso sem explicação, febre ou sudorese noturna',
+  'Trauma importante ou osteoporose',
+  'Uso prolongado de corticoide ou imunossupressão',
+  'Dor noturna, em repouso ou refratária',
+]
+
+function Lombalgia() {
+  const [grav, alternarGrav] = useConjunto()
+  const [alerta, alternarAlerta] = useConjunto()
+  const nivel = grav.size > 0 ? 'grave' : alerta.size > 0 ? 'alerta' : 'simples'
+  return (
+    <>
+      <h2 className="titulo-secao">Lombalgia aguda</h2>
+      <div className="rotulo">Sinais de gravidade</div>
+      <Checklist itens={LOMBALGIA_GRAVIDADE} marcados={grav} alternar={alternarGrav} />
+      <div className="rotulo">Sinais de alerta</div>
+      <Checklist itens={LOMBALGIA_ALERTA} marcados={alerta} alternar={alternarAlerta} />
+      <div className={`resultado ${nivel === 'grave' ? 'r-alto' : nivel === 'alerta' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{nivel === 'grave' ? 'Emergência' : nivel === 'alerta' ? 'Investigar' : 'Lombalgia inespecífica provável'}</div>
+        <div style={ESTILO_LINHAS}>
+          <span>{nivel === 'grave' ? 'Cauda equina: ressonância urgente e cirurgia. Suspeita de aneurisma roto: protocolo de choque.' : nivel === 'alerta' ? 'Radiografia de coluna lombossacra AP e perfil na UPA; ressonância quando a suspeita é neural ou de partes moles. Encaminhar a tempo.' : 'Sem imagem de rotina. Reavaliar e pensar em imagem só após 6 a 8 semanas sem melhora ou se surgir sinal de alerta.'}</span>
+        </div>
+      </div>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Mobilização precoce e autocuidado; fisioterapia se preciso.</li>
+        <li>Dor leve: sem medicação obrigatória. Moderada: dipirona ou paracetamol; anti-inflamatório pelo menor tempo possível, com cuidado em gastrite, doença renal e hipertensão.</li>
+        <li>Na UPA: dipirona IV ou IM, cetoprofeno IM e dexametasona; se não ceder, tramadol IV e diazepam 5 mg VO; depois morfina.</li>
+        <li>Em casa: paracetamol, dipirona, ibuprofeno 600 mg ou prednisona 20 mg. Opioide fraco (codeína) por pouco tempo só se refratária, com laxante. Radiculopatia: gabapentina, na APS.</li>
+        <li>Duração: aguda até 6 semanas, subaguda de 6 a 12, crônica acima de 12.</li>
+      </ul>
+      <Fonte id="sbn-lombalgia-2025" />
+      <Fonte id="curitiba-lombalgia-2022" />
+    </>
+  )
+}
+
+function CrisePanico() {
+  return (
+    <>
+      <h2 className="titulo-secao">Crise de pânico</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Pânico é diagnóstico de exclusão. Instabilidade (hipotensão, hipóxia, déficit focal, febre alta, dor torácica típica): tratar como emergência clínica.</div></div>
+      <ul>
+        <li>Afastar: síndrome coronariana aguda, arritmia, hipertireoidismo, asma ou DPOC, epilepsia, vertigem, AVC ou AIT, intoxicação por estimulantes (cocaína, anfetamina, cafeína) e abstinência de álcool ou benzodiazepínico.</li>
+        <li>Juízo preservado e sem delírio, embora o paciente possa sentir que vai morrer.</li>
+      </ul>
+      <div className="rotulo">Na crise</div>
+      <ul>
+        <li>Acolher e orientar respiração lenta.</li>
+        <li>Diazepam 10 mg VO (2 comprimidos de 5 mg). Observar até melhorar e encaminhar à APS.</li>
+      </ul>
+      <div className="rotulo">Depois</div>
+      <ul>
+        <li>Crise isolada pode não precisar de tratamento.</li>
+        <li>Transtorno de pânico: antidepressivo (ISRS ou IRSN de preferência) e terapia cognitivo-comportamental. Benzodiazepínico age mais rápido, mas causa dependência, sonolência e problemas de memória; pode cobrir o início e ser retirado aos poucos.</li>
+      </ul>
+      <Fonte id="curitiba-emergencias-psiquiatricas-2022" />
+      <Fonte id="msd-panico" />
+      <Fonte id="einstein-crise-panico" />
+    </>
+  )
+}
+
+function Acatisia() {
+  return (
+    <>
+      <h2 className="titulo-secao">Acatisia</h2>
+      <ul>
+        <li>Inquietação subjetiva e motora, efeito adverso agudo sobretudo de antipsicóticos.</li>
+        <li>Primeiro passo: rever o remédio causador (suspender, baixar a dose ou trocar por um com menos efeito extrapiramidal).</li>
+      </ul>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Primeira escolha: propranolol VO, 20 a 120 mg/dia; doses abaixo de 60 mg/dia funcionaram pior nos estudos. Respeitar as contraindicações da bula do betabloqueador.</li>
+        <li>Sem resposta: benzodiazepínico, como clonazepam 0,5 a 2,5 mg/dia ou lorazepam 2 mg, sozinho ou associado.</li>
+        <li>Anticolinérgicos (biperideno) funcionam menos na acatisia.</li>
+      </ul>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Outros sintomas extrapiramidais (protocolo de Curitiba): biperideno injetável 3 a 5 mg, até de 6/6h.</div></div>
+      <Fonte id="rbp-acatisia-2001" />
+      <Fonte id="msd-efeitos-antipsicoticos" />
+      <Fonte id="curitiba-emergencias-psiquiatricas-2022" />
+    </>
+  )
+}
+
+function CadPediatrica() {
+  const [peso, setPeso] = useState('')
+  const [ph, setPh] = useState('')
+  const [hco3, setHco3] = useState('')
+  const [k, setK] = useState('')
+  const [bolus, setBolus] = useState('')
+  const g = gravidadeCadPediatrica(num(ph), num(hco3))
+  const pl = g ? planoCadPediatrica(num(peso), g, num(bolus)) : null
+  const pk = potassioCadPediatrica(num(k))
+  return (
+    <>
+      <h2 className="titulo-secao">CAD na criança</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Diagnóstico: glicemia acima de 200, pH abaixo de 7,3 e/ou bicarbonato abaixo de 18, com cetonemia e cetonúria. Vigiar edema cerebral: cefaleia, queda da FC, alteração de consciência, PA subindo, vômitos, convulsão.</div></div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <Campo rotulo="pH" valor={ph} onChange={setPh} unidade="" />
+      <Campo rotulo="Bicarbonato" valor={hco3} onChange={setHco3} unidade="mEq/L" />
+      <Campo rotulo="Potássio" valor={k} onChange={setK} unidade="mEq/L" />
+      <Campo rotulo="Bolus já feito (opcional)" valor={bolus} onChange={setBolus} unidade="mL" />
+      {g ? (
+        <div className={`resultado ${g === 'grave' ? 'r-alto' : g === 'moderada' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">CAD {g}</div>
+          {pl ? (
+            <div style={ESTILO_LINHAS}>
+              <span>1ª fase: SF 0,9% {pl.bolusMin} a {pl.bolusMax} mL (10 a 20 mL/kg) em 30 a 60 minutos; no choque, até 2 ou 3 vezes.</span>
+              <span>Déficit estimado: {pl.deficitMin === pl.deficitMax ? pl.deficitMin : `${pl.deficitMin} a ${pl.deficitMax}`} mL ({DEFICIT_CAD_PED[g][0] === DEFICIT_CAD_PED[g][1] ? `até ${DEFICIT_CAD_PED[g][0]}` : `${DEFICIT_CAD_PED[g][0]} a ${DEFICIT_CAD_PED[g][1]}`}%); manutenção: {pl.manutencao24h} mL/24h.</span>
+              <span>2ª fase: {pl.fase2MlHMin === pl.fase2MlHMax ? pl.fase2MlHMin : `${pl.fase2MlHMin} a ${pl.fase2MlHMax}`} mL/h por 23 horas (já descontado o bolus de {pl.bolusUsado} mL). Teto sugerido: 4 L/m²/24h.</span>
+              <span>Insulina regular IV 1 hora após iniciar o soro: {fmt(pl.insulinaUhMin)} a {fmt(pl.insulinaUhMax)} U/h (0,05 a 0,1 U/kg/h) = {fmt(pl.insulinaMlhMin)} a {fmt(pl.insulinaMlhMax)} mL/h de 25 U em 250 mL de SF.</span>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {pk ? (
+        <div className={`resultado ${pk.adiarInsulina || pk.conduta === 'aguardar' ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{pk.conduta === 'aguardar' ? 'Potássio acima de 5,5: aguardar para repor' : `Potássio no soro: ${pk.meqL} mEq/L`}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>{pk.adiarInsulina ? 'K abaixo de 3,0: adiar a insulina até passar de 3,0.' : pk.conduta === 'aguardar' ? 'Também não repor com oligoanúria. Dosar K de 2/2h.' : 'Dosar K de 2/2h.'}</span>
+            {pl ? <span>Velocidade máxima: {fmt(pl.kMaxMeqH)} mEq/h (0,5 mEq/kg/h).</span> : null}
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Alvo de glicemia 150 a 250. Ao chegar em 250 a 300, acrescentar glicose (SG 5% ou 10%, VIG 2 a 3,5 mg/kg/min). Se a glicemia cair e a acidose persistir, VIG de pelo menos 5.</li>
+        <li>Queda de glicemia acima de 90 mg/dL por hora: insulina para 0,05 U/kg/h ou menos.</li>
+        <li>Bicarbonato quase nunca; fosfato só na CAD grave com fósforo abaixo de 1 mg/dL.</li>
+        <li>Saída: pH acima de 7,30, bicarbonato acima de 18, anion gap 10 a 14 e aceitando dieta. Insulina regular SC 0,1 U/kg 1 hora antes de desligar a bomba.</li>
+      </ul>
+      {pl ? (
+        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Edema cerebral: manitol 20% {fmt(pl.manitolMlMin)} a {fmt(pl.manitolMlMax)} mL ({fmt(pl.manitolGMin)} a {fmt(pl.manitolGMax)} g, 0,5 a 1 g/kg) em 10 a 15 minutos, repetível após 30 minutos; ou salina 3% {fmt(pl.salina3MlMin)} a {fmt(pl.salina3MlMax)} mL em 30 minutos. Reduzir o soro em 1/3, cabeceira elevada, evitar hiperventilação agressiva.</div></div>
+      ) : null}
+      <Fonte id="hc-uftm-cad-pediatrica-2024" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -3112,7 +3447,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

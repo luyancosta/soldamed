@@ -1,3 +1,4 @@
+import { hollidaySegar } from './rodizios'
 // Cálculos do Plantão para anafilaxia e hipercalemia.
 // Doses: Consenso Brasileiro de Alergia Alimentar 2018 (SBP/ASBAI) e protocolo de
 // distúrbios do potássio (HGEC 2020). Conferir sempre com o protocolo do serviço.
@@ -864,4 +865,89 @@ export function doseHemocomponentes(pesoKg: number | undefined, crianca: boolean
     plasmaSangramentoMl: Math.min(1000, Math.round(pesoKg * 20)),
     crio,
   }
+}
+
+// ---------------------------------------------------------------------------
+// Consultório e pronto atendimento
+const r1 = (x: number) => Math.round(x * 10) / 10
+
+/** OMA: amoxicilina. Usual 40–50 mg/kg/dia de 8/8h (máx. 1,5 g/dia); alta 80–90 mg/kg/dia de 12/12h (máx. 4 g/dia). */
+export function amoxicilinaOma(pesoKg: number | undefined, alta: boolean) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 100)) return null
+  const [a, b, max, doses] = alta ? [80, 90, 4000, 2] : [40, 50, 1500, 3]
+  const diaMin = Math.min(max, pesoKg * a)
+  const diaMax = Math.min(max, pesoKg * b)
+  const doseMin = Math.round(diaMin / doses)
+  const doseMax = Math.round(diaMax / doses)
+  return {
+    diaMin: Math.round(diaMin), diaMax: Math.round(diaMax), doseMin, doseMax,
+    intervaloH: alta ? 12 : 8,
+    /** suspensão 250 mg/5 mL = 50 mg/mL */
+    mlMin: r1(doseMin / 50), mlMax: r1(doseMax / 50),
+    noTeto: pesoKg * b > max,
+  }
+}
+/** OMA, alternativas: axetilcefuroxima 30 mg/kg/dia de 12/12h (máx. 1 g/dia); ceftriaxona 50 mg/kg/dia por 3 dias (máx. 1 g);
+ *  azitromicina 10 mg/kg no D1 (máx. 500 mg) e 5 mg/kg do D2 ao D5 (máx. 250 mg). */
+export function alternativasOma(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 100)) return null
+  return {
+    cefuroximaDose: Math.round(Math.min(1000, pesoKg * 30) / 2),
+    ceftriaxona: Math.round(Math.min(1000, pesoKg * 50)),
+    azitroD1: Math.round(Math.min(500, pesoKg * 10)),
+    azitroD2a5: Math.round(Math.min(250, pesoKg * 5)),
+  }
+}
+
+/** Crise de enxaqueca/estado migranoso: clorpromazina 0,1 a 0,25 mg/kg IM (ampola 25 mg/5 mL), até 3 doses. */
+export function clorpromazinaEnxaqueca(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg >= 30 && pesoKg <= 200)) return null
+  const min = r1(pesoKg * 0.1)
+  const max = r1(pesoKg * 0.25)
+  return { mgMin: min, mgMax: max, mlMin: r1(min / 5), mlMax: r1(max / 5) }
+}
+
+export type GravidadeCadPed = 'leve' | 'moderada' | 'grave'
+/** CAD na criança (HC-UFTM 2024): grave pH < 7,1 ou HCO3 < 5; moderada pH < 7,2 ou HCO3 < 10; leve pH < 7,3 ou HCO3 < 18. */
+export function gravidadeCadPediatrica(ph: number | undefined, hco3: number | undefined): GravidadeCadPed | null {
+  const p = ph !== undefined && ph >= 6.5 && ph <= 7.8 ? ph : undefined
+  const b = hco3 !== undefined && hco3 >= 0 && hco3 <= 40 ? hco3 : undefined
+  if (p === undefined && b === undefined) return null
+  const abaixo = (lp: number, lb: number) => (p !== undefined && p < lp) || (b !== undefined && b < lb)
+  if (abaixo(7.1, 5)) return 'grave'
+  if (abaixo(7.2, 10)) return 'moderada'
+  if (abaixo(7.3, 18)) return 'leve'
+  return null
+}
+export const DEFICIT_CAD_PED: Record<GravidadeCadPed, [number, number]> = { leve: [5, 5], moderada: [5, 7], grave: [7, 10] }
+/** Plano de hidratação e insulina da CAD na criança: déficit (% × 10 × peso) + manutenção de Holliday-Segar em 24 h,
+ *  descontando o bolus; o restante corre em 23 h. Insulina 0,05–0,1 U/kg/h a 0,1 U/mL. */
+export function planoCadPediatrica(pesoKg: number | undefined, gravidade: GravidadeCadPed, bolusMl?: number) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 100)) return null
+  const hs = hollidaySegar(pesoKg)!
+  const [pMin, pMax] = DEFICIT_CAD_PED[gravidade]
+  const bolus = bolusMl !== undefined && bolusMl >= 0 && bolusMl <= 60 * pesoKg ? bolusMl : 10 * pesoKg
+  const deficitMin = pMin * 10 * pesoKg
+  const deficitMax = pMax * 10 * pesoKg
+  const fase2 = (d: number) => Math.max(0, Math.round((d + hs.mlDia - bolus) / 23))
+  return {
+    bolusMin: Math.round(10 * pesoKg), bolusMax: Math.round(20 * pesoKg), bolusUsado: Math.round(bolus),
+    deficitMin: Math.round(deficitMin), deficitMax: Math.round(deficitMax), manutencao24h: Math.round(hs.mlDia),
+    fase2MlHMin: fase2(deficitMin), fase2MlHMax: fase2(deficitMax),
+    insulinaUhMin: r1(pesoKg * 0.05), insulinaUhMax: r1(pesoKg * 0.1),
+    /** solução de 25 U em 250 mL = 0,1 U/mL */
+    insulinaMlhMin: r1(pesoKg * 0.5), insulinaMlhMax: r1(pesoKg * 1),
+    kMaxMeqH: r1(pesoKg * 0.5),
+    manitolGMin: r1(pesoKg * 0.5), manitolGMax: r1(pesoKg * 1),
+    /** manitol 20% = 0,2 g/mL */
+    manitolMlMin: r1(pesoKg * 2.5), manitolMlMax: r1(pesoKg * 5),
+    salina3MlMin: r1(pesoKg * 2.5), salina3MlMax: r1(pesoKg * 5),
+  }
+}
+/** Potássio no soro da CAD pediátrica, pelo K sérico. */
+export function potassioCadPediatrica(k: number | undefined) {
+  if (k === undefined || !(k > 1 && k < 10)) return null
+  if (k > 5.5) return { conduta: 'aguardar' as const, meqL: null, adiarInsulina: false }
+  if (k >= 3.5) return { conduta: 'repor' as const, meqL: '40', adiarInsulina: false }
+  return { conduta: 'repor' as const, meqL: '50 a 60', adiarInsulina: k < 3 }
 }
