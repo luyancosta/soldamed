@@ -571,3 +571,69 @@ export function acetilcisteinaIv(pesoKg: number | undefined) {
     return { mgKg: e.mgKg, mg, mlSolucao: Math.round((mg / 100) * 10) / 10, diluenteMl, tempo: e.tempo }
   })
 }
+
+const arred2 = (x: number) => Math.round(x * 100) / 100
+
+// ---------------------------------------------------------------------------
+// Inibidores de colinesterase: organofosforados e carbamatos (Conitec, Portaria nº 79/2018)
+/** Atropina dobrando a dose a cada 5 min até atropinizar. */
+export function atropinaDobrando(doseInicialMg: number | undefined, passos = 6) {
+  if (!doseInicialMg || !(doseInicialMg > 0 && doseInicialMg <= 5)) return null
+  let acumulado = 0
+  return Array.from({ length: passos }, (_, i) => {
+    const doseMg = arred2(doseInicialMg * Math.pow(2, i))
+    acumulado = arred2(acumulado + doseMg)
+    return { minuto: i * 5, doseMg, acumuladoMg: acumulado }
+  })
+}
+/** Manutenção: 10–20% da dose total usada para atropinizar, por hora. */
+export function atropinaManutencao(totalMg: number | undefined) {
+  if (!totalMg || !(totalMg > 0 && totalMg <= 1000)) return null
+  return { minMgH: arred2(totalMg * 0.1), maxMgH: arred2(totalMg * 0.2) }
+}
+/** Criança: 0,01–0,06 mg/kg/dose, a cada 5–15 min. */
+export function atropinaPediatrica(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 150)) return null
+  return { minMg: arred2(pesoKg * 0.01), maxMg: arred2(pesoKg * 0.06) }
+}
+
+// ---------------------------------------------------------------------------
+// Opioides: naloxona (bula do Narcan, Cristália)
+export const NALOXONA = { adultoMinMg: 0.4, adultoMaxMg: 2, reavaliarAposMg: 10, infusaoMgMl: 0.004 } as const
+/** Criança até 20 kg: 0,1 mg/kg; acima de 20 kg: 2 mg. */
+export function naloxonaPediatrica(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 150)) return null
+  return pesoKg > 20 ? 2 : arred2(pesoKg * 0.1)
+}
+export function naloxonaInfusaoMlH(mgH: number | undefined) {
+  if (!mgH || !(mgH > 0 && mgH <= 10)) return null
+  return Math.round((mgH / NALOXONA.infusaoMgMl) * 10) / 10
+}
+
+// ---------------------------------------------------------------------------
+// Benzodiazepínicos: flumazenil (bula)
+export const FLUMAZENIL = { adultoInicialMg: 0.3, adultoTotalMaxMg: 2, infusaoMgH: { min: 0.1, max: 0.4 } } as const
+/** Criança acima de 1 ano: 0,01 mg/kg (até 0,2 mg) por dose; total até 0,05 mg/kg ou 1 mg, o que for menor. */
+export function flumazenilPediatrico(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 150)) return null
+  return { doseMg: arred2(Math.min(pesoKg * 0.01, 0.2)), totalMaxMg: arred2(Math.min(pesoKg * 0.05, 1)) }
+}
+
+// ---------------------------------------------------------------------------
+// Hipoglicemia (SBD, Diretriz ed. 2026, hiperglicemia hospitalar; MSD 2025)
+/** Glicose IV: ((100 − glicemia) × 0,2) g, entre 10 e 30 g. Glicose 50% = 0,5 g/mL; 25% = 0,25 g/mL. */
+export function glicoseIvHipoglicemia(glicemia: number | undefined) {
+  if (glicemia === undefined || !(glicemia >= 0 && glicemia < 70)) return null
+  const gramas = Math.min(30, Math.max(10, Math.round((100 - glicemia) * 0.2)))
+  return { nivel: glicemia < 54 ? 2 : 1, gramas, mlGlicose50: gramas * 2, mlGlicose25: gramas * 4 }
+}
+/** Glucagon IM ou SC: 0,5 mg abaixo de 25 kg; 1 mg a partir de 25 kg. */
+export function doseGlucagon(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return pesoKg < 25 ? 0.5 : 1
+}
+/** Via oral ou enteral: 15–30 g de glicose (0,3 g/kg). */
+export function glicoseOralHipoglicemia(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return Math.min(30, Math.round(pesoKg * 0.3))
+}

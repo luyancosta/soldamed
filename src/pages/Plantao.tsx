@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -51,6 +51,11 @@ const ABAS = [
   { id: 'ofidismo', nome: 'Acidente ofídico' },
   { id: 'escorpionismo', nome: 'Escorpionismo' },
   { id: 'paracetamol', nome: 'Intoxicação por paracetamol' },
+  { id: 'organofosforados', nome: 'Organofosforados e carbamatos' },
+  { id: 'opioides', nome: 'Opioides (naloxona)' },
+  { id: 'benzodiazepinicos', nome: 'Benzodiazepínicos (flumazenil)' },
+  { id: 'cocaina', nome: 'Cocaína' },
+  { id: 'hipoglicemia', nome: 'Hipoglicemia' },
 ]
 
 function Curb65() {
@@ -1848,6 +1853,230 @@ function Paracetamol() {
   )
 }
 
+function Organofosforados() {
+  const [inicial, setInicial] = useState('')
+  const [total, setTotal] = useState('')
+  const [peso, setPeso] = useState('')
+  const seq = atropinaDobrando(num(inicial))
+  const man = atropinaManutencao(num(total))
+  const ped = atropinaPediatrica(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Organofosforados e carbamatos</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Usar EPI. Tirar a roupa contaminada e lavar a pele. Glifosato não inibe a colinesterase: nele, atropina e pralidoxima são contraindicadas.</div></div>
+      <div className="rotulo">Quadro</div>
+      <ul>
+        <li>Muscarínico: bradicardia, hipotensão, miose, salivação, lacrimejamento, broncorreia, broncoespasmo, vômito, diarreia, incontinência urinária.</li>
+        <li>Nicotínico: midríase, taquicardia, hipertensão, fasciculações, cãibras, fraqueza, paralisia.</li>
+        <li>Central: cefaleia, agitação, tremor, ataxia, confusão, coma, depressão respiratória. Odor de alho sugere organofosforado.</li>
+      </ul>
+      <div className="rotulo">Atropina no adulto</div>
+      <Campo rotulo="Dose inicial de atropina (0,6 a 3 mg IV)" valor={inicial} onChange={setInicial} unidade="mg" />
+      {seq ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Dobrar a cada 5 minutos até atropinizar</div>
+          <div style={ESTILO_LINHAS}>
+            {seq.map((s) => (
+              <span key={s.minuto}>{s.minuto} min: {fmt(s.doseMg)} mg (total {fmt(s.acumuladoMg)} mg)</span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Atropinizado: FC acima de 80, PAS acima de 80 mmHg e ausculta pulmonar limpa. A pupila não guia a dose.</li>
+      </ul>
+      <Campo rotulo="Dose total usada até atropinizar" valor={total} onChange={setTotal} unidade="mg" />
+      {man ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Manutenção: {fmt(man.minMgH)} a {fmt(man.maxMgH)} mg/h</div>
+          <div style={ESTILO_LINHAS}><span>10 a 20% da dose total por hora, em soro fisiológico.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Voltaram sinais muscarínicos: novos bolus e aumentar a infusão em 20%.</li>
+        <li>Excesso de atropina (taquicardia intensa, ruídos hidroaéreos ausentes, hipertermia, delirium, retenção urinária): com 3 desses, parar a infusão por 30 minutos e voltar com dose 20% menor.</li>
+      </ul>
+      <div className="rotulo">Atropina na criança</div>
+      <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
+      {ped ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{fmt(ped.minMg)} a {fmt(ped.maxMg)} mg por dose</div>
+          <div style={ESTILO_LINHAS}><span>0,01 a 0,06 mg/kg, repetindo a cada 5 a 15 minutos até atropinizar.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Outras medidas</div>
+      <ul>
+        <li>Benzodiazepínico para convulsão ou fasciculações intensas.</li>
+        <li>Sem pralidoxima de rotina; ela é contraindicada no carbamato.</li>
+        <li>Sem carvão ativado ou lavagem de rotina. Ingestão grande de produto muito tóxico, até 60 minutos: dose única de carvão (0,1 a 1 g/kg, máximo 50 g), com via aérea protegida. Não induzir vômito.</li>
+        <li>Dosar a colinesterase ajuda, mas não é preciso esperar por ela para tratar.</li>
+        <li>Sem sintomas: observar 6 a 12 horas. Produtos lipossolúveis podem dar fraqueza ou insuficiência respiratória até 48 horas depois.</li>
+        <li>Síndrome intermediária: 24 a 96 horas após o quadro muscarínico, fraqueza cervical, proximal e respiratória. Vigiar a respiração.</li>
+        <li>Notificar no Sinan. Dúvidas: CIATox, 0800 722 6001.</li>
+      </ul>
+      <Fonte id="conitec-agrotoxicos-cap2-2018" />
+      <Fonte id="conitec-agrotoxicos-cap3-glifosato" />
+    </>
+  )
+}
+
+function Opioides() {
+  const [peso, setPeso] = useState('')
+  const [mgH, setMgH] = useState('')
+  const ped = naloxonaPediatrica(num(peso))
+  const mlH = naloxonaInfusaoMlH(num(mgH))
+  return (
+    <>
+      <h2 className="titulo-secao">Intoxicação por opioides: naloxona</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Rebaixamento com depressão respiratória e miose: ventilar com bolsa-válvula-máscara primeiro, depois naloxona.</div></div>
+      <div className="rotulo">Adulto</div>
+      <ul>
+        <li>{fmt(NALOXONA.adultoMinMg)} a {fmt(NALOXONA.adultoMaxMg)} mg IV. Sem resposta, repetir a cada 2 a 3 minutos. Sem veia: IM ou SC.</li>
+        <li>Nada depois de {NALOXONA.reavaliarAposMg} mg no total: questionar o diagnóstico.</li>
+        <li>Usuário crônico de opioide: subir aos poucos, de 0,04 a 0,4 mg, até 2 mg no total, para não precipitar abstinência.</li>
+      </ul>
+      <div className="rotulo">Criança</div>
+      <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
+      {ped !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Naloxona {fmt(ped)} mg IV</div>
+          <div style={ESTILO_LINHAS}><span>Até 20 kg ou 5 anos: 0,1 mg/kg. Acima disso: 2 mg.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>As bulas divergem na criança: a do Narcan usa 0,1 mg/kg; outras começam com 0,01 mg/kg e sobem para 0,1 mg/kg se não houver resposta.</li>
+      </ul>
+      <div className="rotulo">Infusão contínua</div>
+      <ul>
+        <li>2 mg (5 ampolas) em 500 mL de SF ou SG 5% = 0,004 mg/mL. Proteger da luz e usar em 24 horas. Ajustar pela resposta.</li>
+      </ul>
+      <Campo rotulo="Dose desejada" valor={mgH} onChange={setMgH} unidade="mg/h" />
+      {mlH !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{fmt(mlH)} mL/h</div>
+        </div>
+      ) : null}
+      <ul>
+        <li>A naloxona dura menos que muitos opioides: novas doses podem ser necessárias em 1 a 2 horas. Manter em observação contínua.</li>
+        <li>Reversão abrupta pode causar abstinência aguda e, no pós-operatório, edema pulmonar e parada cardíaca.</li>
+      </ul>
+      <Fonte id="bula-naloxona" />
+    </>
+  )
+}
+
+function Benzodiazepinicos() {
+  const [peso, setPeso] = useState('')
+  const ped = flumazenilPediatrico(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Intoxicação por benzodiazepínicos: flumazenil</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>O tratamento é o suporte: via aérea e ventilação. O flumazenil pode precipitar convulsão; pensar duas vezes antes de usar.</div></div>
+      <div className="rotulo">Não usar ou ter muito cuidado</div>
+      <ul>
+        <li>Contraindicado em quem usa benzodiazepínico para controlar condição grave (hipertensão intracraniana, estado de mal epiléptico).</li>
+        <li>Mistura com antidepressivo tricíclico ou cíclico: a reversão pode liberar convulsões e arritmias.</li>
+        <li>Uso crônico ou em dose alta de benzodiazepínico: risco de abstinência. Epiléptico em uso crônico: risco de convulsão.</li>
+        <li>Traumatismo craniano: pode desencadear convulsão ou alterar o fluxo cerebral.</li>
+      </ul>
+      <div className="rotulo">Adulto</div>
+      <ul>
+        <li>{fmt(FLUMAZENIL.adultoInicialMg)} mg IV. Sem o efeito em 60 segundos, novas doses até acordar ou até {FLUMAZENIL.adultoTotalMaxMg} mg no total.</li>
+        <li>Voltou a sonolência: novos bolus ou infusão de {fmt(FLUMAZENIL.infusaoMgH.min)} a {fmt(FLUMAZENIL.infusaoMgH.max)} mg/h.</li>
+        <li>Sem melhora com doses repetidas: procurar outra causa.</li>
+      </ul>
+      <div className="rotulo">Criança acima de 1 ano</div>
+      <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
+      {ped ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Flumazenil {fmt(ped.doseMg)} mg IV em 15 segundos</div>
+          <div style={ESTILO_LINHAS}><span>Repetir a cada 60 segundos, no máximo mais 4 vezes; total até {fmt(ped.totalMaxMg)} mg.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Ampola de 0,5 mg em 5 mL (0,1 mg/mL). Dúvidas: CIATox, 0800 722 6001.</li>
+      </ul>
+      <Fonte id="bula-flumazenil" />
+    </>
+  )
+}
+
+function Cocaina() {
+  return (
+    <>
+      <h2 className="titulo-secao">Intoxicação por cocaína</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não usar betabloqueador: deixa a estimulação alfa sem oposição.</div></div>
+      <div className="rotulo">Quadro</div>
+      <ul>
+        <li>Agitação, taquicardia, hipertensão, midríase, sudorese e hipertermia.</li>
+        <li>Grave: psicose aguda, convulsão, rabdomiólise, coagulopatia, insuficiência renal, infarto, AVC, dissecção de aorta, isquemia intestinal.</li>
+      </ul>
+      <div className="rotulo">Benzodiazepínico primeiro</div>
+      <ul>
+        <li>Diazepam 5 a 10 mg IV, repetindo a cada 5 a 10 minutos se preciso.</li>
+        <li>Ou midazolam 2,5 a 5 mg IV ou IM, repetindo a cada 5 a 10 minutos.</li>
+        <li>Pode precisar de doses altas. Trata agitação, convulsão, taquicardia e hipertensão.</li>
+      </ul>
+      <div className="rotulo">Complicações</div>
+      <ul>
+        <li>Hipertensão que não cede ao benzodiazepínico: nitroprussiato ou nitrato IV, ou fentolamina.</li>
+        <li>Dor torácica: ECG seriado, troponina e radiografia; lembrar dissecção de aorta. Se precisar de vasodilatação coronariana: nitrato, ou fentolamina 1 a 5 mg IV lenta.</li>
+        <li>Hipertermia: sedação e resfriamento rápido (evaporação, gelo), com soro fisiológico. Evitar fenotiazínicos.</li>
+        <li>Arritmia: evitar betabloqueador e antiarrítmicos das classes Ia e Ic.</li>
+        <li>Convulsão refratária: barbitúrico ou propofol; agitação extrema pode exigir intubação.</li>
+        <li>Quem transporta cocaína no corpo: descontaminação digestiva ou cirurgia.</li>
+        <li>Dúvidas: CIATox, 0800 722 6001.</li>
+      </ul>
+      <Fonte id="msd-cocaina" />
+      <Fonte id="einstein-intoxicacao-exogena" />
+    </>
+  )
+}
+
+function Hipoglicemia() {
+  const [gli, setGli] = useState('')
+  const [peso, setPeso] = useState('')
+  const iv = glicoseIvHipoglicemia(num(gli))
+  const g = num(gli)
+  const oral = glicoseOralHipoglicemia(num(peso))
+  const glucagon = doseGlucagon(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Hipoglicemia</h2>
+      <Campo rotulo="Glicemia capilar" valor={gli} onChange={setGli} unidade="mg/dL" />
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {g !== undefined && g >= 70 ? (
+        <div className="resultado r-baixo" aria-live="polite" style={ESTILO_RES}><div className="resultado-rotulo">Glicemia de 70 mg/dL ou mais: sem hipoglicemia</div></div>
+      ) : null}
+      {iv ? (
+        <div className={`resultado ${iv.nivel === 2 ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Nível {iv.nivel} ({iv.nivel === 2 ? 'abaixo de 54' : '54 a 69'} mg/dL)</div>
+          <div style={ESTILO_LINHAS}>
+            <span>Engole com segurança: {iv.nivel === 2 ? '30' : '15'} g de carboidrato rápido{oral !== null ? ` (pela diretriz hospitalar, 0,3 g/kg = ${oral} g)` : ''}.</span>
+            <span>Rebaixado ou sem via oral: glicose {iv.gramas} g IV lenta = {iv.mlGlicose50} mL de glicose 50% ou {iv.mlGlicose25} mL de glicose 25%.</span>
+          </div>
+        </div>
+      ) : null}
+      {glucagon !== null && iv ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Sem acesso venoso: glucagon {fmt(glucagon)} mg IM ou SC</div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Nível 3 é clínico: confusão ou rebaixamento com necessidade de ajuda, qualquer que seja o valor.</li>
+        <li>Glicose IV: (100 − glicemia) × 0,2 g, entre 10 e 30 g. Cada 10 mL de glicose 50% tem 5 g.</li>
+        <li>Refazer a glicemia a cada 15 minutos e repetir até passar de 100 mg/dL (meta no paciente internado).</li>
+        <li>Carboidrato sozinho, sem gordura nem proteína, que atrasam a absorção. Exemplos de 15 g: 1 colher de sopa de açúcar em meio copo de água, 150 mL de refrigerante comum, 1 sachê de glicose.</li>
+        <li>Recuperou: refeição ou lanche em até 1 hora.</li>
+        <li>Hipoglicemia grave ou prolongada, em especial por sulfonilureia: internar com glicose contínua; considerar octreotida.</li>
+      </ul>
+      <Fonte id="sbd-hiperglicemia-hospitalar-2026" />
+      <Fonte id="sbd-hipoglicemia-2023" />
+      <Fonte id="msd-hipoglicemia" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -1902,7 +2131,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

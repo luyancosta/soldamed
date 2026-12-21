@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -315,5 +315,51 @@ describe('intoxicação por paracetamol', () => {
     expect(acetilcisteinaIv(30)!.map((e) => e.diluenteMl)).toEqual([100, 250, 500])
     expect(acetilcisteinaIv(15)!.map((e) => e.diluenteMl)).toEqual([45, 105, 210])
     expect(acetilcisteinaIv(40)![0].diluenteMl).toBe(200)
+  })
+})
+
+describe('organofosforados e carbamatos (Conitec 2018)', () => {
+  it('atropina dobrando a cada 5 minutos', () => {
+    const a = atropinaDobrando(2, 4)!
+    expect(a.map((x) => x.doseMg)).toEqual([2, 4, 8, 16])
+    expect(a.map((x) => x.minuto)).toEqual([0, 5, 10, 15])
+    expect(a[3].acumuladoMg).toBe(30)
+    expect(atropinaDobrando(0)).toBeNull()
+  })
+  it('manutenção de 10 a 20% do total por hora e dose pediátrica 0,01–0,06 mg/kg', () => {
+    expect(atropinaManutencao(30)).toEqual({ minMgH: 3, maxMgH: 6 })
+    expect(atropinaPediatrica(20)).toEqual({ minMg: 0.2, maxMg: 1.2 })
+  })
+})
+
+describe('antídotos: naloxona e flumazenil (bulas)', () => {
+  it('naloxona pediátrica 0,1 mg/kg até 20 kg; 2 mg acima', () => {
+    expect(naloxonaPediatrica(12)).toBe(1.2)
+    expect(naloxonaPediatrica(20)).toBe(2)
+    expect(naloxonaPediatrica(30)).toBe(2)
+  })
+  it('naloxona em infusão a 0,004 mg/mL', () => {
+    expect(naloxonaInfusaoMlH(0.4)).toBe(100)
+    expect(naloxonaInfusaoMlH(0)).toBeNull()
+  })
+  it('flumazenil pediátrico: 0,01 mg/kg até 0,2 mg; total até 0,05 mg/kg ou 1 mg', () => {
+    expect(flumazenilPediatrico(10)).toEqual({ doseMg: 0.1, totalMaxMg: 0.5 })
+    expect(flumazenilPediatrico(40)).toEqual({ doseMg: 0.2, totalMaxMg: 1 })
+  })
+})
+
+describe('hipoglicemia (SBD 2026)', () => {
+  it('glicose IV = (100 − glicemia) × 0,2 g, mínimo 10 g', () => {
+    expect(glicoseIvHipoglicemia(40)).toEqual({ nivel: 2, gramas: 12, mlGlicose50: 24, mlGlicose25: 48 })
+    expect(glicoseIvHipoglicemia(60)).toEqual({ nivel: 1, gramas: 10, mlGlicose50: 20, mlGlicose25: 40 })
+    expect(glicoseIvHipoglicemia(0)?.gramas).toBe(20)
+    expect(glicoseIvHipoglicemia(70)).toBeNull()
+  })
+  it('glucagon 0,5 mg abaixo de 25 kg e 1 mg a partir de 25 kg; oral 0,3 g/kg até 30 g', () => {
+    expect(doseGlucagon(20)).toBe(0.5)
+    expect(doseGlucagon(25)).toBe(1)
+    expect(glicoseOralHipoglicemia(20)).toBe(6)
+    expect(glicoseOralHipoglicemia(70)).toBe(21)
+    expect(glicoseOralHipoglicemia(120)).toBe(30)
   })
 })
