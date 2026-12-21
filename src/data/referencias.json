@@ -2791,5 +2791,79 @@
     "verificadoEm": "2026-12-21",
     "area": "Psiquiatria",
     "observacao": "Via oral se possível; IM na agitação grave; evitar IV. VO: risperidona 2 a 3 mg (máx. 8 mg/24 h), olanzapina 10 mg, haloperidol 5 a 15 mg. IM: haloperidol 2,5 a 10 mg ± prometazina 25 a 50 mg a cada 30 min (máx. 30/100 mg/24 h); midazolam até 15 mg; olanzapina 2,5 a 10 mg sem benzodiazepínico; ziprasidona 10 a 20 mg. Gestante: haloperidol isolado."
+  },
+  {
+    "id": "lilacs-disturbios-calcio",
+    "titulo": "Distúrbios do cálcio na emergência",
+    "orgao": "Artigo de revisão (indexado na BVS/LILACS)",
+    "ano": 0,
+    "citacao": "Schuch TF, Boff CO, Castro JC. Distúrbios do cálcio na emergência",
+    "doi": "",
+    "url": "https://docs.bvsalud.org/biblioref/2018/04/882630/disturbios-do-calcio-na-emergencia.pdf",
+    "verificadoEm": "2026-12-21",
+    "area": "Urgência",
+    "observacao": "Hipocalcemia sintomática ou cálcio < 7,5: gluconato de cálcio (94 mg de cálcio elementar em 10 mL) 2 ampolas IV em 10 a 20 min; manutenção 0,5 a 1,5 mg/kg/h de cálcio elementar por 4 a 6 h. Sem resposta: checar e repor magnésio. Hipercalcemia: zoledronato 2 a 4 mg em 15 a 20 min; pamidronato 30 a 90 mg em 2 a 4 h.",
+    "pendente": "Periódico e ano não aparecem no PDF (indexado em 2018; referências até 2013)."
+  },
+  {
+    "id": "msd-hipocalcemia",
+    "titulo": "Hipocalcemia – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 2025,
+    "citacao": "Lewis JL III. Manual MSD, revisado em jun. 2025",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/nefrologia/dist%C3%BArbios-eletrol%C3%ADticos/hipocalcemia",
+    "verificadoEm": "2026-12-21",
+    "area": "Nefrologia",
+    "observacao": "Tetania: gluconato de cálcio 10% 10 mL IV em 10 min; repetir ou infundir 20 a 30 mL em 1 L de SG 5% em 12 a 24 h. Digoxina: infundir devagar com monitor. Hipomagnesemia associada: repor magnésio. Crônico: cálcio elementar 1 a 2 g/dia; calcitriol 0,5 a 2 mcg/dia."
+  },
+  {
+    "id": "ch-ufc-hipercalcemia-2024",
+    "titulo": "Avaliação e manejo da hipercalcemia da malignidade (PRO.GEP-CH.002)",
+    "orgao": "Complexo Hospitalar da UFC / Ebserh",
+    "ano": 2024,
+    "citacao": "CH-UFC/Ebserh. Protocolo PRO.GEP-CH.002, versão 1, emitido em 11/06/2024",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/ch-ufc/acesso-a-informacao/protocolos-e-pops/gep-gerencia-de-ensino-e-pesquisa/avaliacao-e-manejo-da-hipercalcemia-da-malignidade-pro-gep-002-v1",
+    "verificadoEm": "2026-12-21",
+    "area": "Urgência",
+    "observacao": "Leve < 12, moderada 12 a 13,9, grave ≥ 14 mg/dL. SF 1 a 2 L em bolus e 200 a 300 mL/h, diurese 100 a 150 mL/h; furosemida só na hipervolemia. Zoledronato 4 mg em 100 mL em 15 min (3,5/3,3/3,0 mg com ClCr 50–60/40–49/30–39; não usar < 30). Pamidronato 90 mg em 2 h. Calcitonina 4 a 8 UI/kg por 48 a 72 h. Hemodiálise na refratária."
+  },
+  {
+    "id": "hcrp-hipomagnesemia-2017",
+    "titulo": "Hipomagnesemia na sala de urgência",
+    "orgao": "HC-FMRP-USP (Revista Qualidade HC)",
+    "ano": 2017,
+    "citacao": "Okino VT. Revista Qualidade HC, revisado em 24/07/2017",
+    "doi": "",
+    "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/215/215.pdf",
+    "verificadoEm": "2026-12-21",
+    "area": "Urgência",
+    "observacao": "Torsades: sulfato de magnésio 1 a 2 g em 2 a 15 min. Máximo de 6 g/24 h (3 g se ClCr < 30), de preferência em infusão prolongada, por 3 a 7 dias. Leve: óxido de magnésio 800 a 1.600 mg/dia. Ampola de 10 mL = 1 g de sulfato heptaidratado.",
+    "pendente": "Protocolo de 2017 com validade vencida em 2018; não achei protocolo brasileiro mais novo com essas doses."
+  },
+  {
+    "id": "msd-hipermagnesemia",
+    "titulo": "Hipermagnesemia – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 2025,
+    "citacao": "Lewis JL III. Manual MSD, revisado em jun. 2025, atualizado em dez. 2025",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/nefrologia/dist%C3%BArbios-eletrol%C3%ADticos/hipermagnesemia",
+    "verificadoEm": "2026-12-21",
+    "area": "Nefrologia",
+    "observacao": "> 2,6 mg/dL. ECG alterado de 6 a 12; arreflexia perto de 12; parada cardíaca acima de 15. Grave: suporte e gluconato de cálcio 10% 10 a 20 mL IV; furosemida se função renal adequada; hemodiálise."
+  },
+  {
+    "id": "hc-uftm-alcool-2025",
+    "titulo": "Manejo da intoxicação e da síndrome de abstinência por uso de álcool (PRT.UCM.001)",
+    "orgao": "HC-UFTM / Ebserh",
+    "ano": 2025,
+    "citacao": "HC-UFTM/Ebserh. Protocolo PRT.UCM.001, versão 1, emitido em 21/01/2025",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/documentos/protocolos-assistenciais/PRT.UCM.001ManejodaIntoxicacaoedaSindromedeAbstinenciaporUsodeAlcool.pdf",
+    "verificadoEm": "2026-12-21",
+    "area": "Psiquiatria",
+    "observacao": "Intoxicação: decúbito lateral, tiamina 300 mg IM antes de glicose hipertônica, SF se desidratado. Agitação: haloperidol 2,5 mg IM a cada 30 min, máximo 30 mg/dia; evitar benzodiazepínico e prometazina. Abstinência: tiamina 300 mg IM por 7 dias; diazepam 10 a 20 mg/dia com redução em 7 dias; diazepam IM proibido."
   }
 ]

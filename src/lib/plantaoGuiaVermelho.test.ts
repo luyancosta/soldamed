@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -401,5 +401,50 @@ describe('asma e DPOC', () => {
     expect(antibioticoDpoc(true, false, true, false)).toBe(true)
     expect(antibioticoDpoc(true, true, false, false)).toBe(false)
     expect(antibioticoDpoc(false, false, false, true)).toBe(true)
+  })
+})
+
+describe('cálcio e magnésio', () => {
+  it('cálcio corrigido pela albumina', () => {
+    expect(calcioCorrigido(7, 2)).toBe(8.6)
+    expect(calcioCorrigido(13, 4)).toBe(13)
+    expect(calcioCorrigido(9, undefined)).toBe(9)
+  })
+  it('gluconato de manutenção 0,5–1,5 mg/kg/h a 9,4 mg/mL', () => {
+    expect(manutencaoGluconato(70)).toEqual({ minMgH: 35, maxMgH: 105, minMlH: 3.7, maxMlH: 11.2 })
+  })
+  it('gravidade da hipercalcemia e zoledronato pela função renal', () => {
+    expect(gravidadeHipercalcemia(11)).toBe('leve')
+    expect(gravidadeHipercalcemia(12.5)).toBe('moderada')
+    expect(gravidadeHipercalcemia(14)).toBe('grave')
+    expect(gravidadeHipercalcemia(10)).toBeNull()
+    expect(doseZoledronato(80)).toBe(4)
+    expect(doseZoledronato(55)).toBe(3.5)
+    expect(doseZoledronato(45)).toBe(3.3)
+    expect(doseZoledronato(35)).toBe(3)
+    expect(doseZoledronato(20)).toBe(0)
+  })
+  it('magnésio: máximo de 6 g/dia, 3 g com ClCr abaixo de 30', () => {
+    expect(magnesioMaxDiaG(80)).toBe(6)
+    expect(magnesioMaxDiaG(25)).toBe(3)
+  })
+})
+
+describe('insulina no internado (SBD 2026)', () => {
+  it('basal-bolus: 50% basal e 50% dividido nas 3 refeições', () => {
+    expect(basalBolus(80, 0.4)).toEqual({ total: 32, basal: 16, prandialPorRefeicao: 5 })
+    expect(basalBolus(80, 0.8)).toBeNull()
+  })
+  it('escala de correção por perfil', () => {
+    expect(insulinaCorrecao(130, 'usual')).toBe(0)
+    expect(insulinaCorrecao(200, 'sensivel')).toBe(1)
+    expect(insulinaCorrecao(250, 'usual')).toBe(3)
+    expect(insulinaCorrecao(350, 'resistente')).toBe(12)
+    expect(insulinaCorrecao(500, 'usual')).toBe(8)
+  })
+  it('NPH no corticoide: 0,1 U/kg por 10 mg de prednisona, até 0,4', () => {
+    expect(nphCorticoide(70, 20)).toEqual({ uKg: 0.2, unidades: 14 })
+    expect(nphCorticoide(70, 60)).toEqual({ uKg: 0.4, unidades: 28 })
+    expect(nphCorticoide(70, 5)).toBeNull()
   })
 })

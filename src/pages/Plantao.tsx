@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -61,6 +61,11 @@ const ABAS = [
   { id: 'asma', nome: 'Crise de asma' },
   { id: 'dpoc', nome: 'DPOC exacerbada' },
   { id: 'agitacao', nome: 'Agitação psicomotora' },
+  { id: 'hipocalcemia', nome: 'Hipocalcemia' },
+  { id: 'hipercalcemia', nome: 'Hipercalcemia' },
+  { id: 'magnesio', nome: 'Magnésio' },
+  { id: 'intoxicacao-alcoolica', nome: 'Intoxicação alcoólica' },
+  { id: 'insulina-hospitalar', nome: 'Insulina no internado' },
 ]
 
 function Curb65() {
@@ -2301,6 +2306,224 @@ function AgitacaoPsicomotora() {
   )
 }
 
+function Hipocalcemia() {
+  const [ca, setCa] = useState('')
+  const [alb, setAlb] = useState('')
+  const [peso, setPeso] = useState('')
+  const cc = calcioCorrigido(num(ca), num(alb))
+  const man = manutencaoGluconato(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Hipocalcemia</h2>
+      <Campo rotulo="Cálcio total" valor={ca} onChange={setCa} unidade="mg/dL" />
+      <Campo rotulo="Albumina" valor={alb} onChange={setAlb} unidade="g/dL" />
+      {cc !== null ? (
+        <div className={`resultado ${cc < 7.5 ? 'r-alto' : cc < 8.5 ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Cálcio corrigido: {fmt(cc)} mg/dL</div>
+          <div style={ESTILO_LINHAS}><span>{cc < 7.5 ? 'Abaixo de 7,5: tratar por via venosa, mesmo sem sintoma.' : cc < 8.5 ? 'Baixo: tratar IV se houver sintoma.' : 'Dentro ou acima do normal (8,5 a 10,5).'}</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Correção: Ca + 0,8 × (4 − albumina). Com doença renal ou distúrbio ácido-base, preferir o cálcio iônico.</li>
+        <li>Sintomas aparecem em geral abaixo de 7 a 7,5 mg/dL: parestesia, câimbra, tetania, sinais de Trousseau e Chvostek, convulsão, QT longo.</li>
+      </ul>
+      <div className="rotulo">Sintomático ou abaixo de 7,5</div>
+      <ul>
+        <li>Gluconato de cálcio 10%: 10 a 20 mL IV (1 a 2 ampolas) em 10 a 20 minutos, diluído em SF ou SG 5%. Infusão rápida pode causar bradicardia, hipotensão e assistolia.</li>
+        <li>Em uso de digoxina: infundir devagar, com monitor cardíaco, e corrigir antes a hipocalemia.</li>
+        <li>Não responde: dosar e repor o magnésio; sem isso o cálcio não se sustenta.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {man ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Manutenção: {fmt(man.minMlH)} a {fmt(man.maxMlH)} mL/h de gluconato 10%</div>
+          <div style={ESTILO_LINHAS}><span>{man.minMgH} a {man.maxMgH} mg/h de cálcio elementar (0,5 a 1,5 mg/kg/h) por 4 a 6 horas, diluído. O gluconato 10% tem 9,4 mg de cálcio elementar por mL.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Alternativa do Manual MSD: 20 a 30 mL de gluconato 10% em 1 L de SG 5% correndo em 12 a 24 horas.</li>
+        <li>Depois: cálcio oral 1 a 2 g de cálcio elementar por dia; calcitriol 0,5 a 2 mcg/dia no hipoparatireoidismo ou na doença renal.</li>
+      </ul>
+      <Fonte id="lilacs-disturbios-calcio" />
+      <Fonte id="msd-hipocalcemia" />
+    </>
+  )
+}
+
+function Hipercalcemia() {
+  const [ca, setCa] = useState('')
+  const [alb, setAlb] = useState('')
+  const [clcr, setClcr] = useState('')
+  const cc = calcioCorrigido(num(ca), num(alb))
+  const g = gravidadeHipercalcemia(cc ?? undefined)
+  const z = doseZoledronato(num(clcr))
+  return (
+    <>
+      <h2 className="titulo-secao">Hipercalcemia</h2>
+      <Campo rotulo="Cálcio total" valor={ca} onChange={setCa} unidade="mg/dL" />
+      <Campo rotulo="Albumina" valor={alb} onChange={setAlb} unidade="g/dL" />
+      {cc !== null ? (
+        <div className={`resultado ${g === 'grave' ? 'r-alto' : g ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Cálcio corrigido {fmt(cc)} mg/dL{g ? `: hipercalcemia ${g}` : ''}</div>
+          <div style={ESTILO_LINHAS}><span>{g === 'grave' ? '14 ou mais: tratar na urgência.' : g === 'moderada' ? '12 a 13,9: tratar se houver sintoma.' : g === 'leve' ? 'Abaixo de 12: em geral investigação ambulatorial.' : 'Sem hipercalcemia (até 10,5).'}</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Tratamento (grave ou sintomática)</div>
+      <ul>
+        <li>SF 0,9%: 1.000 a 2.000 mL em bolus e depois 200 a 300 mL/h, buscando diurese de 100 a 150 mL/h. Cuidado em cardiopata e renal.</li>
+        <li>Furosemida não é rotina: só se a hidratação causar hipervolemia.</li>
+        <li>Suspender cálcio, vitamina D e tiazídico.</li>
+      </ul>
+      <Campo rotulo="Depuração de creatinina" valor={clcr} onChange={setClcr} unidade="mL/min" />
+      {z !== null ? (
+        <div className={`resultado ${z === 0 ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{z === 0 ? 'Ácido zoledrônico não recomendado (ClCr abaixo de 30)' : `Ácido zoledrônico ${fmt(z)} mg IV em 15 minutos`}</div>
+          <div style={ESTILO_LINHAS}><span>{z === 0 ? 'Opções: pamidronato em infusão lenta, denosumabe ou hemodiálise.' : 'Diluído em 100 mL de SF; começa a agir em 24 a 36 horas.'}</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Pamidronato: 90 mg em 250 mL de SF em 2 horas (mais lento, 20 mg/h, na insuficiência renal).</li>
+        <li>Calcitonina: 4 a 8 UI/kg SC ou IM a cada 6 a 12 horas, junto com o bisfosfonato na hipercalcemia grave; só por 48 a 72 horas (taquifilaxia).</li>
+        <li>Excesso de vitamina D (alguns linfomas, granulomas): prednisona 40 a 60 mg/dia por 10 dias.</li>
+        <li>Hemodiálise com banho pobre em cálcio: cálcio de 18 a 20 com sintoma neurológico, ou quem não tolera volume.</li>
+      </ul>
+      <Fonte id="ch-ufc-hipercalcemia-2024" />
+      <Fonte id="lilacs-disturbios-calcio" />
+    </>
+  )
+}
+
+function Magnesio() {
+  const [clcr, setClcr] = useState('')
+  const max = magnesioMaxDiaG(num(clcr))
+  return (
+    <>
+      <h2 className="titulo-secao">Magnésio: hipo e hipermagnesemia</h2>
+      <div className="rotulo">Hipomagnesemia (abaixo de 1,8 mg/dL)</div>
+      <ul>
+        <li>Causas: perda digestiva, diurético, alcoolismo, cetoacidose, cisplatina, anfotericina, aminoglicosídeo, IBP de longo prazo.</li>
+        <li>Costuma vir com hipocalemia e hipocalcemia que não corrigem sem o magnésio. Fazer ECG (QT).</li>
+        <li>Torsades de pointes: sulfato de magnésio 1 a 2 g IV em 2 a 15 minutos, depois manutenção.</li>
+        <li>Grave sem torsades: reposição IV, de preferência em infusão prolongada, por 3 a 7 dias.</li>
+        <li>Leve: óxido de magnésio 800 a 1.600 mg/dia VO em 3 a 4 tomadas (pode dar diarreia).</li>
+        <li>Ampola de sulfato de magnésio 10% (10 mL) = 1 g.</li>
+      </ul>
+      <Campo rotulo="Depuração de creatinina" valor={clcr} onChange={setClcr} unidade="mL/min" />
+      <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">Máximo de {max} g de sulfato de magnésio em 24 horas</div>
+        <div style={ESTILO_LINHAS}><span>{max === 3 ? 'ClCr abaixo de 30: teto reduzido.' : 'Com ClCr abaixo de 30, o teto cai para 3 g.'}</span></div>
+      </div>
+      <div className="rotulo">Hipermagnesemia (acima de 2,6 mg/dL)</div>
+      <ul>
+        <li>Quase sempre insuficiência renal com antiácido ou laxante de magnésio.</li>
+        <li>6 a 12 mg/dL: alterações no ECG. Cerca de 12: reflexos somem. Acima disso: hipotensão e depressão respiratória. Acima de 15: parada cardíaca.</li>
+        <li>Grave: suporte ventilatório e circulatório e gluconato de cálcio 10%, 10 a 20 mL IV.</li>
+        <li>Função renal preservada: furosemida IV, mantendo o volume. Grave: hemodiálise.</li>
+      </ul>
+      <Fonte id="hcrp-hipomagnesemia-2017" />
+      <Fonte id="msd-hipermagnesemia" />
+    </>
+  )
+}
+
+function IntoxicacaoAlcoolica() {
+  return (
+    <>
+      <h2 className="titulo-secao">Intoxicação alcoólica aguda</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antes de atribuir tudo ao álcool: glicemia, sinais de traumatismo craniano, sangramento e crise hipertensiva.</div></div>
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Suspender o álcool e deitar de lado para não aspirar.</li>
+        <li>Tiamina 300 mg IM antes de qualquer glicose hipertônica. O protocolo do HC-UFTM só dá glicose se houver hipoglicemia e espera 30 minutos após a tiamina; a SBD manda tratar a hipoglicemia de imediato (ver a aba Hipoglicemia).</li>
+        <li>Soro fisiológico só se houver desidratação.</li>
+      </ul>
+      <div className="rotulo">Agitação</div>
+      <ul>
+        <li>Haloperidol 2,5 mg IM (meia ampola de 5 mg/mL), repetir a cada 30 minutos até o controle; máximo 30 mg/dia.</li>
+        <li>Evitar benzodiazepínico e prometazina: somam efeito com o álcool e pioram a consciência.</li>
+      </ul>
+      <div className="rotulo">Depois</div>
+      <ul>
+        <li>A abstinência começa em cerca de 6 horas e tem pico em 24 a 48 horas.</li>
+        <li>Abstinência leve a moderada: tiamina 300 mg IM por 7 dias, depois 300 mg VO por pelo menos 1 ano; diazepam 10 a 20 mg/dia com redução em 7 dias.</li>
+        <li>Diazepam IM não deve ser usado.</li>
+      </ul>
+      <Link to="/plantao/abstinencia" className="botao-link">Abstinência alcoólica (CIWA-Ar) →</Link>
+      <Fonte id="hc-uftm-alcool-2025" />
+    </>
+  )
+}
+
+const PERFIS_CORRECAO: { id: PerfilCorrecao; nome: string }[] = [
+  { id: 'sensivel', nome: 'Sensível: idoso, IMC abaixo de 19, frágil, insuficiência renal, hepática ou cardíaca' },
+  { id: 'usual', nome: 'Usual: IMC de 19 a 33, sem resistência insulínica nem corticoide' },
+  { id: 'resistente', nome: 'Resistente: IMC acima de 33, resistência insulínica, corticoide ou glicemias sempre altas' },
+]
+
+function InsulinaHospitalar() {
+  const [peso, setPeso] = useState('')
+  const [uKg, setUKg] = useState('')
+  const [gli, setGli] = useState('')
+  const [perfil, setPerfil] = useState<number | null>(null)
+  const [pred, setPred] = useState('')
+  const bb = basalBolus(num(peso), num(uKg))
+  const corr = perfil !== null ? insulinaCorrecao(num(gli), PERFIS_CORRECAO[perfil].id) : null
+  const nph = nphCorticoide(num(peso), num(pred))
+  const u = num(uKg)
+  return (
+    <>
+      <h2 className="titulo-secao">Insulina no paciente internado</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Meta: glicemia de 100 a 180 mg/dL. Só escala de correção (sliding scale) não serve para quem fica acima de 180 duas vezes ou mais em 24 horas.</div></div>
+      <div className="rotulo">Qual esquema</div>
+      <ul>
+        <li>140 a 180 ocasional: só monitorar e corrigir.</li>
+        <li>180 a 200 sem insulina em casa: basal + correção, ou iDPP-4 + correção.</li>
+        <li>200 a 250, ou insulina em casa até 0,6 U/kg/dia: basal + correção antes das refeições.</li>
+        <li>Acima de 250, DM1, LADA, pós-pancreatectomia ou insulina em casa acima de 0,6 U/kg/dia: basal-bolus.</li>
+      </ul>
+      <div className="rotulo">Basal-bolus</div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <Campo rotulo="Dose total (0,2 a 0,6)" valor={uKg} onChange={setUKg} unidade="U/kg/dia" />
+      {u !== undefined && (u < 0.2 || u > 0.6) ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A diretriz usa de 0,2 a 0,6 U/kg/dia.</div></div> : null}
+      {bb ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Total {bb.total} U/dia: basal {bb.basal} U</div>
+          <div style={ESTILO_LINHAS}><span>Prandial: {bb.prandialPorRefeicao} U antes de cada uma das 3 refeições. Em jejum, sem bolus.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Basal: NPH 2 a 3 vezes ao dia (3 no DM1), glargina 1 a 2 vezes, ou degludeca/glargina U300 1 vez.</li>
+        <li>Análogo rápido 15 minutos antes da refeição; regular, 30 minutos antes. Dieta enteral contínua: metade do bolus a cada 6 horas.</li>
+        <li>Ajustar a cada 24 a 48 horas, 10 a 20% da dose total. Glicemia abaixo de 70: reduzir 20%. Comendo pouco: reduzir ou suspender o bolus.</li>
+      </ul>
+      <div className="rotulo">Escala de correção</div>
+      <Opcoes titulo="Perfil" opcoes={PERFIS_CORRECAO.map((p) => p.nome)} valor={perfil} onChange={setPerfil} />
+      <Campo rotulo="Glicemia capilar" valor={gli} onChange={setGli} unidade="mg/dL" />
+      {corr !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{corr} U de insulina rápida de correção</div>
+          <div style={ESTILO_LINHAS}><span>Somar à dose prandial. Meta da escala: 100 a 140 mg/dL.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Hiperglicemia por corticoide</div>
+      <Campo rotulo="Prednisona (ou equivalente) por dia" valor={pred} onChange={setPred} unidade="mg" />
+      {nph ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">NPH {nph.unidades} U pela manhã ({fmt(nph.uKg)} U/kg)</div>
+          <div style={ESTILO_LINHAS}><span>0,1 U/kg a cada 10 mg de prednisona, até 0,4 U/kg. Ajustar 10 a 20% após 24 horas.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Sulfonilureia, glinida e agonista de GLP-1: não usar no internado.</li>
+        <li>Metformina só depois de resolvida a fase aguda, estável, TFG acima de 30 e sem contraste programado.</li>
+        <li>iSGLT2 pode ser mantido (sobretudo na insuficiência cardíaca), vigiando cetonas: suspender se cetonemia acima de 1,5 mmol/L ou cetonúria positiva.</li>
+      </ul>
+      <Link to="/plantao/hipoglicemia" className="botao-link">Hipoglicemia →</Link>
+      <Fonte id="sbd-hiperglicemia-hospitalar-2026" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -2355,7 +2578,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

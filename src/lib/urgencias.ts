@@ -691,3 +691,66 @@ export function antibioticoDpoc(dispneia: boolean, volumeEscarro: boolean, purul
   const n = [dispneia, volumeEscarro, purulencia].filter(Boolean).length
   return ventilacao || n === 3 || (n === 2 && purulencia)
 }
+
+// ---------------------------------------------------------------------------
+// Cálcio e magnésio
+/** Cálcio total corrigido pela albumina: Ca + 0,8 × (4 − albumina). */
+export function calcioCorrigido(calcio: number | undefined, albumina: number | undefined) {
+  if (!calcio || !(calcio > 0 && calcio <= 30)) return null
+  if (albumina === undefined || !(albumina > 0 && albumina <= 8)) return Math.round(calcio * 10) / 10
+  return Math.round((calcio + 0.8 * (4 - albumina)) * 10) / 10
+}
+/** Gluconato de cálcio 10% tem 9,4 mg de cálcio elementar por mL. Manutenção: 0,5–1,5 mg/kg/h. */
+export const GLUCONATO_CA_MG_ELEMENTAR_ML = 9.4
+export function manutencaoGluconato(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const ml = (mg: number) => Math.round((mg / GLUCONATO_CA_MG_ELEMENTAR_ML) * 10) / 10
+  return { minMgH: Math.round(pesoKg * 0.5), maxMgH: Math.round(pesoKg * 1.5), minMlH: ml(pesoKg * 0.5), maxMlH: ml(pesoKg * 1.5) }
+}
+export function gravidadeHipercalcemia(calcioCorr: number | undefined) {
+  if (!calcioCorr || !(calcioCorr > 10.5)) return null
+  return calcioCorr >= 14 ? 'grave' : calcioCorr >= 12 ? 'moderada' : 'leve'
+}
+/** Ácido zoledrônico pela depuração de creatinina; abaixo de 30 mL/min não recomendado. */
+export function doseZoledronato(clcr: number | undefined) {
+  if (clcr === undefined || !(clcr > 0 && clcr <= 250)) return null
+  if (clcr < 30) return 0
+  return clcr > 60 ? 4 : clcr >= 50 ? 3.5 : clcr >= 40 ? 3.3 : 3
+}
+/** Sulfato de magnésio: máximo de 6 g em 24 h; 3 g com ClCr abaixo de 30. */
+export function magnesioMaxDiaG(clcr: number | undefined) {
+  if (clcr === undefined || !(clcr > 0 && clcr <= 250)) return 6
+  return clcr < 30 ? 3 : 6
+}
+
+// ---------------------------------------------------------------------------
+// Insulina no paciente internado não crítico (SBD, Diretriz ed. 2026)
+export function basalBolus(pesoKg: number | undefined, uKgDia: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300) || !uKgDia || !(uKgDia >= 0.2 && uKgDia <= 0.6)) return null
+  const total = Math.round(pesoKg * uKgDia)
+  const basal = Math.round(total / 2)
+  return { total, basal, prandialPorRefeicao: Math.round((total - basal) / 3) }
+}
+export type PerfilCorrecao = 'sensivel' | 'usual' | 'resistente'
+const ESCALA_CORRECAO: [number, Record<PerfilCorrecao, number>][] = [
+  [140, { sensivel: 0, usual: 0, resistente: 0 }],
+  [180, { sensivel: 0, usual: 1, resistente: 2 }],
+  [220, { sensivel: 1, usual: 2, resistente: 4 }],
+  [260, { sensivel: 1, usual: 3, resistente: 6 }],
+  [300, { sensivel: 2, usual: 4, resistente: 8 }],
+  [340, { sensivel: 2, usual: 5, resistente: 10 }],
+  [380, { sensivel: 3, usual: 6, resistente: 12 }],
+  [420, { sensivel: 3, usual: 7, resistente: 14 }],
+]
+/** Escala de correção (Tabela 3 da SBD), insulina rápida ou análogo, meta 100–140 mg/dL. */
+export function insulinaCorrecao(glicemia: number | undefined, perfil: PerfilCorrecao) {
+  if (glicemia === undefined || !(glicemia > 0 && glicemia <= 2000)) return null
+  for (const [limite, u] of ESCALA_CORRECAO) if (glicemia <= limite) return u[perfil]
+  return { sensivel: 4, usual: 8, resistente: 16 }[perfil]
+}
+/** NPH pela manhã na hiperglicemia por corticoide: 0,1 U/kg a cada 10 mg de prednisona, até 0,4 U/kg. */
+export function nphCorticoide(pesoKg: number | undefined, prednisonaMg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300) || !prednisonaMg || !(prednisonaMg >= 10 && prednisonaMg <= 1000)) return null
+  const uKg = Math.min(0.4, Math.floor(prednisonaMg / 10) * 0.1)
+  return { uKg: Math.round(uKg * 10) / 10, unidades: Math.round(pesoKg * uKg) }
+}
