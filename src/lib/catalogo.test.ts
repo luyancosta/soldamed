@@ -74,11 +74,11 @@ describe('receituários especiais', () => {
 describe('receita com retenção', () => {
   const tipo = (id: string) => medicamentos.find((m) => m.id === id)?.receita
   it('antimicrobianos da IN 360/2025 e agonistas de GLP-1 exigem retenção', () => {
-    for (const id of ['fosfomicina-3g', 'nitrofurantoina-100', 'amoxicilina-500', 'amoxicilina-clavulanato-875', 'amoxicilina-clavulanato-500', 'azitromicina-500', 'penicilina-benzatina-1200000', 'doxiciclina-100', 'metronidazol-250', 'ceftriaxona-500-im', 'rhze-150-75-400-275', 'cefalexina-500', 'cefalexina-500-pele', 'pqt-u-adulto', 'ciprofloxacino-500', 'sulfametoxazol-trimetoprima-800', 'cefuroxima-500', 'mupirocina-2', 'tobramicina-colirio', 'ciprofloxacino-hidrocortisona-otologico', 'semaglutida-24', 'tirzepatida-25'])
+    for (const id of ['fosfomicina-3g', 'nitrofurantoina-100', 'amoxicilina-500', 'amoxicilina-clavulanato-875', 'amoxicilina-clavulanato-500', 'azitromicina-500', 'penicilina-benzatina-1200000', 'doxiciclina-100', 'metronidazol-250', 'ceftriaxona-500-im', 'rhze-150-75-400-275', 'cefalexina-500', 'cefalexina-500-pele', 'pqt-u-adulto', 'ciprofloxacino-500', 'sulfametoxazol-trimetoprima-800', 'cefuroxima-500', 'mupirocina-2', 'tobramicina-colirio', 'ciprofloxacino-hidrocortisona-otologico', 'azitromicina-500-ist', 'doxiciclina-100-clamidia', 'doxiciclina-100-dip', 'metronidazol-250-dip', 'doxiciclina-100-lgv', 'amoxicilina-clavulanato-500-mordedura', 'ciprofloxacino-500-diverticulite', 'metronidazol-250-diverticulite', 'semaglutida-24', 'tirzepatida-25'])
       expect(tipo(id), id).toBe('retencao')
   })
   it('fora da lista da IN 360/2025: receita comum', () => {
-    for (const id of ['secnidazol-1000', 'fluconazol-150', 'ivermectina-6', 'albendazol-400', 'aciclovir-800', 'oseltamivir-75', 'terbinafina-250', 'clotrimazol-creme-vaginal', 'olopatadina-colirio', 'mometasona-nasal', 'triancinolona-orabase', 'dienogeste-2', 'propafenona-300', 'varfarina-5'])
+    for (const id of ['secnidazol-1000', 'fluconazol-150', 'ivermectina-6', 'albendazol-400', 'aciclovir-800', 'oseltamivir-75', 'terbinafina-250', 'clotrimazol-creme-vaginal', 'olopatadina-colirio', 'mometasona-nasal', 'triancinolona-orabase', 'dienogeste-2', 'propafenona-300', 'varfarina-5', 'aciclovir-200-herpes-genital', 'diltiazem-2-pomada', 'sumatriptano-6-sc', 'verapamil-80'])
       expect(tipo(id), id).toBeUndefined()
   })
 })
@@ -96,5 +96,26 @@ describe('lote 11 (olhos, ouvido, boca, ginecologia, FA)', () => {
   it('mometasona: 2 jatos em cada narina = 4 jatos', () => {
     expect(por('mometasona-nasal').comprimidos).toBe(4)
     expect(por('mometasona-nasal').unidade).toBe('jato')
+  })
+})
+
+describe('lote 12 (IST, DIP, mordedura, diverticulite, fissura, salvas)', () => {
+  const por = (id: string) => medicamentos.find((m) => m.id === id)!
+  it('novas condições têm remédio', () => {
+    for (const c of ['Úlceras genitais', 'Doença inflamatória pélvica', 'Mordeduras', 'Diverticulite', 'Fissura anal', 'Cefaleia em salvas'])
+      expect(medicamentos.some((m) => daCondicao(m, c)), c).toBe(true)
+  })
+  it('em IST, só aparecem apresentações com a posologia do PCDT', () => {
+    expect(por('azitromicina-500').outras ?? []).not.toContain('IST (corrimentos)')
+    expect(por('doxiciclina-100').outras ?? []).not.toContain('IST (corrimentos)')
+    expect(por('azitromicina-500-ist').comprimidos).toBe(2)
+    expect(por('azitromicina-500-ist').dias).toBe(1)
+    expect(por('doxiciclina-100-clamidia').dias).toBe(7)
+    expect(por('doxiciclina-100-dip').dias).toBe(14)
+    expect(por('doxiciclina-100-lgv').dias).toBe(21)
+  })
+  it('esquema da DIP completo no catálogo', () => {
+    const dip = medicamentos.filter((m) => daCondicao(m, 'Doença inflamatória pélvica')).map((m) => m.id).sort()
+    expect(dip).toEqual(['ceftriaxona-500-im', 'doxiciclina-100-dip', 'metronidazol-250-dip'])
   })
 })

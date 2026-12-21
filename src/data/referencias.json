@@ -434,10 +434,10 @@
     "citacao": "Brasil. MS/SVS/DCCI. Brasília, 2022",
     "doi": "",
     "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts",
-    "verificadoEm": "2026-12-14",
+    "verificadoEm": "2026-12-20",
     "area": "Infectologia",
-    "observacao": "Sífilis recente: benzilpenicilina benzatina 2,4 milhões UI IM dose única; tardia: 2,4 milhões UI 1x/semana por 3 semanas. Alternativa (não gestante): doxiciclina 100 mg 12/12h 15 dias (recente) ou 30 dias (tardia). Neurossífilis: penicilina cristalina 18–24 milhões UI/dia 14 dias. VDRL trimestral; resposta: queda de 2 diluições em 6 meses (recente) ou 12 (tardia). Parcerias (90 dias): 2,4 milhões UI dose única. Gonorreia: ceftriaxona 500 mg IM + azitromicina 1 g VO. Clamídia: azitromicina 1 g ou doxiciclina 7 dias. Vaginose: metronidazol 500 mg 12/12h 7 dias. Candidíase: miconazol 7 noites ou fluconazol 150 mg. Tricomoníase: metronidazol 2 g.",
-    "pendente": "Versão de 2022: conferir se o PCDT-IST foi atualizado depois (houve incorporação de doxiciclina PEP em 2026)."
+    "observacao": "Sífilis recente: benzilpenicilina benzatina 2,4 milhões UI IM dose única; tardia: 2,4 milhões UI 1x/semana por 3 semanas. Alternativa (não gestante): doxiciclina 100 mg 12/12h 15 dias (recente) ou 30 dias (tardia). Neurossífilis: penicilina cristalina 18–24 milhões UI/dia 14 dias. VDRL trimestral; resposta: queda de 2 diluições em 6 meses (recente) ou 12 (tardia). Parcerias (90 dias): 2,4 milhões UI dose única. Gonorreia: ceftriaxona 500 mg IM + azitromicina 1 g VO. Clamídia: azitromicina 1 g ou doxiciclina 7 dias. Vaginose: metronidazol 500 mg 12/12h 7 dias. Candidíase: miconazol 7 noites ou fluconazol 150 mg. Tricomoníase: metronidazol 2 g. Clamídia: azitromicina 500 mg (2 comprimidos) dose única ou doxiciclina 100 mg 12/12h 7 dias. Herpes genital: 1º episódio aciclovir 400 mg 3x/dia ou 200 mg 5x/dia 7–10 dias; recidiva 400 mg 3x/dia ou 800 mg 2x/dia 5 dias; supressão 400 mg 2x/dia até 6 meses. Cancroide: azitromicina 1 g dose única (alternativas ceftriaxona 250 mg IM ou ciprofloxacino 500 mg 12/12h 3 dias). LGV: doxiciclina 100 mg 12/12h 21 dias (gestante: azitromicina 1 g/semana por 3 semanas). Donovanose: azitromicina 1 g/semana por ≥3 semanas; alternativa doxiciclina ≥21 dias. DIP ambulatorial: ceftriaxona 500 mg IM dose única + doxiciclina 100 mg 12/12h + metronidazol 500 mg 12/12h por 14 dias; internar se abscesso tubo-ovariano, gestação, sem resposta em 72 h, intolerância oral, estado geral grave ou dúvida cirúrgica; DIU não precisa ser retirado; parcerias de 2 meses: ceftriaxona 500 mg IM + azitromicina 1 g.",
+    "pendente": "Versão de 2022 continua vigente (as notas técnicas de 2026 tratam de testes rápidos); acompanhar a atualização prevista com a doxiciclina PEP."
   },
   {
     "id": "ms-tb-2019",
@@ -573,9 +573,9 @@
     "citacao": "Hospital das Clínicas da FMUSP. 1ª ed. São Paulo: HC-FMUSP, 2024 (publicado pela Anvisa em 2025)",
     "doi": "",
     "url": "https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/AntimicrobianosnaPrticaClnica_GuiaparaAPS.pdf",
-    "verificadoEm": "2026-12-15",
+    "verificadoEm": "2026-12-20",
     "area": "Infectologia",
-    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única. Celulite/erisipela: diagnóstico clínico (na dúvida, tratar como celulite); adulto amoxicilina-clavulanato 500/125 mg 8/8h ou cefalexina 1 g 6/6h; criança amox-clav 50–90 mg/kg/dia 8/8h ou cefalexina 100 mg/kg/dia 6/6h (máx. 1 g/dose); 5–7 dias; elevar o membro, tratar porta de entrada (tinea pedis, onicomicose) e condições de base; internar se sepse, progressão rápida, dor desproporcional ou sinais de infecção necrotizante. Pielonefrite: suspeita com febre ou Giordano positivo; Urina I e urocultura em todos; internar na sepse, febre alta persistente, dor intensa, sem via oral ou suspeita de obstrução; ciprofloxacino 500 mg VO (400 mg IV) 12/12h, levofloxacino 500–750 mg/dia ou ceftriaxona 1 g 12/12h ou 2 g/dia; melhora esperada em 24–48 h."
+    "observacao": "OMA: <6 meses sempre antibiótico; 6–24 meses e >24 meses se otorreia, otalgia intensa >48 h ou de início rápido, bilateral, mau estado geral ou toxemia (6–24 m: também Tax >39 °C); senão observar 48–72 h. Faringoamigdalite: amoxicilina 50 mg/kg/dia 8/8h (máx. 500 mg/dose) 10 dias; adulto 500 mg 8/8h 10 dias; penicilina benzatina ≤30 kg 600.000 UI, ≥30 kg 1.200.000 UI IM. Alergia: azitromicina 12 mg/kg/dia (máx. 500 mg) 5 dias. Posologia pediátrica: amoxicilina 50–90 mg/kg/dia 8/8h (máx. 500 mg/dose); amox-clav 50–90 8/8h; cefalexina 25–100 mg/kg/dia 6/6h (máx. 1 g/dose); azitromicina 5–12 mg/kg/dia 1x (máx. 500 mg). Gestante: bacteriúria assintomática trata-se; cefalexina 500 mg 6/6h ou amoxicilina 500 mg 8/8h por 5–7 dias, ou fosfomicina 3 g dose única. Celulite/erisipela: diagnóstico clínico (na dúvida, tratar como celulite); adulto amoxicilina-clavulanato 500/125 mg 8/8h ou cefalexina 1 g 6/6h; criança amox-clav 50–90 mg/kg/dia 8/8h ou cefalexina 100 mg/kg/dia 6/6h (máx. 1 g/dose); 5–7 dias; elevar o membro, tratar porta de entrada (tinea pedis, onicomicose) e condições de base; internar se sepse, progressão rápida, dor desproporcional ou sinais de infecção necrotizante. Pielonefrite: suspeita com febre ou Giordano positivo; Urina I e urocultura em todos; internar na sepse, febre alta persistente, dor intensa, sem via oral ou suspeita de obstrução; ciprofloxacino 500 mg VO (400 mg IV) 12/12h, levofloxacino 500–750 mg/dia ou ceftriaxona 1 g 12/12h ou 2 g/dia; melhora esperada em 24–48 h. Mordeduras de cão e gato: superficial sem antibiótico; profunda sem infecção: profilaxia; com infecção: tratamento. Amoxicilina-clavulanato 500/125 mg 8/8h (criança 50–90 mg/kg/dia) por 3 dias na profilaxia e 5–7 dias no tratamento; alergia: clindamicina 300–450 mg 8/8h + SMX-TMP 800/160 mg 12/12h (preferida) ou + ciprofloxacino. Lavar e irrigar a ferida; tétano conforme vacinação (imunoglobulina 250 UI se <3 doses); raiva conforme a observação do animal por 10 dias e a gravidade da ferida."
   },
   {
     "id": "sbp-diarreia-2023",
@@ -2392,5 +2392,95 @@
     "area": "Hematologia",
     "observacao": "Início com 2,5 a 5 mg/dia e manutenção de 2,5 a 10 mg/dia, ajustadas pelo TP/RNI. Teratogênica: contraindicada na gestação. Interações numerosas; vitamina K reduz o efeito.",
     "pendente": "Ano da bula não identificado."
+  },
+  {
+    "id": "hc-ufmg-diverticulite-2025",
+    "titulo": "Protocolo clínico setorial: diverticulite aguda (PRT.UGCD.302)",
+    "orgao": "HC-UFMG/Ebserh",
+    "ano": 2025,
+    "citacao": "Hospital das Clínicas da UFMG/Ebserh. PRT.UGCD.302, versão 02, emitido em 15/01/2025",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PRT_UGCD_302_Diverticulite_aguda_V02.pdf",
+    "verificadoEm": "2026-12-20",
+    "area": "Gastroenterologia",
+    "observacao": "Não complicada: antibiótico com cobertura de anaeróbios (ciprofloxacino + metronidazol como 1ª escolha oral; amoxicilina-clavulanato como 2ª), em geral por 10 a 14 dias; dieta líquida ou semilíquida progredindo; paracetamol. Colonoscopia cerca de 6 semanas depois do episódio.",
+    "pendente": "O protocolo não traz as doses; as doses vêm do artigo da Acta Médica."
+  },
+  {
+    "id": "acta-diverticulite",
+    "titulo": "Diagnóstico e manejo da diverticulite aguda",
+    "orgao": "Acta Médica (PUCRS)",
+    "ano": 0,
+    "citacao": "Regert R, Bergmann GA, Fillmann LS. Acta Médica (Porto Alegre)",
+    "doi": "",
+    "url": "https://docs.bvsalud.org/biblioref/2018/02/879424/diagnostico-e-manejo-da-diverticulite-aguda.pdf",
+    "verificadoEm": "2026-12-20",
+    "area": "Gastroenterologia",
+    "observacao": "Diverticulite não complicada ambulatorial: ciprofloxacino 500 mg 2x/dia + metronidazol 500 mg 3x/dia, por 10 a 14 dias; dieta líquida nos 2 primeiros dias. Imunossuprimidos ou com comorbidade importante: internar.",
+    "pendente": "Ano não identificado (depositado na BVS em 2018); procurar protocolo brasileiro mais recente com as doses."
+  },
+  {
+    "id": "telessaude-fissura-2018",
+    "titulo": "Fissura anal – resumo clínico",
+    "orgao": "TelessaúdeRS-UFRGS",
+    "ano": 2018,
+    "citacao": "TelessaúdeRS-UFRGS. Porto Alegre, 2018",
+    "doi": "",
+    "url": "https://ares.unasus.gov.br/acervo/bitstream/ARES/10273/1/Telessauders_fissura_anal.pdf",
+    "verificadoEm": "2026-12-20",
+    "area": "Gastroenterologia",
+    "observacao": "Tratamento clínico de 1ª escolha: banho de assento morno 10–15 min 2–4x/dia e após evacuar; fibras 20–35 g/dia; laxativo osmótico se necessário; vasodilatador tópico manipulado por 8 semanas: diltiazem 2% 3x/dia (1ª escolha), nifedipino 0,2–0,3% 2–4x/dia, dinitrato de isossorbida 1% ou nitroglicerina 0,2% 2x/dia. Sem resposta em 8 semanas: proctologista.",
+    "pendente": "Resumo de 2018: conferir se há versão mais recente."
+  },
+  {
+    "id": "bula-sumatriptano-sc",
+    "titulo": "Succinato de sumatriptana 6 mg/0,5 mL solução injetável (Sumax) – bula",
+    "orgao": "Libbs; Anvisa",
+    "ano": 2025,
+    "citacao": "Bula do Sumax injetável",
+    "doi": "",
+    "url": "https://bula.com.br/original/sumax-injetavel",
+    "verificadoEm": "2026-12-20",
+    "area": "Neurologia",
+    "observacao": "6 mg SC por crise; intervalo mínimo de 1 hora entre doses; máximo de 12 mg (2 injeções) em 24 horas. Uso adulto. Indicação em bula: crise de enxaqueca. Não usar até 24 horas depois de ergotamina ou di-hidroergotamina.",
+    "pendente": "Uso na cefaleia em salvas é fora da bula brasileira."
+  },
+  {
+    "id": "bula-verapamil",
+    "titulo": "Cloridrato de verapamil 80 mg (Dilacoron) – bula",
+    "orgao": "Abbott; Anvisa",
+    "ano": 0,
+    "citacao": "Bula do profissional do Dilacoron 80 mg (Abbott Laboratórios do Brasil)",
+    "doi": "",
+    "url": "https://dam.abbott.com/pt-br/documents/pdfs/nossas-bulas/D/BU-11_Dilacoron-80mg-bula_profissional.pdf",
+    "verificadoEm": "2026-12-20",
+    "area": "Cardiologia",
+    "observacao": "Hipertensão: 120 a 480 mg/dia em 3 tomadas; dose média de 240 a 360 mg/dia; não passar de 480 mg/dia em uso prolongado. Contraindicado com bradicardia, bloqueio AV, hipotensão acentuada e disfunção ventricular esquerda. Não suspender de forma abrupta. Engolir sem mastigar.",
+    "pendente": "Ano da bula não identificado."
+  },
+  {
+    "id": "verapamil-salvas-delphi-2016",
+    "titulo": "Cardiac monitoring of high-dose verapamil in cluster headache: an international Delphi study",
+    "orgao": "Cephalalgia",
+    "ano": 2016,
+    "citacao": "Cephalalgia, 2016",
+    "doi": "10.1177/0333102416631968",
+    "url": "https://doi.org/10.1177/0333102416631968",
+    "verificadoEm": "2026-12-20",
+    "area": "Neurologia",
+    "observacao": "Painel internacional: ECG antes de começar o verapamil; metade recomenda Holter com 480 mg/dia ou mais; doses máximas recomendadas entre 240 e 960 mg/dia.",
+    "pendente": "Autores e paginação não conferidos (o texto completo não pôde ser aberto)."
+  },
+  {
+    "id": "msd-cefaleia-salvas",
+    "titulo": "Cefaleia em salvas – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 2025,
+    "citacao": "Silberstein SD. Manual MSD, revisado em fev. 2025, atualizado em abr. 2025",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/neurologia/cefaleia/cefaleia-em-salvas",
+    "verificadoEm": "2026-12-20",
+    "area": "Neurologia",
+    "observacao": "Crise: triptano parenteral ou nasal, di-hidroergotamina ou oxigênio a 100% por máscara não reinalante. Prevenção: verapamil, lítio, topiramato, divalproato, galcanezumabe; prednisona 60 mg/dia como ponte. Álcool desencadeia crises no período ativo."
   }
 ]
