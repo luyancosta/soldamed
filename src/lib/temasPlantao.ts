@@ -1,0 +1,31 @@
+// Agrupa os protocolos do Modo plantão por área, para o menu recolhível.
+export const GRUPOS_PLANTAO: [string, string[]][] = [
+  ['Emergências gerais', ['sepse', 'anafilaxia', 'crise-adrenal', 'hemocomponentes']],
+  ['Cardiovascular', ['dor-toracica', 'iam-supra', 'iam-sem-supra', 'arritmias', 'bradicardia', 'fibrilacao-atrial', 'eap', 'pericardite', 'disseccao-aorta', 'crise-hipertensiva', 'tep']],
+  ['Neurologia', ['avc', 'ait', 'hemorragia-cerebral', 'hsa', 'enxaqueca']],
+  ['Infecções', ['curb65', 'meningite', 'neutropenia-febril', 'dengue-grave', 'leptospirose', 'pe-diabetico', 'fasciite', 'raiva', 'tetano']],
+  ['Endócrino e eletrólitos', ['cad', 'ehh', 'hipoglicemia', 'insulina-hospitalar', 'hipercalemia', 'hipocalemia', 'hiponatremia', 'hipernatremia', 'hipocalcemia', 'hipercalcemia', 'magnesio']],
+  ['Respiratório', ['asma', 'dpoc', 'pneumotorax']],
+  ['Abdome e urologia', ['hda-varicosa', 'hda-nao-varicosa', 'hdb', 'pancreatite', 'colecistite-colangite', 'encefalopatia-hepatica', 'pbe-ascite', 'apendicite', 'isquemia-mesenterica', 'colica-nefretica', 'torcao-testicular', 'orquiepididimite']],
+  ['Intoxicações e animais peçonhentos', ['paracetamol', 'organofosforados', 'opioides', 'benzodiazepinicos', 'cocaina', 'intoxicacao-alcoolica', 'abstinencia', 'snm', 'serotoninergica', 'ofidismo', 'escorpionismo', 'araneismo']],
+  ['Psiquiatria', ['agitacao', 'crise-panico', 'acatisia']],
+  ['Pediatria e obstetrícia', ['cad-pediatrica', 'otite-media', 'pre-eclampsia']],
+  ['Consultório e trauma', ['lombalgia', 'epistaxe', 'fratura-exposta', 'calazio-hordeolo', 'queimadura-solar']],
+]
+
+/** Itens do menu na ordem dos grupos; protocolo sem grupo vai para "Outros", no fim. */
+export function itensAgrupados<T extends { id: string }>(abas: T[]): (T & { grupo: string })[] {
+  const porId = new Map(abas.map((a) => [a.id, a]))
+  const usados = new Set<string>()
+  const saida: (T & { grupo: string })[] = []
+  for (const [grupo, ids] of GRUPOS_PLANTAO)
+    for (const id of ids) {
+      const a = porId.get(id)
+      if (a && !usados.has(id)) {
+        saida.push({ ...a, grupo })
+        usados.add(id)
+      }
+    }
+  for (const a of abas) if (!usados.has(a.id)) saida.push({ ...a, grupo: 'Outros' })
+  return saida
+}

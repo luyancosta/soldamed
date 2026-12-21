@@ -128,3 +128,17 @@ export async function apagarDadosNaNuvem(): Promise<string | null> {
   const { error } = await c.from('registros').delete().eq('user_id', estado.sessao.user.id)
   return error ? error.message : null
 }
+
+/** Chama uma Edge Function do Supabase com a sessão de quem está logado. */
+export async function chamarFuncao<T>(nome: string, corpo: Record<string, unknown>): Promise<{ dados?: T; status?: number; erro?: string }> {
+  const c = await sb()
+  if (!c) return { erro: 'sem_servidor' }
+  const { data, error } = await c.functions.invoke(nome, { body: corpo })
+  if (!error) return { dados: data as T }
+  const ctx = (error as { context?: unknown }).context
+  if (ctx instanceof Response) {
+    const j = (await ctx.json().catch(() => ({}))) as { erro?: string }
+    return { status: ctx.status, erro: j.erro ?? error.message }
+  }
+  return { erro: error.message }
+}

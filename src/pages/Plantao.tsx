@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Link, Navigate, NavLink, useParams } from 'react-router-dom'
+import { MenuTemas } from '../components/MenuTemas'
+import { itensAgrupados } from '../lib/temasPlantao'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { CRITERIOS_CURB65, calcularCurb65, type CriterioCurb } from '../lib/curb65'
 import { CRITERIOS_SRIS, DISFUNCOES_ORGANICAS, PACOTE_1H, avaliarSepse } from '../lib/sepse'
 import { calcularCad } from '../lib/cad'
@@ -90,6 +92,7 @@ const ABAS = [
   { id: 'acatisia', nome: 'Acatisia' },
   { id: 'cad-pediatrica', nome: 'CAD na criança' },
 ]
+const ITENS_MENU = itensAgrupados(ABAS)
 
 function Curb65() {
   const { modo } = useModo()
@@ -3438,13 +3441,7 @@ export function Plantao() {
           </Link>
           <h1 style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>Modo plantão</h1>
         </div>
-        <nav className="chips" aria-label="Protocolos">
-          {ABAS.map((a) => (
-            <NavLink key={a.id} to={`/plantao/${a.id}`} className="chip chip-claro" aria-current={aba === a.id ? 'page' : undefined} style={{ display: 'flex', alignItems: 'center' }}>
-              {a.nome}
-            </NavLink>
-          ))}
-        </nav>
+        <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
         {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}

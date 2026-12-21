@@ -24,6 +24,7 @@ const SECOES: SecaoLegal[] = [
     itens: [
       <><b>Sem conta:</b> nenhum dado seu sai do aparelho. Logbook, cartões, revisões, respostas e preferências ficam só no armazenamento do navegador.</>,
       <><b>Com conta:</b> seu e-mail, um identificador interno da conta e os registros que você cria (logbook, cartões, revisões e respostas), com as datas de alteração.</>,
+      <><b>Busca com IA (só com conta):</b> quantas perguntas você fez em cada dia, para aplicar o limite diário. O texto da pergunta e a resposta não são guardados pelo app.</>,
       'O provedor do servidor mantém registros técnicos de acesso, como endereço IP e horário, para segurança e funcionamento do login.',
       'Não coletamos nome, CPF, telefone, localização, contatos nem dados de navegação para publicidade. Não usamos Google Analytics, pixels ou qualquer outro rastreamento.',
     ],
@@ -32,13 +33,14 @@ const SECOES: SecaoLegal[] = [
     titulo: 'Dados de pacientes',
     itens: [
       'Dados de saúde são dados pessoais sensíveis (LGPD, art. 5º, II). Por isso é proibido registrar no app qualquer dado que identifique um paciente: nome, iniciais, data de nascimento, prontuário, leito, CPF, telefone ou endereço.',
-      'O app procura esses padrões antes de salvar o logbook e bloqueia o registro quando encontra. Receitas e documentos são montados só na tela: não são salvos nem enviados.',
+      'O app procura esses padrões antes de salvar o logbook e antes de enviar uma pergunta à IA, e bloqueia quando encontra. Receitas, documentos e a anamnese guiada são montados só na tela: não são salvos nem enviados.',
     ],
   },
   {
     titulo: 'Para que usamos e com qual base legal',
     itens: [
       'Criar e manter sua conta, enviar o link de acesso e sincronizar seus registros entre aparelhos: execução do serviço que você pediu (LGPD, art. 7º, V).',
+      'Responder às perguntas feitas na busca com IA e controlar o limite diário: execução do serviço que você pediu (art. 7º, V).',
       'Registros técnicos de acesso: segurança e prevenção de fraude (art. 7º, IX, legítimo interesse).',
       'Não vendemos, alugamos nem usamos seus dados para publicidade.',
     ],
@@ -55,6 +57,7 @@ const SECOES: SecaoLegal[] = [
     itens: [
       <>Quando você cria conta, os dados ficam no {LEGAL.operadorBanco}, que atua como operador. Os servidores ficam nos <b>{LEGAL.regiaoBanco}</b>. Isso é transferência internacional de dados, feita nos termos do art. 33 da LGPD, com as garantias contratuais de proteção de dados oferecidas pelo provedor.</>,
       'O e-mail com o link de acesso é enviado pelo próprio serviço de login do Supabase.',
+      <>Na busca com IA, o texto da pergunta e trechos do conteúdo do próprio app são enviados pelo servidor do app à {LEGAL.operadorIa}, nos {LEGAL.regiaoIa}, só para gerar a resposta. Isso também é transferência internacional (art. 33 da LGPD). A empresa trata esses dados conforme a política dela para uso por API. Seu e-mail não é enviado.</>,
       'As fontes de letra e as ilustrações vêm do próprio app: abrir o Soldamed não envia seus dados a terceiros. Os links para diretrizes abrem os sites oficiais das entidades, que têm políticas próprias.',
     ],
   },

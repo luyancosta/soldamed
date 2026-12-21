@@ -101,6 +101,10 @@ export function Inicio() {
         {consulta.trim() ? (
           <section aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div className="rotulo">{resultados.length ? `${resultados.length} resultado(s)` : 'Nada encontrado no app'}</div>
+            <Link to={`/perguntar?q=${encodeURIComponent(consulta.trim())}`} className="cartao" style={{ padding: '10px 16px', gap: 2 }}>
+              <b style={{ fontSize: 15 }}>Perguntar à IA: “{consulta.trim()}”</b>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Resposta com o conteúdo do app e as fontes</span>
+            </Link>
             <Link to={`/cid?q=${encodeURIComponent(consulta.trim())}`} className="cartao" style={{ padding: '10px 16px', gap: 2 }}>
               <b style={{ fontSize: 15 }}>Procurar “{consulta.trim()}” na CID-10</b>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Código ou nome da doença</span>
@@ -141,6 +145,7 @@ export function Inicio() {
         <div className="grade-2">
           <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>
           <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
+          <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="#1F4D3A" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
           <Link to="/documentos" className="atalho"><IconeTexto cor="#1F4D3A" tamanho={26} /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
           <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
           <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="#1F4D3A" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>

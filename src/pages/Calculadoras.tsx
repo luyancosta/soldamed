@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink, useParams } from 'react-router-dom'
+import { MenuTemas } from '../components/MenuTemas'
+import { Link, useParams } from 'react-router-dom'
 import { Campo, Opcoes, Sexo, fmt, num } from '../components/Formulario'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeVoltar } from '../components/Icones'
@@ -449,15 +450,7 @@ export function Calculadoras() {
           </Link>
           <h1 style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>Calculadoras</h1>
         </div>
-        <nav className="chips" aria-label="Calculadoras">
-          {ABAS.map((a) => (
-            <NavLink key={a.id} to={`/calculadoras/${a.id}`} className="chip chip-claro" aria-current={aba === a.id ? 'page' : undefined} style={{ display: 'flex', alignItems: 'center' }}>
-              {a.nome}
-            </NavLink>
-          ))}
-          <NavLink to="/plantao/curb65" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>CURB-65 ↗</NavLink>
-          <NavLink to="/plantao/dor-toracica" className="chip chip-claro" style={{ display: 'flex', alignItems: 'center' }}>HEART ↗</NavLink>
-        </nav>
+        <MenuTemas itens={ABAS} atual={aba} base="/calculadoras" rotulo="Calculadora" extras={[{ nome: 'CURB-65', para: '/plantao/curb65' }, { nome: 'HEART', para: '/plantao/dor-toracica' }]} />
       </header>
       <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
     </>

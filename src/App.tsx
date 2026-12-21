@@ -17,6 +17,8 @@ import { Privacidade } from './pages/Privacidade'
 import { Doencas } from './pages/Doencas'
 import { Diretrizes } from './pages/Diretrizes'
 import { Termos } from './pages/Termos'
+import { Anamnese } from './pages/Anamnese'
+import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
 import { IconeCalculadora, IconeCartoes, IconeCasa, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeTexto } from './components/Icones'
 import { Marca } from './components/Logo'
@@ -32,6 +34,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/calculadoras', nome: 'Calculadoras', icone: <IconeCalculadora tamanho={20} /> },
+      { rota: '/anamnese', nome: 'Anamnese guiada', icone: <IconeTexto tamanho={20} /> },
       { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeTexto tamanho={20} /> },
     ],
   },
@@ -39,6 +42,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
     titulo: 'Consulta',
     itens: [
       { rota: '/doencas', nome: 'Doenças', icone: <IconeEstetoscopio tamanho={20} /> },
+      { rota: '/perguntar', nome: 'Pergunte à IA', icone: <IconeBusca tamanho={20} /> },
       { rota: '/cid', nome: 'CID-10 e CID-11', icone: <IconeBusca tamanho={20} /> },
       { rota: '/diretrizes', nome: 'Diretrizes', icone: <IconeMarcador tamanho={20} /> },
       { rota: '/guias', nome: 'Consulta rápida', icone: <IconeRaio tamanho={20} /> },
@@ -200,6 +204,8 @@ export default function App() {
             <Route path="/calculadoras" element={<Calculadoras />} />
             <Route path="/paciente" element={<Paciente />} />
             <Route path="/guias" element={<Guias />} />
+            <Route path="/anamnese" element={<Anamnese />} />
+            <Route path="/perguntar" element={<Perguntar />} />
             <Route path="/guias/:aba" element={<Guias />} />
             <Route path="/paciente/:id" element={<Paciente />} />
             <Route path="/calculadoras/:aba" element={<Calculadoras />} />

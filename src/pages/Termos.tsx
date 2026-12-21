@@ -24,6 +24,7 @@ const SECOES: SecaoLegal[] = [
       'É uma ferramenta de estudo e de apoio, com conteúdo baseado nas diretrizes brasileiras citadas em cada tela, com a data da última conferência.',
       <><b>Nada no app substitui a avaliação, o julgamento e a conduta de um médico.</b> O Soldamed não é dispositivo médico, não faz diagnóstico e não decide tratamento. Diretrizes mudam e o conteúdo pode conter erros ou estar desatualizado: confira sempre a bula, o protocolo do seu serviço e a fonte original antes de qualquer decisão.</>,
       'Calculadoras, escores e doses são auxílios. A responsabilidade pela indicação, pela dose e pela prescrição é sempre de quem atende o paciente.',
+      'A busca com IA monta respostas automáticas a partir do conteúdo do app e pode errar, omitir ou misturar informações. Use-a só para localizar e estudar o conteúdo, e confira sempre na tela e na fonte citadas.',
     ],
   },
   {

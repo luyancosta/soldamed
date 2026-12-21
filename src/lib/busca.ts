@@ -86,6 +86,8 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Pneumotórax: tamanho, aspiração e dreno', tipo: 'Plantão · Urgência', rota: '/plantao/pneumotorax', termos: 'pneumotorax hipertensivo espontaneo primario secundario descompressao dreno toracico aspiracao' },
   { titulo: 'Epistaxe', tipo: 'Plantão · Urgência', rota: '/plantao/epistaxe', termos: 'epistaxe sangramento nasal nariz sangrando cauterizacao tamponamento oximetazolina' },
   { titulo: 'Hemocomponentes: indicações e doses', tipo: 'Plantão · Hematologia', rota: '/plantao/hemocomponentes', termos: 'transfusao hemacias concentrado plaquetas plasma crioprecipitado hemocomponentes sangue fibrinogenio' },
+  { titulo: 'Pergunte à IA', tipo: 'Ferramenta', rota: '/perguntar', termos: 'inteligencia artificial ia chat perguntar pergunta duvida assistente busca' },
+  { titulo: 'Anamnese guiada', tipo: 'Ferramenta', rota: '/anamnese', termos: 'anamnese historia clinica hda queixa principal roteiro perguntas prontuario semiologia' },
   { titulo: 'Otite média aguda: amoxicilina e quando observar', tipo: 'Plantão · Pediatria', rota: '/plantao/otite-media', termos: 'otite media aguda oma ouvido otalgia abaulamento timpano amoxicilina clavulanato crianca' },
   { titulo: 'Orquiepididimite', tipo: 'Plantão · Urologia', rota: '/plantao/orquiepididimite', termos: 'orquiepididimite epididimite orquite escroto agudo dor testicular ceftriaxona doxiciclina levofloxacino' },
   { titulo: 'Calázio e hordéolo (terçol)', tipo: 'Plantão · Oftalmologia', rota: '/plantao/calazio-hordeolo', termos: 'calazio hordeolo tercol palpebra compressa morna' },
