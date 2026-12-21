@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, alvarado, morfinaColica } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, tamanhoPneumotorax, doseHemocomponentes } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -481,5 +481,37 @@ describe('abdome', () => {
   })
   it('morfina 0,1 mg/kg', () => {
     expect(morfinaColica(70)).toBe(7)
+  })
+})
+
+describe('infecções e trauma', () => {
+  it('amoxicilina na leptospirose da criança: 50 mg/kg/dia de 8/8h, até 500 mg', () => {
+    expect(amoxicilinaLeptoCrianca(15)).toBe(250)
+    expect(amoxicilinaLeptoCrianca(40)).toBe(500)
+  })
+  it('pé diabético IWGDF', () => {
+    expect(grauPeDiabetico(1, false, false, 0)).toBe(1)
+    expect(grauPeDiabetico(2, false, false, 0)).toBe(2)
+    expect(grauPeDiabetico(2, true, false, 1)).toBe(3)
+    expect(grauPeDiabetico(0, false, true, 0)).toBe(3)
+    expect(grauPeDiabetico(3, false, false, 2)).toBe(4)
+  })
+  it('prednisona no loxoscelismo', () => {
+    expect(prednisonaLoxosceles(undefined, false)).toBe(40)
+    expect(prednisonaLoxosceles(20, true)).toBe(20)
+    expect(prednisonaLoxosceles(55, true)).toBe(40)
+  })
+  it('tamanho do pneumotórax pelo exemplo do Manual MSD (10 e 5 cm = 87,5%)', () => {
+    expect(tamanhoPneumotorax(5, 10)).toBe(87.5)
+    expect(tamanhoPneumotorax(10, 10)).toBeNull()
+  })
+  it('doses de hemocomponentes no adulto', () => {
+    expect(doseHemocomponentes(70, false)).toEqual({ crianca: false, plasmaMl: { min: 1050, max: 1400 }, crio: { unidades: { min: 7, max: 14 }, ml: null } })
+  })
+  it('doses de hemocomponentes na criança', () => {
+    const d = doseHemocomponentes(20, true)
+    expect(d).toMatchObject({ hemaciasMl: { min: 200, max: 300 }, plaquetasMl: { min: 100, max: 200 }, plaquetasMaxUnidade: 0.5, plasmaMl: { min: 200, max: 300 }, plasmaSangramentoMl: 400, crio: { unidades: { min: 2, max: 4 } } })
+    expect(doseHemocomponentes(60, true)).toMatchObject({ plaquetasMaxUnidade: 1, plasmaSangramentoMl: 1000 })
+    expect(doseHemocomponentes(4, true)).toMatchObject({ crio: { unidades: null, ml: { min: 20, max: 40 } } })
   })
 })

@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -73,6 +73,13 @@ const ABAS = [
   { id: 'hdb', nome: 'HDB' },
   { id: 'apendicite', nome: 'Apendicite' },
   { id: 'colica-nefretica', nome: 'Cólica nefrética' },
+  { id: 'leptospirose', nome: 'Leptospirose' },
+  { id: 'pe-diabetico', nome: 'Pé diabético' },
+  { id: 'fasciite', nome: 'Fasciíte necrosante' },
+  { id: 'araneismo', nome: 'Aranhas' },
+  { id: 'pneumotorax', nome: 'Pneumotórax' },
+  { id: 'epistaxe', nome: 'Epistaxe' },
+  { id: 'hemocomponentes', nome: 'Hemocomponentes' },
 ]
 
 function Curb65() {
@@ -2792,6 +2799,265 @@ function ColicaNefretica() {
   )
 }
 
+function Leptospirose() {
+  const [peso, setPeso] = useState('')
+  const am = amoxicilinaLeptoCrianca(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Leptospirose</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Suspeita: febre, cefaleia e mialgia (sobretudo nas panturrilhas, dolorosas à palpação) com exposição a enchente, lama, esgoto ou área de risco nos 30 dias anteriores. Tratar já, sem esperar exame.</div></div>
+      <div className="rotulo">Sinais de alerta (um basta para encaminhar ao hospital)</div>
+      <ul>
+        <li>Dispneia, tosse ou taquipneia; alteração urinária (em geral oligúria); sangramento, inclusive escarro com sangue; hipotensão; alteração da consciência; vômitos frequentes; arritmia; icterícia.</li>
+        <li>Sem sinal de alerta: tratamento ambulatorial e retorno em 24 a 72 horas.</li>
+      </ul>
+      <div className="rotulo">Ambulatorial (5 a 7 dias)</div>
+      <ul>
+        <li>Doxiciclina 100 mg VO de 12/12h. Não usar em menores de 9 anos, gestantes, nefropatas ou hepatopatas.</li>
+        <li>Ou amoxicilina 500 mg VO de 8/8h no adulto; 50 mg/kg/dia de 8/8h na criança.</li>
+      </ul>
+      <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
+      {am !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Amoxicilina {am} mg VO de 8/8h por 5 a 7 dias</div>
+          <div style={ESTILO_LINHAS}><span>50 mg/kg/dia, sem passar da dose do adulto.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Com sinal de alerta (internar)</div>
+      <ul>
+        <li>Penicilina G cristalina 1,5 milhão UI IV de 6/6h, ou ceftriaxona 1 g IV/dia (2 g/dia se o diagnóstico estiver em dúvida). Contraindicação: azitromicina 500 mg IV/dia.</li>
+        <li>Lesão renal não oligúrica: SF 0,9% 80 mL/kg/dia. Oligúrica: furosemida 100 mg IV em dose única antes.</li>
+        <li>Diálise (de preferência hemodiálise, iniciar em até 4 horas) se creatinina 4 mg/dL ou mais, ureia 150 mg/dL ou mais, entre outros critérios.</li>
+        <li>Pneumonite: UTI e suporte ventilatório precoces (de preferência ventilação mecânica protetora).</li>
+        <li>Notificar todo caso suspeito no Sinan.</li>
+      </ul>
+      <Fonte id="ms-nt-16-2024-leptospirose" />
+    </>
+  )
+}
+
+const SINAIS_LOCAIS_PE = ['Edema ou endurecimento local', 'Eritema acima de 0,5 cm ao redor da úlcera', 'Dor ou sensibilidade local', 'Calor local', 'Secreção purulenta']
+const SIRS_ITENS = ['Temperatura acima de 38 °C ou abaixo de 36 °C', 'FC acima de 90', 'FR acima de 20 ou PaCO2 abaixo de 32', 'Leucócitos acima de 12.000 ou abaixo de 4.000, ou mais de 10% de bastões']
+
+function PeDiabetico() {
+  const [locais, alternarLocais] = useConjunto()
+  const [extensao, alternarExtensao] = useConjunto()
+  const [sirs, alternarSirs] = useConjunto()
+  const [origem, setOrigem] = useState<number | null>(null)
+  const g = grauPeDiabetico(locais.size, extensao.has(0), extensao.has(1), sirs.size)
+  const hosp = origem === 1
+  const esquema =
+    g === 2 ? (hosp ? 'Clindamicina + ciprofloxacino 500 mg de 12/12h, ou levofloxacino 500 mg/dia + metronidazol 500 mg de 8/8h. 1 a 2 semanas (até 4 se cicatrizar devagar).' : 'VO: cefalexina 1 g de 6/6h, amoxicilina-clavulanato 500/125 mg de 8/8h, clindamicina ou SMX-TMP 800/160 mg de 12/12h. 1 a 2 semanas (até 4 se cicatrizar devagar).')
+    : g === 3 ? (hosp ? 'Piperacilina-tazobactam 4 g/0,5 g IV de 8/8h + vancomicina 1 g IV de 12/12h (ou teicoplanina 400 mg de 12/12h). 2 a 4 semanas.' : 'Amoxicilina-clavulanato 500/125 mg de 8/8h, ou clindamicina + ciprofloxacino 500 mg VO ou 400 mg IV de 12/12h, ou ceftriaxona 1 g IV de 12/12h + metronidazol 500 mg de 8/8h. Pode começar IV e passar para VO com a melhora. 2 a 4 semanas.')
+    : g === 4 ? 'IV: clindamicina 900 mg de 8/8h + ciprofloxacino 400 mg de 12/12h, ou cefepima 2 g de 12/12h + metronidazol 500 mg de 8/8h, ou meropenem 1 g de 8/8h, ou piperacilina-tazobactam 4 g/0,5 g de 8/8h; associar vancomicina 1 g de 12/12h ou teicoplanina 400 mg de 12/12h. 2 a 4 semanas.'
+    : 'Sem infecção: não usar antibiótico; cuidar da úlcera.'
+  return (
+    <>
+      <h2 className="titulo-secao">Pé diabético infectado</h2>
+      <div className="rotulo">Sinais locais</div>
+      <Checklist itens={SINAIS_LOCAIS_PE} marcados={locais} alternar={alternarLocais} />
+      <div className="rotulo">Extensão</div>
+      <Checklist itens={['Eritema de 2 cm ou mais da margem da úlcera', 'Atinge tendão, músculo, articulação ou osso (ou abscesso)']} marcados={extensao} alternar={alternarExtensao} />
+      <div className="rotulo">SRIS</div>
+      <Checklist itens={SIRS_ITENS} marcados={sirs} alternar={alternarSirs} />
+      <Opcoes titulo="Origem" opcoes={['Comunidade, sem antibiótico nos últimos 30 dias', 'Ligada a serviço de saúde ou com antibiótico nos últimos 30 dias']} valor={origem} onChange={setOrigem} />
+      <div className={`resultado ${g === 4 ? 'r-alto' : g === 3 ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">IWGDF {g}: {g === 1 ? 'não infectado' : g === 2 ? 'infecção leve' : g === 3 ? 'infecção moderada' : 'infecção grave'}</div>
+        <div style={ESTILO_LINHAS}><span>{esquema}</span></div>
+      </div>
+      <ul>
+        <li>Clindamicina: 900 mg de 8/8h é a dose IV. Por via oral, a bula vai de 900 a 1.800 mg/dia em 3 ou 4 tomadas (300 a 600 mg de 8/8h).</li>
+        <li>Internar todas as infecções graves e moderadas. Iniciar IV nas graves; tratar as leves e a maioria das moderadas por via oral, desde o início ou após a fase IV.</li>
+        <li>Osteomielite (marcar "(O)"): probe-to-bone, VHS ou PCR e radiografia de início; ressonância é o exame de referência. Antibiótico por até 6 semanas; a ressecção cirúrgica do osso infectado tem sido o tratamento padrão.</li>
+        <li>Biópsia óssea percutânea ou cirúrgica, com técnica asséptica, nunca através da úlcera; de preferência pelo menos 2 semanas após o fim do antibiótico.</li>
+        <li>Doses para função renal normal.</li>
+      </ul>
+      <Fonte id="sbd-pe-diabetico-2023" />
+      <Fonte id="sms-sp-pe-diabetico-2022" />
+      <Fonte id="bula-clindamicina-oral" />
+      <Fonte id="bula-piperacilina-tazobactam" />
+    </>
+  )
+}
+
+function Fasciite() {
+  return (
+    <>
+      <h2 className="titulo-secao">Fasciíte necrosante</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Dor desproporcional ao exame é o sinal precoce (pode faltar no pé neuropático). Bolhas, equimose, crepitação ou toxicidade sistêmica: cirurgia imediata. Não esperar imagem.</div></div>
+      <ul>
+        <li>Quadro: pele quente, vermelha e edemaciada que evolui com bolhas, crepitação e gangrena; febre alta, taquicardia, confusão e hipotensão; pode haver síndrome do choque tóxico.</li>
+        <li>Apoio diagnóstico: leucocitose, PCR alta, gás em partes moles na radiografia, hemocultura positiva. Tomografia e ressonância ajudam, mas não podem atrasar o tratamento.</li>
+        <li>Na cirurgia: exsudato cinzento, fáscia friável, sem pus.</li>
+      </ul>
+      <div className="rotulo">Tratamento</div>
+      <ul>
+        <li>Desbridamento cirúrgico amplo, até a pele se separar da fáscia profunda, repetido a cada 1 a 2 dias. Cirurgia insuficiente é o erro mais comum; pode precisar de amputação.</li>
+        <li>Antibiótico IV com 2 ou mais drogas, cobrindo aeróbios e anaeróbios: vancomicina (ou linezolida ou daptomicina) com piperacilina-tazobactam; ou carbapenêmico; ou ceftriaxona com metronidazol; ou quinolona com metronidazol. Ajustar pela cultura.</li>
+        <li>Suspeita de clostrídio (gangrena gasosa): penicilina com clindamicina.</li>
+        <li>Mortalidade de 20 a 30% mesmo tratada; pior com atraso e desbridamento insuficiente.</li>
+      </ul>
+      <Fonte id="msd-fasciite" />
+      <Fonte id="msd-clostridio" />
+    </>
+  )
+}
+
+function Araneismo() {
+  const [tipo, setTipo] = useState<number | null>(null)
+  const [grav, setGrav] = useState<number | null>(null)
+  const [crianca, setCrianca] = useState<number | null>(null)
+  const [peso, setPeso] = useState('')
+  const g = grav !== null ? (['leve', 'moderado', 'grave'] as const)[grav] : null
+  const pred = prednisonaLoxosceles(num(peso), crianca === 1)
+  return (
+    <>
+      <h2 className="titulo-secao">Acidentes por aranha</h2>
+      <Opcoes titulo="Aranha" opcoes={['Marrom (Loxosceles): picada pouco dolorosa, lesão que necrosa em dias', 'Armadeira (Phoneutria): dor intensa imediata no local']} valor={tipo} onChange={(i) => { setTipo(i); setGrav(null) }} />
+      {tipo === 0 ? (
+        <Opcoes titulo="Gravidade" opcoes={['Leve: aranha não identificada ou lesão incaracterística, sem sistêmico', 'Moderado: lesão sugestiva, exantema ou febre, sem hemólise', 'Grave: hemólise intravascular (forma cutâneo-visceral)']} valor={grav} onChange={setGrav} />
+      ) : tipo === 1 ? (
+        <Opcoes titulo="Gravidade" opcoes={['Leve: dor, edema, eritema, sudorese e piloereção locais', 'Moderado: dor intensa, sudorese, vômitos ocasionais, agitação, hipertensão', 'Grave: sudorese profusa, sialorreia, vômitos profusos, priapismo, choque ou edema pulmonar']} valor={grav} onChange={setGrav} />
+      ) : null}
+      {tipo !== null && g ? (
+        <div className={`resultado ${g === 'grave' ? 'r-alto' : g === 'moderado' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{g === 'leve' ? 'Sem soro' : tipo === 0 ? `${ANTIVENENO_ARANHA.loxosceles[g]} ampolas de soro antiloxoscélico ou antiaracnídico IV` : `${ANTIVENENO_ARANHA.phoneutria[g]} ampolas de soro antiaracnídico IV`}</div>
+          <div style={ESTILO_LINHAS}><span>{tipo === 0 ? (g === 'leve' ? 'Acompanhar a lesão.' : 'Mais prednisona por 5 dias. O soro funciona menos depois de 36 horas.') : 'Analgesia em todos os casos.'}</span></div>
+        </div>
+      ) : null}
+      {tipo === 0 && g && g !== 'leve' ? (
+        <>
+          <Opcoes titulo="Paciente" opcoes={['Adulto', 'Criança']} valor={crianca} onChange={setCrianca} />
+          {crianca === 1 ? <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" /> : null}
+          {crianca !== null && pred !== null ? (
+            <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">Prednisona {pred} mg/dia por 5 dias</div>
+              <div style={ESTILO_LINHAS}><span>Adulto 40 mg/dia; criança 1 mg/kg/dia.</span></div>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+      {tipo === 1 ? (
+        <ul>
+          <li>Dor: infiltração de lidocaína 2% sem vasoconstritor no local ou troncular; se a dor voltar, repetir, em geral a cada 60 minutos.</li>
+          <li>Sem resposta: meperidina 50 a 100 mg IM no adulto ou 1 mg/kg IM na criança.</li>
+        </ul>
+      ) : null}
+      <ul>
+        <li>Viúva-negra (Latrodectus): tratamento de suporte. Compressa de gelo e depois morna; diazepam 5 a 10 mg IV no adulto (1 a 2 mg na criança) de 4/4h; gluconato de cálcio 10% 10 a 20 mL IV lento (criança 1 mg/kg) de 4/4h; clorpromazina 25 a 50 mg IV de 8/8h (criança 0,55 mg/kg); analgésico. Observar ao menos 24 horas.</li>
+        <li>Dúvidas: Disque-Intoxicação 0800 722 6001 (liga para o CIATox da região).</li>
+      </ul>
+      <Fonte id="gvs-araneismo" />
+      <Fonte id="conitec-agrotoxicos-cap3-glifosato" />
+    </>
+  )
+}
+
+function Pneumotorax() {
+  const [pulmao, setPulmao] = useState('')
+  const [hemi, setHemi] = useState('')
+  const t = tamanhoPneumotorax(num(pulmao), num(hemi))
+  return (
+    <>
+      <h2 className="titulo-secao">Pneumotórax</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Hipertensivo (suspeitar em hipotensão súbita no paciente em ventilação mecânica): descompressão imediata com cateter 14 ou 16 G no 2º espaço intercostal, linha hemiclavicular, sem esperar radiografia; depois drenagem.</div></div>
+      <div className="rotulo">Tamanho na radiografia</div>
+      <Campo rotulo="Largura do pulmão" valor={pulmao} onChange={setPulmao} unidade="cm" />
+      <Campo rotulo="Largura do hemitórax" valor={hemi} onChange={setHemi} unidade="cm" />
+      {t !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Pneumotórax de cerca de {fmt(t)}%</div>
+          <div style={ESTILO_LINHAS}><span>1 − (pulmão³ ÷ hemitórax³). Aderências tornam a conta pouco confiável.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Conduta</div>
+      <ul>
+        <li>Primário sem sintomas e estável: observar, qualquer que seja o tamanho. Radiografia em cerca de 4 horas e depois semanal até resolver.</li>
+        <li>Primário com sintomas: aspiração com cateter de 7 a 9 Fr no 2º espaço intercostal; retirar até cerca de 4 L. Reexpandiu: tirar o cateter ou deixar com válvula de Heimlich. Não reexpandiu: dreno e internação.</li>
+        <li>Secundário (com doença pulmonar) e traumático: dreno de pequeno calibre (menos de 14 Fr) e internação.</li>
+        <li>Oxigênio não é rotina no primário sem hipoxemia.</li>
+        <li>Prevenir recorrência (de preferência videotoracoscopia): após o 2º episódio primário, no secundário, após hipertensivo ou em pilotos e mergulhadores. Parar de fumar.</li>
+      </ul>
+      <Fonte id="msd-pneumotorax" />
+    </>
+  )
+}
+
+function Epistaxe() {
+  return (
+    <>
+      <h2 className="titulo-secao">Epistaxe</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sinais de alerta: hipovolemia ou choque, uso de anticoagulante, sinais de distúrbio de coagulação, sangramento que não cede à compressão nem ao vasoconstritor, recorrências sem causa aparente.</div></div>
+      <div className="rotulo">Anterior (a maioria, área de Kiesselbach)</div>
+      <ul>
+        <li>Paciente sentado, se possível; comprimir as asas do nariz por 10 minutos sem soltar. Se falhar, clipe nasal.</li>
+        <li>Não parou: algodão com vasoconstritor tópico (oximetazolina) e anestésico local; depois cauterização química (nitrato de prata) ou elétrica de um ponto visível. Evitar cauterização agressiva ou dos dois lados do septo (risco de perfuração).</li>
+        <li>Ainda sangrando ou sem ponto visível: tampão expansível ou balão nasal; gaze com vaselina como último recurso.</li>
+      </ul>
+      <div className="rotulo">Posterior (sangue na orofaringe sem fonte anterior)</div>
+      <ul>
+        <li>Balão comercial ou tamponamento posterior com gaze; sedação e analgesia IV podem ser necessárias; internação obrigatória.</li>
+        <li>Sem controle: ligadura arterial endoscópica (esfenopalatina) ou embolização.</li>
+      </ul>
+      <ul>
+        <li>Perguntar por AAS, anti-inflamatório e anticoagulante; tratar distúrbio de coagulação; transfundir conforme hemoglobina, sintomas e sinais vitais.</li>
+        <li>Hemograma e coagulograma se sangramento grave ou recorrente com sinais de distúrbio hemorrágico.</li>
+      </ul>
+      <Fonte id="msd-epistaxe" />
+      <Fonte id="msd-epistaxe-cauterizacao" />
+    </>
+  )
+}
+
+function Hemocomponentes() {
+  const [paciente, setPaciente] = useState<number | null>(null)
+  const [peso, setPeso] = useState('')
+  const d = paciente === null ? null : doseHemocomponentes(num(peso), paciente === 1)
+  return (
+    <>
+      <h2 className="titulo-secao">Hemocomponentes</h2>
+      <div className="rotulo">Adulto: concentrado de hemácias</div>
+      <ul>
+        <li>Alvo de cerca de 7 g/dL no estável; cerca de 8 em situações específicas, avaliadas caso a caso. Sintomas de hipóxia tecidual (confusão, hipotensão, dispneia em repouso, dor torácica) pesam na decisão.</li>
+        <li>Sem sangramento agudo grave: 1 unidade por vez e reavaliar. Cada unidade sobe cerca de 1 g/dL de Hb e 3% de hematócrito. Correr em 1 a 2 horas, nunca mais de 4.</li>
+      </ul>
+      <div className="rotulo">Adulto: plaquetas profiláticas</div>
+      <ul>
+        <li>10.000 ou menos no estável; 20.000 ou menos com febre, sepse, mucosite, hemodiálise ou coagulopatia; 50.000 ou menos com anticoagulação plena.</li>
+        <li>Procedimentos: cateter central 10.000 a 30.000; punção lombar diagnóstica 20.000 (transfundir entre 20.000 e 50.000); peridural 80.000; cirurgia grande 50.000; cirurgia do neuroeixo 100.000.</li>
+        <li>Dose: 1 pool ou 1 aférese, sobe cerca de 30.000.</li>
+      </ul>
+      <div className="rotulo">Adulto: plasma e crioprecipitado</div>
+      <ul>
+        <li>Plasma: sangramento crítico ou procedimento de alto risco com TP ou TTPa 1,5 vez o normal. Não serve para expandir volume nem repor albumina.</li>
+        <li>Crioprecipitado: fibrinogênio abaixo de 100 mg/dL com outros fatores de risco; no sangramento grave, abaixo de 150 (abaixo de 200 no pós-parto). Sobe 60 a 100 mg/dL.</li>
+        <li>Choque hemorrágico: seguir o protocolo de transfusão maciça.</li>
+      </ul>
+      <Opcoes titulo="Calcular dose para" opcoes={['Adulto', 'Criança']} valor={paciente} onChange={setPaciente} />
+      {paciente !== null ? <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" /> : null}
+      {d ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div style={ESTILO_LINHAS}>
+            {d.crianca ? (
+              <>
+                <span>Hemácias: {d.hemaciasMl.min} a {d.hemaciasMl.max} mL (10 a 15 mL/kg; máximo 1 unidade), em 2 a 4 horas.</span>
+                <span>Plaquetas: {d.plaquetasMl.min} a {d.plaquetasMl.max} mL (5 a 10 mL/kg; máximo {d.plaquetasMaxUnidade === 1 ? '1 unidade' : 'meia unidade'}).</span>
+                <span>Plasma: {d.plasmaMl.min} a {d.plasmaMl.max} mL (10 a 15 mL/kg); {d.plasmaSangramentoMl} mL se sangramento (20 mL/kg; máximo 1.000 mL).</span>
+              </>
+            ) : (
+              <span>Plasma: {d.plasmaMl.min} a {d.plasmaMl.max} mL (15 a 20 mL/kg), em 30 minutos a 4 horas.</span>
+            )}
+            <span>Crioprecipitado: {d.crio.unidades ? `${d.crio.unidades.min === d.crio.unidades.max ? d.crio.unidades.min : `${d.crio.unidades.min} a ${d.crio.unidades.max}`} unidade${d.crio.unidades.max > 1 ? 's' : ''} (1 a 2 a cada 10 kg)` : `${d.crio.ml?.min} a ${d.crio.ml?.max} mL (5 a 10 mL/kg)`}.</span>
+          </div>
+        </div>
+      ) : null}
+      <Fonte id="hc-ufmg-hemocomponentes-2026" />
+      <Fonte id="hc-ufmg-hemocomponentes-pediatria" />
+      <Fonte id="hc-ufmg-hemocomponentes-emergencia" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -2846,7 +3112,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

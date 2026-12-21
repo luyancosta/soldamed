@@ -816,3 +816,52 @@ export function morfinaColica(pesoKg: number | undefined) {
   if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
   return Math.round(pesoKg * 0.1 * 10) / 10
 }
+
+// ---------------------------------------------------------------------------
+// Infecções e trauma
+/** Leptospirose: amoxicilina na criança 50 mg/kg/dia de 8/8h, sem passar da dose do adulto (500 mg). */
+export function amoxicilinaLeptoCrianca(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 150)) return null
+  return Math.min(500, Math.round((pesoKg * 50) / 3))
+}
+/** Pé diabético (IWGDF/IDSA): 1 não infectado, 2 leve, 3 moderada, 4 grave. */
+export function grauPeDiabetico(sinaisLocais: number, eritemaMaisDe2cm: boolean, estruturasProfundas: boolean, criteriosSris: number) {
+  if (sinaisLocais < 2 && !estruturasProfundas) return 1
+  if (criteriosSris >= 2) return 4
+  if (eritemaMaisDe2cm || estruturasProfundas) return 3
+  return 2
+}
+/** Loxoscelismo: prednisona 40 mg/dia no adulto ou 1 mg/kg/dia na criança, por 5 dias. */
+export function prednisonaLoxosceles(pesoKg: number | undefined, crianca: boolean) {
+  if (!crianca) return 40
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 100)) return null
+  return Math.min(40, Math.round(pesoKg))
+}
+export const ANTIVENENO_ARANHA = {
+  loxosceles: { leve: 0, moderado: 5, grave: 10 },
+  phoneutria: { leve: '0', moderado: '2 a 4', grave: '5 a 10' },
+} as const
+/** Tamanho do pneumotórax: 1 − (pulmão³ ÷ hemitórax³), em %. */
+export function tamanhoPneumotorax(pulmaoCm: number | undefined, hemitoraxCm: number | undefined) {
+  if (!pulmaoCm || !hemitoraxCm || !(hemitoraxCm > 0 && hemitoraxCm <= 40) || !(pulmaoCm > 0 && pulmaoCm < hemitoraxCm)) return null
+  return Math.round((1 - Math.pow(pulmaoCm, 3) / Math.pow(hemitoraxCm, 3)) * 1000) / 10
+}
+/** Hemocomponentes por peso. Adulto: plasma 15–20 mL/kg; crioprecipitado 1–2 U a cada 10 kg.
+ *  Criança: hemácias 10–15 mL/kg (máx. 1 U); plaquetas 5–10 mL/kg (máx. ½ U abaixo de 22 kg, 1 U a partir de 22 kg);
+ *  plasma 10–15 mL/kg, 20 mL/kg se sangramento (máx. 1.000 mL); crioprecipitado 1–2 U/10 kg a partir de 5 kg, 5–10 mL/kg abaixo de 5 kg. */
+export function doseHemocomponentes(pesoKg: number | undefined, crianca: boolean) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= (crianca ? 100 : 300))) return null
+  const crio = pesoKg >= 5
+    ? { unidades: { min: Math.max(1, Math.round(pesoKg / 10)), max: Math.max(1, Math.round(pesoKg / 5)) }, ml: null }
+    : { unidades: null, ml: { min: Math.round(pesoKg * 5), max: Math.round(pesoKg * 10) } }
+  if (!crianca) return { crianca: false as const, plasmaMl: { min: Math.round(pesoKg * 15), max: Math.round(pesoKg * 20) }, crio }
+  return {
+    crianca: true as const,
+    hemaciasMl: { min: Math.round(pesoKg * 10), max: Math.round(pesoKg * 15) },
+    plaquetasMl: { min: Math.round(pesoKg * 5), max: Math.round(pesoKg * 10) },
+    plaquetasMaxUnidade: pesoKg < 22 ? 0.5 : 1,
+    plasmaMl: { min: Math.min(1000, Math.round(pesoKg * 10)), max: Math.min(1000, Math.round(pesoKg * 15)) },
+    plasmaSangramentoMl: Math.min(1000, Math.round(pesoKg * 20)),
+    crio,
+  }
+}
