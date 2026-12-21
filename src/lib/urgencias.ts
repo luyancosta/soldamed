@@ -479,3 +479,95 @@ export function dantroleno(pesoKg: number | undefined) {
   if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
   return { min: Math.round(pesoKg), max: Math.round(2 * pesoKg) }
 }
+
+// ---------------------------------------------------------------------------
+// Raiva: profilaxia pós-exposição (NT 8/2022 e NT 134/2022-CGZV/DEIDT/SVS/MS)
+export type AnimalRaiva = 'cao-gato-observavel' | 'cao-gato-risco' | 'silvestre' | 'producao' | 'roedor'
+export type ExposicaoRaiva = 'indireto' | 'leve' | 'grave'
+export type CondutaRaiva = {
+  vacina: boolean
+  soro: boolean
+  observar: boolean
+  avaliarVigilancia: boolean
+  /** Para cão ou gato em observação: o que fazer se ele morrer, sumir ou adoecer. */
+  seAnimalAdoecer: { vacina: boolean; soro: boolean } | null
+}
+export function profilaxiaRaiva(animal: AnimalRaiva, exposicao: ExposicaoRaiva): CondutaRaiva {
+  const nada: CondutaRaiva = { vacina: false, soro: false, observar: false, avaliarVigilancia: false, seAnimalAdoecer: null }
+  if (animal === 'roedor' || exposicao === 'indireto') return nada
+  if (animal === 'silvestre') return { ...nada, vacina: true, soro: true }
+  if (animal === 'producao') return { ...nada, avaliarVigilancia: true }
+  if (animal === 'cao-gato-observavel') return { ...nada, observar: true, seAnimalAdoecer: { vacina: true, soro: exposicao === 'grave' } }
+  return { ...nada, vacina: true, soro: exposicao === 'grave' }
+}
+/** SAR 40 UI/kg (200 UI/mL) e IGHAR 20 UI/kg (150 UI/mL). */
+export const SORO_ANTIRRABICO = { sarUiKg: 40, sarUiMl: 200, igharUiKg: 20, igharUiMl: 150 } as const
+export function soroAntirrabico(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const sarUi = Math.round(SORO_ANTIRRABICO.sarUiKg * pesoKg)
+  const igharUi = Math.round(SORO_ANTIRRABICO.igharUiKg * pesoKg)
+  return {
+    sarUi,
+    sarMl: Math.round((sarUi / SORO_ANTIRRABICO.sarUiMl) * 10) / 10,
+    igharUi,
+    igharMl: Math.round((igharUi / SORO_ANTIRRABICO.igharUiMl) * 10) / 10,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tétano após ferimento (Guia de Vigilância em Saúde, MS)
+export type HistoriaTetano = 'incerta' | 'menos5' | '5a10' | 'mais10'
+export const IMUNIZACAO_PASSIVA_TETANO = { satUi: 5000, ighatUi: 250 } as const
+export function profilaxiaTetano(historia: HistoriaTetano, altoRisco: boolean, imunodeprimidoDesnutridoIdoso: boolean, cuidadoInadequado: boolean) {
+  if (historia === 'incerta') return { vacina: 'esquema', passiva: altoRisco } as const
+  if (historia === 'menos5') return { vacina: 'nenhuma', passiva: false } as const
+  if (historia === '5a10') return { vacina: altoRisco ? 'reforco' : 'nenhuma', passiva: altoRisco && imunodeprimidoDesnutridoIdoso } as const
+  return { vacina: 'reforco', passiva: altoRisco && (imunodeprimidoDesnutridoIdoso || cuidadoInadequado) } as const
+}
+
+// ---------------------------------------------------------------------------
+// Acidente ofídico (PCDT Acidentes Ofídicos, Portaria SECTICS/MS nº 83/2025)
+export type TipoOfidico = 'botropico' | 'laquetico' | 'crotalico' | 'elapidico'
+export type GravidadeVeneno = 'leve' | 'moderado' | 'grave'
+export const ANTIVENENO_OFIDICO: Record<TipoOfidico, { soro: string; ampolas: Partial<Record<GravidadeVeneno, number>> }> = {
+  botropico: { soro: 'SAB, SABL ou SABC', ampolas: { leve: 3, moderado: 6, grave: 12 } },
+  laquetico: { soro: 'SABL', ampolas: { moderado: 10, grave: 20 } },
+  crotalico: { soro: 'SAC ou SABC', ampolas: { leve: 5, moderado: 10, grave: 20 } },
+  elapidico: { soro: 'SAEla (antielapídico bivalente)', ampolas: { leve: 0, moderado: 5, grave: 10 } },
+}
+/** Frascos-ampola; null quando a classificação não existe para o tipo (laquético leve). */
+export function ampolasOfidico(tipo: TipoOfidico, gravidade: GravidadeVeneno): number | null {
+  return ANTIVENENO_OFIDICO[tipo].ampolas[gravidade] ?? null
+}
+
+// ---------------------------------------------------------------------------
+// Escorpionismo (PCDT Acidentes Escorpiônicos, Portaria nº 59/2025)
+export const ANTIVENENO_ESCORPIAO: Record<GravidadeVeneno, number> = { leve: 0, moderado: 3, grave: 6 }
+export const ESCORPIAO_MAX_AMPOLAS = 6
+
+// ---------------------------------------------------------------------------
+// Intoxicação por paracetamol (MSD 2026; bula da acetilcisteína injetável, Anvisa 2025)
+export function doseParacetamolIngerida(pesoKg: number | undefined, gramas: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300) || !gramas || !(gramas > 0 && gramas <= 200)) return null
+  const mgKg = Math.round(((gramas * 1000) / pesoKg) * 10) / 10
+  return { mgKg, toxica: mgKg >= 150 }
+}
+/** Linha de tratamento do nomograma de Rumack-Matthew: 150 mcg/mL às 4 h, caindo pela metade a cada 4 h, até 24 h. */
+export function linhaNomogramaParacetamol(horas: number | undefined): number | null {
+  if (horas === undefined || !(horas >= 4 && horas <= 24)) return null
+  return Math.round(150 * Math.pow(2, -(horas - 4) / 4) * 10) / 10
+}
+/** Acetilcisteína IV em 3 bolsas (21 h), volumes de diluente conforme a faixa de peso da bula. Solução 100 mg/mL. */
+export function acetilcisteinaIv(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const etapas = [
+    { mgKg: 150, tempo: '60 min', ml40: 200, ml20: 100, mlKg: 3 },
+    { mgKg: 50, tempo: '4 h', ml40: 500, ml20: 250, mlKg: 7 },
+    { mgKg: 100, tempo: '16 h', ml40: 1000, ml20: 500, mlKg: 14 },
+  ]
+  return etapas.map((e) => {
+    const mg = Math.round(e.mgKg * pesoKg)
+    const diluenteMl = pesoKg >= 40 ? e.ml40 : pesoKg >= 20 ? e.ml20 : Math.round(e.mlKg * pesoKg)
+    return { mgKg: e.mgKg, mg, mlSolucao: Math.round((mg / 100) * 10) / 10, diluenteMl, tempo: e.tempo }
+  })
+}

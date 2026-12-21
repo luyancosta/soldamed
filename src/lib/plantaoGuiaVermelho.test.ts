@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -230,4 +230,90 @@ describe('fratura exposta, TWIST, Hunter, dantroleno', () => {
     expect(criteriosHunter({ ...nada, hipertonia: true, temperaturaAcima38: true, clonusOcular: true })).toBe(true)
   })
   it('dantroleno 1–2 mg/kg', () => expect(dantroleno(70)).toEqual({ min: 70, max: 140 }))
+})
+
+describe('raiva: profilaxia pós-exposição (NT 8/2022 e 134/2022)', () => {
+  it('cão ou gato observável: observar 10 dias sem iniciar, mesmo no acidente grave', () => {
+    const c = profilaxiaRaiva('cao-gato-observavel', 'grave')
+    expect(c.vacina).toBe(false)
+    expect(c.soro).toBe(false)
+    expect(c.observar).toBe(true)
+    expect(c.seAnimalAdoecer).toEqual({ vacina: true, soro: true })
+    expect(profilaxiaRaiva('cao-gato-observavel', 'leve').seAnimalAdoecer).toEqual({ vacina: true, soro: false })
+  })
+  it('cão ou gato suspeito ou não observável: leve vacina, grave soro + vacina', () => {
+    expect(profilaxiaRaiva('cao-gato-risco', 'leve')).toMatchObject({ vacina: true, soro: false })
+    expect(profilaxiaRaiva('cao-gato-risco', 'grave')).toMatchObject({ vacina: true, soro: true })
+  })
+  it('morcego e silvestre: sempre soro + vacina; roedor e contato indireto: nada', () => {
+    expect(profilaxiaRaiva('silvestre', 'leve')).toMatchObject({ vacina: true, soro: true })
+    expect(profilaxiaRaiva('roedor', 'grave')).toMatchObject({ vacina: false, soro: false, observar: false })
+    expect(profilaxiaRaiva('cao-gato-risco', 'indireto')).toMatchObject({ vacina: false, soro: false })
+    expect(profilaxiaRaiva('producao', 'grave').avaliarVigilancia).toBe(true)
+  })
+  it('SAR 40 UI/kg a 200 UI/mL e IGHAR 20 UI/kg a 150 UI/mL (exemplos da NT 8/2022)', () => {
+    expect(soroAntirrabico(10)).toEqual({ sarUi: 400, sarMl: 2, igharUi: 200, igharMl: 1.3 })
+    expect(soroAntirrabico(50)).toEqual({ sarUi: 2000, sarMl: 10, igharUi: 1000, igharMl: 6.7 })
+    expect(soroAntirrabico(100)?.sarMl).toBe(20)
+    expect(soroAntirrabico(0)).toBeNull()
+  })
+})
+
+describe('tétano após ferimento (Guia de Vigilância em Saúde)', () => {
+  it('incerta ou menos de 3 doses: esquema; soro só no alto risco', () => {
+    expect(profilaxiaTetano('incerta', false, false, false)).toEqual({ vacina: 'esquema', passiva: false })
+    expect(profilaxiaTetano('incerta', true, false, false)).toEqual({ vacina: 'esquema', passiva: true })
+  })
+  it('última dose há menos de 5 anos: nada', () => {
+    expect(profilaxiaTetano('menos5', true, true, true)).toEqual({ vacina: 'nenhuma', passiva: false })
+  })
+  it('5 a 10 anos: reforço só no alto risco; soro se imunodeprimido, desnutrido grave ou idoso', () => {
+    expect(profilaxiaTetano('5a10', false, true, true)).toEqual({ vacina: 'nenhuma', passiva: false })
+    expect(profilaxiaTetano('5a10', true, false, true)).toEqual({ vacina: 'reforco', passiva: false })
+    expect(profilaxiaTetano('5a10', true, true, false)).toEqual({ vacina: 'reforco', passiva: true })
+  })
+  it('10 anos ou mais: reforço; soro no alto risco com situação especial', () => {
+    expect(profilaxiaTetano('mais10', false, true, true)).toEqual({ vacina: 'reforco', passiva: false })
+    expect(profilaxiaTetano('mais10', true, false, false)).toEqual({ vacina: 'reforco', passiva: false })
+    expect(profilaxiaTetano('mais10', true, false, true)).toEqual({ vacina: 'reforco', passiva: true })
+  })
+})
+
+describe('acidentes por animais peçonhentos (PCDT 2025)', () => {
+  it('frascos de antiveneno ofídico por tipo e gravidade', () => {
+    expect(ampolasOfidico('botropico', 'leve')).toBe(3)
+    expect(ampolasOfidico('botropico', 'grave')).toBe(12)
+    expect(ampolasOfidico('laquetico', 'leve')).toBeNull()
+    expect(ampolasOfidico('laquetico', 'grave')).toBe(20)
+    expect(ampolasOfidico('crotalico', 'moderado')).toBe(10)
+    expect(ampolasOfidico('elapidico', 'leve')).toBe(0)
+    expect(ampolasOfidico('elapidico', 'grave')).toBe(10)
+  })
+  it('escorpião: leve sem soro, moderado 3, grave 6, máximo 6', () => {
+    expect(ANTIVENENO_ESCORPIAO).toEqual({ leve: 0, moderado: 3, grave: 6 })
+    expect(ESCORPIAO_MAX_AMPOLAS).toBe(6)
+  })
+})
+
+describe('intoxicação por paracetamol', () => {
+  it('dose ingerida: tóxica a partir de 150 mg/kg', () => {
+    expect(doseParacetamolIngerida(70, 10)).toEqual({ mgKg: 142.9, toxica: false })
+    expect(doseParacetamolIngerida(60, 10)).toEqual({ mgKg: 166.7, toxica: true })
+    expect(doseParacetamolIngerida(undefined, 10)).toBeNull()
+  })
+  it('linha do nomograma: 150 às 4 h, 75 às 8 h, 4,7 às 24 h', () => {
+    expect(linhaNomogramaParacetamol(4)).toBe(150)
+    expect(linhaNomogramaParacetamol(8)).toBe(75)
+    expect(linhaNomogramaParacetamol(24)).toBe(4.7)
+    expect(linhaNomogramaParacetamol(3)).toBeNull()
+  })
+  it('acetilcisteína IV 150/50/100 mg/kg com diluente pela faixa de peso da bula', () => {
+    const a = acetilcisteinaIv(70)!
+    expect(a.map((e) => e.mg)).toEqual([10500, 3500, 7000])
+    expect(a.map((e) => e.diluenteMl)).toEqual([200, 500, 1000])
+    expect(a[0].mlSolucao).toBe(105)
+    expect(acetilcisteinaIv(30)!.map((e) => e.diluenteMl)).toEqual([100, 250, 500])
+    expect(acetilcisteinaIv(15)!.map((e) => e.diluenteMl)).toEqual([45, 105, 210])
+    expect(acetilcisteinaIv(40)![0].diluenteMl).toBe(200)
+  })
 })

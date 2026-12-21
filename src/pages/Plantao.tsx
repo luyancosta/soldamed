@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -46,6 +46,11 @@ const ABAS = [
   { id: 'snm', nome: 'Síndrome neuroléptica maligna' },
   { id: 'serotoninergica', nome: 'Síndrome serotoninérgica' },
   { id: 'torcao-testicular', nome: 'Torção testicular' },
+  { id: 'raiva', nome: 'Raiva (pós-exposição)' },
+  { id: 'tetano', nome: 'Tétano (ferimento)' },
+  { id: 'ofidismo', nome: 'Acidente ofídico' },
+  { id: 'escorpionismo', nome: 'Escorpionismo' },
+  { id: 'paracetamol', nome: 'Intoxicação por paracetamol' },
 ]
 
 function Curb65() {
@@ -1531,6 +1536,318 @@ function TorcaoTesticular() {
   )
 }
 
+const ANIMAIS_RAIVA: { id: AnimalRaiva; nome: string }[] = [
+  { id: 'cao-gato-observavel', nome: 'Cão ou gato sem sinais de raiva que pode ser observado por 10 dias' },
+  { id: 'cao-gato-risco', nome: 'Cão ou gato com sinais de raiva, que não pode ser observado, morto ou desaparecido' },
+  { id: 'silvestre', nome: 'Morcego ou outro mamífero silvestre (mesmo criado em casa)' },
+  { id: 'producao', nome: 'Animal de produção (boi, cavalo, cabra, ovelha, porco)' },
+  { id: 'roedor', nome: 'Rato, camundongo, hamster, porquinho-da-índia ou coelho' },
+]
+const EXPOSICOES_RAIVA: { id: ExposicaoRaiva; nome: string }[] = [
+  { id: 'indireto', nome: 'Contato indireto: tocar ou alimentar o animal, lambedura de pele íntegra' },
+  { id: 'leve', nome: 'Leve: ferimento superficial, pouco extenso, em geral único, no tronco ou nos membros (exceto mãos, polpas digitais e planta dos pés); lambedura de pele com lesão superficial' },
+  { id: 'grave', nome: 'Grave: ferimento na cabeça, face, pescoço, mãos, polpas digitais ou planta dos pés; ferimento profundo, múltiplo ou extenso; lambedura de mucosa ou de lesão profunda; ferimento profundo por unha' },
+]
+
+function textoRaiva(c: CondutaRaiva): string {
+  if (c.avaliarVigilancia) return 'Avaliar com a vigilância epidemiológica: a indicação é caso a caso, sobretudo para quem teve contato com a boca de animal com raiva.'
+  if (c.observar) return `Lavar com água e sabão e observar o animal por 10 dias, sem iniciar a profilaxia. Se ele morrer, sumir ou adoecer: ${c.seAnimalAdoecer?.soro ? 'soro + vacina' : 'vacina (4 doses)'}.`
+  if (c.vacina && c.soro) return 'Lavar com água e sabão. Soro (SAR ou IGHAR) + vacina, 4 doses.'
+  if (c.vacina) return 'Lavar com água e sabão. Vacina, 4 doses (sem soro).'
+  return 'Lavar com água e sabão. Não indicar profilaxia.'
+}
+
+function Raiva() {
+  const [animal, setAnimal] = useState<number | null>(null)
+  const [exposicao, setExposicao] = useState<number | null>(null)
+  const [peso, setPeso] = useState('')
+  const c = animal !== null && exposicao !== null ? profilaxiaRaiva(ANIMAIS_RAIVA[animal].id, EXPOSICOES_RAIVA[exposicao].id) : null
+  const s = soroAntirrabico(num(peso))
+  const precisaSoro = c ? c.soro || !!c.seAnimalAdoecer?.soro : false
+  return (
+    <>
+      <h2 className="titulo-secao">Raiva: profilaxia pós-exposição</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Lavar o ferimento com bastante água e sabão logo após o acidente, em qualquer caso. Avaliar também o tétano.</div></div>
+      <Opcoes titulo="Animal" opcoes={ANIMAIS_RAIVA.map((a) => a.nome)} valor={animal} onChange={setAnimal} />
+      <Opcoes titulo="Exposição" opcoes={EXPOSICOES_RAIVA.map((e) => e.nome)} valor={exposicao} onChange={setExposicao} />
+      {c ? (
+        <div className={`resultado ${c.soro ? 'r-alto' : c.vacina ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{c.soro ? 'Soro + vacina' : c.vacina ? 'Vacina' : c.observar ? 'Observar o animal' : c.avaliarVigilancia ? 'Caso a caso' : 'Sem profilaxia'}</div>
+          <div style={ESTILO_LINHAS}><span>{textoRaiva(c)}</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Vacina (4 doses: dias 0, 3, 7 e 14)</div>
+      <ul>
+        <li>Intramuscular: frasco inteiro (0,5 ou 1 mL, conforme o fabricante), no deltoide ou no vasto lateral da coxa em menores de 2 anos. Nunca no glúteo.</li>
+        <li>Intradérmica: 0,2 mL por dose, divididos em 2 pontos de 0,1 mL.</li>
+        <li>Iniciar a vacina sem esperar o soro.</li>
+      </ul>
+      {precisaSoro ? (
+        <>
+          <div className="rotulo">Soro</div>
+          <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+          {s ? (
+            <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">SAR {s.sarUi.toLocaleString('pt-BR')} UI = {fmt(s.sarMl)} mL</div>
+              <div style={ESTILO_LINHAS}>
+                <span>ou IGHAR {s.igharUi.toLocaleString('pt-BR')} UI = {fmt(s.igharMl)} mL</span>
+                <span>SAR 40 UI/kg (200 UI/mL); IGHAR 20 UI/kg (150 UI/mL).</span>
+              </div>
+            </div>
+          ) : null}
+          <ul>
+            <li>Infiltrar a maior quantidade possível dentro e ao redor das lesões. O que sobrar vai IM, em músculo diferente do da vacina.</li>
+            <li>Na falta de soro, a nota do Ministério manda só infiltrar, sem aplicar o restante IM, exceto nas agressões por morcego e outros silvestres.</li>
+            <li>Dar o quanto antes. Sem soro disponível na hora, ele pode ser feito até o 7º dia após a 1ª dose da vacina; depois disso, está contraindicado.</li>
+            <li>Alguns estados limitam a dose (3.000 UI de SAR e 1.500 UI de IGHAR); a nota técnica nacional não traz teto.</li>
+            <li>Há desabastecimento de soro desde 2025 e o Ministério importou soro em 2026: seguir a nota do seu estado para saber onde fazer a infiltração.</li>
+          </ul>
+        </>
+      ) : null}
+      <div className="rotulo">Reexposição (quem já fez profilaxia)</div>
+      <ul>
+        <li>Não se usa soro.</li>
+        <li>Até 90 dias de profilaxia pós-exposição completa: nada. Incompleta: completar as doses que faltam. Só 1 dose feita: começar de novo.</li>
+        <li>Depois de 90 dias, com pelo menos 2 doses feitas: vacina nos dias 0 e 3.</li>
+        <li>Pré-exposição completa: vacina nos dias 0 e 3.</li>
+      </ul>
+      <ul>
+        <li>Notificar no Sinan todo atendimento antirrábico.</li>
+      </ul>
+      <Link to="/plantao/tetano" className="botao-link">Profilaxia do tétano →</Link>
+      <Fonte id="ms-nt-8-2022-raiva" />
+      <Fonte id="ms-nt-134-2022-raiva" />
+      <Fonte id="sesa-es-raiva-2025" />
+      <Fonte id="ms-nt-35-2026-soro-antirrabico" />
+    </>
+  )
+}
+
+const HISTORIAS_TETANO: { id: HistoriaTetano; nome: string }[] = [
+  { id: 'incerta', nome: 'Incerta ou menos de 3 doses' },
+  { id: 'menos5', nome: '3 doses ou mais, última há menos de 5 anos' },
+  { id: '5a10', nome: '3 doses ou mais, última entre 5 e 10 anos' },
+  { id: 'mais10', nome: '3 doses ou mais, última há 10 anos ou mais' },
+]
+
+function Tetano() {
+  const [historia, setHistoria] = useState<number | null>(null)
+  const [ferimento, setFerimento] = useState<number | null>(null)
+  const [extra, alternarExtra] = useConjunto()
+  const r = historia !== null && ferimento !== null ? profilaxiaTetano(HISTORIAS_TETANO[historia].id, ferimento === 1, extra.has(0), extra.has(1)) : null
+  const textoVacina = r ? (r.vacina === 'esquema' ? 'Vacinar e agendar as próximas doses para completar o esquema' : r.vacina === 'reforco' ? 'Vacina: 1 dose de reforço' : 'Sem vacina agora') : ''
+  return (
+    <>
+      <h2 className="titulo-secao">Tétano: profilaxia após ferimento</h2>
+      <Opcoes titulo="Vacinação prévia (dT, DTP, pentavalente ou dTpa)" opcoes={HISTORIAS_TETANO.map((h) => h.nome)} valor={historia} onChange={setHistoria} />
+      <Opcoes
+        titulo="Ferimento"
+        opcoes={[
+          'Risco mínimo: superficial, limpo, sem corpo estranho nem tecido desvitalizado',
+          'Alto risco: profundo ou superficial sujo; com corpo estranho ou tecido desvitalizado; queimadura; puntiforme; arma branca ou de fogo; mordedura; politrauma; fratura exposta',
+        ]}
+        valor={ferimento}
+        onChange={setFerimento}
+      />
+      <div className="rotulo">Situações especiais</div>
+      <Checklist itens={['Imunodeprimido, desnutrido grave ou idoso', 'Cuidado posterior com o ferimento provavelmente inadequado']} marcados={extra} alternar={alternarExtra} />
+      {r ? (
+        <div className={`resultado ${r.passiva ? 'r-alto' : r.vacina === 'nenhuma' ? 'r-baixo' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{textoVacina}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>{r.passiva ? `Imunização passiva: SAT ${IMUNIZACAO_PASSIVA_TETANO.satUi.toLocaleString('pt-BR')} UI IM ou IGHAT ${IMUNIZACAO_PASSIVA_TETANO.ighatUi} UI IM, em local diferente da vacina.` : 'Sem soro antitetânico nem imunoglobulina.'}</span>
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Limpar com soro fisiológico e antisséptico, retirar corpo estranho e tecido desvitalizado e desbridar quando preciso.</li>
+        <li>Vacina: pentavalente ou DTP antes dos 7 anos; dT a partir dos 7 anos; dTpa na gestante.</li>
+        <li>IGHAT no lugar do SAT em quem já reagiu a soro heterólogo e em imunodeprimidos.</li>
+        <li>A bula do SAT também indica o soro no ferimento de alto risco com última dose há mais de 10 anos; o Guia de Vigilância reserva esse caso às situações especiais.</li>
+      </ul>
+      <Fonte id="sms-rio-quadro-tetano-raiva" />
+      <Fonte id="ses-go-tetano-2025" />
+      <Fonte id="bula-soro-antitetanico" />
+    </>
+  )
+}
+
+const TIPOS_OFIDICO: { id: TipoOfidico; nome: string; criterios: Partial<Record<GravidadeVeneno, string>> }[] = [
+  {
+    id: 'botropico',
+    nome: 'Botrópico (jararaca, jararacuçu, urutu, caiçaca)',
+    criterios: {
+      leve: 'Leve: dor e edema em até 1 segmento do membro; sangramento discreto ou ausente',
+      moderado: 'Moderado: dor e edema em 2 segmentos; sangramento discreto ou ausente',
+      grave: 'Grave: dor e edema em 3 segmentos, ou hemorragia grave, hipotensão, choque ou lesão renal aguda',
+    },
+  },
+  {
+    id: 'laquetico',
+    nome: 'Laquético (surucucu)',
+    criterios: {
+      moderado: 'Moderado: quadro local, pode haver sangramento, sem manifestações vagais',
+      grave: 'Grave: quadro local intenso, hemorragia intensa ou manifestações vagais (bradicardia, hipotensão, diarreia)',
+    },
+  },
+  {
+    id: 'crotalico',
+    nome: 'Crotálico (cascavel)',
+    criterios: {
+      leve: 'Leve: alterações neuroparalíticas discretas (ptose, visão turva), sem mialgia, urina escura ou oligúria',
+      moderado: 'Moderado: alterações neuroparalíticas evidentes, mialgia e mioglobinúria discretas',
+      grave: 'Grave: alterações evidentes, mialgia intensa, mioglobinúria e oligúria',
+    },
+  },
+  {
+    id: 'elapidico',
+    nome: 'Elapídico (coral-verdadeira)',
+    criterios: {
+      leve: 'Leve: só dor local e parestesia',
+      moderado: 'Moderado: sinais de miastenia aguda (ptose), fraqueza muscular sem paralisia',
+      grave: 'Grave: fraqueza intensa, paralisia evidente, disfagia, sialorreia, até paralisia respiratória',
+    },
+  },
+]
+const GRAVIDADES: GravidadeVeneno[] = ['leve', 'moderado', 'grave']
+
+function Ofidismo() {
+  const [tipo, setTipo] = useState<number | null>(null)
+  const [grav, setGrav] = useState<number | null>(null)
+  const t = tipo !== null ? TIPOS_OFIDICO[tipo] : null
+  const gravidades = t ? GRAVIDADES.filter((g) => t.criterios[g]) : []
+  const g = grav !== null && gravidades[grav] ? gravidades[grav] : null
+  const n = t && g ? ampolasOfidico(t.id, g) : null
+  return (
+    <>
+      <h2 className="titulo-secao">Acidente ofídico: soro antiveneno</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não garrotear, não cortar, não sugar e não pôr nada no local. Não precisa capturar a serpente. Evitar injeção IM e anti-inflamatório.</div></div>
+      <Opcoes titulo="Tipo de acidente" opcoes={TIPOS_OFIDICO.map((x) => x.nome)} valor={tipo} onChange={(i) => { setTipo(i); setGrav(null) }} />
+      {t ? <Opcoes titulo="Gravidade" opcoes={gravidades.map((x) => t.criterios[x]!)} valor={grav} onChange={setGrav} /> : null}
+      {t && g && n !== null ? (
+        <div className={`resultado ${n === 0 ? 'r-intermediario' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{n === 0 ? 'Sem soro por enquanto: observar no mínimo 24 horas' : `${n} frascos-ampola de ${ANTIVENENO_OFIDICO[t.id].soro} IV`}</div>
+          <div style={ESTILO_LINHAS}><span>{n === 0 ? 'Dar o soro se aparecer miastenia (ptose, fraqueza). O protocolo manda tratar todo acidente por coral como potencialmente grave.' : 'Todos os frascos de uma vez, sem fracionar.'}</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Como dar o soro</div>
+      <ul>
+        <li>IV, diluído em soro fisiológico ou glicosado a 5% (o antielapídico de 1:2 a 1:5), a 8 a 12 mL por minuto, cuidando da sobrecarga de volume.</li>
+        <li>Sem pré-medicação com anti-histamínico ou corticoide e sem teste de sensibilidade.</li>
+      </ul>
+      <div className="rotulo">Seguimento</div>
+      <ul>
+        <li>Observar pelo menos 24 horas após o soro, até normalizarem o tempo de coagulação, o sangramento e a função renal.</li>
+        <li>Botrópico com coagulação ainda alterada 24 horas após o fim do soro: mais 2 frascos.</li>
+        <li>Crotálico: monitorar a função renal por 48 a 72 horas.</li>
+        <li>O tempo de coagulação sozinho não decide a gravidade. Piorou: reclassificar e rever o soro.</li>
+        <li>Sem antibiótico profilático, sem aspirar ou desbridar bolhas e sem fasciotomia de rotina.</li>
+        <li>Notificar no Sinan em até 24 horas. Dúvidas: CIATox, 0800 722 6001.</li>
+      </ul>
+      <Link to="/plantao/tetano" className="botao-link">Profilaxia do tétano →</Link>
+      <Fonte id="pcdt-ofidicos-2025" />
+    </>
+  )
+}
+
+function Escorpionismo() {
+  const [grav, setGrav] = useState<number | null>(null)
+  const g = grav !== null ? GRAVIDADES[grav] : null
+  return (
+    <>
+      <h2 className="titulo-secao">Escorpionismo</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Crianças têm mais risco de quadro sistêmico grave. Vômitos repetidos são sinal de alerta.</div></div>
+      <Opcoes
+        titulo="Gravidade"
+        opcoes={[
+          'Leve: dor, vermelhidão, parestesia e suor no local; às vezes náusea, vômito, taquicardia ou agitação leves pela dor',
+          'Moderado: quadro local com algumas manifestações sistêmicas leves (sudorese, náusea, poucos vômitos, alteração de pulso ou pressão, agitação)',
+          'Grave: muitos vômitos, sudorese profusa, sialorreia, agitação alternada com sonolência, insuficiência cardíaca ou respiratória, convulsão ou edema pulmonar',
+        ]}
+        valor={grav}
+        onChange={setGrav}
+      />
+      {g ? (
+        <div className={`resultado ${g === 'leve' ? 'r-baixo' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{g === 'leve' ? 'Sem soro: analgesia e observação de 6 a 12 horas' : `${ANTIVENENO_ESCORPIAO[g]} ampolas de soro antiescorpiônico IV`}</div>
+          {g !== 'leve' ? <div style={ESTILO_LINHAS}><span>Máximo de {ESCORPIAO_MAX_AMPOLAS} ampolas. Antiaracnídico só se faltar o antiescorpiônico ou houver dúvida sobre o animal.</span></div> : null}
+        </div>
+      ) : null}
+      <div className="rotulo">Dor</div>
+      <ul>
+        <li>Leve: dipirona VO. Moderado: dipirona IV.</li>
+        <li>Dor intensa: infiltrar lidocaína a 2% sem vasoconstritor no local, até 3 vezes com intervalos de 40 a 60 minutos.</li>
+      </ul>
+      <ul>
+        <li>Não usar corticoide nem anti-histamínico de forma profilática.</li>
+        <li>Notificação compulsória no Sinan. Dúvidas: CIATox, 0800 722 6001.</li>
+      </ul>
+      <Fonte id="pcdt-escorpionicos-2025" />
+    </>
+  )
+}
+
+function Paracetamol() {
+  const [peso, setPeso] = useState('')
+  const [gramas, setGramas] = useState('')
+  const [horas, setHoras] = useState('')
+  const [nivel, setNivel] = useState('')
+  const d = doseParacetamolIngerida(num(peso), num(gramas))
+  const h = num(horas)
+  const linha = linhaNomogramaParacetamol(h)
+  const nv = num(nivel)
+  const nac = acetilcisteinaIv(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Intoxicação por paracetamol</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Nas primeiras 24 horas pode não haver sintoma nenhum. A acetilcisteína funciona melhor até 8 horas após a ingestão.</div></div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <Campo rotulo="Paracetamol ingerido" valor={gramas} onChange={setGramas} unidade="g" />
+      {d ? (
+        <div className={`resultado ${d.toxica ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{fmt(d.mgKg)} mg/kg: {d.toxica ? 'dose potencialmente tóxica' : 'abaixo de 150 mg/kg'}</div>
+          <div style={ESTILO_LINHAS}><span>{d.toxica ? 'Iniciar acetilcisteína se o nível não sair antes de 8 horas da ingestão.' : 'Toxicidade improvável numa ingestão aguda única; dosar o nível se a história for duvidosa.'}</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Nível sérico (ingestão aguda, hora conhecida)</div>
+      <Campo rotulo="Horas desde a ingestão" valor={horas} onChange={setHoras} unidade="h" />
+      <Campo rotulo="Paracetamol sérico" valor={nivel} onChange={setNivel} unidade="mcg/mL" />
+      {h !== undefined && h < 4 ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antes de 4 horas o nível não serve: colher a partir de 4 horas.</div></div> : null}
+      {linha !== null ? (
+        <div className={`resultado ${nv === undefined ? 'r-intermediario' : nv >= linha ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Linha de tratamento em {fmt(h!)} h: {fmt(linha)} mcg/mL</div>
+          {nv !== undefined ? <div style={ESTILO_LINHAS}><span>{nv >= linha ? 'Na linha ou acima: acetilcisteína.' : 'Abaixo da linha: hepatotoxicidade muito improvável.'}</span></div> : null}
+        </div>
+      ) : null}
+      <ul>
+        <li>O nomograma não vale para hora desconhecida, ingestão crônica ou repetida, nem para paracetamol IV. Nesses casos, se houver dúvida, tratar.</li>
+      </ul>
+      {nac ? (
+        <>
+          <div className="rotulo">Acetilcisteína IV (solução 100 mg/mL), 21 horas</div>
+          <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+            <div style={ESTILO_LINHAS}>
+              {nac.map((e, i) => (
+                <span key={e.mgKg}>{i + 1}ª bolsa: {e.mg.toLocaleString('pt-BR')} mg ({fmt(e.mlSolucao)} mL) em {e.diluenteMl} mL, em {e.tempo}</span>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : null}
+      <ul>
+        <li>Doses: 150 mg/kg, depois 50 mg/kg e depois 100 mg/kg. Abaixo de 40 kg, cuidado com sobrecarga de volume e hiponatremia.</li>
+        <li>Via oral, alternativa: 140 mg/kg e depois 70 mg/kg de 4/4h, 17 doses. Vomitou até 1 hora depois: repetir a dose.</li>
+        <li>Reação anafilactoide (rubor, urticária, broncoespasmo, em geral nos primeiros 15 a 60 minutos): pausar a infusão, dar anti-histamínico e retomar quando controlar. Asmático: vigiar broncoespasmo.</li>
+        <li>Carvão ativado se o paracetamol provavelmente ainda estiver no trato digestivo.</li>
+        <li>Suspender quando o paracetamol estiver abaixo de 10 mcg/mL, o INR abaixo de 2, as transaminases normais ou caindo 50% do pico e o paciente bem.</li>
+        <li>Ingestão intencional: avaliação psiquiátrica antes da alta. Dúvidas: CIATox, 0800 722 6001.</li>
+      </ul>
+      <Fonte id="msd-paracetamol" />
+      <Fonte id="bula-acetilcisteina-injetavel" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -1585,7 +1902,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )
