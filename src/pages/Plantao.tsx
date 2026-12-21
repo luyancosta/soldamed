@@ -8,7 +8,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia } from '../lib/urgencias'
+import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc } from '../lib/urgencias'
 
 const ABAS = [
   { id: 'curb65', nome: 'CURB-65' },
@@ -56,6 +56,11 @@ const ABAS = [
   { id: 'benzodiazepinicos', nome: 'Benzodiazepínicos (flumazenil)' },
   { id: 'cocaina', nome: 'Cocaína' },
   { id: 'hipoglicemia', nome: 'Hipoglicemia' },
+  { id: 'crise-hipertensiva', nome: 'Crise hipertensiva' },
+  { id: 'ehh', nome: 'Estado hiperosmolar' },
+  { id: 'asma', nome: 'Crise de asma' },
+  { id: 'dpoc', nome: 'DPOC exacerbada' },
+  { id: 'agitacao', nome: 'Agitação psicomotora' },
 ]
 
 function Curb65() {
@@ -2077,6 +2082,225 @@ function Hipoglicemia() {
   )
 }
 
+function CriseHipertensiva() {
+  const [pas, setPas] = useState('')
+  const [pad, setPad] = useState('')
+  const [peso, setPeso] = useState('')
+  const m = pressaoArterialMedia(num(pas), num(pad))
+  const np = nitroprussiatoFaixa(num(peso))
+  const es = esmololCrise(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Crise hipertensiva</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>O que separa os quadros é a lesão aguda de órgão-alvo, não o número da PA. Nifedipino de liberação rápida é proscrito.</div></div>
+      <div className="rotulo">PA muito alta sem lesão aguda de órgão-alvo</div>
+      <ul>
+        <li>A diretriz de 2025 trocou o termo urgência hipertensiva por elevação importante da PA sem lesão aguda de órgão-alvo.</li>
+        <li>Observar 30 minutos em local calmo. Sem melhora: anti-hipertensivo oral de início rápido (em geral clonidina ou captopril) e ajustar o tratamento de uso contínuo.</li>
+        <li>Não baixar mais que 25 a 30% em 2 a 4 horas. Sem internação nem droga IV. Reavaliar no ambulatório em 1 a 7 dias, com meta abaixo de 160/100.</li>
+      </ul>
+      <div className="rotulo">Emergência hipertensiva (lesão aguda e progressiva de órgão-alvo)</div>
+      <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
+      <Campo rotulo="PA diastólica" valor={pad} onChange={setPad} unidade="mmHg" />
+      {m ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">PAM {m.pam} mmHg: na 1ª hora, não descer abaixo de {m.pamMinima1h}</div>
+          <div style={ESTILO_LINHAS}><span>Queda de até 25% na 1ª hora; estável, cerca de 160/100 entre 2 e 6 horas; valores normais em 24 a 48 horas.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Metas que fogem da regra</div>
+      <ul>
+        <li>Dissecção de aorta: FC abaixo de 60 e PAS de 90 a 120 em 20 minutos; betabloqueador IV antes do nitroprussiato.</li>
+        <li>Edema agudo de pulmão e crise adrenérgica: PAS abaixo de 140 na 1ª hora.</li>
+        <li>Encefalopatia hipertensiva: queda de 20 a 25% na 1ª hora; cerca de 160/100 em 48 horas.</li>
+        <li>AVC isquêmico: abaixo de 185/110 para trombolisar e abaixo de 180/105 nas 24 horas seguintes; sem trombólise, só tratar a partir de 220/120, baixando 15% em 24 horas.</li>
+        <li>AVC hemorrágico: PAS acima de 220, infusão até abaixo de 180; PAS de 150 a 220, baixar para abaixo de 140.</li>
+        <li>Síndrome coronariana: PAS abaixo de 140 (evitar abaixo de 120); hidralazina e nifedipino contraindicados.</li>
+        <li>Pré-eclâmpsia: hidralazina IV e sulfato de magnésio.</li>
+        <li>Cocaína e feocromocitoma: nunca betabloqueador isolado.</li>
+      </ul>
+      <div className="rotulo">Drogas IV</div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {np && es ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div style={ESTILO_LINHAS}>
+            <span>Nitroprussiato: {np.minMcgMin} a {np.maxMcgMin} mcg/min (0,25 a 10 mcg/kg/min).</span>
+            <span>Esmolol: ataque de {es.ataqueMg} mg; infusão de {es.inicioMgH.min} a {es.inicioMgH.max} mg/h, até {es.maximoMgH} mg/h.</span>
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Nitroprussiato: escolha para a maioria; proteger da luz; risco de intoxicação por cianeto e de hipotensão grave.</li>
+        <li>Nitroglicerina IV: 5 a 15 mg/h; preferida na isquemia coronariana e no edema agudo de pulmão.</li>
+        <li>Metoprolol: 5 mg IV, repetir a cada 10 minutos até 20 mg (coronariopatia, dissecção).</li>
+        <li>Esmolol: subir 25 mcg/kg/min a cada 10 a 20 minutos, até 300 mcg/kg/min.</li>
+        <li>Hidralazina: 10 a 20 mg IV ou 10 a 40 mg IM de 6/6h (eclâmpsia).</li>
+        <li>Furosemida: 20 a 60 mg IV, repetir em 30 minutos (edema pulmonar, hipervolemia).</li>
+      </ul>
+      <Link to="/calculadoras/diluicao" className="botao-link">Converter dose em mL/h →</Link>
+      <Fonte id="sbc-ha-2025" />
+    </>
+  )
+}
+
+function Ehh() {
+  const [na, setNa] = useState('')
+  const [gli, setGli] = useState('')
+  const [peso, setPeso] = useState('')
+  const [k, setK] = useState('')
+  const a = avaliarEhh(num(na), num(gli))
+  const pl = planoEhh(num(peso), num(k))
+  return (
+    <>
+      <h2 className="titulo-secao">Estado hiperglicêmico hiperosmolar</h2>
+      <Campo rotulo="Sódio" valor={na} onChange={setNa} unidade="mEq/L" />
+      <Campo rotulo="Glicemia" valor={gli} onChange={setGli} unidade="mg/dL" />
+      {a ? (
+        <div className={`resultado ${a.criterios ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Osmolalidade efetiva {a.osmEfetiva} mOsm/L{a.criterios ? ': preenche glicemia e osmolalidade' : ''}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>Sódio corrigido: {fmt(a.naCorrigido)} mEq/L (fator {fmt(a.fator)}).</span>
+            {a.naCorrigido >= 150 ? <span>Sódio corrigido de 150 ou mais: considerar NaCl 0,45% a 250–500 mL/h após a expansão.</span> : null}
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Critérios: glicemia acima de 600, osmolalidade efetiva acima de 320, cetonemia abaixo de 3 mmol/L, pH acima de 7,30 e bicarbonato acima de 15.</li>
+        <li>Osmolalidade efetiva = 2 × Na + glicemia/18. Sódio corrigido = Na + 1,6 × (glicemia − 100)/100; fator 2,4 se a glicemia passar de 400.</li>
+      </ul>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      <Campo rotulo="Potássio" valor={k} onChange={setK} unidade="mEq/L" />
+      {pl ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">SF 0,9%: {pl.soroPrimeiraHoraMl.min} a {pl.soroPrimeiraHoraMl.max} mL na 1ª hora</div>
+          <div style={ESTILO_LINHAS}>
+            <span>Depois, cerca de {pl.soroDepoisMlH.min} a {pl.soroDepoisMlH.max} mL/h, guiado por sódio corrigido, cloro e diurese.</span>
+            <span>{pl.insulinaUH !== null ? `Insulina regular IV contínua: ${fmt(pl.insulinaUH)} U/h (0,05 U/kg/h), sem bolus.` : 'Insulina só depois que o potássio passar de 3,3: repor antes.'}</span>
+            {pl.reporK ? <span>Potássio abaixo de 5,2 com diurese: KCl 10 a 30 mEq/h, para manter entre 4 e 5.</span> : null}
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Cuidado com volume em cardiopata e renal crônico.</li>
+        <li>Meta: glicemia caindo 50 a 70 mg/dL por hora e osmolalidade 3 a 8 mOsm/kg por hora. Não passar de 90 a 120 mg/dL por hora (edema cerebral).</li>
+        <li>Não caiu 50 a 70 na 1ª hora: conferir acesso e equipo e dobrar a infusão a cada hora até atingir a meta.</li>
+        <li>Glicemia em 250 a 300: acrescentar SG 5% ou soro glicofisiológico e manter a glicemia entre 200 e 300 até resolver.</li>
+        <li>Resolvido: alerta e comendo, osmolalidade efetiva abaixo de 315, glicemia abaixo de 250–300, eletrólitos corrigidos e sem acidose. Começar a insulina SC pelo menos 2 horas antes de desligar a IV.</li>
+      </ul>
+      <Link to="/plantao/cad" className="botao-link">Cetoacidose diabética →</Link>
+      <Fonte id="sbd-ehh-2025" />
+    </>
+  )
+}
+
+function CriseAsma() {
+  const [peso, setPeso] = useState('')
+  const p = prednisolonaCriseAsmaCrianca(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Crise de asma</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Sinais de gravidade: alteração da consciência, sinais vitais alterados, uso de musculatura acessória, saturação abaixo de 90%. Tratar como grave e acionar suporte avançado.</div></div>
+      <div className="rotulo">Adulto e adolescente</div>
+      <ul>
+        <li>Salbutamol spray (100 mcg) com espaçador: 4 a 10 jatos a cada 20 minutos na 1ª hora; depois 4 a 10 jatos a cada 3 a 4 horas ou 6 a 10 a cada 1 a 2 horas, conforme a resposta.</li>
+        <li>Resposta insuficiente ao salbutamol: associar ipratrópio 0,5 mg nebulizado a cada 20 minutos por até 3 doses.</li>
+        <li>Prednisolona ou prednisona 40 a 50 mg/dia por 5 a 7 dias; sem desmame se for menos de 2 semanas.</li>
+        <li>Oxigênio para saturação acima de 90% (o protocolo do HC de Ribeirão Preto usa acima de 92%).</li>
+        <li>Grave que não responde: sulfato de magnésio 1 a 2 g IV em 30 minutos.</li>
+      </ul>
+      <div className="rotulo">Criança de 6 a 11 anos</div>
+      <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
+      {p ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Prednisolona {p.minMg === p.maxMg ? p.maxMg : `${p.minMg} a ${p.maxMg}`} mg/dia por 3 a 5 dias</div>
+          <div style={ESTILO_LINHAS}><span>1 a 2 mg/kg/dia, máximo de 40 mg/dia.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Internar ou escalar</div>
+      <ul>
+        <li>Sem voltar ao basal após 4 horas de tratamento intensivo, fadiga crescente, recaída após beta-2 repetido, PaO2 abaixo de 50 ou PaCO2 subindo acima de 40.</li>
+        <li>Intubação se PaCO2 acima de 60, rebaixamento de consciência ou falha de 1 hora de VNI.</li>
+        <li>Gestante: tratar a crise de forma agressiva, com beta-2 precoce, oxigênio e corticoide sistêmico.</li>
+        <li>Após crise grave: reavaliar em 2 a 7 dias (criança em 1 a 2 dias).</li>
+      </ul>
+      <Fonte id="pcdt-asma-2026" />
+      <Fonte id="msd-asma-crise" />
+      <Fonte id="hcrp-asma-2017" />
+    </>
+  )
+}
+
+function DpocExacerbada() {
+  const [marc, alternar] = useConjunto()
+  const atb = antibioticoDpoc(marc.has(0), marc.has(1), marc.has(2), marc.has(3))
+  return (
+    <>
+      <h2 className="titulo-secao">Exacerbação de DPOC</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Oxigênio no mínimo necessário: saturação de 88 a 92%. Excesso de O2 piora a hipercapnia.</div></div>
+      <div className="rotulo">Broncodilatador e corticoide</div>
+      <ul>
+        <li>Salbutamol spray 200 a 400 mcg (2 a 4 jatos) a cada 4 a 6 horas, ou nebulização com 2,5 mg, repetível a cada 20 minutos nas primeiras horas.</li>
+        <li>Associar ipratrópio: 0,25 a 0,5 mg nebulizado a cada 4 a 6 horas. Nebulizar com ar comprimido, não com oxigênio.</li>
+        <li>Prednisona ou prednisolona 40 mg/dia por 5 dias. Sem via oral: hidrocortisona 200 mg IV de 6/6h até poder passar para VO.</li>
+      </ul>
+      <div className="rotulo">Antibiótico: sintomas cardinais</div>
+      <Checklist itens={['Piora da dispneia', 'Aumento do volume do escarro', 'Escarro purulento', 'Precisa de ventilação mecânica']} marcados={marc} alternar={alternar} />
+      <div className={`resultado ${atb ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{atb ? 'Antibiótico indicado (5 a 10 dias)' : 'Antibiótico não indicado por esses critérios'}</div>
+        {atb ? <div style={ESTILO_LINHAS}><span>Internado: amoxicilina com clavulanato. Risco de Pseudomonas: levofloxacino 500 a 750 mg 1x/dia.</span></div> : null}
+      </div>
+      <div className="rotulo">Ventilação</div>
+      <ul>
+        <li>VNI se pH até 7,35 e/ou PaCO2 de 45 ou mais, ou dispneia grave com fadiga muscular. Reavaliar em 30 a 120 minutos; sem melhora, não atrasar a intubação.</li>
+        <li>VNI contraindicada com instabilidade hemodinâmica, secreção excessiva ou vômitos.</li>
+      </ul>
+      <div className="rotulo">Internar</div>
+      <ul>
+        <li>Má resposta ao tratamento ambulatorial, piora importante da dispneia, PaO2 abaixo de 50, pH abaixo de 7,3 com hipercapnia, alteração mental, sem apoio em casa ou comorbidade importante (pneumonia, cardiopatia, diabetes, insuficiência renal).</li>
+      </ul>
+      <Fonte id="pcdt-dpoc-2025" />
+      <Fonte id="hcrp-dpoc-2017" />
+      <Fonte id="msd-dpoc-exacerbacao" />
+    </>
+  )
+}
+
+function AgitacaoPsicomotora() {
+  return (
+    <>
+      <h2 className="titulo-secao">Agitação psicomotora</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Primeiro: ambiente seguro, abordagem verbal e procurar causa clínica (hipoglicemia, hipóxia, intoxicação, abstinência, delirium). Remédio só se isso falhar. Evitar a via IV.</div></div>
+      <div className="rotulo">Coopera e aceita via oral</div>
+      <ul>
+        <li>Risperidona 2 a 3 mg, repetir a cada 1 hora (máximo 8 mg/24 h).</li>
+        <li>Risperidona 2 mg + clonazepam 2 mg (ou lorazepam 2 mg), repetir a cada 1 hora.</li>
+        <li>Olanzapina 10 mg (orodispersível ou comprimido), máximo 30 mg/24 h.</li>
+        <li>Haloperidol 5 a 15 mg, máximo 15 mg/24 h.</li>
+        <li>Benzodiazepínico isolado (diazepam 10 mg, clonazepam 2 mg) tem evidência mais fraca.</li>
+      </ul>
+      <div className="rotulo">Agitação grave ou recusa via oral (IM)</div>
+      <ul>
+        <li>Haloperidol 2,5 a 10 mg + prometazina 25 a 50 mg IM, repetir a cada 30 minutos (máximo 30 mg e 100 mg/24 h).</li>
+        <li>Haloperidol 2,5 a 10 mg IM isolado, a cada 30 minutos, máximo 30 mg/24 h.</li>
+        <li>Midazolam até 15 mg IM, a cada 30 minutos; ou haloperidol 2,5 mg + midazolam 7,5 a 15 mg.</li>
+        <li>Olanzapina 2,5 a 10 mg IM: não associar a benzodiazepínico.</li>
+        <li>Ziprasidona 10 a 20 mg IM, máximo 40 mg/24 h.</li>
+        <li>Não misturar VO e IM ao mesmo tempo. Repetir a mesma droga até o máximo do dia antes de trocar.</li>
+      </ul>
+      <div className="rotulo">Situações especiais</div>
+      <ul>
+        <li>Intoxicação por álcool, benzodiazepínico ou opioide: evitar o que soma depressão respiratória; haloperidol tem o maior histórico de segurança.</li>
+        <li>Abstinência de álcool ou benzodiazepínico: benzodiazepínico em vez de antipsicótico.</li>
+        <li>Delirium: tratar a causa; se precisar de remédio, antipsicótico em dose baixa; evitar benzodiazepínico (exceto abstinência).</li>
+        <li>Idoso: presumir delirium; doses baixas e vigiar quedas e sedação excessiva.</li>
+        <li>Gestante: abordagem verbal primeiro; se precisar, haloperidol isolado.</li>
+        <li>Monitorar sinais vitais antes e depois; ECG se houver risco cardíaco.</li>
+      </ul>
+      <Fonte id="abp-agitacao-2019" />
+    </>
+  )
+}
+
 function Tep() {
   const [marc, alternar] = useConjunto()
   const [idade, setIdade] = useState('')
@@ -2131,7 +2355,7 @@ export function Plantao() {
         </nav>
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

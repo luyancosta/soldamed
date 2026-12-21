@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia } from './urgencias'
+import { adjuvantesFibrinolise, alteplaseIam, BRADICARDIA, ccpVarfarina, ccpXa, CRISE_ADRENAL, doseTenecteplase, dosesAtropinaAteMaximo, escoreIch, faixaDopamina, furosemidaUsuario, glasgowBlatchford, hidratacaoDengue, hipernatremia, mascc, planoKcl, rifampicinaHib, rifampicinaMeningococo, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, twist, profilaxiaRaiva, soroAntirrabico, profilaxiaTetano, ampolasOfidico, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, naloxonaPediatrica, naloxonaInfusaoMlH, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc } from './urgencias'
 
 describe('bradicardia (SBC 2019)', () => {
   it('atropina 0,5 mg até 3 mg = 6 doses', () => {
@@ -361,5 +361,45 @@ describe('hipoglicemia (SBD 2026)', () => {
     expect(glicoseOralHipoglicemia(20)).toBe(6)
     expect(glicoseOralHipoglicemia(70)).toBe(21)
     expect(glicoseOralHipoglicemia(120)).toBe(30)
+  })
+})
+
+describe('crise hipertensiva (Diretriz HA 2025)', () => {
+  it('PAM e queda máxima de 25% na 1ª hora', () => {
+    expect(pressaoArterialMedia(220, 130)).toEqual({ pam: 160, pamMinima1h: 120 })
+    expect(pressaoArterialMedia(120, 130)).toBeNull()
+  })
+  it('nitroprussiato 0,25–10 mcg/kg/min e esmolol pelo peso', () => {
+    expect(nitroprussiatoFaixa(80)).toEqual({ minMcgMin: 20, maxMcgMin: 800 })
+    expect(esmololCrise(80)).toEqual({ ataqueMg: 40, inicioMgH: { min: 120, max: 240 }, maximoMgH: 1440 })
+  })
+})
+
+describe('estado hiperglicêmico hiperosmolar (SBD)', () => {
+  it('osmolalidade efetiva, sódio corrigido e critérios', () => {
+    expect(avaliarEhh(140, 900)).toEqual({ osmEfetiva: 330, naCorrigido: 159.2, fator: 2.4, criterios: true })
+    expect(avaliarEhh(135, 300)).toEqual({ osmEfetiva: 287, naCorrigido: 138.2, fator: 1.6, criterios: false })
+  })
+  it('soro 15–20 mL/kg na 1ª hora; insulina 0,05 U/kg/h só com K acima de 3,3', () => {
+    const p = planoEhh(70, 4)!
+    expect(p.soroPrimeiraHoraMl).toEqual({ min: 1050, max: 1400 })
+    expect(p.soroDepoisMlH).toEqual({ min: 700, max: 980 })
+    expect(p.insulinaUH).toBe(3.5)
+    expect(p.reporK).toBe(true)
+    expect(planoEhh(70, 3.3)!.insulinaUH).toBeNull()
+    expect(planoEhh(70, 5.5)!.reporK).toBe(false)
+  })
+})
+
+describe('asma e DPOC', () => {
+  it('prednisolona na criança: 1–2 mg/kg, máximo 40 mg', () => {
+    expect(prednisolonaCriseAsmaCrianca(15)).toEqual({ minMg: 15, maxMg: 30 })
+    expect(prednisolonaCriseAsmaCrianca(30)).toEqual({ minMg: 30, maxMg: 40 })
+  })
+  it('antibiótico na DPOC: 3 sintomas cardinais, 2 com purulência ou ventilação', () => {
+    expect(antibioticoDpoc(true, true, true, false)).toBe(true)
+    expect(antibioticoDpoc(true, false, true, false)).toBe(true)
+    expect(antibioticoDpoc(true, true, false, false)).toBe(false)
+    expect(antibioticoDpoc(false, false, false, true)).toBe(true)
   })
 })

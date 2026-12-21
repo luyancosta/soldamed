@@ -7,8 +7,8 @@
     "citacao": "Brandão AA et al. Arq Bras Cardiol. 2025;122(9):e20250624",
     "doi": "10.36660/abc.20250624",
     "url": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0624_Diretriz_Hipertensao_2025_port.x66747.pdf",
-    "verificadoEm": "2026-12-13",
-    "observacao": "Substitui as Diretrizes de 2020. Meta geral <130/80 mmHg; pré-hipertensão 120–139/80–89.",
+    "verificadoEm": "2026-12-21",
+    "observacao": "Substitui as Diretrizes de 2020. Meta geral <130/80 mmHg; pré-hipertensão 120–139/80–89. Crise hipertensiva (cap. 11): emergência com queda de até 25% na 1ª hora, cerca de 160/100 em 2 a 6 h e normal em 24 a 48 h; sem lesão aguda, observar 30 min e, se preciso, clonidina ou captopril VO, sem nifedipino de liberação rápida. Quadro 11.4: nitroprussiato 0,25 a 10 (impresso como mg/kg/min; a unidade correta é mcg/kg/min), nitroglicerina 5 a 15 mg/h, metoprolol 5 mg IV até 20 mg, esmolol 500 mcg/kg + 25 a 300 mcg/kg/min, hidralazina 10 a 20 mg IV, furosemida 20 a 60 mg IV.",
     "area": "Cardiologia"
   },
   {
@@ -2717,5 +2717,79 @@
     "verificadoEm": "2026-12-21",
     "area": "Endocrinologia",
     "observacao": "Glucagon 0,5 mg (< 25 kg) ou 1 mg (≥ 25 kg) SC ou IM; nasal 3 mg a partir de 4 anos. Glicose 50% 50 a 100 mL IV no adulto. Hipoglicemia grave ou prolongada: internar com glicose contínua; por sulfonilureia, octreotida junto com a glicose."
+  },
+  {
+    "id": "sbd-ehh-2025",
+    "titulo": "Manejo da síndrome hiperglicêmica hiperosmolar não cetótica (SHHNC)",
+    "orgao": "Sociedade Brasileira de Diabetes",
+    "ano": 2025,
+    "citacao": "Santomauro AC Jr, Santomauro AT, Barbosa CCMC, Raduan RA, Marino EC, Lamounier RN. Diretriz da SBD, ed. 2025. DOI 10.29327/5660187.2025-5",
+    "doi": "10.29327/5660187.2025-5",
+    "url": "https://diretriz.diabetes.org.br/manejo-da-sindrome-hiperglicemica-hiperosmolar-nao-cetotica-shhnc/",
+    "verificadoEm": "2026-12-21",
+    "area": "Endocrinologia",
+    "observacao": "Critérios: glicemia > 600, osmolalidade efetiva > 320, cetonemia < 3, pH > 7,30, HCO3 > 15. SF 0,9% 15 a 20 mL/kg na 1ª h, depois 10 a 14 mL/kg; Na corrigido ≥ 150: NaCl 0,45%. Insulina regular IV 0,05 U/kg/h sem bolus, só com K > 3,3; glicemia caindo 50 a 70 mg/dL/h (não passar de 90 a 120). Glicose 5% com glicemia em 250 a 300. KCl 10 a 30 mEq/h se K < 5,2."
+  },
+  {
+    "id": "msd-asma-crise",
+    "titulo": "Tratamento das agudizações da asma – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 2026,
+    "citacao": "Ortega VE, Chiarella S. Manual MSD, revisado em dez. 2025, atualizado em fev. 2026",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/pneumologia/asma-e-doen%C3%A7as-relacionadas/tratamento-das-agudiza%C3%A7%C3%B5es-da-asma",
+    "verificadoEm": "2026-12-21",
+    "area": "Pneumologia",
+    "observacao": "Salbutamol spray 4 a 10 jatos a cada 20 min por 3 doses. Ipratrópio nebulizado 0,5 mg a cada 20 min por até 3 doses no adulto. Oxigênio para saturação > 90%. Internar se não volta ao basal após 4 h; intubação se PaCO2 > 60, rebaixamento ou falha de VNI em 1 h."
+  },
+  {
+    "id": "hcrp-asma-2017",
+    "titulo": "Crise aguda de asma na sala de urgência",
+    "orgao": "HC-FMRP-USP (Revista Qualidade HC)",
+    "ano": 2017,
+    "citacao": "Zoppi D, Araújo Filho AB. Revista Qualidade HC, revisado em 24/07/2017",
+    "doi": "",
+    "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/158/158.pdf",
+    "verificadoEm": "2026-12-21",
+    "area": "Pneumologia",
+    "observacao": "Sulfato de magnésio na crise grave sem resposta: 1 a 2 g IV (MgSO4 10%, 10 a 20 mL em 100 mL de SF) em 30 min. Oxigênio para saturação > 92%. Terbutalina 0,25 a 0,5 mg SC no máximo de 6/6h nos casos críticos.",
+    "pendente": "Protocolo de 2017 com validade vencida em 2018; usado só para a dose de sulfato de magnésio, que o PCDT 2026 e o Manual MSD não trazem."
+  },
+  {
+    "id": "hcrp-dpoc-2017",
+    "titulo": "Exacerbação da DPOC na sala de urgência",
+    "orgao": "HC-FMRP-USP (Revista Qualidade HC)",
+    "ano": 2017,
+    "citacao": "Zoppi D, Araújo Filho AB. Revista Qualidade HC, revisado em 24/07/2017",
+    "doi": "",
+    "url": "https://hcrp.usp.br/revistaqualidade/uploads/Artigos/171/171.pdf",
+    "verificadoEm": "2026-12-21",
+    "area": "Pneumologia",
+    "observacao": "Oxigênio para saturação de 88 a 92%. Antibiótico por 5 a 10 dias com os 3 sintomas cardinais, 2 deles com escarro purulento, ou ventilação mecânica: amoxicilina-clavulanato; levofloxacino 500 a 750 mg/dia se risco de Pseudomonas. VNI se pH ≤ 7,35 e/ou PaCO2 ≥ 45. Nebulizar com ar comprimido.",
+    "pendente": "Protocolo de 2017 com validade vencida em 2018; usado para os critérios de antibiótico e de VNI, que o PCDT DPOC 2025 não detalha."
+  },
+  {
+    "id": "msd-dpoc-exacerbacao",
+    "titulo": "Tratamento da exacerbação aguda da DPOC – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 2024,
+    "citacao": "Wise RA. Manual MSD, revisado em maio 2024",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/pneumologia/doen%C3%A7a-pulmonar-obstrutiva-cr%C3%B4nica-e-doen%C3%A7as-relacionadas/tratamento-da-exacerba%C3%A7%C3%A3o-aguda-da-dpoc",
+    "verificadoEm": "2026-12-21",
+    "area": "Pneumologia",
+    "observacao": "PaO2 alvo de cerca de 60 mmHg. Ipratrópio 0,25 a 0,5 mg nebulizado a cada 4 a 6 h. Prednisona 30 a 60 mg por 5 a 7 dias. Antibiótico com escarro purulento. VNI na exacerbação grave (pH < 7,30) estável."
+  },
+  {
+    "id": "abp-agitacao-2019",
+    "titulo": "Brazilian guidelines for the management of psychomotor agitation. Part 2. Pharmacological approach",
+    "orgao": "Associação Brasileira de Psiquiatria (Brazilian Journal of Psychiatry)",
+    "ano": 2019,
+    "citacao": "Baldaçara L, Diaz AP, Leite V, et al. Braz J Psychiatry. 2019;41(4):324-335",
+    "doi": "10.1590/1516-4446-2018-0177",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6804299",
+    "verificadoEm": "2026-12-21",
+    "area": "Psiquiatria",
+    "observacao": "Via oral se possível; IM na agitação grave; evitar IV. VO: risperidona 2 a 3 mg (máx. 8 mg/24 h), olanzapina 10 mg, haloperidol 5 a 15 mg. IM: haloperidol 2,5 a 10 mg ± prometazina 25 a 50 mg a cada 30 min (máx. 30/100 mg/24 h); midazolam até 15 mg; olanzapina 2,5 a 10 mg sem benzodiazepínico; ziprasidona 10 a 20 mg. Gestante: haloperidol isolado."
   }
 ]

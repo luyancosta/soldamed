@@ -637,3 +637,57 @@ export function glicoseOralHipoglicemia(pesoKg: number | undefined) {
   if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
   return Math.min(30, Math.round(pesoKg * 0.3))
 }
+
+// ---------------------------------------------------------------------------
+// Crise hipertensiva (Diretriz Brasileira de Hipertensão Arterial 2025, cap. 11)
+export function pressaoArterialMedia(pas: number | undefined, pad: number | undefined) {
+  if (!pas || !pad || !(pas > 40 && pas <= 320) || !(pad > 20 && pad < pas)) return null
+  const pam = Math.round((pas + 2 * pad) / 3)
+  return { pam, pamMinima1h: Math.round(pam * 0.75) }
+}
+/** Nitroprussiato 0,25–10 mcg/kg/min, em mcg/min pelo peso. */
+export function nitroprussiatoFaixa(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  return { minMcgMin: Math.round(pesoKg * 0.25), maxMcgMin: Math.round(pesoKg * 10) }
+}
+/** Esmolol: ataque 500 mcg/kg; infusão 25–50 mcg/kg/min, subindo 25 a cada 10–20 min, até 300 mcg/kg/min. */
+export function esmololCrise(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const mgH = (mcgKgMin: number) => Math.round((mcgKgMin * pesoKg * 60) / 1000)
+  return { ataqueMg: Math.round(pesoKg * 0.5), inicioMgH: { min: mgH(25), max: mgH(50) }, maximoMgH: mgH(300) }
+}
+
+// ---------------------------------------------------------------------------
+// Estado hiperglicêmico hiperosmolar (SBD, Diretriz ed. 2025/2026)
+export function avaliarEhh(sodio: number | undefined, glicemia: number | undefined) {
+  if (!sodio || !glicemia || !(sodio >= 100 && sodio <= 200) || !(glicemia > 0 && glicemia <= 3000)) return null
+  const osmEfetiva = Math.round(2 * sodio + glicemia / 18)
+  const fator = glicemia > 400 ? 2.4 : 1.6
+  const naCorrigido = Math.round((sodio + (fator * (glicemia - 100)) / 100) * 10) / 10
+  return { osmEfetiva, naCorrigido, fator, criterios: glicemia > 600 && osmEfetiva > 320 }
+}
+export function planoEhh(pesoKg: number | undefined, potassio: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
+  const temK = potassio !== undefined && potassio > 0 && potassio < 10
+  return {
+    soroPrimeiraHoraMl: { min: Math.round(pesoKg * 15), max: Math.round(pesoKg * 20) },
+    soroDepoisMlH: { min: Math.round(pesoKg * 10), max: Math.round(pesoKg * 14) },
+    insulinaUH: temK && potassio! > 3.3 ? Math.round(pesoKg * 0.05 * 10) / 10 : null,
+    aguardarPotassio: !temK || potassio! <= 3.3,
+    reporK: temK && potassio! < 5.2,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Crise de asma (PCDT Asma 2026): prednisolona na criança de 6 a 11 anos
+export function prednisolonaCriseAsmaCrianca(pesoKg: number | undefined) {
+  if (!pesoKg || !(pesoKg > 0 && pesoKg <= 100)) return null
+  return { minMg: Math.min(40, Math.round(pesoKg)), maxMg: Math.min(40, Math.round(pesoKg * 2)) }
+}
+
+// ---------------------------------------------------------------------------
+// Exacerbação de DPOC: antibiótico pelos sintomas cardinais
+export function antibioticoDpoc(dispneia: boolean, volumeEscarro: boolean, purulencia: boolean, ventilacao: boolean) {
+  const n = [dispneia, volumeEscarro, purulencia].filter(Boolean).length
+  return ventilacao || n === 3 || (n === 2 && purulencia)
+}
