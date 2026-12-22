@@ -22,7 +22,7 @@ describe('edema agudo de pulmão (SBC IC 2026)', () => {
 describe('crise adrenal', () => {
   it('hidrocortisona 100 mg em bolus e 100 a 200 mg/dia em 4 tomadas', () => {
     expect(CRISE_ADRENAL.hidrocortisonaBolusMg).toBe(100)
-    expect(CRISE_ADRENAL.manutencaoMgDia).toEqual([100, 200])
+    expect(CRISE_ADRENAL.manutencaoMgDia / CRISE_ADRENAL.tomadasPorDia).toBe(50)
   })
 })
 

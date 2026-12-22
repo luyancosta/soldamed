@@ -173,21 +173,19 @@
     "citacao": "Einstein. Determinação da Idade Gestacional — Guia do Episódio de Cuidado",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/Determinacao-da-Idade-Gestacional.pdf",
-    "verificadoEm": "2026-12-14",
-    "observacao": "Tabela de correção pela USG: ≤ 8s6d > 5 dias; 9s–15s6d > 7 dias; 16s–21s6d > 10 dias; 22s–27s6d > 14 dias; ≥ 28s > 21 dias. DPP = DUM + 280 dias.",
-    "pendente": "Buscar documento da FEBRASGO ou do Ministério da Saúde com a mesma tabela."
+    "verificadoEm": "2026-12-22",
+    "observacao": "Tabela de correção pela USG: ≤ 8s6d > 5 dias; 9s–15s6d > 7 dias; 16s–21s6d > 10 dias; 22s–27s6d > 14 dias; ≥ 28s > 21 dias. DPP = DUM + 280 dias. O Guia do Pré-Natal da SES-RS (2024) aceita desvio de 3 a 7 dias no 1º trimestre, compatível com a tabela. Não localizei tabela por faixa no Ministério."
   },
   {
-    "id": "jped-hv-2011",
-    "titulo": "Solução salina isotônica como fluidoterapia de manutenção em crianças hospitalizadas",
-    "orgao": "Jornal de Pediatria (Sociedade Brasileira de Pediatria)",
-    "ano": 2011,
-    "citacao": "Alves JTL, Troster EJ, Oliveira CAC. J Pediatr (Rio J). 2011;87(6):478-86",
+    "id": "sbp-hidratacao-2025",
+    "titulo": "Fluidoterapia em Pediatria: solução de manutenção isotônica ou hipotônica? (PRONAP)",
+    "orgao": "Sociedade Brasileira de Pediatria",
+    "ano": 2025,
+    "citacao": "Sociedade Brasileira de Pediatria. PRONAP, ciclo XXVII, v. 27, n. 1, 2025",
     "doi": "",
-    "url": "https://doaj.org/article/5cf00618c3ee45898dd80dc9a9d301dd",
-    "verificadoEm": "2026-12-14",
-    "observacao": "Volume de Holliday-Segar; preferir solução isotônica (também recomendação da AAP 2018).",
-    "pendente": "Procurar documento científico atual da SBP sobre hidratação venosa de manutenção."
+    "url": "https://sbp.com.br/fileadmin/user_upload/sbp/2025/julho/07/24906f-Pronap_cXXVII_n1_SITE.pdf",
+    "verificadoEm": "2026-12-22",
+    "observacao": "Manutenção com solução isotônica (sódio de 131 a 154 mEq/L); a mais usada tem 136 mEq/L de sódio e 25 mEq/L de potássio, com glicose. Volume de Holliday-Segar. O Ministério da Saúde não tem documento próprio sobre o tema; no Plano C da diarreia ele mantém a mistura SG 5% + SF 0,9% 4:1."
   },
   {
     "id": "phq9-br",
@@ -518,10 +516,9 @@
     "citacao": "TelessaúdeRS-UFRGS. TeleCondutas: Depressão. Porto Alegre, 2017",
     "doi": "",
     "url": "https://prefeitura.poa.br/sites/default/files/usu_doc/hotsites/sms/bvaps-biblioteca-virtual-de-atencao-primaria-saude/TeleCondutas%20-%20Depress%C3%A3o%20-%202017.pdf",
-    "verificadoEm": "2026-12-14",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "Leve: medidas não farmacológicas ≥6 semanas. Moderada/grave: antidepressivo + psicoterapia. Doses (inicial → faixa/dia): fluoxetina 10–20 → 20–80; sertralina 25 → 50–200; citalopram 10–20 → 20–40; escitalopram 5–10 → 10–20; amitriptilina 25 → 75–300; nortriptilina 10–25 → 50–150. Sem resposta em 4–8 semanas: ajustar/trocar. Manter 6–9 meses após resposta; ≥2 anos se alto risco de recorrência. ECG antes de tricíclico em dose alta ou com risco cardíaco. Avaliar risco de suicídio em toda consulta.",
-    "pendente": "Versão de 2017: conferir se há TeleConduta mais nova."
+    "observacao": "Leve: medidas não farmacológicas ≥6 semanas. Moderada/grave: antidepressivo + psicoterapia. Doses (inicial → faixa/dia): fluoxetina 10–20 → 20–80; sertralina 25 → 50–200; citalopram 10–20 → 20–40; escitalopram 5–10 → 10–20; amitriptilina 25 → 75–300; nortriptilina 10–25 → 50–150. Sem resposta em 4–8 semanas: ajustar/trocar. Manter 6–9 meses após resposta; ≥2 anos se alto risco de recorrência. ECG antes de tricíclico em dose alta ou com risco cardíaco. Avaliar risco de suicídio em toda consulta. Complementa a Linha de Cuidado do Ministério com as doses de sertralina, citalopram e escitalopram, que a tabela do Ministério não traz."
   },
   {
     "id": "telessauders-ansiedade",
@@ -531,10 +528,9 @@
     "citacao": "TelessaúdeRS-UFRGS. TeleCondutas: Ansiedade. Porto Alegre, 2017",
     "doi": "",
     "url": "https://prefeitura.poa.br/sites/default/files/usu_doc/hotsites/sms/bvaps-biblioteca-virtual-de-atencao-primaria-saude/TeleCondutas%20-%20Ansiedade%20-%202017.pdf",
-    "verificadoEm": "2026-12-14",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "TAG: TCC; 1ª linha ISRS (paroxetina, sertralina, citalopram, escitalopram) ou IRSN. Pânico: TCC; ISRS ou venlafaxina. Benzodiazepínicos são 2ª linha, com cautela (dependência). Manter ≥1 ano após remissão; retirada gradual. Retorno em 1 semana, reavaliar em 4 semanas.",
-    "pendente": "Versão de 2017: conferir se há TeleConduta mais nova."
+    "observacao": "TAG: TCC; 1ª linha ISRS (paroxetina, sertralina, citalopram, escitalopram) ou IRSN. Pânico: TCC; ISRS ou venlafaxina. Benzodiazepínicos são 2ª linha, com cautela (dependência). Manter ≥1 ano após remissão; retirada gradual. Retorno em 1 semana, reavaliar em 4 semanas. É a base citada pela própria Linha de Cuidado do Ministério da Saúde."
   },
   {
     "id": "amb-drge-diagnostico-2011",
@@ -742,10 +738,9 @@
     "citacao": "Brasília: Ministério da Saúde, 2024",
     "doi": "",
     "url": "https://portal.saude.sp.gov.br/resources/crt/assistencia/pcdt/pcdt_hiv_modulo_1_2024_1.pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Infectologia",
-    "observacao": "TARV no mesmo dia ou em até 7 dias, sem esperar CD4 e carga viral. Preferencial: TDF/3TC 300/300 + DTG 50 1x/dia. Sem DTG: darunavir/ritonavir ou efavirenz. TDF contraindicado com TFGe <60 (abacavir se HLA-B*5701 negativo, ou zidovudina). TB: DTG 50 mg 12/12h até 15 dias após o fim do tratamento da TB; meningite tuberculosa ou criptocócica: TARV em 4–6 semanas. Carga viral 8 semanas após iniciar; depois a cada 6 meses; falha >200 cópias. Prova tuberculínica/IGRA se CD4 >350; com CD4 <350 avaliar TPT sem testar.",
-    "pendente": "Não foram lidas no texto as seções de terapia dupla (3TC+DTG) e de profilaxia com sulfametoxazol-trimetoprima."
+    "observacao": "TARV no mesmo dia ou em até 7 dias, sem esperar CD4 e carga viral. Preferencial: TDF/3TC 300/300 + DTG 50 1x/dia. Sem DTG: darunavir/ritonavir ou efavirenz. TDF contraindicado com TFGe <60 (abacavir se HLA-B*5701 negativo, ou zidovudina). TB: DTG 50 mg 12/12h até 15 dias após o fim do tratamento da TB; meningite tuberculosa ou criptocócica: TARV em 4–6 semanas. Carga viral 8 semanas após iniciar; depois a cada 6 meses; falha >200 cópias. Prova tuberculínica/IGRA se CD4 >350; com CD4 <350 avaliar TPT sem testar. Terapia dupla e profilaxias: ver a NT 91/2025 e o Módulo 2."
   },
   {
     "id": "pcdt-hepatite-b-2023",
@@ -915,10 +910,9 @@
     "citacao": "Minelli C, Bazan R, et al. Arq Neuropsiquiatr. 2022;80(6):634-652",
     "doi": "10.1590/0004-282X-ANP-2021-0354",
     "url": "https://www.scielo.br/j/anp/a/b9Ngcfck3z8fgpmP75pq6Wr/?lang=en",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "Prevenção secundária: antiagregante no AVC não cardioembólico/AIT (I-A); AAS + clopidogrel por até 21 dias no AVC menor ou AIT de alto risco; anticoagular se fonte cardioembólica, DOAC preferido à varfarina; estatina independente do LDL, meta LDL <70 mg/dL (I-A); PA <140/90 (I-A); parar de fumar e reduzir álcool; fechar FOP no criptogênico <60 anos com shunt grande.",
-    "pendente": "A diretriz não define os critérios numéricos de AVC menor/AIT de alto risco nem o momento de iniciar o anticoagulante; o app usa os critérios dos estudos (NIHSS ≤3, ABCD2 ≥4) e o resumo do TelessaúdeRS."
+    "observacao": "Prevenção secundária: antiagregante no AVC não cardioembólico/AIT (I-A); AAS + clopidogrel por até 21 dias no AVC menor ou AIT de alto risco; anticoagular se fonte cardioembólica, DOAC preferido à varfarina; estatina independente do LDL, meta LDL <70 mg/dL (I-A); PA <140/90 (I-A); parar de fumar e reduzir álcool; fechar FOP no criptogênico <60 anos com shunt grande. Mais recente que a Linha de Cuidado do Ministério (2020), por isso prevalece nas metas de PA e LDL. O corte ABCD2 ≥4 para dupla antiagregação vem dos estudos; o Ministério chama de alto risco 6–7."
   },
   {
     "id": "telessauders-avc-2016",
@@ -1633,7 +1627,7 @@
     "url": "https://antigo.anvisa.gov.br/documents/10181/6908313/RDC_936_2024_.pdf/4a3f7ccd-450d-4338-9b16-5d68681dec29",
     "verificadoEm": "2026-12-18",
     "observacao": "Lista C1 (Receita de Controle Especial em 2 vias): amitriptilina, carbamazepina, ácido valproico, fluoxetina, sertralina, escitalopram, lítio, trazodona, naltrexona, donepezila, memantina, pramipexol, gabapentina, fenitoína. Lista B1 (Notificação de Receita B): diazepam, zolpidem; fenobarbital está na B1, mas o adendo 2 manda os barbitúricos anticonvulsivantes para a Receita de Controle Especial em 2 vias. Tramadol: Lista A2; preparações com até 100 mg por unidade usam Receita de Controle Especial em 2 vias.",
-    "pendente": "Lista conferida na atualização de 2024 (RDC 936/2024): verificar se a Anvisa publicou atualização posterior das listas."
+    "pendente": "Houve atualizações em 2026 (RDC 1.011, 1.017, 1.021, 1.023 e, segundo um portal, a RDC 1.036, de 09/07/2026). As que li mudaram outras substâncias; falta conferir cada remédio do app na lista vigente."
   },
   {
     "id": "anvisa-rdc-1000-2025",
@@ -1668,7 +1662,7 @@
     "verificadoEm": "2026-12-18",
     "area": "Urgência",
     "observacao": "Bradicardia sintomática: atropina 0,5 mg IV a cada 3 a 5 min, máximo 3 mg (doses menores que 0,5 mg podem lentificar o ritmo); sem resposta, marca-passo transcutâneo, dopamina 2 a 20 mcg/kg/min ou adrenalina 2 a 10 mcg/min.",
-    "pendente": "Diretriz de 2019. A AHA (2025) passou a usar atropina 1 mg; verificar se a SBC publicou atualização."
+    "pendente": "Não encontrei atualização da SBC nos Arquivos Brasileiros de Cardiologia; um blog cita uma edição de 2026 que não consegui confirmar. O app já mostra as duas doses de atropina (SBC 0,5 mg; AHA 2025 1 mg)."
   },
   {
     "id": "hcrp-bradicardia",
@@ -1704,10 +1698,9 @@
     "citacao": "Protocolo do Hospital Universitário Júlio Müller (HUJM-UFMT), rede HU Brasil/Ebserh",
     "doi": "",
     "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-centro-oeste/hujm-ufmt/saude/InsuficinciaAdrenalAguda1.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Endocrinologia",
-    "observacao": "Soro fisiológico 0,9% 1 L/h com monitorização cardíaca (em geral 4 a 6 L nas primeiras 24 h); glicose (SG 5% ou 10%); hidrocortisona 100 mg IV, seguida de 100 a 200 mg/dia em 4 tomadas.",
-    "pendente": "Ano do protocolo não identificado no documento: conferir a versão vigente."
+    "observacao": "Soro fisiológico 0,9% 1 L/h com monitorização cardíaca (em geral 4 a 6 L nas primeiras 24 h); glicose (SG 5% ou 10%); hidrocortisona 100 mg IV, seguida de 100 a 200 mg/dia em 4 tomadas. Usado para o volume; a dose de hidrocortisona segue o PCDT do Ministério."
   },
   {
     "id": "hcrp-insuficiencia-adrenal",
@@ -1717,10 +1710,9 @@
     "citacao": "Revista Qualidade HC, HCFMRP-USP",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/212/212.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Endocrinologia",
-    "observacao": "Hidrocortisona 100 a 300 mg imediato, depois 50 a 100 mg a cada 6 a 8 h. A dexametasona não interfere na dosagem do cortisol; a hidrocortisona invalida o exame. Após estabilizar: salina mais lenta por 24 a 48 h e procurar infecção.",
-    "pendente": "Ano do protocolo não identificado: conferir a versão vigente."
+    "observacao": "Hidrocortisona 100 a 300 mg imediato, depois 50 a 100 mg a cada 6 a 8 h. A dexametasona não interfere na dosagem do cortisol; a hidrocortisona invalida o exame. Após estabilizar: salina mais lenta por 24 a 48 h e procurar infecção. Usado para a coleta de cortisol e o cuidado após estabilizar; a dose segue o PCDT do Ministério."
   },
   {
     "id": "hcrp-meningite",
@@ -1730,10 +1722,9 @@
     "citacao": "Almeida OLS, Rocha LSD. Revista Qualidade HC, HCFMRP-USP",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/208/208.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Infectologia",
-    "observacao": "TC antes da punção: >60 anos, imunocomprometido, doença do SNC, convulsão na última semana, alteração da consciência, déficit focal, papiledema. Empírico: ceftriaxona 2 g 12/12h; Listeria (>60 anos, imunossupressão, neoplasia): + ampicilina 2 g 4/4h; pós-trauma: oxacilina + ceftriaxona (+ metronidazol se fratura exposta suja); hospitalar: vancomicina + meropenem ou cefepime. Dexametasona 4 mg 6/6h com a 1ª dose, em HIC grave, petéquias/vasculite ou choque; reavaliar em 4 dias.",
-    "pendente": "Protocolo de 2017 (validade até 2019): conferir o esquema de dexametasona e o empírico contra fonte mais recente."
+    "observacao": "TC antes da punção: >60 anos, imunocomprometido, doença do SNC, convulsão na última semana, alteração da consciência, déficit focal, papiledema. Empírico: ceftriaxona 2 g 12/12h; Listeria (>60 anos, imunossupressão, neoplasia): + ampicilina 2 g 4/4h; pós-trauma: oxacilina + ceftriaxona (+ metronidazol se fratura exposta suja); hospitalar: vancomicina + meropenem ou cefepime. Dexametasona 4 mg 6/6h com a 1ª dose, em HIC grave, petéquias/vasculite ou choque; reavaliar em 4 dias. Usado só para os critérios de TC e para os esquemas pós-trauma e hospitalar, que o Guia do Ministério não traz; a dexametasona do app deixou de seguir este protocolo."
   },
   {
     "id": "ms-nt-154-2024",
@@ -1755,10 +1746,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Guia do Episódio de Cuidado – Meningite",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/meningite.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Infectologia",
-    "observacao": "Empírico: ceftriaxona 2 g EV 12/12h + vancomicina; alternativa meropenem 2 g 8/8h; 14 dias. Meningococo 7 dias; Hib 10 dias; pneumococo 14 dias.",
-    "pendente": "Ano da versão não identificado: conferir a versão vigente."
+    "observacao": "Empírico: ceftriaxona 2 g EV 12/12h + vancomicina; alternativa meropenem 2 g 8/8h; 14 dias. Meningococo 7 dias; Hib 10 dias; pneumococo 14 dias. Dexametasona 10 mg de 6/6h por 2 a 4 dias."
   },
   {
     "id": "socesp-iam-2024",
@@ -1771,7 +1761,7 @@
     "verificadoEm": "2026-12-18",
     "area": "Cardiologia",
     "observacao": "Fibrinolítico: sintomas ≤12 h e transferência para angioplastia >120 min; kit em até 10 min após o ECG. AAS 200 mg; clopidogrel 300 mg (<75 anos) ou 75 mg (≥75); enoxaparina 30 mg EV + 1 mg/kg SC 12/12h, máx. 100 mg nas 2 primeiras (<75), ou 0,75 mg/kg SC sem bolus, máx. 75 mg (≥75). TNK por peso (30 a 50 mg; metade a partir de 75 anos). Queda do supra ≥50% em 60–90 min: CAT em 2–24 h; sem queda: resgate. Lista de contraindicações absolutas e relativas.",
-    "pendente": "O texto extraído do fluxograma mistura os rótulos das listas de contraindicações: conferir no PDF original. A diretriz específica da SBC para reperfusão no IAMCSST ainda é a V Diretriz (2015)."
+    "pendente": "As doses conferem com a Linha de Cuidado do IAM do Ministério. Falta conferir a lista de contraindicações ao fibrinolítico: a página do Ministério que a traz não abriu."
   },
   {
     "id": "sms-sp-iam-2024",
@@ -1941,10 +1931,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Neutropenia febril, aprovado em 23/11/2023",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/neutropenia-febril.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Hematologia",
-    "observacao": "Febre ≥37,8 °C + neutrófilos <500, ou <1.000 com queda prevista para <500 em 48 h. Antibiótico em 1 h. MASCC ≥21: amoxicilina-clavulanato + ciprofloxacino, ou levofloxacino 750 mg; <21 estável: cefepime 2 g 8/8h ou piperacilina-tazobactam 4,5 g 6/6h (ESBL: meropenem 1 g 8/8h); <21 instável: meropenem 2 g 8/8h em 3 h + vancomicina (ataque 20–25 mg/kg, máx. 3 g; manutenção 15–20 mg/kg, máx. 2 g) ± equinocandina. Todos internados.",
-    "pendente": "O texto do protocolo traz amoxicilina-clavulanato 875/125 mg 12/12h e o fluxograma 500/125 mg 8/8h; o app mostra a do texto."
+    "observacao": "Febre ≥37,8 °C + neutrófilos <500, ou <1.000 com queda prevista para <500 em 48 h. Antibiótico em 1 h. MASCC ≥21: amoxicilina-clavulanato + ciprofloxacino, ou levofloxacino 750 mg; <21 estável: cefepime 2 g 8/8h ou piperacilina-tazobactam 4,5 g 6/6h (ESBL: meropenem 1 g 8/8h); <21 instável: meropenem 2 g 8/8h em 3 h + vancomicina (ataque 20–25 mg/kg, máx. 3 g; manutenção 15–20 mg/kg, máx. 2 g) ± equinocandina. Todos internados. O fluxograma traz amoxicilina-clavulanato 500/125 mg 8/8h e o texto 875/125 mg 12/12h; o app usa a do texto."
   },
   {
     "id": "ebserh-uftm-neutropenia-2025",
@@ -1954,10 +1943,9 @@
     "citacao": "Hospital de Clínicas da UFTM/Ebserh. PRT.HC-UFTM-UHHO.001, versão 1, 2025",
     "doi": "",
     "url": "https://www.gov.br/ebserh/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/documentos/protocolos-assistenciais/PRTHC2.PDF",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Hematologia",
-    "observacao": "Antimicrobiano em menos de 60 minutos. Cefepime 2 g 8/8h; piperacilina-tazobactam 4,5 g 6/6h; meropenem 1 g 8/8h no escalonamento. Vancomicina não entra de início: indicada em sepse grave ou choque, suspeita de infecção de cateter, pneumonia, pele e partes moles, MRSA, mucosite III/IV ou profilaxia com quinolona; ataque 30 mg/kg e 15–20 mg/kg 12/12h (máx. 2 g) se ClCr >50.",
-    "pendente": "A faixa do MASCC aparece invertida no texto extraído; o app usa a classificação padrão (≥21 = baixo risco)."
+    "observacao": "Antimicrobiano em menos de 60 minutos. Cefepime 2 g 8/8h; piperacilina-tazobactam 4,5 g 6/6h; meropenem 1 g 8/8h no escalonamento. Vancomicina não entra de início: indicada em sepse grave ou choque, suspeita de infecção de cateter, pneumonia, pele e partes moles, MRSA, mucosite III/IV ou profilaxia com quinolona; ataque 30 mg/kg e 15–20 mg/kg 12/12h (máx. 2 g) se ClCr >50. A faixa do MASCC está invertida no documento; o app usa a classificação padrão (≥21 = baixo risco)."
   },
   {
     "id": "hec-avch-2023",
@@ -1967,10 +1955,9 @@
     "citacao": "Hospital Estadual Central/SESA-ES. PROT.HEC.013, versão 00, aprovado em 06/12/2023",
     "doi": "",
     "url": "https://inovacapixaba.es.gov.br/Media/InovaCapixaba/Hospitais/HEC/Protocolos/PROT.HEC.013%20-%20Protocolo%20de%20AVC%20Hemorr%C3%A1gico.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "PAS 130–140 sem sinais de hipertensão intracraniana (140–160 com eles), em até 60 min; nitroprussiato 1 ampola em 250 mL de SG 5%, começando em 10 mL/h. Hematoma cerebelar com piora neurológica, compressão de tronco ou hidrocefalia: retirada de urgência. TVP: compressão pneumática; heparina ou enoxaparina 40 mg SC após 48 h com hematoma estável.",
-    "pendente": "O protocolo ainda prevê anticonvulsivante profilático, que a AHA 2022 não recomenda; o app segue a AHA nesse ponto."
+    "observacao": "PAS 130–140 sem sinais de hipertensão intracraniana (140–160 com eles), em até 60 min; nitroprussiato 1 ampola em 250 mL de SG 5%, começando em 10 mL/h. Hematoma cerebelar com piora neurológica, compressão de tronco ou hidrocefalia: retirada de urgência. TVP: compressão pneumática; heparina ou enoxaparina 40 mg SC após 48 h com hematoma estável. O app segue a Linha de Cuidado do Ministério e a AHA 2022: sem anticonvulsivante profilático."
   },
   {
     "id": "aha-hic-2022",
@@ -2004,9 +1991,8 @@
     "citacao": "Hemphill JC 3rd et al. Stroke. 2001;32(4):891-7",
     "doi": "10.1161/01.str.32.4.891",
     "url": "https://pubmed.ncbi.nlm.nih.gov/11283388/",
-    "verificadoEm": "2026-12-18",
-    "observacao": "Glasgow 3–4: 2; 5–12: 1; 13–15: 0; volume ≥30 mL: 1; inundação ventricular: 1; infratentorial: 1; idade ≥80: 1. Mortalidade em 30 dias na coorte original: 0: 0%; 1: 13%; 2: 26%; 3: 72%; 5: 100%.",
-    "pendente": "Para o escore 4 as fontes secundárias citam 94% ou 97%; o app mostra 'acima de 90%'."
+    "verificadoEm": "2026-12-22",
+    "observacao": "Glasgow 3–4: 2; 5–12: 1; 13–15: 0; volume ≥30 mL: 1; inundação ventricular: 1; infratentorial: 1; idade ≥80: 1. Mortalidade em 30 dias na coorte original: 0: 0%; 1: 13%; 2: 26%; 3: 72%; 5: 100%. Escore 4: as fontes citam 94% ou 97%; o app mostra \"acima de 90%\"."
   },
   {
     "id": "afya-hic-2025",
@@ -2016,10 +2002,9 @@
     "citacao": "Vargas J. Portal Afya, 06/07/2025",
     "doi": "",
     "url": "https://portal.afya.com.br/terapia-intensiva/tempo-e-cerebro-principios-do-atendimento-a-hemorragia-intracraniana",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "PAS por volta de 140 em até 60 min, mantida por 24 h. Glicemia 110–140 (não diabético) ou 140–180 (diabético). Tratar temperatura >37,5 °C. Avaliação neurocirúrgica idealmente em 60 min.",
-    "pendente": "Artigo de portal médico; procurar diretriz brasileira (SBDCV/ABN) sobre AVC hemorrágico."
+    "observacao": "PAS por volta de 140 em até 60 min, mantida por 24 h. Glicemia 110–140 (não diabético) ou 140–180 (diabético). Tratar temperatura >37,5 °C. Avaliação neurocirúrgica idealmente em 60 min. A meta de PAS confere com a Linha de Cuidado do AVC do Ministério."
   },
   {
     "id": "msd-hsa",
@@ -2065,10 +2050,9 @@
     "citacao": "Prefeitura de São Paulo/SMS. Protocolo do atendimento da SCA, março de 2025",
     "doi": "",
     "url": "https://prefeitura.sp.gov.br/documents/d/saude/v10-protocolo-sem-marcas-atendimento-da-sindrome-coronaria-aguda-1-pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "Muito alto risco inclui infra de ST >1 mm em 6 derivações com supra em aVR e/ou V1; alto risco inclui PCR revertida sem supra e GRACE ≥140; intermediário: DM, DRC (TFG <60), FE <40%, ICP ou revascularização prévia, GRACE 109–140. Cateterismo ≤2 h / ≤24 h / ≤72 h. Nitrato contraindicado com IAM de VD, PAS <90 ou inibidor de PDE-5 em 24–48 h.",
-    "pendente": "O protocolo usa AAS 200 mg e, na linha sem supra, clopidogrel 75 mg a partir de 75 anos; o app segue a dose da SBC/HC-FMRP."
+    "observacao": "Muito alto risco inclui infra de ST >1 mm em 6 derivações com supra em aVR e/ou V1; alto risco inclui PCR revertida sem supra e GRACE ≥140; intermediário: DM, DRC (TFG <60), FE <40%, ICP ou revascularização prévia, GRACE 109–140. Cateterismo ≤2 h / ≤24 h / ≤72 h. Nitrato contraindicado com IAM de VD, PAS <90 ou inibidor de PDE-5 em 24–48 h. Usado para a estratificação de risco; a dose de AAS do app segue a Linha de Cuidado do Ministério (300 mg)."
   },
   {
     "id": "hcrp-scassst-2017",
@@ -2078,10 +2062,9 @@
     "citacao": "Galliano FT et al. Revista Qualidade HC, HCFMRP-USP, 24/07/2017",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/202/202.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "AAS 300 mg e depois 100 mg/dia; clopidogrel 300 mg (600 mg se cateterismo precoce) e 75 mg/dia, ou ticagrelor 180 mg e 90 mg 12/12h. HNF: bolus 60–70 UI/kg (máx. 4.000) e 12 UI/kg/h (máx. 1.000), TTPa 1,5–2,5. Dinitrato 5 mg SL a cada 10–15 min até 15 mg. Atorvastatina ou sinvastatina 40 mg em 24 h.",
-    "pendente": "Protocolo de 2017: conferir contra versão mais recente."
+    "observacao": "AAS 300 mg e depois 100 mg/dia; clopidogrel 300 mg (600 mg se cateterismo precoce) e 75 mg/dia, ou ticagrelor 180 mg e 90 mg 12/12h. HNF: bolus 60–70 UI/kg (máx. 4.000) e 12 UI/kg/h (máx. 1.000), TTPa 1,5–2,5. Dinitrato 5 mg SL a cada 10–15 min até 15 mg. Atorvastatina ou sinvastatina 40 mg em 24 h. AAS e clopidogrel conferem com a Linha de Cuidado do IAM do Ministério."
   },
   {
     "id": "msd-pericardite",
@@ -3112,10 +3095,9 @@
     "citacao": "Brasil. Ministério da Saúde. Guia de Vigilância em Saúde. 6ª ed. rev. Brasília: MS, 2024. v. 3, cap. 11 (texto lido em cópia municipal do capítulo)",
     "doi": "",
     "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigilancia/guia-de-vigilancia-em-saude-volume-3-6a-edicao/",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Loxoscelismo: leve sem soro; moderado 5 ampolas de SALox (ou SAAr); grave (hemólise) 10 ampolas; prednisona 40 mg/dia (criança 1 mg/kg/dia) por 5 dias. Foneutrismo: leve sem soro; moderado 2 a 4 ampolas de SAAr; grave 5 a 10; lidocaína 2% sem vasoconstritor local ou troncular, repetir em ~60 min; meperidina 50 a 100 mg IM (criança 1 mg/kg). Latrodectismo: suporte e observação de ao menos 24 h.",
-    "pendente": "O miniaplicativo do Ministério (Meu SUS Digital, 2024) mostra números fixos de ampolas (3 e 6), diferentes das faixas de 2 a 4 e 5 a 10 do foneutrismo, e o site do Ministério classifica como grave também a lesão loxoscélica maior que 3 cm com dor intensa. Conferir no quadro 4 do volume 3."
+    "observacao": "Loxoscelismo: leve sem soro; moderado 5 ampolas de SALox (ou SAAr); grave (hemólise) 10 ampolas; prednisona 40 mg/dia (criança 1 mg/kg/dia) por 5 dias. Foneutrismo: leve sem soro; moderado 2 a 4 ampolas de SAAr; grave 5 a 10; lidocaína 2% sem vasoconstritor local ou troncular, repetir em ~60 min; meperidina 50 a 100 mg IM (criança 1 mg/kg). Latrodectismo: suporte e observação de ao menos 24 h. As ampolas conferem com o site do Ministério e com a ficha de solicitação de soro de Curitiba, que cita a 6ª edição."
   },
   {
     "id": "msd-pneumotorax",
@@ -3434,5 +3416,125 @@
     "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
     "observacao": "Abstinência: diazepam 10 mg VO, repetir 10 mg em 1 h se não houver melhora. Convulsão: diazepam 10 mg EV, até de hora em hora, máximo de 50 mg. Tiamina 100 mg IM ou EV se desnutrição, má absorção ou abstinência grave prévia; sem a forma parenteral, tiamina 300 mg VO."
+  },
+  {
+    "id": "ms-aranhas-site",
+    "titulo": "Acidentes por aranhas: tratamento (Saúde de A a Z)",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Brasil. Ministério da Saúde. Saúde de A a Z: acidentes por aranhas, tratamento",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-aranhas/tratamento",
+    "verificadoEm": "2026-12-22",
+    "area": "Urgência",
+    "observacao": "Loxoscelismo: cutânea leve sem soro; moderada (lesão característica menor que 3 cm ou sugestiva) 5 ampolas; cutânea grave (lesão maior que 3 cm com dor intensa) e cutâneo-hemolítica 10 ampolas. Foneutrismo: moderado 2 a 4; grave 5 a 10. Latrodectismo: sem soro, internar por no mínimo 24 h."
+  },
+  {
+    "id": "gvs-meningites-2024",
+    "titulo": "Doença meningocócica e outras meningites – Guia de Vigilância em Saúde, 6ª ed. revisada, vol. 1",
+    "orgao": "Ministério da Saúde",
+    "ano": 2024,
+    "citacao": "Brasil. Ministério da Saúde. Guia de Vigilância em Saúde. 6ª ed. rev. Brasília: MS, 2024. v. 1, p. 107–131 (cópia hospedada pela SES-RR)",
+    "doi": "",
+    "url": "https://vigilancia.saude.rr.gov.br/wp-content/uploads/2024/09/Guia-de-Vigilancia-em-Saude-2024-vol.-1.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Infectologia",
+    "observacao": "Meningococo: adulto ceftriaxona 2 g 12/12h por 7 dias; criança ceftriaxona 100 mg/kg/dia 12/12h por 5 a 7 dias. Até 2 meses, empírico com ampicilina + cefotaxima (evitar ceftriaxona no período neonatal). Acima de 2 meses, ceftriaxona ou cefotaxima. Hib 7 a 10 dias; pneumococo 10 a 14 dias; outros gram-negativos 21 dias. Pneumococo resistente: vancomicina 60 mg/kg/dia + cefalosporina de 3ª geração, nunca vancomicina sozinha. Corticoide no choque é discutível; o guia não traz dose de dexametasona."
+  },
+  {
+    "id": "msd-meningite",
+    "titulo": "Meningite bacteriana aguda – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 0,
+    "citacao": "Manuais MSD, edição para profissionais. Meningite bacteriana aguda",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-neurol%C3%B3gicos/meningite/meningite-bacteriana-aguda",
+    "verificadoEm": "2026-12-22",
+    "area": "Infectologia",
+    "observacao": "Dexametasona: adulto 10 mg IV; criança 0,15 mg/kg IV, imediatamente antes ou com a 1ª dose do antibiótico, de 6/6h por 4 dias."
+  },
+  {
+    "id": "ms-linha-avc-2020",
+    "titulo": "Linha de Cuidado do AVC no adulto",
+    "orgao": "Ministério da Saúde",
+    "ano": 2020,
+    "citacao": "Brasil. Ministério da Saúde. SAPS. Linha de Cuidado do Acidente Vascular Cerebral (AVC) no adulto. Brasília: MS, 2020",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/resources/linhas-completas/LC_AVC_no_adulto.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Neurologia",
+    "observacao": "AVC hemorrágico: PAS em torno de 140 mmHg; anticonvulsivante só com epilepsia prévia ou crise no evento, não como profilaxia; cirurgia no hematoma cerebelar com piora ou compressão do tronco, hidrocefalia obstrutiva e hematoma lobar >30 mL a menos de 1 cm do córtex. AVC isquêmico sem trombólise: AAS 300 mg/dia; baixar a PA só se PAS ≥220 ou PAD ≥120. Classifica ABCD2 6–7 como alto risco. Não traz reversão de anticoagulante nem quando iniciar anticoagulação na FA."
+  },
+  {
+    "id": "ms-nt-91-2025-hiv-dupla",
+    "titulo": "Nota Técnica nº 91/2025-CGHA/DATHI/SVSA/MS – terapia dupla com lamivudina + dolutegravir",
+    "orgao": "Ministério da Saúde",
+    "ano": 2025,
+    "citacao": "Brasil. Ministério da Saúde. SVSA. NT nº 91/2025-CGHA/DATHI/SVSA/MS, de 17/04/2025 (revoga a NT nº 214/2024)",
+    "doi": "",
+    "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/notas-tecnicas/2025/nota-tecnica-no-91_2025-cgha_dathi_svsa_ms.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Infectologia",
+    "observacao": "Troca para 3TC 300 mg + DTG 50 mg 1x/dia se todos os critérios: boa adesão; carga viral ≤50 há pelo menos 12 meses (exame dos últimos 6 meses); sem falha prévia nem resistência a 3TC ou inibidor de integrase; HBsAg não reagente e vacinado para hepatite B com resposta; sem tuberculose; não gestante; TFGe >30; comorbidade com risco renal ou osteopenia/osteoporose; sem interação que reduza o DTG. Comprimido combinado: a partir de 40 anos, ou 12 a 17 anos com mais de 40 kg."
+  },
+  {
+    "id": "pcdt-hiv-modulo2-2024",
+    "titulo": "PCDT para Manejo da Infecção pelo HIV em Adultos – Módulo 2: Coinfecções e Infecções Oportunistas",
+    "orgao": "Ministério da Saúde",
+    "ano": 2024,
+    "citacao": "Brasil. Ministério da Saúde. SVSA. DATHI. PCDT HIV em adultos, Módulo 2. Brasília: MS, 2024",
+    "doi": "",
+    "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/pcdts/PCDT_HIV_Modulo_2_2024_eletrnicoISBN.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Infectologia",
+    "observacao": "Pneumocistose, profilaxia: CD4 <200 (ou <14%), candidíase oral, febre >2 semanas ou doença definidora: SMX-TMP 800/160 mg 3x/semana (alternativa dapsona 100 mg/dia); suspender com CD4 >200 por mais de 3 meses. Toxoplasmose: CD4 <100, SMX-TMP 800/160 mg 1x/dia. MAC: CD4 <50 sem TARV, azitromicina 1.250–1.500 mg/semana. Tratamento da pneumocistose: trimetoprima 15–20 mg/kg/dia de 6/6h ou 8/8h por 21 dias; PaO2 <70 ou gradiente >35: prednisona 40 mg 12/12h por 5 dias, reduzindo à metade a cada 5 dias até 21 dias."
+  },
+  {
+    "id": "ms-linha-depressao-2022",
+    "titulo": "Linha de Cuidado da depressão no adulto: planejamento terapêutico",
+    "orgao": "Ministério da Saúde",
+    "ano": 2022,
+    "citacao": "Brasil. Ministério da Saúde. Linhas de Cuidado. Depressão no adulto: Unidade de Atenção Primária, planejamento terapêutico",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/depressao/unidade-de-atencao-primaria/planejamento-terapeutico/",
+    "verificadoEm": "2026-12-22",
+    "area": "Psiquiatria",
+    "observacao": "Doses por dia (inicial; mínima efetiva; usual): fluoxetina 20; 20; 20–80. Amitriptilina 25; 75; 75–300. Nortriptilina 10; 75; 25–100. Clomipramina 12,5–50; 100; 100–250. Chegar à dose efetiva em 7 a 14 dias; 8 semanas em dose efetiva antes de concluir falha (idoso, 8 a 12). Manter 6 a 9 meses após a remissão, 2 anos ou mais com fator de risco; retirar em cerca de 4 semanas. Gestante: fluoxetina ou sertralina; evitar paroxetina. Idoso: evitar amitriptilina e clomipramina."
+  },
+  {
+    "id": "ms-linha-ansiedade",
+    "titulo": "Linha de Cuidado dos transtornos de ansiedade no adulto: planejamento terapêutico",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Brasil. Ministério da Saúde. Linhas de Cuidado. Transtornos de ansiedade no adulto (baseada na TeleCondutas Ansiedade, TelessaúdeRS-UFRGS, 2017)",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/ansiedade/unidade-de-atencao-primaria/planejamento-terapeutico/",
+    "verificadoEm": "2026-12-22",
+    "area": "Psiquiatria",
+    "observacao": "ISRS e IRSN são a 1ª linha em TAG, pânico, fobia social, TEPT e TOC (no TOC, doses geralmente altas); efeito em 2 a 6 semanas. Benzodiazepínico: 2ª linha, associado por até cerca de 3 semanas no início. Propranolol 20–80 mg, 30 min antes, só na fobia de desempenho. Manter 1 a 2 anos após a remissão. Crise de pânico: respiração diafragmática e explicação; emergência se não responder."
+  },
+  {
+    "id": "ms-linha-iam",
+    "titulo": "Linha de Cuidado do infarto agudo do miocárdio (IAM)",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Brasil. Ministério da Saúde. Linhas de Cuidado. Infarto agudo do miocárdio: unidade hospitalar, UPA e SAMU 192",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/infarto-agudo-do-miocardio/unidade-hospitalar/planejamento-terapeutico-sem-supra/",
+    "verificadoEm": "2026-12-22",
+    "area": "Cardiologia",
+    "observacao": "AAS 300 mg de ataque (SAMU: 150 a 300 mg) e 100 mg/dia. Clopidogrel 600 mg se estratégia invasiva ou 300 mg sem cateterismo previsto, depois 75 mg/dia por 12 meses. Tenecteplase em bolus: <60 kg 30 mg; 60–69 kg 35 mg; 70–79 kg 40 mg; 80–89 kg 45 mg; ≥90 kg 50 mg. Enoxaparina 30 mg IV + 1 mg/kg SC 12/12h; acima de 75 anos, sem bolus e 0,75 mg/kg 12/12h."
+  },
+  {
+    "id": "pcdt-insuficiencia-adrenal-2020",
+    "titulo": "Protocolo Clínico e Diretrizes Terapêuticas da Insuficiência Adrenal",
+    "orgao": "Ministério da Saúde",
+    "ano": 2020,
+    "citacao": "Brasil. Ministério da Saúde. SAES/SCTIE. PCDT da Insuficiência Adrenal (Relatório de Recomendação Conitec nº 562/2020)",
+    "doi": "",
+    "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/20210701_portaria_conjunta_pcdt_insuficencia_adrenal.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Endocrinologia",
+    "observacao": "Crise adrenal. Adulto: hidrocortisona 200 mg/dia (50 mg IV de 6/6h). Criança: 60 a 100 mg/m²/dia. Ataque IV: recém-nascido 20 mg; lactente e pré-escolar 50 mg; maiores 100 mg. Nessa dose não é preciso associar fludrocortisona."
   }
 ]

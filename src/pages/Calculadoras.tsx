@@ -226,8 +226,8 @@ function Hidratacao() {
         </div>
       </div>
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
-        <div>100 mL/kg até 10 kg + 50 mL/kg de 10 a 20 kg + 20 mL/kg acima de 20 kg, por dia. Prefira solução isotônica (com glicose e potássio conforme o caso) e reavalie diurese, sódio e peso. Não vale para reposição de perdas nem para choque.</div>
-        <Fonte id="jped-hv-2011" />
+        <div>100 mL/kg até 10 kg + 50 mL/kg de 10 a 20 kg + 20 mL/kg acima de 20 kg, por dia. Prefira solução isotônica (a mais usada: sódio 136 mEq/L e potássio 25 mEq/L, com glicose) e reavalie diurese, sódio e peso. Não vale para reposição de perdas nem para choque.</div>
+        <Fonte id="sbp-hidratacao-2025" />
       </div>
     </>
   )

@@ -67,7 +67,7 @@ export function calcularGestacao(
   return { igDum, igUsg, usarUsg, igFinal, dpp, diferenca, limite, trimestre }
 }
 
-// ---------- Pediatria: Holliday-Segar (ref. "jped-hv-2011") ----------
+// ---------- Pediatria: Holliday-Segar (ref. "sbp-hidratacao-2025") ----------
 export function hollidaySegar(pesoKg: number): { mlDia: number; mlHora: number } | null {
   if (!(pesoKg > 0)) return null
   let ml = 0

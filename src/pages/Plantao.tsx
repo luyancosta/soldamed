@@ -702,7 +702,8 @@ function CriseAdrenal() {
       <div className="rotulo">1. Hidrocortisona</div>
       <ul>
         <li>{c.hidrocortisonaBolusMg} mg IV em bolus, imediatamente.</li>
-        <li>Depois, {c.manutencaoMgDia[0]} a {c.manutencaoMgDia[1]} mg por dia, divididos em {c.tomadasPorDia} doses (ex.: 50 mg de 6/6h).</li>
+        <li>Depois, {c.manutencaoMgDia} mg por dia: {c.manutencaoMgDia / c.tomadasPorDia} mg IV de 6/6h. Nessa dose não é preciso fludrocortisona.</li>
+        <li>Criança, ataque IV: recém-nascido 20 mg; lactente e pré-escolar 50 mg; maiores 100 mg. Depois, 60 a 100 mg/m² por dia, divididos de 6/6h.</li>
         <li>Se precisar colher cortisol, começar com dexametasona, que não interfere na dosagem (a hidrocortisona invalida o exame). Não atrasar o tratamento por isso.</li>
       </ul>
       <div className="rotulo">2. Volume e glicose</div>
@@ -711,6 +712,7 @@ function CriseAdrenal() {
         <li>Glicose (SG 5% ou 10%), sobretudo se houver hipoglicemia.</li>
         <li>Depois de estabilizar, manter salina mais lenta por 24 a 48 horas e procurar o fator desencadeante, como infecção.</li>
       </ul>
+      <Fonte id="pcdt-insuficiencia-adrenal-2020" />
       <Fonte id="ebserh-crise-adrenal" />
       <Fonte id="hcrp-insuficiencia-adrenal" />
     </>
@@ -744,11 +746,21 @@ function Meningite() {
         <li>Mais de 60 anos, imunossupressão ou neoplasia (pensar em Listeria): associar ampicilina 2 g IV de 4/4h.</li>
         <li>Pós-trauma: oxacilina 2 g IV de 4/4h + ceftriaxona 2 g IV de 12/12h; fratura exposta com terra ou água suja, associar metronidazol 500 mg de 8/8h.</li>
         <li>Hospitalar ou após neurocirurgia: vancomicina 30 a 60 mg/kg/dia em 2 a 3 doses + meropenem 2 g IV de 8/8h ou cefepime 2 g IV de 8/8h.</li>
-        <li>Onde há pneumococo resistente, protocolos como o do Einstein já associam vancomicina ao empírico.</li>
+        <li>Onde há pneumococo resistente, protocolos como o do Einstein já associam vancomicina ao empírico. Nunca usar vancomicina sozinha.</li>
+      </ul>
+      <div className="rotulo">Antibiótico empírico (criança)</div>
+      <ul>
+        <li>Até 2 meses: ampicilina + cefotaxima, com dose por idade e peso. Evitar ceftriaxona no período neonatal.</li>
+        <li>Acima de 2 meses: ceftriaxona 100 mg/kg/dia IV, divididos de 12/12h (máx. 4 g/dia).</li>
+      </ul>
+      <div className="rotulo">Duração</div>
+      <ul>
+        <li>Meningococo 5 a 7 dias; Haemophilus influenzae b 7 a 10 dias; pneumococo 10 a 14 dias; outros gram-negativos 21 dias.</li>
       </ul>
       <div className="rotulo">Dexametasona</div>
       <ul>
-        <li>4 mg IV de 6/6h, junto com a primeira dose do antibiótico, se houver hipertensão intracraniana grave, petéquias ou outros sinais de vasculite, ou choque. Reavaliar a suspensão em 4 dias.</li>
+        <li>Adulto 10 mg IV; criança 0,15 mg/kg IV (máx. 10 mg), de 6/6h por 2 a 4 dias. Começar imediatamente antes ou junto da primeira dose do antibiótico.</li>
+        <li>O Guia do Ministério não fixa a dose e considera discutível o corticoide no choque da doença meningocócica.</li>
       </ul>
       <div className="rotulo">Quimioprofilaxia dos contatos próximos (rifampicina)</div>
       <Opcoes titulo="Idade do contato" opcoes={FAIXAS.map((x) => x.nome)} valor={faixa} onChange={setFaixa} />
@@ -763,9 +775,11 @@ function Meningite() {
         <li>Rifampicina é compatível com a amamentação.</li>
         <li>O paciente tratado com ceftriaxona ou cefotaxima não precisa de quimioprofilaxia.</li>
       </ul>
+      <Fonte id="gvs-meningites-2024" />
       <Fonte id="hcrp-meningite" />
       <Fonte id="ms-nt-154-2024" />
       <Fonte id="einstein-meningite" />
+      <Fonte id="msd-meningite" />
     </>
   )
 }
@@ -826,6 +840,7 @@ function IamSupra() {
         <li>Encaminhar ao centro de referência logo após a tenecteplase.</li>
         <li>Até o cateterismo ou a alta (no máximo até o 8º dia): AAS 100 mg/dia, clopidogrel 75 mg/dia e enoxaparina 1 mg/kg SC de 12/12h (0,75 mg/kg a partir de 75 anos; clearance abaixo de 30: 1 mg/kg/dia).</li>
       </ul>
+      <Fonte id="ms-linha-iam" />
       <Fonte id="socesp-iam-2024" />
       <Fonte id="sms-sp-iam-2024" />
     </>
@@ -1193,10 +1208,11 @@ function HemorragiaCerebral() {
       <div className="rotulo">Demais cuidados</div>
       <ul>
         <li>Glicemia entre 110 e 140 mg/dL (diabético: 140 a 180). Tratar temperatura acima de 37,5 °C.</li>
-        <li>Neurocirurgia: avaliar cedo. Hematoma cerebelar com piora neurológica, compressão do tronco ou hidrocefalia: retirada de urgência.</li>
+        <li>Neurocirurgia: avaliar cedo. Hematoma cerebelar com piora neurológica, compressão do tronco ou hidrocefalia: retirada de urgência. Discutir cirurgia também no hematoma lobar acima de 30 mL a menos de 1 cm do córtex.</li>
         <li>Crise convulsiva: tratar. Anticonvulsivante profilático não é recomendado.</li>
         <li>Trombose venosa: compressão pneumática desde o início; heparina ou enoxaparina 40 mg SC só após 48 horas com hematoma estável na TC.</li>
       </ul>
+      <Fonte id="ms-linha-avc-2020" />
       <Fonte id="aha-hic-2022" />
       <Fonte id="hec-avch-2023" />
       <Fonte id="hc-ufmg-anticoagulacao-2023" />
@@ -1283,7 +1299,7 @@ function IamSemSupra() {
       <div className="rotulo">Antiagregação</div>
       <ul>
         <li>AAS 300 mg mastigado e depois 100 mg/dia.</li>
-        <li>Clopidogrel 300 mg (600 mg se o cateterismo for precoce) e depois 75 mg/dia, ou ticagrelor 180 mg e depois 90 mg de 12/12h.</li>
+        <li>Clopidogrel 300 mg (600 mg se o cateterismo for precoce) e depois 75 mg/dia por 12 meses, ou ticagrelor 180 mg e depois 90 mg de 12/12h.</li>
         <li>Prasugrel (manutenção 10 mg/dia; 5 mg se abaixo de 60 kg ou acima de 75 anos) só para quem vai à angioplastia e nunca teve AVC ou AIT.</li>
       </ul>
       <div className="rotulo">Anticoagulação</div>
@@ -1309,6 +1325,7 @@ function IamSemSupra() {
         <li>Morfina só para dor que persiste apesar do tratamento anti-isquêmico.</li>
         <li>Estatina nas primeiras 24 horas (atorvastatina 40 mg).</li>
       </ul>
+      <Fonte id="ms-linha-iam" />
       <Fonte id="sbc-scassst-2021" />
       <Fonte id="sms-sp-sca-2025" />
       <Fonte id="hcrp-scassst-2017" />
@@ -2926,7 +2943,7 @@ function Araneismo() {
       <h2 className="titulo-secao">Acidentes por aranha</h2>
       <Opcoes titulo="Aranha" opcoes={['Marrom (Loxosceles): picada pouco dolorosa, lesão que necrosa em dias', 'Armadeira (Phoneutria): dor intensa imediata no local']} valor={tipo} onChange={(i) => { setTipo(i); setGrav(null) }} />
       {tipo === 0 ? (
-        <Opcoes titulo="Gravidade" opcoes={['Leve: aranha não identificada ou lesão incaracterística, sem sistêmico', 'Moderado: lesão sugestiva, exantema ou febre, sem hemólise', 'Grave: hemólise intravascular (forma cutâneo-visceral)']} valor={grav} onChange={setGrav} />
+        <Opcoes titulo="Gravidade" opcoes={['Leve: aranha não identificada ou lesão incaracterística, sem sistêmico', 'Moderado: lesão sugestiva, ou característica (palidez, placa marmórea) menor que 3 cm, sem hemólise', 'Grave: lesão maior que 3 cm com dor intensa, ou qualquer sinal de hemólise']} valor={grav} onChange={setGrav} />
       ) : tipo === 1 ? (
         <Opcoes titulo="Gravidade" opcoes={['Leve: dor, edema, eritema, sudorese e piloereção locais', 'Moderado: dor intensa, sudorese, vômitos ocasionais, agitação, hipertensão', 'Grave: sudorese profusa, sialorreia, vômitos profusos, priapismo, choque ou edema pulmonar']} valor={grav} onChange={setGrav} />
       ) : null}
@@ -2958,6 +2975,7 @@ function Araneismo() {
         <li>Viúva-negra (Latrodectus): tratamento de suporte. Compressa de gelo e depois morna; diazepam 5 a 10 mg IV no adulto (1 a 2 mg na criança) de 4/4h; gluconato de cálcio 10% 10 a 20 mL IV lento (criança 1 mg/kg) de 4/4h; clorpromazina 25 a 50 mg IV de 8/8h (criança 0,55 mg/kg); analgésico. Observar ao menos 24 horas.</li>
         <li>Dúvidas: Disque-Intoxicação 0800 722 6001 (liga para o CIATox da região).</li>
       </ul>
+      <Fonte id="ms-aranhas-site" />
       <Fonte id="gvs-araneismo" />
       <Fonte id="conitec-agrotoxicos-cap3-glifosato" />
     </>
@@ -3314,6 +3332,7 @@ function CrisePanico() {
       </ul>
       <Fonte id="curitiba-emergencias-psiquiatricas-2022" />
       <Fonte id="msd-panico" />
+      <Fonte id="ms-linha-ansiedade" />
       <Fonte id="einstein-crise-panico" />
     </>
   )

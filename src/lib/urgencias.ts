@@ -163,7 +163,7 @@ export function furosemidaUsuario(doseOralDiariaMg?: number) {
 // Crise adrenal (protocolos HU Brasil/Ebserh e HC-FMRP-USP)
 export const CRISE_ADRENAL = {
   hidrocortisonaBolusMg: 100,
-  manutencaoMgDia: [100, 200] as const,
+  manutencaoMgDia: 200,
   tomadasPorDia: 4,
   soroPrimeiraHoraL: 1,
   soro24hL: [4, 6] as const,

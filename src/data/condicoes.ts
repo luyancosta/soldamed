@@ -779,7 +779,8 @@ export const condicoes: Condicao[] = [
         itens: [
           'Leve: psicoeducação, atividade física, sono, rede de apoio e psicoterapia por pelo menos 6 semanas; antidepressivo se persistir ou se houver episódio prévio moderado/grave.',
           'Moderada ou grave: antidepressivo, de preferência com psicoterapia.',
-          'Doses (início → faixa/dia): fluoxetina 10–20 → 20–80 mg; sertralina 25 → 50–200 mg; escitalopram 5–10 → 10–20 mg; citalopram 10–20 → 20–40 mg; amitriptilina 25 → 75–300 mg; nortriptilina 10–25 → 50–150 mg.',
+          'Doses (início → faixa/dia): fluoxetina 10–20 → 20–80 mg; sertralina 25 → 50–200 mg; escitalopram 5–10 → 10–20 mg; citalopram 10–20 → 20–40 mg; amitriptilina 25 → 75–300 mg; nortriptilina 10 → 25–100 mg (mínima efetiva 75 mg).',
+          'Gestante: fluoxetina ou sertralina; evitar paroxetina. Idoso: evitar amitriptilina e clomipramina, e esperar 8 a 12 semanas antes de concluir falha.',
           'Consultas semanais nas primeiras semanas. Sem resposta após 4–8 semanas em dose adequada e com boa adesão: aumentar a dose, associar ou trocar.',
           'Tricíclico: ECG antes se dose alta (amitriptilina ≥100 mg ou nortriptilina ≥62,5 mg/dia) ou se houver risco cardíaco.',
         ],
@@ -787,7 +788,7 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Duração',
         itens: [
-          'Fase aguda 2–3 meses; continuação 4–9 meses. Manter a dose eficaz por 6–9 meses após a resposta e retirar aos poucos.',
+          'Fase aguda 2–3 meses; continuação 4–9 meses. Manter a dose eficaz por 6–9 meses após a remissão e retirar aos poucos, em cerca de 4 semanas.',
           'Alto risco de recorrência (≥3 episódios, sintomas residuais, recaída anterior ao parar): pelo menos 2 anos.',
         ],
       },
@@ -799,7 +800,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['telessauders-depressao'],
+    referencias: ['ms-linha-depressao-2022', 'telessauders-depressao'],
     harrison: 'cap. 444 (Transtornos psiquiátricos)',
   },
   {
@@ -822,7 +823,8 @@ export const condicoes: Condicao[] = [
           'TAG: TCC; 1ª linha ISRS (sertralina, escitalopram, paroxetina, citalopram) ou IRSN (venlafaxina, duloxetina).',
           'Pânico: TCC é 1ª linha; ISRS (fluoxetina, sertralina, paroxetina, escitalopram) ou venlafaxina.',
           'Doses (início → faixa/dia): sertralina 25 → 50–200 mg; escitalopram 5–10 → 10–20 mg; fluoxetina 10–20 → 20–80 mg; paroxetina 10 → 20–60 mg.',
-          'Benzodiazepínicos: 2ª linha, com cautela, pelo risco de dependência.',
+          'Benzodiazepínicos: 2ª linha, com cautela, pelo risco de dependência. Se associar no início, por até cerca de 3 semanas, enquanto o ISRS não faz efeito.',
+          'Fobia só de desempenho (falar em público): propranolol 20–80 mg, 30 minutos antes. Não trata a ansiedade em si.',
         ],
       },
       {
@@ -837,7 +839,7 @@ export const condicoes: Condicao[] = [
         itens: ['Falha de duas estratégias eficazes por ≥8 semanas; uso grave de substâncias; ideação suicida persistente.'],
       },
     ],
-    referencias: ['telessauders-ansiedade'],
+    referencias: ['ms-linha-ansiedade', 'telessauders-ansiedade'],
     harrison: 'cap. 444 (Transtornos psiquiátricos)',
   },
   // ───────── Área 4: pediatria e GO clínica ─────────
@@ -1494,8 +1496,31 @@ export const condicoes: Condicao[] = [
           'Carga viral 8 semanas após iniciar ou trocar o esquema; depois, a cada 6 meses. Falha virológica: carga viral confirmada >200 cópias/mL.',
         ],
       },
+      {
+        titulo: 'Profilaxia de infecções oportunistas',
+        itens: [
+          'Pneumocistose, se CD4 <200, candidíase oral ou febre há mais de 2 semanas: sulfametoxazol-trimetoprima 800/160 mg 3x/semana. Alternativa: dapsona 100 mg/dia.',
+          'Toxoplasmose, se CD4 <100: sulfametoxazol-trimetoprima 800/160 mg 1x/dia (já cobre a pneumocistose).',
+          'Micobactéria não tuberculosa (MAC), se CD4 <50 e sem TARV: azitromicina 1.250–1.500 mg 1x/semana.',
+          'Suspender com boa resposta à TARV e CD4 >200 por mais de 3 meses.',
+        ],
+      },
+      {
+        titulo: 'Pneumocistose: tratamento',
+        itens: [
+          'Sulfametoxazol-trimetoprima, 15–20 mg/kg/dia de trimetoprima, divididos de 6/6h ou 8/8h, por 21 dias (IV se PaO2 <70 mmHg).',
+          'PaO2 <70 mmHg em ar ambiente: prednisona 40 mg de 12/12h por 5 dias, depois reduzir à metade a cada 5 dias, até 21 dias.',
+        ],
+      },
+      {
+        titulo: 'Terapia dupla (lamivudina 300 mg + dolutegravir 50 mg)',
+        itens: [
+          'É troca para quem já está indetectável, nunca esquema inicial. Exige todos: carga viral ≤50 há 12 meses ou mais, boa adesão, sem falha nem resistência prévia, sem hepatite B (e vacinado), sem tuberculose, não gestante e TFGe >30.',
+          'Indicada quando há risco renal, osteopenia ou osteoporose. Comprimido combinado no SUS: a partir de 40 anos, ou de 12 a 17 anos com mais de 40 kg.',
+        ],
+      },
     ],
-    referencias: ['pcdt-hiv-2024'],
+    referencias: ['pcdt-hiv-2024', 'pcdt-hiv-modulo2-2024', 'ms-nt-91-2025-hiv-dupla'],
     harrison: 'cap. 197 (Doenças causadas pelo HIV)',
   },
   {
@@ -1866,7 +1891,7 @@ export const condicoes: Condicao[] = [
         titulo: 'Antiagregante (causa não cardioembólica)',
         itens: [
           'Antiagregante para todos (classe I-A): AAS 100–300 mg/dia ou clopidogrel 75 mg/dia.',
-          'AVC menor ou AIT de alto risco (nos estudos: NIHSS ≤3 ou ABCD2 ≥4, começando em até 24 h): AAS + clopidogrel por até 21 dias, depois um só.',
+          'AVC menor ou AIT de alto risco (nos estudos: NIHSS ≤3 ou ABCD2 ≥4, começando em até 24 h): AAS + clopidogrel por até 21 dias, depois um só. A Linha de Cuidado do Ministério (2020) chama de alto risco o ABCD2 de 6–7.',
           'Estenose intracraniana grave sintomática: AAS + clopidogrel por até 90 dias pode ser razoável.',
           'Não somar antiagregante ao anticoagulante sem indicação específica (ex.: stent coronário recente).',
         ],
@@ -1896,7 +1921,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['abn-reabilitacao-avc-2022', 'telessauders-avc-2016', 'sbc-fa-2025'],
+    referencias: ['abn-reabilitacao-avc-2022', 'ms-linha-avc-2020', 'telessauders-avc-2016', 'sbc-fa-2025'],
     harrison: 'caps. 419 (Doenças cerebrovasculares) e 420 (AVC isquêmico)',
     ferramenta: { rota: '/plantao/ait', nome: 'ABCD2 do AIT' },
   },
