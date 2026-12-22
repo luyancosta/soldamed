@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { condicoes, getCondicao } from '../data/condicoes'
 import { daCondicao, medicamentos, SISTEMAS } from '../data/medicamentos'
+import { medidasDaDoenca } from '../data/medidas'
 import { CidDaDoenca } from './Cid'
 import { Fonte } from '../components/Fonte'
 import { IconeVoltar } from '../components/Icones'
@@ -50,6 +51,16 @@ function Detalhe({ id }: { id: string }) {
         </section>
       ))}
       </div>
+      {medidasDaDoenca(id).map((m) => (
+        <section key={m.id} className="cartao" style={{ gap: 6 }}>
+          <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Orientações para o paciente</h2>
+          <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 5, fontSize: 14, lineHeight: 1.45 }}>
+            {m.itens.map((i) => <li key={i}>{i}</li>)}
+            {m.alerta ? <li><b>{m.alerta}</b></li> : null}
+          </ul>
+          <Link to="/prescricao" className="botao-link">Colocar na receita: Prescrição, Medidas não farmacológicas →</Link>
+        </section>
+      ))}
       {remedios.length ? (
         <section className="cartao" style={{ gap: 6 }}>
           <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Remédios no catálogo</h2>

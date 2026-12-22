@@ -31,7 +31,7 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
                 <span className="secao-titulo">{c}</span>
                 {condicoes.filter((d) => d.catalogo === c).map((d) => (
                   <Link key={d.id} to={`/doencas/${d.id}`} className="botao-link" style={{ fontSize: 'var(--fs-xs)', textDecoration: 'underline', minHeight: 32 }}>
-                    {condicoes.filter((x) => x.catalogo === c).length > 1 ? d.nome.split(' (')[0] : 'Resumo de manejo'}
+                    {condicoes.filter((x) => x.catalogo === c).length > 1 || !d.nome.toLowerCase().includes(c.toLowerCase().split(' ')[0]) ? d.nome.split(' (')[0] : 'Resumo de manejo'}
                   </Link>
                 ))}
               </div>

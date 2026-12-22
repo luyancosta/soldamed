@@ -61,9 +61,38 @@ export const condicoes: Condicao[] = [
           'Nunca associar IECA com BRA.',
         ],
       },
-      { titulo: 'Metas', itens: ['PA <130/80 mmHg; se não tolerar, o menor valor tolerado.', 'Confirmar o controle com MAPA ou MRPA.'] },
+      {
+        titulo: 'Medidas não medicamentosas (quanto cai a PA)',
+        itens: [
+          'Para todos com PA ≥120/80, com ou sem remédio.',
+          'Dieta DASH (frutas, verduras, feijão, integrais, leite magro): −8,7/−4,5 mmHg.',
+          'Exercício aeróbico moderado, 150 min por semana: −7,6/−4,7. Isométrico: −4,3/−5,0. Fortalecimento 2 vezes por semana: −2,6/−2,1.',
+          'Sódio até 2 g por dia (5 g de sal, 1 colher de chá). Trocar por sal com potássio: −5,9/−2,2; não usar na doença renal nem com potássio alto.',
+          'Potássio na comida: pelo menos 3,5 g por dia (−4,8/−3,0), com a mesma ressalva.',
+          'Peso: perder 5 a 10%, buscando IMC abaixo de 25.',
+          'Respiração lenta, 6 a 10 por minuto, 15 a 20 minutos por dia: −6,4/−6,4.',
+          'Álcool: até 1 dose por dia para mulher e 2 para homem (SBC/SBH). O PCDT do Ministério é mais rígido: não há dose segura.',
+          'Não fumar, nem cigarro eletrônico. Sono de 7 a 8 horas; investigar apneia. Café até 3 a 4 xícaras por dia.',
+        ],
+      },
+      {
+        titulo: 'Metas',
+        itens: [
+          'PA <130/80 mmHg; se não tolerar, o menor valor tolerado.',
+          'Confirmar o controle com MAPA ou MRPA.',
+          'O PCDT do Ministério (julho de 2025) vai por etapas: primeiro <140/90 e, se tolerar, 130/80. Idoso frágil: 140–149/70–79. O app segue a diretriz da SBC/SBH/SBN, de setembro de 2025.',
+        ],
+      },
+      {
+        titulo: 'Seguimento (PCDT)',
+        itens: [
+          'Consulta mensal até chegar à meta; depois, a cada 6 meses.',
+          'Todo ano ou a cada 2 anos: lipídios, glicemia ou HbA1c, creatinina, potássio, urina e ECG.',
+          'Pessoa preta em monoterapia: tiazídico primeiro, em vez de IECA ou BRA.',
+        ],
+      },
     ],
-    referencias: ['sbc-ha-2025'],
+    referencias: ['sbc-ha-2025', 'pcdt-has-2025'],
     harrison: 'cap. 271 (Doença vascular hipertensiva)',
   },
   {
@@ -232,6 +261,19 @@ export const condicoes: Condicao[] = [
         ],
       },
       {
+        titulo: 'Medidas não medicamentosas',
+        itens: [
+          'Peso: perder pelo menos 5% no excesso de peso (SBD). Acima de 10%, mantido, pode levar à remissão (PCDT).',
+          'Comida: cortar carboidrato simples e refinado e bebida com açúcar, inclusive suco. Fibras: 14 g por 1.000 kcal, no mínimo 25 g por dia. Evitar ultraprocessados e reduzir carne vermelha e sal.',
+          'Exercício: aeróbico 150 min por semana, sem ficar mais de 2 dias seguidos parado, + força 2 a 3 vezes por semana em dias alternados (5 ou mais exercícios, 10 a 15 repetições).',
+          'Levantar da cadeira a cada 30 minutos (SBD) ou, no máximo, a cada 1 hora por 5 minutos (PCDT).',
+          'Exame cardiológico antes do exercício: só com sintoma ou risco alto.',
+          'Usa insulina ou sulfonilureia: levar açúcar rápido no exercício. Álcool pode causar hipoglicemia horas depois.',
+          'Retinopatia: evitar carga alta e prender a respiração. Pés: olhar todo dia e usar calçado que não aperte.',
+          'Parar de fumar é prioridade. Dormir em horário regular; investigar apneia do sono.',
+        ],
+      },
+      {
         titulo: 'Tratamento oral (SUS)',
         itens: [
           'Metformina: 500 ou 850 mg 1x/dia com a refeição, subir após 5–7 dias; máximo 2.550 mg/dia. TFG 30–45: até 1 g/dia; <30: suspender.',
@@ -268,7 +310,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['pcdt-dm2-2026', 'sbd-dm2-sus'],
+    referencias: ['pcdt-dm2-2026', 'sbd-dm2-sus', 'sbd-nutricional-dm2', 'sbd-exercicio-dm2'],
     harrison: 'caps. 396–398 (Diabetes melito)',
   },
   {
@@ -875,6 +917,7 @@ export const condicoes: Condicao[] = [
     id: 'faringoamigdalite',
     nome: 'Faringoamigdalite aguda',
     sistema: 'pediatria',
+    catalogo: 'Faringite e sinusite',
     resumo: 'A maioria é viral. Usar o escore de Centor modificado (McIsaac) para decidir; tratar a estreptocócica para prevenir febre reumática: amoxicilina por 10 dias ou penicilina benzatina em dose única.',
     secoes: [
       {
@@ -2335,6 +2378,908 @@ export const condicoes: Condicao[] = [
     referencias: ['abeso-farmaco-2026', 'conitec-glp1-obesidade-2025', 'sbc-scc-2025'],
     harrison: 'caps. 394 e 395 (Obesidade)',
     ferramenta: { rota: '/calculadoras/peso', nome: 'IMC e cintura/altura' },
+  },
+  // ───────── Doenças simples do dia a dia ─────────
+  {
+    id: 'resfriado-comum',
+    nome: 'Resfriado comum',
+    sistema: 'respiratorio',
+    catalogo: 'Gripe e resfriado',
+    resumo: 'Viral e passa sozinho. Lavagem nasal, líquidos e antitérmico. Catarro verde não quer dizer bactéria: sem antibiótico.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Coriza, nariz entupido, espirros, dor de garganta e tosse, com febre baixa ou ausente.',
+          'Pior nos 3 primeiros dias; melhora entre o 7º e o 10º. A tosse pode durar alguns dias a mais.',
+          'Secreção espessa e esverdeada pode aparecer sem ser infecção bacteriana.',
+        ],
+      },
+      {
+        titulo: 'Não é só resfriado se',
+        itens: [
+          'Febre de início súbito com tosse ou dor de garganta: pensar em gripe (síndrome gripal) e em covid-19.',
+          'Mais de 10 dias, ou piora depois do 5º dia: pensar em sinusite bacteriana.',
+          'Coceira no nariz e espirros em salva, sem febre, que se repetem: pensar em rinite alérgica.',
+          'Falta de ar, saturação abaixo de 95% ou prostração: avaliar pneumonia e internação.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Dipirona ou paracetamol se dor ou febre.',
+          'Soro fisiológico no nariz, líquidos e repouso.',
+          'Mel alivia a tosse, só acima de 1 ano.',
+          'Descongestionante nasal: no máximo 3 dias, nunca em lactente.',
+        ],
+      },
+      {
+        titulo: 'O que não ajuda',
+        itens: [
+          'Antibiótico, corticoide e mucolítico.',
+          'Anti-histamínico em quem não é alérgico.',
+          'Vitamina C começada depois dos sintomas. O Ministério não vê benefício; a Cochrane mostra encurtamento pequeno só em quem já tomava todo dia.',
+          'Anti-inflamatório não é de rotina.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'msd-resfriado', 'einstein-resfriado-crianca', 'cochrane-vitamina-c-2013'],
+  },
+  {
+    id: 'gripe',
+    nome: 'Gripe (influenza)',
+    sistema: 'infeccoes',
+    catalogo: 'Influenza',
+    resumo: 'Febre súbita com tosse ou dor de garganta. Oseltamivir em até 48 horas para quem tem fator de risco ou sinal de gravidade, sem esperar exame.',
+    secoes: [
+      {
+        titulo: 'Quando suspeitar',
+        itens: [
+          'Síndrome gripal: febre (mesmo só referida) com tosse ou dor de garganta, há até 5 dias, sem outro diagnóstico.',
+          'Não precisa de exame para tratar. Covid-19 dá o mesmo quadro: testar conforme a rede.',
+        ],
+      },
+      {
+        titulo: 'Quem recebe oseltamivir',
+        itens: [
+          'Todo caso grave (falta de ar, saturação abaixo de 95%, desconforto respiratório).',
+          'Fator de risco: menor de 2 anos, maior de 60, gestante e puérpera, doença crônica, diabetes, imunodepressão, obesidade grau III, síndrome de Down, indígena aldeado, menor de 19 anos em uso prolongado de AAS.',
+          'Gestante e puérpera: tratar mesmo vacinada e sem sinal de agravamento.',
+        ],
+      },
+      {
+        titulo: 'Dose (5 dias, de 12 em 12 horas)',
+        itens: [
+          'Adulto: 75 mg.',
+          'Criança acima de 1 ano: até 15 kg, 30 mg; de 15 a 23 kg, 45 mg; de 23 a 40 kg, 60 mg; acima de 40 kg, 75 mg.',
+          'De 0 a 8 meses: 3 mg/kg. De 9 a 11 meses: 3,5 mg/kg.',
+          'Ajustar na insuficiência renal.',
+        ],
+      },
+      {
+        titulo: 'Mandar para o hospital',
+        itens: [
+          'Adulto: sonolência ou confusão, mais de 30 respirações por minuto, PAS abaixo de 90 ou PAD abaixo de 60.',
+          'Criança: cianose, batimento de asa de nariz, tiragem, letargia, não consegue beber ou mamar, desidratação. Respiração acima de 50 por minuto (2 a 11 meses) ou de 40 (1 a 5 anos).',
+        ],
+      },
+      {
+        titulo: 'Cuidados',
+        itens: [
+          'Dipirona ou paracetamol. Não dar AAS a menor de 19 anos (síndrome de Reye).',
+          'Transmite de 1 dia antes até o 7º dia; criança, até o 14º. Ficar em casa e usar máscara.',
+        ],
+      },
+    ],
+    referencias: ['ms-influenza-2023', 'ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'sinusite',
+    nome: 'Sinusite aguda (rinossinusite)',
+    sistema: 'respiratorio',
+    catalogo: 'Faringite e sinusite',
+    resumo: 'Quase sempre é viral. Pensar em bactéria se passar de 10 dias, se piorar depois do 5º dia ou se for grave. Amoxicilina é a 1ª escolha. Não pedir raio-X.',
+    secoes: [
+      {
+        titulo: 'Quando é bacteriana',
+        itens: [
+          'Sintomas por mais de 10 dias sem melhora, ou piora depois do 5º dia.',
+          'Grave: febre de 39 °C ou mais com secreção purulenta e dor facial.',
+          'Peso na face que piora ao abaixar a cabeça e dor nos dentes de cima ajudam, mas nenhum sinal sozinho separa vírus de bactéria.',
+          'Diagnóstico clínico. Imagem só se houver suspeita de complicação ou falha do tratamento.',
+        ],
+      },
+      {
+        titulo: 'Tratamento de base (todos)',
+        itens: [
+          'Lavagem nasal com soro, líquidos, dipirona ou paracetamol.',
+          'Descongestionante nasal por no máximo 3 dias.',
+          'Corticoide nasal ajuda pouco; vale mais em quem tem rinite alérgica.',
+        ],
+      },
+      {
+        titulo: 'Antibiótico, só na bacteriana',
+        itens: [
+          'Adulto: amoxicilina 500 mg de 8 em 8 horas (faixa de 1,5 a 4 g por dia).',
+          'Criança: amoxicilina 45 a 90 mg/kg/dia.',
+          'Usou antibiótico nas últimas 4 a 6 semanas, quadro moderado a grave, ou criança menor de 2 anos ou de creche: amoxicilina com clavulanato.',
+          'Em média 10 a 14 dias. Sem melhora em 72 horas: reavaliar.',
+        ],
+      },
+      {
+        titulo: 'Hospital na hora se',
+        itens: [
+          'Inchaço ou vermelhidão em volta do olho, visão alterada.',
+          'Dor de cabeça intensa com irritabilidade, rigidez de nuca ou toxemia.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'hcfmusp-antimicrobianos-aps-2024', 'bula-mometasona-nasal'],
+    ferramenta: { rota: '/calculadoras/antibioticos', nome: 'Calcular antibiótico por peso' },
+  },
+  {
+    id: 'rinite-alergica',
+    nome: 'Rinite alérgica',
+    sistema: 'respiratorio',
+    catalogo: 'Rinite e urticária',
+    resumo: 'Espirros em salva, coriza clara, coceira e nariz entupido. Corticoide nasal todo dia nos casos persistentes; anti-histamínico de 2ª geração nos leves. Perguntar sempre sobre asma.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Clínico: espirros em salva, coriza clara, coceira no nariz e obstrução, com história pessoal ou familiar de alergia.',
+          'No exame: cornetos pálidos e inchados, olheiras, prega no dorso do nariz.',
+        ],
+      },
+      {
+        titulo: 'Classificação',
+        itens: [
+          'Intermitente: menos de 4 dias por semana ou menos de 4 semanas. Persistente: 4 dias ou mais por semana e mais de 4 semanas.',
+          'Leve: não atrapalha o sono nem as atividades. Moderada a grave: atrapalha.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Lavagem nasal com soro para todos.',
+          'Leve ou intermitente: loratadina 10 mg por dia. Evitar os que dão sono (dexclorfeniramina, prometazina) no dia a dia.',
+          'Persistente ou moderada a grave: mometasona 2 jatos em cada narina 1 vez ao dia; de 2 a 11 anos, 1 jato. O efeito máximo pode levar 14 dias: não desistir antes.',
+          'Jato apontado para fora, longe do septo, para não sangrar.',
+          'Descongestionante nasal: não usar em menor de 6 anos, nem todo dia (vicia o nariz).',
+        ],
+      },
+      {
+        titulo: 'Atenção',
+        itens: [
+          'Perguntar chiado e tosse à noite: rinite e asma andam juntas.',
+          'Sem controle com corticoide nasal bem usado: alergista ou otorrino (imunoterapia).',
+        ],
+      },
+    ],
+    referencias: ['rmmg-rinite-2019', 'bula-mometasona-nasal', 'bula-loratadina', 'ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'conjuntivite',
+    nome: 'Conjuntivite',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Conjuntivite',
+    resumo: 'Viral: lacrimeja muito, compressa gelada. Bacteriana: muito pus, colírio de antibiótico por 7 dias. Alérgica: coça muito. Dor forte ou visão ruim não é conjuntivite: oftalmologista.',
+    secoes: [
+      {
+        titulo: 'Qual é',
+        itens: [
+          'Viral: muito lacrimejamento, pouca secreção, pálpebra inchada. Dura até cerca de 15 dias.',
+          'Bacteriana: muita secreção com pus. Dura cerca de 3 a 5 dias.',
+          'Alérgica: coceira intensa, secreção clara em fios.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Viral: compressa gelada com soro fisiológico. Sem melhora em 5 dias: oftalmologista.',
+          'Bacteriana: limpar com soro e colírio de tobramicina por 7 dias.',
+          'Alérgica: compressa gelada e olopatadina 0,1% de 12 em 12 horas.',
+          'Nunca colírio com corticoide ou anestésico para levar para casa.',
+        ],
+      },
+      {
+        titulo: 'Oftalmologista com urgência se',
+        itens: [
+          'Dor forte, visão pior, pupila alterada, olho duro ou vômitos (glaucoma agudo).',
+          'Trauma, produto químico (lavar na hora, com muita água), usuário de lente de contato com dor.',
+          'Recém-nascido com secreção no olho: pode ser gonorreia ou clamídia, internar.',
+        ],
+      },
+      {
+        titulo: 'Não confundir',
+        itens: [
+          'Hemorragia subconjuntival: mancha vermelha viva, sem dor nem secreção. Some sozinha. Medir a pressão.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'bula-tobramicina-colirio', 'bula-olopatadina'],
+  },
+  {
+    id: 'otite-externa',
+    nome: 'Otite externa e cerume',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Otite externa',
+    resumo: 'Dor que piora ao mexer na orelha ou apertar o trago. Gotas com antibiótico por 7 dias, ouvido seco e sem cotonete. Idoso, diabético ou imunodeprimido com dor intensa: otite maligna.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Dor ao puxar a orelha, apertar o trago ou mastigar; ouvido tampado; canal inchado e vermelho, às vezes com pus.',
+          'Muito comum depois de piscina, mar ou cotonete.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Gotas de antibiótico com corticoide: 3 gotas 2 vezes ao dia por 7 dias. Não usar com o tímpano perfurado.',
+          'Dipirona ou paracetamol para a dor.',
+          'Fungo (coceira, massa branca ou preta): limpeza e antifúngico tópico por cerca de 21 dias.',
+          'Antibiótico por via oral só com febre, celulite da orelha ou gânglio doloroso.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar com urgência',
+        itens: [
+          'Dor muito intensa, febre, paralisia facial, ou paciente imunodeprimido: otite externa maligna.',
+          'Pilha pequena no ouvido: retirar na hora (queima e perfura).',
+        ],
+      },
+      {
+        titulo: 'Cerume',
+        itens: [
+          'Ouvido tampado e audição abafada, raramente com dor. Retirar no serviço, com o tímpano íntegro. Nunca com cotonete.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'bula-ciprofloxacino-hidrocortisona'],
+  },
+  {
+    id: 'cistite',
+    nome: 'Cistite na mulher (não complicada)',
+    sistema: 'infeccoes',
+    catalogo: 'Cistite não complicada (mulher)',
+    resumo: 'Ardor ao urinar, urinar toda hora e dor no baixo ventre, sem febre: tratar sem exame. Fosfomicina em dose única ou nitrofurantoína por 5 dias.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Ardor, urina frequente, dor acima do púbis, às vezes sangue. Febre é rara.',
+          'Mulher com quadro típico e sem complicação: não precisa de exame.',
+          'Corrimento ou coceira junto: pensar em vaginite ou infecção sexualmente transmissível.',
+        ],
+      },
+      {
+        titulo: 'Pedir urina e urocultura em',
+        itens: [
+          'Gestante, homem, idoso, diabético, imunodeprimido, sonda vesical, falha do tratamento.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Fosfomicina 3 g em dose única, ou nitrofurantoína 100 mg de 6 em 6 horas por 5 dias.',
+          'Sulfametoxazol + trimetoprima 800/160 mg de 12 em 12 horas por 3 dias, se não houver alergia e a resistência local for baixa (menos de 20%).',
+          'O caderno do Ministério (2013) ainda cita norfloxacino. O guia do HC-FMUSP com a Anvisa (2024) é mais novo e é o que o app segue.',
+          'Homem: sempre com urocultura e 7 dias.',
+        ],
+      },
+      {
+        titulo: 'É pielonefrite se',
+        itens: [
+          'Febre, dor nas costas, náusea ou vômito, Giordano positivo.',
+        ],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024', 'ms-cab28-queixas-2013', 'bula-sulfametoxazol-trimetoprima'],
+  },
+  {
+    id: 'gastroenterite-adulto',
+    nome: 'Diarreia aguda no adulto (gastroenterite)',
+    sistema: 'gastro',
+    catalogo: 'Diarreia aguda',
+    resumo: 'Quase sempre viral e passa sozinha. Soro de reidratação e comida normal. Antibiótico só com sangue nas fezes e mau estado geral.',
+    secoes: [
+      {
+        titulo: 'Avaliar',
+        itens: [
+          'Aguda: menos de 14 dias. Perguntar sangue, febre, vômitos, antibiótico recente, outros casos.',
+          'Sede, boca seca, olhos fundos, pouca urina, pulso rápido: desidratação.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Sem desidratação: soro de reidratação após cada evacuação, à vontade, e manter a comida.',
+          'Com desidratação: soro por via oral no serviço, 50 a 100 mL/kg em 4 a 6 horas, reavaliando.',
+          'Choque, vômito que não para ou alteração da consciência: soro na veia.',
+          'Remédio para cortar a diarreia não deve ser usado de rotina, e nunca com sangue ou febre alta.',
+        ],
+      },
+      {
+        titulo: 'Antibiótico',
+        itens: [
+          'Só com sangue nas fezes e comprometimento do estado geral: ciprofloxacino 500 mg de 12 em 12 horas por 3 dias. Reavaliar em 2 dias.',
+          'Giárdia: secnidazol 2 g em dose única.',
+        ],
+      },
+      {
+        titulo: 'Hospital se',
+        itens: [
+          'Sinais de choque, vômitos incoercíveis, sangue em grande quantidade ou fezes pretas, idoso frágil que não bebe.',
+        ],
+      },
+    ],
+    referencias: ['ms-diarreia-2023', 'ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'constipacao',
+    nome: 'Prisão de ventre (constipação)',
+    sistema: 'gastro',
+    catalogo: 'Constipação',
+    resumo: 'Rever remédios que prendem o intestino, aumentar fibras e água, horário fixo para evacuar. Se não bastar, macrogol. Sangue, emagrecimento ou início recente no idoso: investigar.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        itens: [
+          'Dor ou esforço para evacuar, fezes duras ou sensação de não esvaziar. Evacuar de 3 vezes ao dia a 2 ou 3 vezes por semana é normal.',
+        ],
+      },
+      {
+        titulo: 'Causas a rever',
+        itens: [
+          'Remédios: opioide, ferro, cálcio, anti-histamínico, antidepressivo tricíclico, antiespasmódico, verapamil e outros bloqueadores de cálcio.',
+          'Hipotireoidismo, diabetes, cálcio alto, Parkinson.',
+        ],
+      },
+      {
+        titulo: 'Sinais de alerta',
+        itens: [
+          'Sangue nas fezes, perda de peso, vômitos, barriga distendida, dor forte, ou início recente no idoso.',
+          'Investigar com hemograma, TSH, glicemia, cálcio e colonoscopia.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Fibras: 15 a 20 g por dia, aumentando aos poucos, com cerca de 500 mL a mais de líquido.',
+          'Sentar no vaso no mesmo horário, 15 a 45 minutos depois do café da manhã.',
+          'Sem resposta: macrogol 17 g por dia. Bisacodil só de resgate.',
+          'Fezes presas no reto: enema e, se preciso, retirada manual com anestésico em gel.',
+        ],
+      },
+    ],
+    referencias: ['msd-constipacao', 'bula-macrogol'],
+  },
+  {
+    id: 'hemorroidas',
+    nome: 'Hemorroidas',
+    sistema: 'gastro',
+    catalogo: 'Doença hemorroidária',
+    resumo: 'Sangue vivo no papel, sem dor. Fibras, água e não fazer força. Dor forte é trombose ou fissura. Nunca culpar a hemorroida sem examinar.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Interna: sangue vivo ao evacuar, em geral sem dor.',
+          'Externa com trombose: caroço roxo, muito doloroso, de início súbito.',
+          'Dor cortante ao evacuar: pensar em fissura anal.',
+        ],
+      },
+      {
+        titulo: 'Graus da interna',
+        itens: [
+          'I: não sai. II: sai e volta sozinha. III: volta só com a mão. IV: não volta.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Fibras (20 a 35 g por dia), água, não segurar a vontade, pouco tempo no vaso.',
+          'Banho de assento morno alivia, embora a evidência seja fraca.',
+          'Crise: diosmina com hesperidina por 7 dias, analgésico comum.',
+          'Graus I a III que não melhoram: ligadura elástica. Grau IV ou externa volumosa: cirurgia.',
+        ],
+      },
+      {
+        titulo: 'Investigar',
+        itens: [
+          'Examinar sempre (toque e anuscopia). Sangramento com idade de rastreamento, anemia, perda de peso ou mudança do hábito: colonoscopia.',
+        ],
+      },
+    ],
+    referencias: ['bvs-doenca-hemorroidaria', 'msd-hemorroidas', 'afya-hemorroidas-aga-2026', 'bula-diosmina-hesperidina'],
+  },
+  {
+    id: 'fissura-anal',
+    nome: 'Fissura anal',
+    sistema: 'gastro',
+    catalogo: 'Fissura anal',
+    resumo: 'Dor cortante ao evacuar, com um risco de sangue. Banho de assento, fibras e pomada de diltiazem por 8 semanas.',
+    secoes: [
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Banho de assento morno por 10 a 15 minutos, 2 a 4 vezes ao dia e depois de evacuar.',
+          'Fibras 20 a 35 g por dia e, se preciso, laxativo osmótico.',
+          'Diltiazem 2% manipulado, 3 vezes ao dia por 8 semanas (1ª escolha), ou nifedipino 0,2 a 0,3%.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Sem melhora em 8 semanas: proctologista.',
+          'Fissura fora da linha média, múltipla ou com emagrecimento: investigar doença de Crohn, infecção ou câncer.',
+        ],
+      },
+    ],
+    referencias: ['telessaude-fissura-2018'],
+  },
+  {
+    id: 'verminoses',
+    nome: 'Verminoses (parasitoses intestinais)',
+    sistema: 'infeccoes',
+    catalogo: 'Verminoses',
+    resumo: 'Albendazol 400 mg em dose única resolve a maioria. Estrongiloidíase e teníase, 3 dias; giárdia, secnidazol ou 5 dias de albendazol.',
+    secoes: [
+      {
+        titulo: 'Tratamento (adulto e criança acima de 2 anos)',
+        itens: [
+          'Lombriga, ancilostomídeo, tricuríase e oxiúro: albendazol 400 mg em dose única. No oxiúro, repetir em 2 a 4 semanas e tratar a casa.',
+          'Teníase e estrongiloidíase: albendazol 400 mg por dia por 3 dias.',
+          'Giardíase: secnidazol 2 g em dose única no adulto, ou albendazol 400 mg por dia por 5 dias.',
+          'Gestante: não usar albendazol no 1º trimestre.',
+        ],
+      },
+      {
+        titulo: 'Lembrar',
+        itens: [
+          'Antes de corticoide em dose alta ou imunossupressor: tratar estrongiloidíase, que pode disseminar e matar.',
+          'Anemia ferropriva sem causa: pensar em ancilostomídeo.',
+          'Coceira anal à noite: oxiúro.',
+        ],
+      },
+      {
+        titulo: 'Prevenção',
+        itens: [
+          'Lavar as mãos e os alimentos, beber água filtrada ou fervida, andar calçado, cortar as unhas.',
+        ],
+      },
+    ],
+    referencias: ['sp-albendazol-2025', 'ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'impetigo',
+    nome: 'Impetigo',
+    sistema: 'pele',
+    catalogo: 'Impetigo',
+    resumo: 'Crostas cor de mel no rosto da criança. Limpar com água e sabão e usar mupirocina. Muitas lesões ou febre: antibiótico por via oral.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Bolhinhas que rompem e formam crosta amarelada, no rosto e nos braços e pernas.',
+          'Forma bolhosa: bolhas moles, por estafilococo.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Lavar com água e sabão 2 a 3 vezes ao dia e tirar as crostas (vaselina ajuda a amolecer).',
+          'Poucas lesões: mupirocina 3 vezes ao dia, por no máximo 10 dias.',
+          'Muitas lesões ou mau estado geral: cefalexina por 7 dias. Adulto, 250 a 500 mg de 6 em 6 horas; criança, 25 a 50 mg/kg/dia.',
+          'Alternativa em dose única: penicilina benzatina, 1.200.000 UI no adulto e 50.000 UI/kg abaixo de 27 kg (máximo de 900.000).',
+        ],
+      },
+      {
+        titulo: 'Reavaliar',
+        itens: [
+          'Sem melhora em 3 a 5 dias, febre, ou urina escura e inchaço semanas depois (glomerulonefrite).',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'bula-mupirocina'],
+  },
+  {
+    id: 'herpes-labial',
+    nome: 'Herpes labial',
+    sistema: 'pele',
+    catalogo: 'Herpes simples (labial e genital)',
+    resumo: 'Bolhinhas agrupadas que ardem, no lábio. Aciclovir comprimido nas primeiras 72 horas. Pomada ajuda pouco. Perto do olho: oftalmologista.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Ardor ou formigamento, depois bolhinhas agrupadas, que viram feridas e crostas.',
+          '1º episódio na criança: gengivoestomatite, com febre, feridas na boca e dificuldade para comer.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Começar em até 72 horas. Aciclovir 200 mg 5 vezes ao dia: 5 dias na recorrência, 7 a 10 dias no 1º episódio.',
+          'O creme é pouco eficaz.',
+          'Crises muito frequentes: discutir supressão (o Ministério cita 400 mg por dia).',
+        ],
+      },
+      {
+        titulo: 'Alerta',
+        itens: [
+          'Lesão no olho, recém-nascido, imunodeprimido, eczema extenso ou lesões espalhadas: avaliação urgente.',
+          'Não beijar bebês nem dividir copo e batom enquanto houver ferida.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'bula-aciclovir-hsv'],
+  },
+  {
+    id: 'herpes-zoster',
+    nome: 'Herpes-zóster (cobreiro)',
+    sistema: 'pele',
+    catalogo: 'Herpes-zóster',
+    resumo: 'Dor em queimação e bolhas de um lado só do corpo, em faixa. Aciclovir 800 mg 5 vezes ao dia por 7 dias, em até 72 horas.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Dor ou queimação alguns dias antes, depois bolhas agrupadas em faixa, sem passar da linha média.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Aciclovir 800 mg 5 vezes ao dia por 7 dias, de preferência nas primeiras 24 horas e até 72 horas das lesões: reduz a dor que fica depois.',
+          'Imunodeprimido ou doença disseminada: aciclovir na veia, internado.',
+          'Dor: dipirona ou paracetamol; se for forte, opioide fraco por pouco tempo. Dor que persiste depois das lesões: ver Dor neuropática na prescrição.',
+        ],
+      },
+      {
+        titulo: 'Urgência',
+        itens: [
+          'Testa, pálpebra ou ponta do nariz: risco para o olho, oftalmologista no mesmo dia.',
+          'Paralisia facial com bolhas no ouvido, ou lesões em vários lugares.',
+          'Paciente jovem ou com quadro extenso: oferecer teste de HIV.',
+        ],
+      },
+      {
+        titulo: 'Contágio',
+        itens: [
+          'Passa catapora a quem nunca teve. Cobrir as lesões e evitar gestante, bebê e imunodeprimido até secar.',
+        ],
+      },
+    ],
+    referencias: ['ms-herpes-zoster-2026'],
+  },
+  {
+    id: 'micoses',
+    nome: 'Micoses de pele: tinha, frieira, pano branco',
+    sistema: 'pele',
+    catalogo: 'Micoses de pele e unhas',
+    resumo: 'Creme antifúngico 2 vezes ao dia, continuando 1 a 2 semanas depois de sumir. Couro cabeludo e unha precisam de comprimido. Nistatina não serve para tinha.',
+    secoes: [
+      {
+        titulo: 'Tinha do corpo e da virilha',
+        itens: [
+          'Placa que cresce em anel, com borda elevada que descama e coça. Na virilha, em geral poupa o escroto.',
+          'Miconazol 2%, clotrimazol 1% ou terbinafina 1%, 2 vezes ao dia, até sumir e por mais 1 a 2 semanas (2 a 6 semanas no total).',
+          'Extensa ou falha do creme: terbinafina 250 mg por dia, 1 a 3 semanas.',
+        ],
+      },
+      {
+        titulo: 'Frieira (tinha do pé)',
+        itens: [
+          'Fissura e descamação entre os dedos. Mesmo creme, 1 a 2 vezes ao dia, por até 6 semanas.',
+          'Falha: terbinafina 250 mg por dia por 2 semanas.',
+          'É porta de entrada de erisipela: tratar sempre no diabético.',
+        ],
+      },
+      {
+        titulo: 'Couro cabeludo (criança)',
+        itens: [
+          'Falha de cabelo com descamação e pontos pretos. Sempre por via oral: griseofulvina 20 a 25 mg/kg/dia por 6 a 12 semanas, ou terbinafina por peso a partir de 4 anos.',
+          'Pode voltar à escola depois de começar o comprimido.',
+        ],
+      },
+      {
+        titulo: 'Pano branco (pitiríase versicolor)',
+        itens: [
+          'Manchas claras ou escuras que descamam ao esticar a pele. Creme azólico 1 a 2 vezes ao dia por 1 a 4 semanas.',
+          'Extensa: fluconazol 300 mg 1 vez por semana por 2 a 4 semanas. Terbinafina oral não funciona.',
+          'A cor da pele demora meses para voltar: não é falha.',
+        ],
+      },
+      {
+        titulo: 'Unha',
+        itens: [
+          'Terbinafina 250 mg por dia: mão, 6 semanas; pé, 12 semanas. Confirmar com exame micológico antes. Não usar em doença do fígado.',
+        ],
+      },
+      {
+        titulo: 'Evitar',
+        itens: [
+          'Pomada com corticoide: mascara e espalha a tinha.',
+          'Cetoconazol por via oral: lesão no fígado.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-dermatofitoses-2025', 'telessauders-pitiriase', 'bula-terbinafina'],
+  },
+  {
+    id: 'pediculose',
+    nome: 'Piolho (pediculose)',
+    sistema: 'pediatria',
+    catalogo: 'Piolho (pediculose)',
+    resumo: 'Permetrina 1% por 10 minutos, pente fino e repetir no 9º dia. Tratar quem tem piolho vivo em casa no mesmo dia.',
+    secoes: [
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Permetrina 1% loção: deixar 10 minutos e enxaguar com água morna. Não lavar a cabeça por 24 a 48 horas. Repetir no 9º dia.',
+          'Pode a partir de 2 meses de idade e na gravidez.',
+          'Pente fino com o cabelo úmido e condicionador.',
+          'Falha com uso certo: ivermectina 200 mcg/kg por via oral, repetir em 7 dias (não usar abaixo de 15 kg nem na gestação).',
+        ],
+      },
+      {
+        titulo: 'Casa e escola',
+        itens: [
+          'Lavar em água quente ou passar a ferro as roupas, toalhas e roupa de cama dos últimos 2 dias.',
+          'Pentes e escovas em água quente por 5 a 10 minutos.',
+          'Lêndea vazia não precisa de novo tratamento. Não é motivo para afastar da escola depois de tratar.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-pediculose'],
+  },
+  {
+    id: 'assadura',
+    nome: 'Assadura (dermatite de fralda)',
+    sistema: 'pediatria',
+    catalogo: 'Assadura',
+    resumo: 'Trocar mais a fralda, lavar com água, secar bem e usar óxido de zinco em todas as trocas. Se pega as dobras e tem pontinhos em volta, é cândida: juntar nistatina creme.',
+    secoes: [
+      {
+        titulo: 'Irritativa',
+        itens: [
+          'Vermelhidão nas áreas de contato, poupando as dobras.',
+          'Água morna a cada troca, secar sem esfregar, camada grossa de óxido de zinco em todas as trocas.',
+          'Deixar um tempo sem fralda todo dia.',
+        ],
+      },
+      {
+        titulo: 'Por cândida',
+        itens: [
+          'Vermelho vivo, pega as dobras e tem lesões satélites (pontinhos em volta). Comum depois de antibiótico.',
+          'Nistatina creme por baixo da pomada de barreira. Olhar a boca: pode ter sapinho.',
+        ],
+      },
+      {
+        titulo: 'Reavaliar',
+        itens: [
+          'Bolhas, pus, febre, sangramento ou sem melhora em poucos dias.',
+        ],
+      },
+    ],
+    referencias: ['jundiai-pediatria-2024', 'sorocaba-dermatite-fraldas'],
+  },
+  {
+    id: 'cefaleia-tensional',
+    nome: 'Dor de cabeça tensional',
+    sistema: 'neuro',
+    catalogo: 'Analgésicos e antitérmicos',
+    resumo: 'Aperto dos dois lados, leve a moderado, sem náusea e sem piorar ao andar. Analgésico comum, no máximo 3 dias por semana, e tratar sono e estresse.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Dor em aperto ou peso, dos dois lados, leve a moderada, que não impede as atividades.',
+          'Latejante, de um lado, com náusea ou incômodo com luz: ver Enxaqueca.',
+        ],
+      },
+      {
+        titulo: 'Sinais de alerta',
+        itens: [
+          'Dor súbita e muito forte, ou a pior da vida.',
+          'Febre com rigidez de nuca, convulsão, confusão ou alteração no exame neurológico.',
+          'Começo depois dos 50 anos, piora progressiva ou mudança do padrão.',
+          'Sempre do mesmo lado, trauma, câncer, HIV ou gestação.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Dipirona ou paracetamol, 500 mg a 1 g por dose. Alternativa: ibuprofeno.',
+          'Limitar analgésico a 3 dias por semana: mais que isso causa dor de cabeça por excesso de remédio.',
+          'Sem opioide.',
+        ],
+      },
+      {
+        titulo: 'Prevenir',
+        itens: [
+          'Exercício regular, horário de sono, relaxamento e diário da dor.',
+          'Dor em muitos dias do mês: discutir amitriptilina em dose baixa, à noite.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'abn-sbce-cefaleia-urgencia'],
+  },
+  {
+    id: 'lombalgia',
+    nome: 'Dor nas costas (lombalgia aguda)',
+    sistema: 'reumato',
+    catalogo: 'Dor e inflamação',
+    resumo: 'Sem sinal de alerta não precisa de exame de imagem. Manter-se ativo, dipirona ou paracetamol e anti-inflamatório por pouco tempo. Melhora em até 6 semanas.',
+    secoes: [
+      {
+        titulo: 'Sinais de alerta',
+        itens: [
+          'Perda de força progressiva, retenção ou perda de urina ou fezes, dormência entre as pernas: cauda equina, ressonância urgente.',
+          'Febre, imunodepressão, droga na veia: infecção.',
+          'Câncer, emagrecimento, dor noturna; trauma, osteoporose, corticoide; idade acima de 70 anos.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Continuar as atividades: repouso na cama atrapalha.',
+          'Dipirona ou paracetamol. Anti-inflamatório pelo menor tempo, evitando em idoso, hipertenso descontrolado, doença renal ou do coração.',
+          'Relaxante muscular por poucos dias; dá sono.',
+          'Opioide fraco por pouco tempo, só se nada resolver.',
+        ],
+      },
+      {
+        titulo: 'Imagem',
+        itens: [
+          'Não pedir de rotina. Pedir com sinal de alerta ou sem melhora em 6 a 8 semanas.',
+        ],
+      },
+    ],
+    referencias: ['sbn-lombalgia-2025', 'curitiba-lombalgia-2022'],
+    ferramenta: { rota: '/plantao/lombalgia', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'vertigem',
+    nome: 'Vertigem e tontura',
+    sistema: 'neuro',
+    catalogo: 'Vertigem',
+    resumo: 'Tudo roda por segundos ao virar na cama: vertigem posicional, resolve com manobra e não com remédio. Vertigem com sinal neurológico ou sem conseguir andar é AVC até prova em contrário.',
+    secoes: [
+      {
+        titulo: 'Periférica ou central',
+        itens: [
+          'Periférica: nistagmo horizontal, que diminui ao fixar o olhar; consegue andar; muita náusea; pode ter zumbido ou surdez.',
+          'Central: nistagmo vertical, que não diminui ao fixar; não consegue ficar em pé; visão dupla, fala enrolada, fraqueza.',
+        ],
+      },
+      {
+        titulo: 'As três mais comuns',
+        itens: [
+          'Posicional (VPPB): segundos, ao virar na cama ou olhar para cima. Dix-Hallpike positivo. Tratar com a manobra de Epley.',
+          'Neurite vestibular: dias seguidos, de início agudo, sem surdez.',
+          'Ménière: crises de horas, com zumbido, ouvido cheio e perda de audição.',
+        ],
+      },
+      {
+        titulo: 'Remédio',
+        itens: [
+          'Dimenidrinato 50 mg por poucos dias, só na crise. Usar por muito tempo atrasa a recuperação.',
+          'Idoso: evitar, pelo risco de confusão e queda.',
+          'Reabilitação vestibular ajuda muito nas que persistem.',
+        ],
+      },
+      {
+        titulo: 'Tontura que não roda',
+        itens: [
+          'Medir a pressão deitado e em pé (queda de 20 mmHg na sistólica), glicemia, ritmo cardíaco, e rever remédios de pressão.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Início súbito com sinal neurológico, dor de cabeça nova na nuca ou incapacidade de andar.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'afta',
+    nome: 'Afta',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Afta',
+    resumo: 'Cura sozinha em 7 a 15 dias. Triancinolona em pasta à noite alivia. Passou de 15 dias: investigar câncer de boca.',
+    secoes: [
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Triancinolona em pasta (orabase): camada fina, sem esfregar, à noite.',
+          'Lidocaína gel para a dor antes de comer. Boa higiene da boca; evitar comida ácida, dura ou muito quente.',
+          'Não usar corticoide se houver suspeita de herpes, sapinho ou infecção.',
+        ],
+      },
+      {
+        titulo: 'Investigar',
+        itens: [
+          'Ferida que não cura em 15 dias, endurecida ou em fumante: biópsia.',
+          'Aftas grandes e repetidas: ferro, B12, folato, HIV, doença celíaca, Crohn e Behçet (feridas genitais ou olho vermelho).',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'bula-triancinolona-orabase'],
+  },
+  {
+    id: 'tercol-calazio',
+    nome: 'Terçol e calázio',
+    sistema: 'olho-ouvido-boca',
+    resumo: 'Compressa morna 5 a 10 minutos, 2 ou 3 vezes ao dia. Não espremer. Pálpebra toda vermelha com febre é celulite.',
+    secoes: [
+      {
+        titulo: 'Diferença',
+        itens: [
+          'Terçol (hordéolo): caroço doloroso e vermelho na borda da pálpebra.',
+          'Calázio: caroço mais fundo, sem dor.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Compressa morna. A maioria melhora sozinha.',
+          'Pomada de antibiótico em geral não resolve.',
+          'Persistente ou grande: oftalmologista para drenagem ou infiltração.',
+        ],
+      },
+      {
+        titulo: 'Alerta',
+        itens: [
+          'Inchaço que se espalha pela pálpebra: antibiótico por via oral. Dor ao mexer o olho, visão pior ou olho saltado: hospital.',
+          'Calázio que volta sempre no mesmo lugar: biópsia.',
+        ],
+      },
+    ],
+    referencias: ['msd-calazio'],
+    ferramenta: { rota: '/plantao/calazio-hordeolo', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'hemorragia-pos-parto',
+    nome: 'Hemorragia pós-parto',
+    sistema: 'gestacao',
+    resumo: '500 mL, ou 300 mL com pulso, pressão ou índice de choque alterado. Massagem, ocitocina e ácido tranexâmico ao mesmo tempo, na 1ª hora.',
+    secoes: [
+      {
+        titulo: 'Reconhecer',
+        itens: [
+          'Perda medida de 500 mL ou mais, ou de 300 mL com sinal anormal, em 24 horas.',
+          'Índice de choque (pulso ÷ PAS) de 0,9 ou mais já é alterado.',
+        ],
+      },
+      {
+        titulo: 'Os 4 Ts',
+        itens: [
+          'Tônus (cerca de 70%), trauma, tecido e trombina.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Massagem bimanual, dois acessos, sonda vesical e exames.',
+          'Ocitocina 5 UI IV em 3 minutos + 20 a 40 UI em 500 mL de soro; ácido tranexâmico 1 g IV em 10 minutos, nas primeiras 3 horas.',
+          'Metilergometrina 0,2 mg IM (nunca em hipertensa); misoprostol 800 mcg retal.',
+          'Balão, traje antichoque e cirurgia se não parar.',
+        ],
+      },
+      {
+        titulo: 'Prevenir',
+        itens: [
+          'Ocitocina 10 UI IM logo após o nascimento, em todo parto.',
+        ],
+      },
+    ],
+    referencias: ['fiocruz-hpp-2025', 'ms-zero-morte-materna-2017', 'hcufmg-hpp-2024'],
+    ferramenta: { rota: '/plantao/hemorragia-pos-parto', nome: 'Abrir no Plantão' },
   },
 ]
 

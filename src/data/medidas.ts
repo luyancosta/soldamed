@@ -1,11 +1,13 @@
 // Medidas não farmacológicas por problema, em linguagem de paciente, prontas para entrar na receita.
-// Cada bloco só traz o que está nas referências citadas.
+// Números e condutas vêm das referências citadas; cuidados gerais de higiene são de uso corrente.
 
 export type Medida = {
   id: string
   nome: string
   /** Categorias do catálogo que sugerem este bloco quando há remédio delas na receita. */
   categorias: string[]
+  /** Doenças (id em condicoes.ts) em que o bloco aparece. */
+  doencas?: string[]
   itens: string[]
   /** Quando procurar atendimento (entra no fim do texto). */
   alerta?: string
@@ -19,11 +21,12 @@ export const medidas: Medida[] = [
     id: 'gripe',
     nome: 'Gripe e resfriado',
     categorias: ['Gripe e resfriado', 'Influenza'],
+    doencas: ['resfriado-comum', 'gripe'],
     itens: [
       'Repouse e beba bastante líquido: água, sopas, chás mornos.',
       'Lave o nariz com soro fisiológico várias vezes ao dia.',
       'Mel pode aliviar a tosse. Nunca dê mel a menores de 1 ano.',
-      'Descongestionante em gota ou spray: no máximo 3 a 5 dias, porque depois o nariz entope mais.',
+      'Descongestionante em gota ou spray: no máximo 3 dias, porque depois o nariz entope mais.',
       'Lave as mãos e cubra a boca ao tossir.',
     ],
     alerta: 'Procure atendimento se tiver falta de ar, febre por mais de 3 dias, confusão, muita sonolência ou piora depois de melhorar.',
@@ -31,9 +34,50 @@ export const medidas: Medida[] = [
     referencias: ['einstein-resfriado-crianca', 'msd-resfriado', 'cochrane-vitamina-c-2013', 'ms-influenza-2023'],
   },
   {
+    id: 'hipertensao',
+    nome: 'Pressão alta',
+    categorias: ['Hipertensão'],
+    doencas: ['hipertensao'],
+    itens: [
+      'Sal: no máximo 5 g por dia, que é 1 colher de chá rasa contando tudo. Tire o saleiro da mesa e evite embutidos, temperos prontos e comida de pacote.',
+      'Coma mais frutas, verduras, feijão, alimentos integrais e leite desnatado.',
+      'Faça 150 minutos de exercício por semana (30 minutos, 5 dias), como caminhada rápida, e fortalecimento 2 vezes por semana.',
+      'Se estiver acima do peso, perder 5 a 10% já baixa a pressão. Quem pesa 80 kg: 4 a 8 kg.',
+      'O ideal é não beber. Se beber, no máximo 1 dose por dia para mulher e 2 para homem.',
+      'Não fume, nem cigarro eletrônico.',
+      'Durma de 7 a 8 horas, sempre no mesmo horário.',
+      'Tome o remédio todos os dias, mesmo com a pressão boa.',
+      'Para medir em casa: vá ao banheiro antes, fique 1 hora sem café, comida ou exercício, sente 5 minutos com as costas apoiadas e o braço na altura do coração, e meça 3 vezes com 1 minuto de intervalo, sem falar.',
+    ],
+    alerta: 'Pressão de 18 por 11 ou mais com dor no peito, falta de ar, dor de cabeça forte, confusão, visão ruim ou formigamento de um lado do corpo: ligue 192 ou vá ao pronto-socorro.',
+    nota: 'Quanto cai a PA (mmHg): dieta DASH 8,7/4,5; exercício aeróbico 7,6/4,7; sal com potássio 5,9/2,2 (não usar na doença renal ou com potássio alto); respiração lenta, 6 a 10 por minuto por 15 a 20 minutos ao dia, 6,4/6,4. Doença renal ou espironolactona: não estimular potássio.',
+    referencias: ['sbc-ha-2025', 'sbh-publico-2025', 'pcdt-has-2025'],
+  },
+  {
+    id: 'diabetes',
+    nome: 'Diabetes tipo 2',
+    categorias: ['Diabetes'],
+    doencas: ['diabetes-tipo-2'],
+    itens: [
+      'Corte refrigerante, suco (mesmo natural), doces, pão branco e massas de farinha branca.',
+      'Coma verduras, feijão, frutas com casca e alimentos integrais todos os dias: a fibra segura o açúcar.',
+      'Se estiver acima do peso, perder pelo menos 5% já ajuda. Quem pesa 80 kg: 4 kg.',
+      'Faça 150 minutos de caminhada ou outro exercício por semana, sem ficar mais de 2 dias seguidos parado, e exercício de força 2 a 3 vezes por semana.',
+      'Não fique muito tempo sentado: levante a cada 30 minutos.',
+      'Usa insulina, glibenclamida ou gliclazida: leve balas ou açúcar quando for se exercitar.',
+      'Olhe os pés todos os dias, inclusive entre os dedos. Use calçado fechado que não aperte e não ande descalço.',
+      'Não fume. Evite álcool: ele pode baixar o açúcar horas depois.',
+      'Durma em horário regular.',
+    ],
+    alerta: 'Tremor, suor frio, fome ou confusão: pode ser açúcar baixo. Tome 1 colher de sopa de açúcar em água e meça de novo em 15 minutos. Ferida no pé, vômitos que não param ou muita sonolência: procure atendimento no mesmo dia.',
+    nota: 'Fibras: 14 g por 1.000 kcal, no mínimo 25 g por dia. Perda acima de 10%, mantida, pode levar à remissão. Encaminhar ao nutricionista. Exame cardiológico antes do exercício só com sintoma ou risco alto. Idoso: incluir equilíbrio.',
+    referencias: ['sbd-nutricional-dm2', 'sbd-exercicio-dm2', 'pcdt-dm2-2026', 'sbd-hipoglicemia-2023'],
+  },
+  {
     id: 'coracao',
-    nome: 'Pressão, diabetes, colesterol e coração',
-    categorias: ['Hipertensão', 'Diabetes', 'Colesterol', 'Doença coronariana', 'AVC (prevenção)', 'Obesidade'],
+    nome: 'Colesterol, coração e pós-AVC',
+    categorias: ['Colesterol', 'Doença coronariana', 'AVC (prevenção)', 'Obesidade'],
+    doencas: ['dislipidemia', 'doenca-coronariana-cronica', 'prevencao-secundaria-avc', 'obesidade'],
     itens: [
       'Faça atividade física: pelo menos 150 minutos por semana (30 minutos, 5 dias), começando devagar.',
       'Reduza o sal.',
@@ -49,6 +93,7 @@ export const medidas: Medida[] = [
     id: 'refluxo',
     nome: 'Refluxo',
     categorias: ['Refluxo (DRGE)'],
+    doencas: ['drge'],
     itens: [
       'Não deite nas 2 a 3 horas depois de comer.',
       'Levante a cabeceira da cama.',
@@ -63,6 +108,7 @@ export const medidas: Medida[] = [
     id: 'insonia',
     nome: 'Insônia',
     categorias: ['Insônia'],
+    doencas: ['insonia'],
     itens: [
       'Use a cama só para dormir. Se não dormir, levante e volte quando tiver sono.',
       'Deite e acorde sempre no mesmo horário, inclusive no fim de semana.',
@@ -76,6 +122,7 @@ export const medidas: Medida[] = [
     id: 'ansiedade-depressao',
     nome: 'Ansiedade e depressão',
     categorias: ['Depressão', 'Ansiedade'],
+    doencas: ['depressao', 'ansiedade'],
     itens: [
       'Mantenha atividade física regular e horário para dormir.',
       'Fique perto de pessoas em quem você confia e conte como está se sentindo.',
@@ -91,6 +138,7 @@ export const medidas: Medida[] = [
     id: 'gota',
     nome: 'Gota',
     categorias: ['Gota'],
+    doencas: ['gota'],
     itens: [
       'Na crise: gelo no local por 20 minutos, 3 vezes ao dia, e repouso da articulação.',
       'Evite álcool, sobretudo cerveja.',
@@ -103,6 +151,7 @@ export const medidas: Medida[] = [
     id: 'diarreia',
     nome: 'Diarreia',
     categorias: ['Diarreia aguda'],
+    doencas: ['diarreia-aguda', 'gastroenterite-adulto'],
     itens: [
       'Tome soro de reidratação depois de cada evacuação: menor de 1 ano, 50 a 100 mL; de 1 a 10 anos, 100 a 200 mL; acima disso, o quanto aceitar.',
       'Continue comendo normalmente. O bebê deve continuar mamando.',
@@ -116,6 +165,7 @@ export const medidas: Medida[] = [
     id: 'dengue',
     nome: 'Dengue (grupo A)',
     categorias: ['Dengue'],
+    doencas: ['dengue'],
     itens: [
       'Beba muito líquido: adulto, 60 mL por kg por dia (70 kg = 4,2 litros), sendo um terço soro de reidratação.',
       'Repouse.',
@@ -129,6 +179,7 @@ export const medidas: Medida[] = [
     id: 'asma-dpoc',
     nome: 'Asma e DPOC',
     categorias: ['Asma', 'DPOC'],
+    doencas: ['asma', 'dpoc'],
     itens: [
       'Pare de fumar e fique longe da fumaça.',
       'Use a bombinha sempre com o espaçador.',
@@ -142,6 +193,7 @@ export const medidas: Medida[] = [
     id: 'enxaqueca',
     nome: 'Enxaqueca',
     categorias: ['Enxaqueca'],
+    doencas: ['enxaqueca'],
     itens: [
       'Na crise, fique num quarto escuro e silencioso.',
       'Tome o remédio logo no começo da dor.',
@@ -155,6 +207,7 @@ export const medidas: Medida[] = [
     id: 'lombalgia',
     nome: 'Dor nas costas',
     categorias: ['Dor e inflamação'],
+    doencas: ['lombalgia'],
     itens: [
       'Continue se movimentando e volte às atividades aos poucos. Ficar de cama atrapalha.',
       'Evite carregar peso enquanto estiver com dor forte.',
@@ -167,6 +220,7 @@ export const medidas: Medida[] = [
     id: 'anemia',
     nome: 'Anemia (como tomar o ferro)',
     categorias: ['Anemia ferropriva', 'Pré-natal (suplementos)'],
+    doencas: ['anemia-ferropriva'],
     itens: [
       'Tome o ferro 1 hora antes ou 2 horas depois das refeições, com água ou suco de laranja.',
       'Não tome junto com leite, café, chá, cálcio ou antiácido.',
@@ -179,6 +233,7 @@ export const medidas: Medida[] = [
     id: 'fissura',
     nome: 'Fissura anal',
     categorias: ['Fissura anal'],
+    doencas: ['fissura-anal'],
     itens: [
       'Banho de assento com água morna por 10 a 15 minutos, 2 a 4 vezes ao dia e depois de evacuar.',
       'Coma mais fibras (frutas, verduras, feijão, aveia): 20 a 35 g por dia.',
@@ -190,6 +245,7 @@ export const medidas: Medida[] = [
     id: 'escabiose',
     nome: 'Escabiose (sarna)',
     categorias: ['Escabiose'],
+    doencas: ['escabiose'],
     itens: [
       'Todos da casa e os contatos próximos devem tratar no mesmo dia, mesmo sem coceira.',
       'No dia do tratamento, troque e lave as roupas de uso, de cama e as toalhas.',
@@ -200,6 +256,7 @@ export const medidas: Medida[] = [
     id: 'cirrose',
     nome: 'Cirrose com ascite',
     categorias: ['Cirrose'],
+    doencas: ['cirrose-ascite'],
     itens: [
       'Comida com pouco sal: cerca de 2 g de sódio por dia (uma colher de chá rasa de sal, contando tudo).',
       'Não beba álcool.',
@@ -213,6 +270,7 @@ export const medidas: Medida[] = [
     id: 'diabetes-gestacional',
     nome: 'Diabetes na gravidez',
     categorias: [],
+    doencas: ['diabetes-gestacional'],
     itens: [
       'Siga a orientação de alimentação da equipe do pré-natal.',
       'Faça atividade física leve, como caminhada, se o pré-natal liberar.',
@@ -225,6 +283,7 @@ export const medidas: Medida[] = [
     id: 'tercol',
     nome: 'Terçol e calázio',
     categorias: [],
+    doencas: ['tercol-calazio'],
     itens: [
       'Compressa morna na pálpebra por 5 a 10 minutos, 2 ou 3 vezes ao dia.',
       'Não esprema.',
@@ -244,6 +303,150 @@ export const medidas: Medida[] = [
     alerta: 'Procure atendimento se tiver muitas bolhas, febre, calafrios ou fraqueza.',
     referencias: ['msd-queimadura-solar'],
   },
+  {
+    id: 'rinite',
+    nome: 'Rinite alérgica',
+    categorias: ['Rinite e urticária'],
+    doencas: ['rinite-alergica'],
+    itens: [
+      'Lave o nariz com soro fisiológico todos os dias.',
+      'Deixe o quarto arejado e com sol. Troque e lave a roupa de cama toda semana.',
+      'Tire tapete, cortina pesada e bichos de pelúcia do quarto. Limpe com pano úmido, sem vassoura.',
+      'Use capa contra ácaro no colchão e no travesseiro, se puder. Combata o mofo.',
+      'Animais fora do quarto. Evite talco, perfume forte e fumaça de cigarro.',
+      'O spray do nariz faz efeito em até 2 semanas de uso diário: não pare antes.',
+    ],
+    alerta: 'Procure o médico se tiver chiado no peito, falta de ar ou tosse à noite.',
+    referencias: ['rmmg-rinite-2019'],
+  },
+  {
+    id: 'sinusite',
+    nome: 'Sinusite e dor de garganta',
+    categorias: ['Faringite e sinusite'],
+    doencas: ['sinusite', 'faringoamigdalite'],
+    itens: [
+      'Lave o nariz com soro fisiológico várias vezes ao dia.',
+      'Beba bastante líquido e descanse.',
+      'Para a garganta, gargarejo com água morna e sal.',
+      'Descongestionante em gota ou spray: no máximo 3 dias.',
+      'Se recebeu antibiótico, tome até o último dia, mesmo que melhore.',
+    ],
+    alerta: 'Procure a emergência se o olho inchar ou ficar vermelho em volta, se não conseguir abrir a boca ou engolir a saliva, ou se tiver falta de ar, dor de cabeça muito forte ou pescoço duro. Sem melhora em 3 dias de antibiótico, volte.',
+    referencias: ['ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'conjuntivite',
+    nome: 'Conjuntivite',
+    categorias: ['Conjuntivite'],
+    doencas: ['conjuntivite'],
+    itens: [
+      'Compressa gelada com soro fisiológico (ou água filtrada e fervida, já fria), várias vezes ao dia.',
+      'Limpe a secreção com gaze e soro, uma gaze para cada olho.',
+      'Lave as mãos sempre que tocar no olho. Não divida toalha, fronha nem maquiagem.',
+      'Não use lente de contato até sarar.',
+      'Não use colírio de outra pessoa.',
+    ],
+    alerta: 'Procure o oftalmologista se a visão piorar, se tiver dor forte, se a luz incomodar muito ou se não melhorar em 5 dias.',
+    referencias: ['ms-cab28-queixas-2013', 'bula-tobramicina-colirio'],
+  },
+  {
+    id: 'otite-externa',
+    nome: 'Inflamação do ouvido (otite externa) e cera',
+    categorias: ['Otite externa'],
+    doencas: ['otite-externa'],
+    itens: [
+      'Não deixe entrar água no ouvido até sarar: proteja no banho e fique sem piscina e mar.',
+      'Não use cotonete, grampo nem tampa de caneta.',
+      'Pingue o remédio deitado de lado e fique assim por alguns minutos.',
+    ],
+    alerta: 'Procure atendimento se tiver febre, dor muito forte, orelha inchada ou rosto torto. Diabético: volte logo se não melhorar.',
+    referencias: ['ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'constipacao',
+    nome: 'Prisão de ventre e hemorroidas',
+    categorias: ['Constipação', 'Doença hemorroidária'],
+    doencas: ['constipacao', 'hemorroidas'],
+    itens: [
+      'Coma mais fibras, aumentando aos poucos: mamão, laranja com bagaço, ameixa, verduras, feijão, aveia.',
+      'Beba mais água: pelo menos 2 copos a mais por dia.',
+      'Sente no vaso todo dia no mesmo horário, de preferência 15 a 45 minutos depois do café da manhã.',
+      'Não segure a vontade, não faça força e não fique muito tempo no vaso.',
+      'Hemorroida dolorida: banho de assento com água morna.',
+    ],
+    alerta: 'Procure o médico se tiver sangue nas fezes, emagrecimento, vômitos, barriga inchada, ou se o intestino mudou de repente depois dos 50 anos.',
+    referencias: ['msd-constipacao', 'bvs-doenca-hemorroidaria', 'msd-hemorroidas'],
+  },
+  {
+    id: 'micose',
+    nome: 'Micose de pele e frieira',
+    categorias: ['Micoses de pele e unhas'],
+    doencas: ['micoses'],
+    itens: [
+      'Seque bem a pele depois do banho, principalmente entre os dedos e na virilha.',
+      'Use meia e roupa íntima de algodão. Troque de calçado, sem repetir o mesmo todo dia.',
+      'Não ande descalço em banheiro coletivo e vestiário.',
+      'Não divida toalha, roupa, pente nem boné. Lave a roupa de cama.',
+      'Veja se alguém da casa ou o cachorro ou gato tem falha de pelo ou coceira.',
+      'Continue o creme por 1 a 2 semanas depois de sumir.',
+    ],
+    referencias: ['telessauders-dermatofitoses-2025'],
+  },
+  {
+    id: 'impetigo',
+    nome: 'Impetigo',
+    categorias: ['Impetigo'],
+    doencas: ['impetigo'],
+    itens: [
+      'Lave as feridas com água e sabão 2 a 3 vezes ao dia e tire as crostas com cuidado. Vaselina ajuda a amolecer.',
+      'Corte as unhas e não deixe coçar.',
+      'Lave as mãos e separe a toalha.',
+    ],
+    alerta: 'Volte se não melhorar em 3 a 5 dias, se tiver febre, ou se a urina ficar escura.',
+    referencias: ['ms-cab28-queixas-2013', 'bula-mupirocina'],
+  },
+  {
+    id: 'piolho',
+    nome: 'Piolho',
+    categorias: ['Piolho (pediculose)'],
+    doencas: ['pediculose'],
+    itens: [
+      'Passe pente fino com o cabelo úmido e com condicionador.',
+      'Lave em água quente ou passe a ferro as roupas, toalhas e roupa de cama usadas nos últimos 2 dias.',
+      'Deixe pentes e escovas em água quente por 5 a 10 minutos.',
+      'Olhe a cabeça de todos da casa e trate no mesmo dia quem tiver piolho.',
+      'Não use querosene, álcool nem veneno.',
+    ],
+    referencias: ['telessauders-pediculose'],
+  },
+  {
+    id: 'assadura',
+    nome: 'Assadura do bebê',
+    categorias: ['Assadura'],
+    doencas: ['assadura'],
+    itens: [
+      'Troque a fralda assim que sujar.',
+      'Lave com água morna e seque bem as dobras, sem esfregar. Evite lenço umedecido.',
+      'Passe a pomada de barreira em todas as trocas.',
+      'Deixe o bebê um tempo sem fralda todos os dias.',
+    ],
+    alerta: 'Volte se tiver bolhas, pus, febre, pontinhos vermelhos em volta ou se não melhorar em poucos dias.',
+    referencias: ['jundiai-pediatria-2024', 'sorocaba-dermatite-fraldas'],
+  },
+  {
+    id: 'cefaleia-tensional',
+    nome: 'Dor de cabeça tensional',
+    categorias: [],
+    doencas: ['cefaleia-tensional'],
+    itens: [
+      'Durma e acorde no mesmo horário.',
+      'Faça exercício regular e reserve um tempo para relaxar.',
+      'Anote os dias de dor e o remédio que tomou.',
+      'Não tome remédio para dor em mais de 3 dias por semana: o excesso causa mais dor.',
+    ],
+    alerta: 'Procure a emergência se for a pior dor da vida, se começar de repente, ou se vier com febre, confusão, fraqueza ou perda de visão.',
+    referencias: ['ms-cab28-queixas-2013'],
+  },
 ]
 
 /** Texto que entra nas orientações da receita. */
@@ -255,3 +458,6 @@ export function ordenarMedidas(categorias: Set<string>): { sugeridas: Medida[]; 
   const sugeridas = medidas.filter((m) => m.categorias.some((c) => categorias.has(c)))
   return { sugeridas, outras: medidas.filter((m) => !sugeridas.includes(m)) }
 }
+
+/** Blocos que aparecem na página de uma doença. */
+export const medidasDaDoenca = (id: string) => medidas.filter((m) => m.doencas?.includes(id))

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import referencias from '../data/referencias.json'
 import { medicamentos, SISTEMAS } from '../data/medicamentos'
-import { medidas, ordenarMedidas, textoMedida } from '../data/medidas'
+import { condicoes } from '../data/condicoes'
+import { medidas, medidasDaDoenca, ordenarMedidas, textoMedida } from '../data/medidas'
 import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, REACOES, velocidadeTaco } from './obstetricia'
 
 describe('hemorragia pós-parto', () => {
@@ -78,6 +79,23 @@ describe('medidas não farmacológicas', () => {
   })
   it('mel nunca é orientado sem o aviso para menores de 1 ano', () => {
     for (const m of medidas) if (/\bmel\b/i.test(textoMedida(m))) expect(textoMedida(m)).toContain('menores de 1 ano')
+  })
+})
+
+describe('doenças simples', () => {
+  const ids = new Set(condicoes.map((c) => c.id))
+  it('todo bloco de medidas aponta para doença que existe', () => {
+    for (const m of medidas) for (const d of m.doencas ?? []) expect(ids.has(d), `${m.id}: ${d}`).toBe(true)
+  })
+  it('id de doença não se repete', () => expect(ids.size).toBe(condicoes.length))
+  it('resfriado, hipertensão e diabetes têm orientações próprias', () => {
+    expect(medidasDaDoenca('resfriado-comum').map((m) => m.id)).toEqual(['gripe'])
+    expect(medidasDaDoenca('hipertensao').map((m) => m.id)).toEqual(['hipertensao'])
+    expect(medidasDaDoenca('diabetes-tipo-2').map((m) => m.id)).toEqual(['diabetes'])
+  })
+  it('descongestionante nasal é sempre no máximo 3 dias', () => {
+    const t = JSON.stringify([medidas, medicamentos, condicoes])
+    expect(t).not.toMatch(/[Dd]escongestionante[^"]{0,60}3 a 5 dias/)
   })
 })
 
