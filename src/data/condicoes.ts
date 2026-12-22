@@ -1393,7 +1393,7 @@ export const condicoes: Condicao[] = [
         titulo: '2. Levar o potássio para dentro da célula',
         itens: [
           'Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) EV em 10–30 min, até de 4/4h. Glicemia >250 mg/dL: insulina sem glicose. Glicemia capilar a cada 4–6 h.',
-          'Nebulização com salbutamol ou fenoterol 10 gotas + 5 mL de SF, até de 4/4h.',
+          'Salbutamol 10 a 20 mg nebulizado em 15 min (2 a 4 mL da solução de 5 mg/mL + 4 mL de SF), sempre junto com a insulina. A dose de asma (10 gotas, cerca de 2,5 mg) é pouca aqui.',
           'Bicarbonato de sódio 8,4% 1 mEq/kg EV em 15–20 min só se houver acidose metabólica.',
         ],
       },
@@ -1402,6 +1402,7 @@ export const condicoes: Condicao[] = [
         itens: [
           'Furosemida 40–80 mg EV, se hipervolemia ou hipertensão.',
           'Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não usar em íleo, obstrução ou pós-operatório).',
+          'Onde houver: ciclossilicato de zircônio sódico 10 g VO 3x/dia (HC-UFMG).',
           'Diálise se refratária ou em DRC terminal.',
         ],
       },
@@ -1413,7 +1414,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['huac-hipercalemia-2024', 'hgec-potassio-2020'],
+    referencias: ['huac-hipercalemia-2024', 'afya-hipercalemia-2022', 'hcufmg-ciclossilicato-2025', 'hgec-potassio-2020'],
     ferramenta: { rota: '/plantao/hipercalemia', nome: 'Protocolo no Plantão' },
     harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
   },
@@ -1699,7 +1700,7 @@ export const condicoes: Condicao[] = [
           'Paracentese diagnóstica na internação e em toda descompensação: celularidade com diferencial e cultura em frasco de hemocultura.',
           'Dieta com cerca de 2 g de sódio por dia.',
           'Espironolactona 100 mg/dia, subindo a cada 3–5 dias até 400 mg/dia; associar furosemida 40 mg/dia (até 160 mg).',
-          'Ascite tensa: paracentese de grande volume (4–6 L) com albumina (40 g no texto da SBH).',
+          'Ascite tensa: paracentese de grande volume. Acima de 5 L retirados: albumina 6 a 8 g por litro (a SBH usa 8 g/L).',
         ],
       },
       {
@@ -1720,7 +1721,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['sbh-ascite', 'fmrp-pbe', 'hu-ufgd-ira-cirrose-2023'],
+    referencias: ['sbh-ascite', 'sbh-manual-intensivos', 'fmrp-pbe', 'hu-ufgd-ira-cirrose-2023'],
     harrison: 'cap. 337 (Cirrose e suas complicações)',
   },
   {

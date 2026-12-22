@@ -440,14 +440,16 @@ function Hipercalemia() {
         <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Doses</h2>
         <div><b>1. Cálcio (se ECG alterado):</b> gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5%, em 2–5 min (30 min se digitálico). Repetir após 5 min se o ECG seguir alterado. O protocolo da Ebserh (HUAC-UFCG, 2024) indica cálcio também com K acima de 6,5, mesmo com ECG normal.</div>
         <div><b>2. Insulina + glicose:</b> insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) EV em 10–30 min, até 4/4h. Glicemia &gt;250: sem glicose. Glicemia capilar.</div>
-        <div><b>Beta-2:</b> salbutamol ou fenoterol 10 gotas + 5 mL de SF nebulizados, até 4/4h.</div>
+        <div><b>Beta-2:</b> salbutamol 10 a 20 mg nebulizado em 15 min (2 a 4 mL da solução de 5 mg/mL + 4 mL de SF), sempre junto com a insulina. Cuidado com taquicardia e doença coronariana. Dose de asma (10 gotas, cerca de 2,5 mg) é pouca aqui.</div>
         <div><b>Bicarbonato de sódio 8,4%:</b> 1 mEq/kg EV em 15–20 min, só com acidose metabólica.</div>
-        <div><b>3. Retirar:</b> furosemida 40–80 mg EV (hipervolemia); poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h; diálise se refratária.</div>
+        <div><b>3. Retirar:</b> furosemida 40–80 mg EV (hipervolemia); poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h, ou ciclossilicato de zircônio sódico 10 g VO 3x/dia onde houver; diálise se refratária.</div>
         <div>Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina e trimetoprim.</div>
       </section>
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <Link to="/doencas/hipercalemia" className="botao-link">Resumo completo de hipercalemia →</Link>
         <Fonte id="huac-hipercalemia-2024" />
+        <Fonte id="hcufmg-ciclossilicato-2025" />
+        <Fonte id="afya-hipercalemia-2022" />
         <Fonte id="hgec-potassio-2020" />
       </div>
     </>
@@ -603,19 +605,29 @@ function Arritmias() {
     <>
       <h2 className="titulo-secao">Arritmias: taquicardia</h2>
       <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Instável (hipotensão, rebaixamento do nível de consciência, dor torácica ou dispneia de origem cardíaca): cardioversão elétrica sincronizada imediata. Não esperar medicamento.</div></div>
+      <div className="rotulo">Cardioversão sincronizada (com sedação, sem atrasar)</div>
+      <ul>
+        <li>QRS estreito e regular: 50 a 100 J. QRS largo e regular: 100 J.</li>
+        <li>QRS estreito e irregular (fibrilação atrial): 120 a 200 J no bifásico, 200 J no monofásico.</li>
+        <li>Não reverteu: aumentar a carga aos poucos.</li>
+      </ul>
       <div className="rotulo">QRS estreito e regular (taquicardia supraventricular), estável</div>
       <ul>
         <li>Manobras vagais primeiro.</li>
         <li>Adenosina {ADENOSINA_MG[0]} mg em bolus rápido, seguida de 20 mL de soro fisiológico, com o braço elevado. Preferir veia proximal.</li>
-        <li>Sem reversão em 1 a 2 minutos: adenosina {ADENOSINA_MG[1]} mg. Pode repetir {ADENOSINA_MG[2]} mg, no máximo, por aplicação de {ADENOSINA_MG[1]} mg.</li>
+        <li>Sem reversão em 1 a 2 minutos: adenosina {ADENOSINA_MG[1]} mg; se preciso, mais uma dose de {ADENOSINA_MG[2]} mg.</li>
+        <li>Asma: não usar adenosina. Uso de dipiridamol ou carbamazepina, ou transplante cardíaco: começar com 3 mg.</li>
+        <li>Metoprolol 5 mg IV a cada 5 minutos, até 15 mg. Não usar com disfunção ventricular, asma ou distúrbio grave de condução.</li>
         <li>Verapamil 2,5 a 5 mg IV lento; pode repetir 5 a 10 mg após 15 a 30 minutos; teto de {VERAPAMIL_TETO_MG} mg. Não usar com hipotensão, insuficiência cardíaca, choque ou bloqueio AV.</li>
       </ul>
       <div className="rotulo">QRS largo e regular (considerar taquicardia ventricular até prova em contrário), estável</div>
       <ul>
-        <li>Amiodarona {AMIODARONA_IV.ataqueMg} mg IV em 10 minutos, diluída em 100 mL de SG5%.</li>
-        <li>Manutenção: {AMIODARONA_IV.fase1.mgPorMin} mg/min por {AMIODARONA_IV.fase1.horas} horas, depois {AMIODARONA_IV.fase2.mgPorMin} mg/min por {AMIODARONA_IV.fase2.horas} horas. Total em 24 horas: {total} mg.</li>
+        <li>Amiodarona {AMIODARONA_IV.ataqueMg} mg IV em 10 minutos, diluída em 100 mL de SG5%. O protocolo do SAMU permite repetir até 450 mg.</li>
+        <li>Torsades de pointes: sulfato de magnésio 1 a 2 g IV. Instável ou sem pulso: desfibrilar.</li>
+        <li>Manutenção: {AMIODARONA_IV.fase1.mgPorMin} mg/min por {AMIODARONA_IV.fase1.horas} horas, depois {fmt(AMIODARONA_IV.fase2.mgPorMin)} mg/min por {AMIODARONA_IV.fase2.horas} horas. Total em 24 horas: {total} mg.</li>
         <li>Não usar verapamil nem outros bloqueadores do nó AV em QRS largo. A amiodarona pode causar hipotensão, sobretudo na dose de ataque.</li>
       </ul>
+      <Fonte id="ms-samu-sav-2016" />
       <Fonte id="hcrp-taquiarritmia" />
     </>
   )
@@ -633,7 +645,7 @@ function Bradicardia() {
       <ul>
         <li>{fmt(a.doseMg)} mg IV em bolus a cada {a.intervaloMin} minutos, até {a.maxMg} mg ({dosesAtropinaAteMaximo()} doses). Doses menores que 0,5 mg podem piorar a bradicardia.</li>
         <li>É ponte para o marca-passo: o efeito dura pouco. Cautela na síndrome coronariana aguda.</li>
-        <li>A SBC (2019) usa 0,5 mg por dose; a AHA (2025) passou a usar 1 mg, com o mesmo máximo de 3 mg.</li>
+        <li>O Ministério da Saúde (SAMU) e a SBC (2019) usam 0,5 mg por dose; a AHA (2025) passou a usar 1 mg, com o mesmo máximo de 3 mg.</li>
       </ul>
       <div className="rotulo">2. Sem resposta: marca-passo transcutâneo ou infusão</div>
       <ul>
@@ -654,6 +666,7 @@ function Bradicardia() {
         <li>Hipercalemia, hipotermia, hipotireoidismo, hipertensão intracraniana.</li>
         <li>Isquemia (IAM), miocardite, doença de Chagas, endocardite.</li>
       </ul>
+      <Fonte id="ms-samu-sav-2016" />
       <Fonte id="sbc-rcp-2019" />
       <Fonte id="hcrp-bradicardia" />
     </>
@@ -839,6 +852,7 @@ function IamSupra() {
         <li>Gestação, ou parto ou aborto há menos de 7 dias; anticoagulante oral; endocardite.</li>
         <li>Maior risco de sangramento: 75 anos ou mais, baixo peso, sexo feminino.</li>
       </ul>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Os prazos variam. A diretriz do Espírito Santo (2025) conta como absolutas: trauma de crânio ou face e AVC isquêmico há menos de 3 meses, cirurgia grande há menos de 3 semanas, sangramento interno há 2 a 4 semanas e RCP acima de 10 minutos. Na dúvida, valha-se do prazo mais longo e discuta com a hemodinâmica.</div></div>
       <div className="rotulo">Depois do fibrinolítico</div>
       <ul>
         <li>Queda do supra ≥ 50% em 60 a 90 minutos: cateterismo entre 2 e 24 horas. Sem essa queda: cateterismo de resgate, urgente.</li>
@@ -847,6 +861,7 @@ function IamSupra() {
       </ul>
       <Fonte id="ms-linha-iam" />
       <Fonte id="socesp-iam-2024" />
+      <Fonte id="ses-es-sca-2025" />
       <Fonte id="sms-sp-iam-2024" />
     </>
   )
@@ -1492,7 +1507,7 @@ function FraturaExposta() {
       ) : null}
       <div className="rotulo">Antibiótico</div>
       <ul>
-        <li>Tipos I e II: cefazolina 2 g IV (3 g acima de 120 kg), 1 g de 4/4h durante a cirurgia e depois 2 g de 8/8h por 24 horas.</li>
+        <li>Tipos I e II: cefazolina 2 g IV (3 g acima de 120 kg), repetindo a cada 3 horas durante a cirurgia e depois 2 g de 8/8h por 24 horas.</li>
         <li>Tipo III, ou mais de 6 horas do trauma: cefazolina 2 g de 8/8h + gentamicina 5 a 7 mg/kg IV 1 vez ao dia, por até 72 horas. Ajustar a gentamicina pela função renal; em obeso, não usar o peso real: calcular com a farmácia. Outros protocolos usam dose fixa de 240 mg por dia.</li>
         <li>Alergia a betalactâmico: clindamicina 600 mg IV de 8/8h (com gentamicina no tipo III).</li>
         <li>O Einstein usa clindamicina + gentamicina 3 mg/kg nos tipos II e III. Siga o protocolo do seu hospital.</li>
@@ -1593,11 +1608,13 @@ function TorcaoTesticular() {
       </div>
       <div className="rotulo">Conduta</div>
       <ul>
+        <li>O escore baixo não exclui torção sozinho: se a história for típica, chame o cirurgião.</li>
         <li>Analgesia IV. Chamar a urologia ou a cirurgia pediátrica já.</li>
         <li>Detorção manual enquanto aguarda: girar o testículo para fora, como quem abre um livro (o esquerdo no sentido horário, olhando de frente). Pode precisar de mais de uma volta; o alívio da dor orienta.</li>
         <li>Exploração cirúrgica urgente se a detorção falhar. Mesmo com sucesso, fixar os dois testículos depois: o defeito costuma ser bilateral.</li>
       </ul>
       <Fonte id="om-cirurgia-pediatrica-twist" />
+      <Fonte id="afya-torcao-testicular" />
       <Fonte id="msd-torcao" />
     </>
   )
@@ -2303,7 +2320,7 @@ function DpocExacerbada() {
       <Checklist itens={['Piora da dispneia', 'Aumento do volume do escarro', 'Escarro purulento', 'Precisa de ventilação mecânica']} marcados={marc} alternar={alternar} />
       <div className={`resultado ${atb ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
         <div className="resultado-rotulo">{atb ? 'Antibiótico indicado (5 a 10 dias)' : 'Antibiótico não indicado por esses critérios'}</div>
-        {atb ? <div style={ESTILO_LINHAS}><span>Internado: amoxicilina com clavulanato. Risco de Pseudomonas: levofloxacino 500 a 750 mg 1x/dia.</span></div> : null}
+        {atb ? <div style={ESTILO_LINHAS}><span>Em geral 5 dias bastam. Em casa: sulfametoxazol-trimetoprima, doxiciclina ou macrolídeo. Internado: amoxicilina com clavulanato. Risco de Pseudomonas: levofloxacino 500 a 750 mg 1x/dia.</span></div> : null}
       </div>
       <div className="rotulo">Ventilação</div>
       <ul>
@@ -2315,6 +2332,7 @@ function DpocExacerbada() {
         <li>Má resposta ao tratamento ambulatorial, piora importante da dispneia, PaO2 abaixo de 50, pH abaixo de 7,3 com hipercapnia, alteração mental, sem apoio em casa ou comorbidade importante (pneumonia, cardiopatia, diabetes, insuficiência renal).</li>
       </ul>
       <Fonte id="pcdt-dpoc-2025" />
+      <Fonte id="telessaude-sc-dpoc" />
       <Fonte id="hcrp-dpoc-2017" />
       <Fonte id="msd-dpoc-exacerbacao" />
     </>
@@ -2471,6 +2489,7 @@ function Magnesio() {
         <li>Grave: suporte ventilatório e circulatório e gluconato de cálcio 10%, 10 a 20 mL IV.</li>
         <li>Função renal preservada: furosemida IV, mantendo o volume. Grave: hemodiálise.</li>
       </ul>
+      <Fonte id="ms-samu-sav-2016" />
       <Fonte id="hcrp-hipomagnesemia-2017" />
       <Fonte id="msd-hipermagnesemia" />
     </>
@@ -3257,7 +3276,7 @@ function EnxaquecaPs() {
         <li>Dipirona 1 g IV e cetoprofeno 100 mg IV (em 100 mL de SF) ou IM.</li>
         <li>Sem melhora em 1 hora: sumatriptano 6 mg SC, repetindo em 2 horas se preciso (bula: intervalo mínimo de 1 hora e máximo de 12 mg em 24 horas). Nunca IV.</li>
         <li>Opioide não é indicado na crise de enxaqueca.</li>
-        <li>Alternativa (Einstein): dipirona 1 g + metoclopramida 10 mg (ou ondansetrona 8 mg) + dexametasona 10 mg; refratário em 1 hora, droperidol 2,5 mg IV ou clorpromazina 25 mg IM. Hidratar antes das drogas que baixam a pressão.</li>
+        <li>Alternativa (Einstein): dipirona 1 g + metoclopramida 10 mg (ou ondansetrona 8 mg) + dexametasona 10 mg; refratário em 1 hora, droperidol 2,5 mg IV ou clorpromazina 25 mg IM. Hidratar antes das drogas que baixam a pressão. O HCor reserva a dexametasona para dor há mais de 48 horas.</li>
       </ul>
       <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sumatriptano é contraindicado em doença coronariana, angina, IAM prévio, AVC ou AIT, doença vascular periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, uso de ergotamina ou IMAO e insuficiência hepática grave.</div></div>
       <div className="rotulo">Estado migranoso (mais de 72 horas)</div>
@@ -3277,6 +3296,7 @@ function EnxaquecaPs() {
       ) : null}
       <Fonte id="abn-sbce-cefaleia-urgencia" />
       <Fonte id="einstein-enxaqueca" />
+      <Fonte id="hcor-cefaleia-ps-2021" />
       <Fonte id="bula-sumatriptano" />
     </>
   )
@@ -3339,7 +3359,8 @@ function CrisePanico() {
       <div className="rotulo">Na crise</div>
       <ul>
         <li>Acolher e orientar respiração lenta.</li>
-        <li>Diazepam 10 mg VO (2 comprimidos de 5 mg). Observar até melhorar e encaminhar à APS.</li>
+        <li>Crise muito intensa ou prolongada: diazepam 10 mg VO (2 comprimidos de 5 mg). Nas outras, não precisa de remédio.</li>
+        <li>Observar até melhorar e encaminhar à APS.</li>
       </ul>
       <div className="rotulo">Depois</div>
       <ul>
@@ -3348,6 +3369,7 @@ function CrisePanico() {
       </ul>
       <Fonte id="curitiba-emergencias-psiquiatricas-2022" />
       <Fonte id="msd-panico" />
+      <Fonte id="ms-linha-ansiedade-crise" />
       <Fonte id="ms-linha-ansiedade" />
       <Fonte id="einstein-crise-panico" />
     </>
@@ -3450,13 +3472,14 @@ function Tep() {
       </div>
       <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
         <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Confirmado: gravidade e tratamento</h2>
-        <div><b>Alto risco</b> (hipotensão sustentada): trombólise, alteplase 100 mg EV em 2 h.</div>
+        <div><b>Alto risco</b> (hipotensão sustentada): trombólise, alteplase 100 mg EV em 2 h (10 mg em bolus + 90 mg). Abaixo de 65 kg: 1,5 mg/kg, com 10% em bolus.</div>
         <div><b>Intermediário-alto</b> (VD disfuncionante + troponina ou BNP): internar e monitorizar; não trombolisar de rotina.</div>
         <div><b>Estável:</b> rivaroxabana 15 mg 12/12h por 21 dias e depois 20 mg/dia, ou apixabana 10 mg 12/12h por 7 dias e depois 5 mg 12/12h. Baixo risco com suporte: tratar em casa.</div>
         <div>Sem DOAC na síndrome antifosfolípide, gestação, amamentação ou ClCr ≤30 (exceto apixabana).</div>
       </section>
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <Link to="/doencas/tromboembolismo-pulmonar" className="botao-link">Resumo completo de TEP →</Link>
+        <Fonte id="imip-tep-2025" />
         <Fonte id="ufc-tep-2017" />
         <Fonte id="sbpt-tep-2025" />
       </div>

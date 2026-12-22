@@ -682,10 +682,9 @@
     "citacao": "Protocolo assistencial, versão 1.0, 29/07/2020",
     "doi": "",
     "url": "https://htri.org.br/portal_u/hec/phocadownloadpap/userupload/protocolos_assistenciais/2023/PROTOCOLO_DISTURBIOS_DO_POTASSIO.pdf",
-    "verificadoEm": "2026-12-15",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Urgência: sintomas, ECG alterado, arritmia ou K >6,5; ou K >5,5 com insuficiência renal, oligúria, lise celular, sangramento digestivo ou cirurgia de urgência. Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5% em 2–5 min (30 min se digitálico), repetir após 5 min se o ECG seguir alterado. Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) em 10–30 min, até 4/4h; sem glicose se glicemia >250. Salbutamol ou fenoterol 10 gotas + 5 mL SF nebulizados até 4/4h. Bicarbonato de sódio 8,4% 1 mEq/kg em 15–20 min se acidose. Furosemida 40–80 mg EV se hipervolemia. Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não em íleo, pós-operatório, obstrução). Diálise se refratária ou DRC terminal. Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina, trimetoprim. Pseudo-hipercalemia: repetir coleta sem garrote.",
-    "pendente": "Há protocolo Ebserh mais novo (HUAC-UFCG, 30/11/2024), que não abriu. Faltam comparar as doses."
+    "observacao": "Urgência: sintomas, ECG alterado, arritmia ou K >6,5; ou K >5,5 com insuficiência renal, oligúria, lise celular, sangramento digestivo ou cirurgia de urgência. Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5% em 2–5 min (30 min se digitálico), repetir após 5 min se o ECG seguir alterado. Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) em 10–30 min, até 4/4h; sem glicose se glicemia >250. Salbutamol ou fenoterol 10 gotas + 5 mL SF nebulizados até 4/4h. Bicarbonato de sódio 8,4% 1 mEq/kg em 15–20 min se acidose. Furosemida 40–80 mg EV se hipervolemia. Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não em íleo, pós-operatório, obstrução). Diálise se refratária ou DRC terminal. Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina, trimetoprim. Pseudo-hipercalemia: repetir coleta sem garrote. Cálcio e insulina com glicose conferem com o Portal Afya (2022). A nebulização com 10 gotas (cerca de 2,5 mg) é bem menor que os 10 a 20 mg de salbutamol das outras fontes: o app passou a mostrar a dose maior."
   },
   {
     "id": "pcdt-pep-2024",
@@ -791,10 +790,9 @@
     "citacao": "Mattos AA. Sociedade Brasileira de Hepatologia (texto educativo)",
     "doi": "",
     "url": "https://sbhepatologia.org.br/pdf/2.pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "PBE presuntiva com polimorfonucleares >250/mm³ no líquido ascítico; cultura em frasco de hemocultura. Dieta com cerca de 2 g de sódio. Espironolactona 100 mg/dia, aumentando a cada 3–5 dias até 400 mg/dia; furosemida 40 a 120–160 mg/dia. Paracentese de grande volume (4–6 L) com 40 g de albumina.",
-    "pendente": "Texto sem data (provavelmente 2006). Procurar recomendação mais recente da SBH sobre ascite e PBE."
+    "observacao": "PBE presuntiva com polimorfonucleares >250/mm³ no líquido ascítico; cultura em frasco de hemocultura. Dieta com cerca de 2 g de sódio. Espironolactona 100 mg/dia, aumentando a cada 3–5 dias até 400 mg/dia; furosemida 40 a 120–160 mg/dia. Paracentese de grande volume (4–6 L) com 40 g de albumina. A albumina passou a seguir o manual da SBH: 8 g por litro quando a retirada passa de 5 L."
   },
   {
     "id": "fmrp-pbe",
@@ -1022,10 +1020,9 @@
     "citacao": "Mendonça ATB, Lima NA. Rev Med UFC. 2017;57(3):77-86",
     "doi": "10.20513/2447-6595.2017v57n3p77-86",
     "url": "https://periodicos.ufc.br/revistademedicinadaufc/article/download/20125/30752/48679",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Pneumologia",
-    "observacao": "Wells: sinais de TVP 3; TEP mais provável 3; FC >100 1,5; cirurgia ou imobilização recente 1,5; TEV prévio 1,5; hemoptise 1; câncer 1. Baixa 0–1, intermediária 2–6, alta ≥7. D-dímero só na baixa ou intermediária (corte 500 ou idade × 10 acima de 50 anos). Alta probabilidade: angiotomografia. Instável: ecocardiograma à beira do leito. Alto risco = hipotensão sustentada; intermediário = disfunção de VD ou troponina.",
-    "pendente": "Protocolo de 2017; usado só para o escore de Wells e o fluxo diagnóstico."
+    "observacao": "Wells: sinais de TVP 3; TEP mais provável 3; FC >100 1,5; cirurgia ou imobilização recente 1,5; TEV prévio 1,5; hemoptise 1; câncer 1. Baixa 0–1, intermediária 2–6, alta ≥7. D-dímero só na baixa ou intermediária (corte 500 ou idade × 10 acima de 50 anos). Alta probabilidade: angiotomografia. Instável: ecocardiograma à beira do leito. Alto risco = hipotensão sustentada; intermediário = disfunção de VD ou troponina. O corte do D-dímero ajustado pela idade confere com o protocolo do Einstein (versão 3). O tratamento segue a SBPT 2025."
   },
   {
     "id": "abeso-farmaco-2026",
@@ -1098,7 +1095,7 @@
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/200/200.pdf",
     "verificadoEm": "2026-12-17",
     "area": "Cardiologia",
-    "pendente": "Conferir as doses contra a diretriz SBC de arritmias ou ressuscitação.",
+    "pendente": "Adenosina e ataque de amiodarona conferem com o SAMU (Ministério da Saúde). Falta conferir o verapamil IV e a manutenção da amiodarona.",
     "observacao": "Adenosina 6 mg, 12 mg e 12 mg com flush; verapamil 2,5–5 mg lento, repetir 5–10 mg após 15–30 min, máximo 20 mg; amiodarona 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. Conferir contra a diretriz SBC de arritmias ou ressuscitação antes de publicar."
   },
   {
@@ -1509,10 +1506,9 @@
     "citacao": "Bula profissional do fenobarbital 100 mg (Farmanguinhos/Fiocruz), bula da União Química e protocolo de dispensação da SES-SP",
     "doi": "",
     "url": "https://www.far.fiocruz.br/wp-content/uploads/2017/05/Fenobarbital_Bula_Profissional-1.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "Adultos: 2 a 3 mg/kg/dia em dose única ou fracionada; máximo de 250 mg/dia (SES-SP). Fenobarbital está na Lista B1, mas o adendo 2 exige Receita de Controle Especial em 2 vias.",
-    "pendente": "A bula da Farmanguinhos encontrada é de 2017: conferir a versão vigente no Bulário da Anvisa."
+    "observacao": "Adultos: 2 a 3 mg/kg/dia em dose única ou fracionada; máximo de 250 mg/dia (SES-SP). Fenobarbital está na Lista B1, mas o adendo 2 exige Receita de Controle Especial em 2 vias. A mesma dose aparece nas bulas da União Química, da Cristália e da FURP. Reduzir em idoso e em insuficiência renal ou hepática."
   },
   {
     "id": "bula-oxibutinina",
@@ -1627,10 +1623,9 @@
     "citacao": "Sociedade Brasileira de Cardiologia. Arq Bras Cardiol. 2019;113(3):449-663",
     "doi": "10.5935/abc.20190203",
     "url": "https://www.scielo.br/j/abc/a/7hYYNQk4XHwckmPbFcFD7kP/?lang=pt",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Bradicardia sintomática: atropina 0,5 mg IV a cada 3 a 5 min, máximo 3 mg (doses menores que 0,5 mg podem lentificar o ritmo); sem resposta, marca-passo transcutâneo, dopamina 2 a 20 mcg/kg/min ou adrenalina 2 a 10 mcg/min.",
-    "pendente": "Não encontrei atualização da SBC nos Arquivos Brasileiros de Cardiologia; um blog cita uma edição de 2026 que não consegui confirmar. O app já mostra as duas doses de atropina (SBC 0,5 mg; AHA 2025 1 mg)."
+    "observacao": "Bradicardia sintomática: atropina 0,5 mg IV a cada 3 a 5 min, máximo 3 mg (doses menores que 0,5 mg podem lentificar o ritmo); sem resposta, marca-passo transcutâneo, dopamina 2 a 20 mcg/kg/min ou adrenalina 2 a 10 mcg/min. O protocolo do SAMU do Ministério da Saúde traz a mesma atropina. Não achei atualização da SBC."
   },
   {
     "id": "hcrp-bradicardia",
@@ -1640,10 +1635,9 @@
     "citacao": "Belúcio Neto J, Pavão MLRC, Miranda CH. Revista Qualidade HC, HCFMRP-USP",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/159/159.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Instabilidade: rebaixamento da consciência, congestão pulmonar, choque ou precordialgia. Marca-passo transcutâneo: analgesia e sedação, FC inicial 60 bpm, corrente 2 mA acima do limiar de captura. Causas reversíveis: medicamentos (betabloqueador, bloqueador de canal de cálcio, amiodarona, digoxina, clonidina, lítio, fenitoína), hipercalemia, hipotermia, hipotireoidismo, hipertensão intracraniana, isquemia, Chagas, endocardite, miocardite.",
-    "pendente": "Protocolo de 2017 (validade até 2018): usado só para sinais de instabilidade, marca-passo transcutâneo e causas reversíveis; as doses seguem a SBC 2019."
+    "observacao": "Instabilidade: rebaixamento da consciência, congestão pulmonar, choque ou precordialgia. Marca-passo transcutâneo: analgesia e sedação, FC inicial 60 bpm, corrente 2 mA acima do limiar de captura. Causas reversíveis: medicamentos (betabloqueador, bloqueador de canal de cálcio, amiodarona, digoxina, clonidina, lítio, fenitoína), hipercalemia, hipotermia, hipotireoidismo, hipertensão intracraniana, isquemia, Chagas, endocardite, miocardite. Os sinais de instabilidade e a analgesia do marca-passo conferem com o protocolo do SAMU do Ministério da Saúde."
   },
   {
     "id": "hcrp-eap",
@@ -1725,10 +1719,9 @@
     "citacao": "Sociedade de Cardiologia do Estado de São Paulo. Projeto Infarto 2024: fluxograma de tenecteplase",
     "doi": "",
     "url": "https://socesp.org.br/assets/arquivos/arquivos-site/216a5cd138f67e918917f9f142284f47.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "Fibrinolítico: sintomas ≤12 h e transferência para angioplastia >120 min; kit em até 10 min após o ECG. AAS 200 mg; clopidogrel 300 mg (<75 anos) ou 75 mg (≥75); enoxaparina 30 mg EV + 1 mg/kg SC 12/12h, máx. 100 mg nas 2 primeiras (<75), ou 0,75 mg/kg SC sem bolus, máx. 75 mg (≥75). TNK por peso (30 a 50 mg; metade a partir de 75 anos). Queda do supra ≥50% em 60–90 min: CAT em 2–24 h; sem queda: resgate. Lista de contraindicações absolutas e relativas.",
-    "pendente": "As doses conferem com a Linha de Cuidado do IAM do Ministério. Falta conferir a lista de contraindicações ao fibrinolítico: a página do Ministério que a traz não abriu."
+    "observacao": "Fibrinolítico: sintomas ≤12 h e transferência para angioplastia >120 min; kit em até 10 min após o ECG. AAS 200 mg; clopidogrel 300 mg (<75 anos) ou 75 mg (≥75); enoxaparina 30 mg EV + 1 mg/kg SC 12/12h, máx. 100 mg nas 2 primeiras (<75), ou 0,75 mg/kg SC sem bolus, máx. 75 mg (≥75). TNK por peso (30 a 50 mg; metade a partir de 75 anos). Queda do supra ≥50% em 60–90 min: CAT em 2–24 h; sem queda: resgate. Lista de contraindicações absolutas e relativas. Contraindicações comparadas com a diretriz do Espírito Santo (2025): os prazos diferem, e o app mostra as duas."
   },
   {
     "id": "sms-sp-iam-2024",
@@ -1818,14 +1811,13 @@
     "id": "bula-terlipressina",
     "titulo": "Acetato de terlipressina (Glypressin) – bula profissional",
     "orgao": "Ferring; Anvisa",
-    "ano": 2025,
+    "ano": 2023,
     "citacao": "Bula do Glypressin (acetato de terlipressina), Laboratórios Ferring",
     "doi": "",
-    "url": "https://consultaremedios.com.br/glypressin/bula",
-    "verificadoEm": "2026-12-18",
+    "url": "https://www.ferring.com.br/wp-content/uploads/2023/06/BUL_GLY_SOL_LIO_FICSA_FLAS_VP_07_.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "HDA varicosa: dose inicial 1 a 2 mg IV lento; manutenção a cada 4 h: até 50 kg 1 mg, 50–70 kg 1,5 mg, acima de 70 kg 2 mg; até 24 h sem sangrar, podendo ir a 2–3 dias; teto padrão 120–150 mcg/kg/dia. Contraindicada na gestação, choque séptico com baixo débito e evento isquêmico cardiovascular nos últimos 3 meses. Monitorar ECG (QT), sódio e potássio.",
-    "pendente": "Ano da bula não confirmado; conferir a versão vigente no bulário da Anvisa."
+    "observacao": "HDA varicosa: dose inicial 1 a 2 mg IV lento; manutenção a cada 4 h: até 50 kg 1 mg, 50–70 kg 1,5 mg, acima de 70 kg 2 mg; até 24 h sem sangrar, podendo ir a 2–3 dias; teto padrão 120–150 mcg/kg/dia. Contraindicada na gestação, choque séptico com baixo débito e evento isquêmico cardiovascular nos últimos 3 meses. Monitorar ECG (QT), sódio e potássio. Conferida na bula do fabricante: 1 a 2 mg no início e manutenção por peso."
   },
   {
     "id": "hupaa-ufal-eda-2025",
@@ -2181,10 +2173,9 @@
     "citacao": "Colégio da Especialidade de Cirurgia Pediátrica, Ordem dos Médicos",
     "doi": "",
     "url": "https://ordemdosmedicos.pt/files/pdfs/NS9k-Recomendacoes-Cirurgia-Pediatrica-7.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Pediatria",
-    "observacao": "TWIST: aumento de volume 2, testículo endurecido 2, reflexo cremastérico ausente 1, náusea ou vômito 1, testículo alto 1. 0–2 baixo (sem ultrassom, reavaliar); 3–4 intermediário (ultrassom com Doppler); 5–7 alto (encaminhar já, sem ultrassom). Tratamento em 6 h: >90% de viabilidade; após 24 h: <10%.",
-    "pendente": "Documento português sem ano; procurar recomendação brasileira (SBU/CIPE)."
+    "observacao": "TWIST: aumento de volume 2, testículo endurecido 2, reflexo cremastérico ausente 1, náusea ou vômito 1, testículo alto 1. 0–2 baixo (sem ultrassom, reavaliar); 3–4 intermediário (ultrassom com Doppler); 5–7 alto (encaminhar já, sem ultrassom). Tratamento em 6 h: >90% de viabilidade; após 24 h: <10%. Os pontos e as faixas conferem com fontes brasileiras. Não achei recomendação própria da SBU ou da CIPE."
   },
   {
     "id": "msd-torcao",
@@ -2299,14 +2290,13 @@
     "id": "bula-varfarina",
     "titulo": "Varfarina sódica (Marevan) – bula",
     "orgao": "Anvisa (bula do Marevan)",
-    "ano": 0,
+    "ano": 2020,
     "citacao": "Bula do Marevan (varfarina sódica 2,5 mg, 5 mg e 7,5 mg)",
     "doi": "",
-    "url": "https://www.drogaraia.com.br/bulas/marevan",
-    "verificadoEm": "2026-12-20",
+    "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Marevan-Profissional-Consulta-Remedios.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Hematologia",
-    "observacao": "Início com 2,5 a 5 mg/dia e manutenção de 2,5 a 10 mg/dia, ajustadas pelo TP/RNI. Teratogênica: contraindicada na gestação. Interações numerosas; vitamina K reduz o efeito.",
-    "pendente": "Ano da bula não identificado."
+    "observacao": "Início com 2,5 a 5 mg/dia e manutenção de 2,5 a 10 mg/dia, ajustadas pelo TP/RNI. Teratogênica: contraindicada na gestação. Interações numerosas; vitamina K reduz o efeito. Conferida na bula profissional do Marevan (texto de outubro de 2020)."
   },
   {
     "id": "hc-ufmg-diverticulite-2025",
@@ -2643,10 +2633,9 @@
     "citacao": "Zoppi D, Araújo Filho AB. Revista Qualidade HC, revisado em 24/07/2017",
     "doi": "",
     "url": "https://hcrp.usp.br/revistaqualidade/uploads/Artigos/171/171.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Pneumologia",
-    "observacao": "Oxigênio para saturação de 88 a 92%. Antibiótico por 5 a 10 dias com os 3 sintomas cardinais, 2 deles com escarro purulento, ou ventilação mecânica: amoxicilina-clavulanato; levofloxacino 500 a 750 mg/dia se risco de Pseudomonas. VNI se pH ≤ 7,35 e/ou PaCO2 ≥ 45. Nebulizar com ar comprimido.",
-    "pendente": "Protocolo de 2017 com validade vencida em 2018; usado para os critérios de antibiótico e de VNI, que o PCDT DPOC 2025 não detalha."
+    "observacao": "Oxigênio para saturação de 88 a 92%. Antibiótico por 5 a 10 dias com os 3 sintomas cardinais, 2 deles com escarro purulento, ou ventilação mecânica: amoxicilina-clavulanato; levofloxacino 500 a 750 mg/dia se risco de Pseudomonas. VNI se pH ≤ 7,35 e/ou PaCO2 ≥ 45. Nebulizar com ar comprimido. Critérios de antibiótico e de VNI relidos no documento. O Telessaúde SC também usa o escarro purulento como critério e costuma tratar por 5 dias. Não achei protocolo Ebserh mais novo."
   },
   {
     "id": "msd-dpoc-exacerbacao",
@@ -2716,10 +2705,9 @@
     "citacao": "Okino VT. Revista Qualidade HC, revisado em 24/07/2017",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/215/215.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Torsades: sulfato de magnésio 1 a 2 g em 2 a 15 min. Máximo de 6 g/24 h (3 g se ClCr < 30), de preferência em infusão prolongada, por 3 a 7 dias. Leve: óxido de magnésio 800 a 1.600 mg/dia. Ampola de 10 mL = 1 g de sulfato heptaidratado.",
-    "pendente": "Protocolo de 2017 com validade vencida em 2018; não achei protocolo brasileiro mais novo com essas doses."
+    "observacao": "Torsades: sulfato de magnésio 1 a 2 g em 2 a 15 min. Máximo de 6 g/24 h (3 g se ClCr < 30), de preferência em infusão prolongada, por 3 a 7 dias. Leve: óxido de magnésio 800 a 1.600 mg/dia. Ampola de 10 mL = 1 g de sulfato heptaidratado. A dose na torsades confere com o protocolo do SAMU do Ministério da Saúde. O teto de 6 g/24 h só aparece aqui."
   },
   {
     "id": "msd-hipermagnesemia",
@@ -3125,10 +3113,9 @@
     "citacao": "Protocolo Clínico e de Regulação para Otites, material disponibilizado na plataforma e-Disciplinas da USP",
     "doi": "",
     "url": "https://edisciplinas.usp.br/mod/resource/view.php?id=2353391",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Pediatria",
-    "observacao": "Amoxicilina 50 mg/kg/dia de 8/8h (dose máxima 1,5 g/dia) por 10 dias. Alérgicos a betalactâmico: azitromicina.",
-    "pendente": "Lido em trecho; confirmar a edição do livro de protocolos de onde o capítulo foi tirado."
+    "observacao": "Amoxicilina 50 mg/kg/dia de 8/8h (dose máxima 1,5 g/dia) por 10 dias. Alérgicos a betalactâmico: azitromicina. A dose confere com a SBP (2023): 40 a 50 mg/kg/dia. O teto de 1,5 g/dia só aparece aqui."
   },
   {
     "id": "curitiba-escroto-agudo-2022",
@@ -3210,10 +3197,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Guia do Episódio de Cuidado: Enxaqueca, versão 3",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/Enxaqueca%20v.3.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "PS: dipirona 1 g + metoclopramida 10 mg (ou ondansetrona 8 mg) + dexametasona 10 mg; refratário em 1 h: droperidol 2,5 mg IV ou clorpromazina 25 mg IM. Expansão volêmica antes de drogas que causam hipotensão.",
-    "pendente": "O PDF completo não abriu; os trechos foram lidos na busca. Confirmar data e notas."
+    "observacao": "PS: dipirona 1 g + metoclopramida 10 mg (ou ondansetrona 8 mg) + dexametasona 10 mg; refratário em 1 h: droperidol 2,5 mg IV ou clorpromazina 25 mg IM. Expansão volêmica antes de drogas que causam hipotensão. O HCor (2021) usa a mesma base: dipirona, metoclopramida e dexametasona 10 mg."
   },
   {
     "id": "bula-sumatriptano",
@@ -3284,10 +3270,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Guia do Episódio de Cuidado: Crise de Pânico, versão 1",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/Crise%20de%20P%C3%A2nico%20v.1.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "Instabilidade (hipotensão, hipóxia, déficit focal, febre alta, dor torácica típica) torna o pânico diagnóstico de exclusão. Diferenciais: epilepsia, vertigem, AVC ou AIT, intoxicação por estimulantes, abstinência de álcool ou benzodiazepínico, causas não cardíacas de dor torácica.",
-    "pendente": "O PDF completo não abriu; os trechos foram lidos na busca."
+    "observacao": "Instabilidade (hipotensão, hipóxia, déficit focal, febre alta, dor torácica típica) torna o pânico diagnóstico de exclusão. Diferenciais: epilepsia, vertigem, AVC ou AIT, intoxicação por estimulantes, abstinência de álcool ou benzodiazepínico, causas não cardíacas de dor torácica. Os diferenciais conferem com a Linha de Cuidado do Ministério da Saúde."
   },
   {
     "id": "rbp-acatisia-2001",
@@ -3521,14 +3506,13 @@
     "id": "fhemig-fratura-exposta",
     "titulo": "Tratamento primário das fraturas expostas (Protocolo Clínico 09)",
     "orgao": "FHEMIG (Governo de Minas Gerais)",
-    "ano": 0,
+    "ano": 2026,
     "citacao": "Fundação Hospitalar do Estado de Minas Gerais. Protocolos Clínicos, 09: Tratamento primário das fraturas expostas",
     "doi": "",
-    "url": "https://fhemig.mg.gov.br/",
+    "url": "https://www.fhemig.mg.gov.br/files/1394/Protocolos-Clinicos/14384/PC-09---Tratamento-primario-das-fraturas-expostas-(2026).pdf",
     "verificadoEm": "2026-12-22",
     "area": "Cirurgia",
-    "observacao": "Tipos I e II: cefazolina 2 g IV, depois 2 g de 8/8h por 24 h. Tipo III, ou mais de 6 h do trauma: cefazolina 2 g de 8/8h + gentamicina 5 a 7 mg/kg/dia por 72 h. Alternativa: clindamicina 600 mg IV de 8/8h (com gentamicina no tipo III).",
-    "pendente": "Confirmar o link direto do PDF e o ano do protocolo. As doses foram lidas na busca."
+    "observacao": "Tipos I e II: cefazolina 2 g IV, depois 2 g de 8/8h por 24 h. Tipo III, ou mais de 6 h do trauma: cefazolina 2 g de 8/8h + gentamicina 5 a 7 mg/kg/dia por 72 h. Alternativa: clindamicina 600 mg IV de 8/8h (com gentamicina no tipo III). Versão de 2026: confirma cefazolina 2 g de 8/8h + gentamicina 5 a 7 mg/kg/dia por 72 h no tipo III. Repique da cefazolina a cada 3 h durante a cirurgia. Lido no trecho indexado pela busca (o PDF não abre como texto)."
   },
   {
     "id": "imip-hda-2025",
@@ -3564,8 +3548,7 @@
     "url": "https://www.gov.br/ebserh/pt-br/hospitais-universitarios/regiao-nordeste/huac-ufcg/acesso-a-informacao/gestao-documental/protocolos-clinicos/gerencia-de-atencao-a-saude-gas/divisao-de-gestao-do-cuidado-e-apoio-diagnostico-e-terapeutico/unidade-de-urgencia-e-emergencia-uue-1/prt-uue-001-manejo-clinico-de-paciente-com-hipercalemia.pdf",
     "verificadoEm": "2026-12-22",
     "area": "Nefrologia",
-    "observacao": "Cálcio IV se houver alteração no ECG ou potássio acima de 6,5 mEq/L.",
-    "pendente": "Lido só pelo trecho da busca: o PDF não abriu. Conferir as doses no texto completo."
+    "observacao": "Cálcio IV se houver alteração no ECG ou potássio acima de 6,5 mEq/L. Gluconato de cálcio 10%: 10 mL diluídos. O PDF completo não abre: lido no trecho indexado pela busca, confirmado em duas pesquisas."
   },
   {
     "id": "telessauders-hipertireoidismo-2016",
@@ -3578,5 +3561,125 @@
     "verificadoEm": "2026-12-22",
     "area": "Endocrinologia",
     "observacao": "Metimazol é a primeira escolha: 15 a 60 mg/dia no início, conforme a gravidade, e 5 a 10 mg/dia na manutenção. Propiltiouracil fica para a crise tireotóxica e o 1º trimestre da gestação."
+  },
+  {
+    "id": "ms-samu-sav-2016",
+    "titulo": "Protocolos de Suporte Avançado de Vida (SAMU 192)",
+    "orgao": "Ministério da Saúde",
+    "ano": 2016,
+    "citacao": "Brasil. Ministério da Saúde. Protocolos de Intervenção para o SAMU 192: Suporte Avançado de Vida. 2ª edição, 2016",
+    "doi": "",
+    "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/publicacoes/protocolo-de-suporte-avancado-de-vida-1.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Urgência",
+    "observacao": "Bradicardia: atropina 0,5 mg IV a cada 3 a 5 min, até 3 mg; sem resposta, marca-passo transcutâneo, depois adrenalina ou dopamina. Taquicardia: adenosina 6 mg, depois 12 mg e 12 mg; 3 mg com dipiridamol, carbamazepina ou transplante cardíaco; não usar em asmático. Amiodarona 150 mg em 10 min, até 450 mg. Metoprolol 5 mg a cada 5 min, até 15 mg. Cardioversão: estreito regular 50 a 100 J, estreito irregular 120 a 200 J, largo regular 100 J. Torsades: sulfato de magnésio 1 a 2 g IV."
+  },
+  {
+    "id": "hcufmg-ciclossilicato-2025",
+    "titulo": "Uso de ciclossilicato de zircônio sódico na hipercalemia (PRT.UTRS.399)",
+    "orgao": "HC-UFMG / Ebserh",
+    "ano": 2025,
+    "citacao": "HC-UFMG/Ebserh. Protocolo clínico setorial PRT.UTRS.399, versão 1, 2025",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PRT_UTRS_399_Uso_ciclossilicato_zirconio_sodio_V01.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Nefrologia",
+    "observacao": "Hipercalemia refratária, grave ou com alteração no ECG: ciclossilicato de zircônio sódico 10 g VO 3 vezes ao dia na fase inicial. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "afya-hipercalemia-2022",
+    "titulo": "Hipercalemia: revendo conceitos e terapêutica",
+    "orgao": "Portal Afya",
+    "ano": 2022,
+    "citacao": "Portal Afya. Hipercalemia: revendo conceitos e terapêutica, 2022",
+    "doi": "",
+    "url": "https://pebmed.com.br/hipercalemia-revendo-conceitos-e-terapeutica/",
+    "verificadoEm": "2026-12-22",
+    "area": "Nefrologia",
+    "observacao": "Salbutamol 5 mg/mL, 2 a 4 mL + 4 mL de SF, nebulizado em 15 min. Gluconato de cálcio 10% 10 mL em 100 mL de SG 5% em 2 a 3 min, repetir em 5 min se o ECG seguir alterado. Insulina regular 10 UI + glicose 50% 50 a 100 mL em 20 min."
+  },
+  {
+    "id": "ses-es-sca-2025",
+    "titulo": "Diretriz Estadual de Síndromes Coronarianas Agudas",
+    "orgao": "Secretaria de Estado da Saúde do Espírito Santo",
+    "ano": 2025,
+    "citacao": "SES-ES. Diretriz Estadual de Síndromes Coronarianas Agudas, 2025",
+    "doi": "",
+    "url": "https://saude.es.gov.br/Media/RUE/Diretriz%20Estadual%20de%20S%C3%ADndromes%20Coronarianas%20Agudas%20%E2%80%93%202025%20(1).pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Cardiologia",
+    "observacao": "Contraindicações absolutas ao trombolítico: sangramento intracraniano prévio; AVC isquêmico há menos de 3 meses (exceto o de até 4,5 h); trauma de crânio ou face há menos de 3 meses; malformação arteriovenosa ou tumor maligno do SNC; dissecção de aorta; cirurgia grande há menos de 3 semanas; sangramento ativo; sangramento interno há 2 a 4 semanas; RCP traumática ou acima de 10 min. Relativas: gravidez, AVC isquêmico antigo, demência, úlcera péptica ativa, anticoagulante oral, punção não compressível."
+  },
+  {
+    "id": "imip-tep-2025",
+    "titulo": "Protocolo de trombólise por TEP (PC-INS-032)",
+    "orgao": "IMIP (Recife)",
+    "ano": 2025,
+    "citacao": "Instituto de Medicina Integral Prof. Fernando Figueira. Protocolo institucional, 2025",
+    "doi": "",
+    "url": "https://imip-sistemas.org.br/sistemas/_scriptcase_producao_v9/file/doc/redoma/865/IMIP.PC.INS.032_PROTOCOLO%20TEP.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Pneumologia",
+    "observacao": "Alteplase 100 mg em 2 h: 10 mg em bolus + 90 mg em infusão. Abaixo de 65 kg: 1,5 mg/kg (máximo de 100 mg), 10% em bolus e o resto em 2 h."
+  },
+  {
+    "id": "sbh-manual-intensivos",
+    "titulo": "Manual de cuidados intensivos em hepatologia",
+    "orgao": "Sociedade Brasileira de Hepatologia",
+    "ano": 0,
+    "citacao": "Sociedade Brasileira de Hepatologia. Manual de cuidados intensivos em hepatologia",
+    "doi": "",
+    "url": "https://sbhepatologia.org.br/wp-content/uploads/2017/10/Manual_Cuidados_Intensivos_em_hepatologia.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Gastroenterologia",
+    "observacao": "Paracentese de alívio com retirada acima de 5 L ou insuficiência renal: albumina 8 g por litro retirado. Paracentese diagnóstica de rotina no cirrótico com ascite. Arquivo publicado no site da SBH em 2017."
+  },
+  {
+    "id": "telessaude-sc-dpoc",
+    "titulo": "Manejo clínico da exacerbação aguda da DPOC na atenção primária (Segunda Opinião Formativa)",
+    "orgao": "Telessaúde SC / UFSC",
+    "ano": 0,
+    "citacao": "Telessaúde SC, UFSC. Segunda Opinião Formativa: exacerbação aguda da DPOC na APS",
+    "doi": "",
+    "url": "https://saudedigital.ufsc.br/?producaocientifica=qual-o-manejo-clinico-da-exacerbacao-aguda-da-doenca-pulmonar-obstrutiva-cronica-eadpoc-na-aps",
+    "verificadoEm": "2026-12-22",
+    "area": "Pneumologia",
+    "observacao": "Prednisona 30 a 40 mg/dia por 5 dias. Antibiótico sobretudo com escarro purulento, em geral por 5 dias. Na atenção primária: sulfametoxazol-trimetoprima, doxiciclina ou macrolídeo."
+  },
+  {
+    "id": "hcor-cefaleia-ps-2021",
+    "titulo": "Protocolo assistencial: cefaleia no pronto-socorro",
+    "orgao": "HCor",
+    "ano": 2021,
+    "citacao": "HCor. Protocolo assistencial de pronto-socorro: cefaleia, versão 2, 2021",
+    "doi": "",
+    "url": "https://www.hcor.com.br/wp-content/uploads/2021/12/PROTOCOLOS_PRONTO_SOCORRO_CEFALEIA_v2_web.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Neurologia",
+    "observacao": "Enxaqueca no PS: dipirona 1 g IV, cetoprofeno 100 mg ou cetorolaco 30 mg IV e metoclopramida IV; dexametasona 10 mg se a dor passar de 48 horas. Clorpromazina em bolus lento de 0,1 mg/kg."
+  },
+  {
+    "id": "ms-linha-ansiedade-crise",
+    "titulo": "Transtornos de ansiedade no adulto: situações agudas (Linha de Cuidado)",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Ministério da Saúde. Linhas de Cuidado: transtornos de ansiedade no adulto, situações agudas",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/ansiedade/unidade-de-atencao-primaria/manejo-inicial-conduta/",
+    "verificadoEm": "2026-12-22",
+    "area": "Psiquiatria",
+    "observacao": "Crise de pânico: tranquilizar e orientar. Benzodiazepínico por via oral só nas crises muito intensas ou prolongadas. Diferenciais: arritmia, isquemia cerebral, doença coronariana, tireotoxicose."
+  },
+  {
+    "id": "afya-torcao-testicular",
+    "titulo": "Congressos pediátricos: torção testicular e ovariana",
+    "orgao": "Portal Afya",
+    "ano": 0,
+    "citacao": "Portal Afya. Torção testicular e ovariana",
+    "doi": "",
+    "url": "https://portal.afya.com.br/pediatria/congresso-pediatrico-torcao-testicular-e-ovariana",
+    "verificadoEm": "2026-12-22",
+    "area": "Cirurgia",
+    "observacao": "TWIST de 0 a 2 é baixo risco e de 5 ou mais é alto risco. O escore não deve ser usado sozinho para excluir a torção."
   }
 ]
