@@ -38,7 +38,7 @@ export type Medicamento = {
   dias?: number
   /** Receituário especial exigido (sem o campo = receita comum). */
   receita?: TipoReceita
-  /** Venda sem receita. 'lista': conferido na lista da Anvisa (IN 285/2024 e alterações). 'livre': venda livre (soro, vitamina, dipirona 500 mg), sem citar a lista. */
+  /** Venda sem receita. 'lista': conferido na lista da Anvisa (IN 285/2024 e alterações). 'livre': venda livre (soro, vitamina, dipirona 500 mg), sem linha própria na parte lida da lista. */
   semReceita?: 'lista' | 'livre'
   porque: {
     classe: string
@@ -1712,6 +1712,7 @@ export const medicamentos: Medicamento[] = [
     id: 'ibuprofeno-600',
     nome: 'Ibuprofeno 600 mg',
     categoria: 'Analgésicos e antitérmicos',
+    outras: ['Cólica menstrual'],
     quantidade: '20 comprimidos',
     posologia: 'Tomar 1 comprimido de 8 em 8 horas, depois das refeições, se dor ou inflamação. Não passar de 4 comprimidos por dia sem orientação médica.',
     periodos: [],
@@ -1769,6 +1770,7 @@ export const medicamentos: Medicamento[] = [
     periodos: [],
     comprimidos: 1,
     continuo: false,
+    semReceita: 'lista',
     porque: {
       classe: 'Anti-histamínico H1 não sedativo: rinite alérgica e urticária.',
       doseUsual: 'Adultos e maiores de 12 anos ou acima de 30 kg: 10 mg em dose única por dia (bula). Em doença grave do fígado ou dos rins, começar com 10 mg em dias alternados.',
@@ -1816,6 +1818,7 @@ export const medicamentos: Medicamento[] = [
     id: 'butilbrometo-10',
     nome: 'Butilbrometo de escopolamina 10 mg',
     categoria: 'Cólica abdominal',
+    outras: ['Cólica menstrual'],
     quantidade: '20 drágeas',
     posologia: 'Tomar 1 a 2 drágeas de 3 a 5 vezes ao dia, se cólica. Engolir inteiras, com um pouco de líquido.',
     periodos: [],
@@ -1823,6 +1826,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     seNecessario: true,
     intervaloHoras: 6,
+    semReceita: 'lista',
     porque: {
       classe: 'Antiespasmódico anticolinérgico de ação periférica (sem efeito no sistema nervoso central).',
       doseUsual: 'Adultos e acima de 6 anos: 10 a 20 mg, 3 a 5 vezes ao dia (bula).',
@@ -2288,6 +2292,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     seNecessario: true,
     intervaloHoras: 8,
+    semReceita: 'lista',
     porque: {
       classe: 'Anti-histamínico H1 de primeira geração.',
       doseUsual: 'Adultos e acima de 12 anos: 1 comprimido de 2 mg 3 a 4 vezes ao dia; máximo de 12 mg por dia (bula).',
@@ -2999,6 +3004,7 @@ export const medicamentos: Medicamento[] = [
     comprimidos: 1,
     continuo: false,
     unidade: 'aplicação',
+    semReceita: 'lista',
     porque: {
       classe: 'Antifúngico tópico azólico: tinha do corpo, da virilha, frieira e pano branco.',
       doseUsual: 'Corpo e virilha: 2 vezes ao dia, 2 a 6 semanas no total. Frieira: 1 a 2 vezes ao dia, até 6 semanas. Pano branco: 1 a 2 vezes ao dia, 1 a 4 semanas.',
@@ -3036,7 +3042,44 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Pomada de barreira: protege a pele da urina e das fezes.',
       doseUsual: 'Em todas as trocas de fralda, até a pele voltar ao normal.',
-      atencao: 'Não precisa retirar tudo a cada troca, só a parte suja. Se pegar as dobras e tiver pontinhos em volta, é cândida: usar nistatina creme por baixo.',
+      atencao: 'Não precisa retirar tudo a cada troca, só a parte suja. Se pegar as dobras e tiver pontinhos em volta, é cândida: passar miconazol creme antes da pomada.',
+    },
+    referencia: 'jundiai-pediatria-2024',
+  },
+  {
+    id: 'miconazol-creme-fralda',
+    nome: 'Miconazol 2% creme (assadura com cândida)',
+    categoria: 'Assadura',
+    quantidade: '1 bisnaga de 28 g',
+    posologia: 'Passar uma camada fina na área vermelha 2 a 3 vezes ao dia, por 7 a 10 dias. Depois, cobrir com a pomada de barreira.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    unidade: 'aplicação',
+    semReceita: 'lista',
+    porque: {
+      classe: 'Antifúngico tópico azólico.',
+      doseUsual: '2 a 3 vezes ao dia por 7 a 10 dias, antes da pomada de barreira.',
+      atencao: 'Só quando pega as dobras ou tem pontinhos em volta. Sem melhora em 7 dias ou lesão extensa: reavaliar. Não usar pomada que mistura corticoide forte.',
+    },
+    referencia: 'jundiai-pediatria-2024',
+  },
+  {
+    id: 'nistatina-suspensao',
+    nome: 'Nistatina 100.000 UI/mL suspensão oral',
+    categoria: 'Sapinho (candidíase oral)',
+    quantidade: '2 frascos de 50 mL',
+    posologia: 'Agitar. Pingar 1 a 2 mL em cada canto da boca, 4 vezes ao dia, depois das mamadas ou refeições, por 7 a 14 dias.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    unidade: 'aplicação',
+    intervaloHoras: 6,
+    dias: 7,
+    porque: {
+      classe: 'Antifúngico de ação local: quase não é absorvido.',
+      doseUsual: 'Bebê: 1 a 2 mL em cada canto da boca, 4 vezes ao dia, por 7 a 14 dias.',
+      atencao: 'Continuar até o fim, mesmo que as placas sumam antes. Tratar também a mama da mãe. Sem melhora: reavaliar o diagnóstico e a imunidade.',
     },
     referencia: 'jundiai-pediatria-2024',
   },
@@ -3053,8 +3096,8 @@ export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'gastro', nome: 'Gastro', condicoes: ['Refluxo (DRGE)', 'Cirrose', 'Náuseas e vômitos', 'Cólica abdominal', 'Diarreia aguda', 'Constipação', 'Doença hemorroidária', 'Fissura anal', 'Diverticulite'] },
   { id: 'neuro', nome: 'Neurologia', condicoes: ['Enxaqueca', 'Epilepsia', 'AVC (prevenção)', 'Demência', 'Parkinson', 'Vertigem', 'Dor neuropática', 'Cefaleia em salvas'] },
   { id: 'psiquiatria', nome: 'Saúde mental', condicoes: ['Depressão', 'Ansiedade', 'Bipolar', 'Álcool', 'Insônia'] },
-  { id: 'gestacao', nome: 'Gestação e ginecologia', condicoes: ['Pré-natal (suplementos)', 'Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação', 'Contracepção de emergência', 'Contracepção', 'Sangramento menstrual aumentado', 'Endometriose'] },
-  { id: 'pediatria', nome: 'Pediatria', condicoes: ['Assadura', 'Piolho (pediculose)'] },
+  { id: 'gestacao', nome: 'Gestação e ginecologia', condicoes: ['Pré-natal (suplementos)', 'Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação', 'Contracepção de emergência', 'Contracepção', 'Cólica menstrual', 'Sangramento menstrual aumentado', 'Endometriose'] },
+  { id: 'pediatria', nome: 'Pediatria', condicoes: ['Assadura', 'Sapinho (candidíase oral)', 'Piolho (pediculose)'] },
   { id: 'hemato', nome: 'Sangue', condicoes: ['Anemia ferropriva', 'Trombose venosa (TVP)', 'Embolia pulmonar (TEP)'] },
   { id: 'reumato', nome: 'Reumatologia e ossos', condicoes: ['Gota', 'Osteoporose', 'Dor e inflamação'] },
   { id: 'pele', nome: 'Pele', condicoes: ['Escabiose', 'Erisipela e celulite', 'Herpes-zóster', 'Herpes simples (labial e genital)', 'Prurido', 'Impetigo', 'Micoses de pele e unhas'] },

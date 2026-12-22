@@ -77,3 +77,30 @@ export const REACOES: Reacao[] = [
   { quadro: 'Só queda de pressão: 30 mmHg ou mais, com PAS até 80', nome: 'Hipotensiva', grave: true, reiniciar: false, conduta: ['Suporte da pressão. Afastar as outras causas graves: hemólise, contaminação da bolsa e anafilaxia.', 'Perguntar por IECA.'] },
   { quadro: 'Dor aguda lombar, no peito ou nos braços, sem outra explicação', nome: 'Dor aguda relacionada à transfusão', grave: false, reiniciar: false, conduta: ['Afastar hemólise antes.', 'Analgésico comum; opioide se precisar.'] },
 ]
+
+/**
+ * Partograma (HUAB-UFRN, PRT.DM.021): a linha de alerta sai da dilatação de abertura 1 hora depois do 1º toque e
+ * sobe 1 cm por hora; a de ação corre 4 horas à direita. O atraso é a distância, em horas, até a linha de alerta.
+ */
+export function partograma(inicial: number | undefined, horas: number | undefined, atual: number | undefined) {
+  if (inicial === undefined || horas === undefined || atual === undefined) return null
+  if (!(inicial >= 4 && inicial <= 10) || !(horas > 0 && horas <= 24) || !(atual >= inicial && atual <= 10)) return null
+  const atraso = horas - (1 + (atual - inicial))
+  const ritmo = Math.round(((atual - inicial) / horas) * 100) / 100
+  return {
+    zona: atraso <= 0 ? ('normal' as const) : atraso < 4 ? ('entre' as const) : ('acao' as const),
+    ritmo,
+    // Menos de 2 cm em 4 horas (HC-UFTM, 2026).
+    lento: horas >= 4 && atual < 10 && ritmo < 0.5,
+  }
+}
+
+/** Limite do período expulsivo em horas (HC-UFTM, 2026). */
+export const limiteExpulsivo = (primeiroParto: boolean, analgesia: boolean) => (primeiroParto ? 3 : 2) + (analgesia ? 1 : 0)
+
+/** Ocitocina na indução ou condução: vazão da bomba (mL/h) em mUI/min. */
+export function ocitocinaMui(mlH: number | undefined, uiEm500: 5 | 10) {
+  if (!mlH || !(mlH > 0 && mlH <= 1000)) return null
+  const mui = Math.round(((mlH * uiEm500 * 1000) / 500 / 60) * 10) / 10
+  return { mui, acimaDoTeto: mui > 40 }
+}

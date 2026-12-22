@@ -320,8 +320,8 @@
     "citacao": "Cintra FD, Pisani CF, Rezende AGS, et al. Arq Bras Cardiol. 2025;122(9):e20250618",
     "doi": "10.36660/abc.20250618",
     "url": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0618_Diretriz-de-Fibrilacao-Atrial_port.x66747.pdf",
-    "verificadoEm": "2026-12-20",
-    "observacao": "CHA2DS2-VA (sem sexo): IC 1, HAS 1, ≥75 anos 2, DM 1, AVC/AIT/embolia 2, doença vascular 1, 65–74 anos 1; ≥2 anticoagular, 1 individualizar, 0 não. Apixabana 5 mg 2x (2,5 mg se 2 de 3: ≥80 anos, ≤60 kg, Cr ≥1,5); rivaroxabana 20 mg (15 mg se ClCr 15–49); dabigatrana 150 mg 2x (110 mg se ≥80 anos, verapamil ou risco de sangramento); edoxabana 60 mg (30 mg se TFG 15–50, ≤60 kg ou certos inibidores). Varfarina INR 2–3. FC alvo <80 bpm (até <110 se assintomático): metoprolol 2,5–5 mg IV até 4 doses; esmolol 500 mcg/kg + 10–40 mcg/kg/min; deslanosídeo 0,8–1,6 mg; amiodarona 300 mg + 900–1.200 mg/24 h. CVE sincronizada 200 J bifásico se instável. Cardioversão: <24 h com anticoagulação; ≥24 h ETE ou 3 semanas; manter ≥4 semanas depois. Amiodarona 150–300 mg + 900 mg/24 h ou propafenona 450–600 mg dose única.",
+    "verificadoEm": "2026-12-22",
+    "observacao": "CHA2DS2-VA (sem sexo): IC 1, HAS 1, ≥75 anos 2, DM 1, AVC/AIT/embolia 2, doença vascular 1, 65–74 anos 1; ≥2 anticoagular, 1 individualizar, 0 não. Apixabana 5 mg 2x (2,5 mg se 2 de 3: ≥80 anos, ≤60 kg, Cr ≥1,5); rivaroxabana 20 mg (15 mg se ClCr 15–49); dabigatrana 150 mg 2x (110 mg se ≥80 anos, verapamil ou risco de sangramento); edoxabana 60 mg (30 mg se TFG 15–50, ≤60 kg ou certos inibidores). Varfarina INR 2–3. FC alvo <80 bpm (até <110 se assintomático): metoprolol 2,5–5 mg IV até 4 doses; esmolol 500 mcg/kg + 10–40 mcg/kg/min; deslanosídeo 0,8–1,6 mg; amiodarona 300 mg + 900–1.200 mg/24 h. CVE sincronizada 200 J bifásico se instável. Cardioversão: <24 h com anticoagulação; ≥24 h ETE ou 3 semanas; manter ≥4 semanas depois. Amiodarona 150–300 mg + 900 mg/24 h ou propafenona 450–600 mg dose única. Depois de hemorragia intracraniana: iniciar o anticoagulante após a fase aguda, em geral com no mínimo 4 semanas, preferindo DOAC (cerca de 50% menos hemorragia intracraniana nos estudos).",
     "area": "Cardiologia"
   },
   {
@@ -884,10 +884,9 @@
     "citacao": "TelessaúdeRS-UFRGS. Resumo clínico: AVC. Porto Alegre, 2016",
     "doi": "",
     "url": "https://docs.bvsalud.org/biblioref/2024/02/827012/neurocirurgia_resumo_avc_tsrs.pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "AAS 100–300 mg/dia ou clopidogrel 75 mg/dia. ABCD2: ≤4 → 0,4% de AVC em 7 dias; 5 → 12%; 6 → 31%. FA: iniciar anticoagulação logo no AVC pequeno, após 5–7 dias no moderado e após ~2 semanas no extenso. Estenose carotídea sintomática ≥70%: endarterectomia, de preferência nas 2 primeiras semanas; 50–69%: individualizar.",
-    "pendente": "Falta ler, na diretriz de fibrilação atrial da SBC (2025), a seção sobre quando começar o anticoagulante depois do AVC."
+    "observacao": "AAS 100–300 mg/dia ou clopidogrel 75 mg/dia. ABCD2: ≤4 → 0,4% de AVC em 7 dias; 5 → 12%; 6 → 31%. FA: iniciar anticoagulação logo no AVC pequeno, após 5–7 dias no moderado e após ~2 semanas no extenso. Estenose carotídea sintomática ≥70%: endarterectomia, de preferência nas 2 primeiras semanas; 50–69%: individualizar. Conferido com a diretriz de fibrilação atrial da SBC (2025): nas partes lidas ela não fixa o dia por gravidade do AVC isquêmico; só orienta esperar em geral 4 semanas ou mais depois de hemorragia intracraniana. Por isso o app mantém este esquema e cita o estudo ELAN como alternativa mais precoce."
   },
   {
     "id": "pcdt-alzheimer-2025",
@@ -3746,7 +3745,7 @@
     "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/documentos/protocolos-assistenciais/PRT.HCUFTMUMUL.015ConducaodoTrabalhodePartoversao3.pdf",
     "verificadoEm": "2026-12-22",
     "area": "Ginecologia e obstetrícia",
-    "observacao": "Taquissistolia: suspender ocitocina; sem resposta, terbutalina 0,25 mg SC. Cardiotocografia de rotina não é recomendada na gestação de baixo risco, pelos falsos positivos. Lido no trecho indexado pela busca."
+    "observacao": "Fase ativa a partir de 4 a 5 cm com contrações regulares; dura 8 a 18 h na primípara e 5 a 12 h na multípara. Lentificação: menos de 2 cm em 4 h. Expulsivo prolongado: 3 h na nulípara e 2 h na multípara; com analgesia, 4 h e 3 h. BCF a cada 15 min e, no expulsivo, a cada 5 min. Ocitocina 5 UI em 500 mL: 12 mL/h (2 mUI/min), subir a cada 30 min, até 240 mL/h (40 mUI/min); meta de 4 a 5 contrações em 10 min; suspender acima de 5. Amniotomia só na distocia: novo toque em 2 h. Taquissistolia sem resposta: terbutalina 0,25 mg SC. Cardiotocografia de rotina não é recomendada no baixo risco."
   },
   {
     "id": "hcufmg-reacoes-transfusionais-2026",
@@ -3878,7 +3877,7 @@
     "url": "https://www.gov.br/anvisa/pt-br/setorregulado/regularizacao/medicamentos/medicamentos-isentos-de-prescricao/lista-de-medicamentos-isentos-de-prescricao-lmip",
     "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Define o que pode ser vendido sem receita, por fármaco, forma e dose. A IN 388/2025 incluiu a dipirona de 1 g em comprimido; a IN 404/2025 incluiu o omeprazol de 20 mg."
+    "observacao": "Define o que pode ser vendido sem receita, por fármaco, forma e dose. A IN 388/2025 incluiu a dipirona de 1 g em comprimido; a IN 404/2025 incluiu o omeprazol de 20 mg. Conferidos no texto da IN 388/2025: loratadina 10 mg, butilbrometo de escopolamina 10 mg, dexclorfeniramina 2 mg, miconazol creme 2%, clotrimazol creme 1%, terbinafina creme 1%, bisacodil 5 mg, dipirona 1 g e ibuprofeno 400 mg (o comprimido comum de 600 mg não está na lista). O fim do Anexo I não abriu na leitura."
   },
   {
     "id": "ms-cab28-queixas-2013",
@@ -3986,7 +3985,7 @@
     "url": "https://jundiai.sp.gov.br/saude/wp-content/uploads/sites/17/2024/11/protocolo_de_acolhimento_de_enfermagem_em_pediatria.pdf",
     "verificadoEm": "2026-12-22",
     "area": "Pediatria",
-    "observacao": "Dermatite de fralda: pomada de óxido de zinco em todas as trocas; se pegar as dobras ou tiver pontinhos em volta, associar antifúngico por suspeita de candidíase. Lido no trecho indexado pela busca."
+    "observacao": "Dermatite de fralda: óxido de zinco em todas as trocas; se pegar as dobras ou tiver micropápulas, miconazol ou cetoconazol creme 2 a 3 vezes ao dia por 7 a 10 dias, antes da pomada de barreira. Sapinho: nistatina 100.000 UI/mL, 1 a 2 mL em cada canto da boca, 4 vezes ao dia, por 7 a 14 dias; na mãe que amamenta, miconazol creme nas mamas depois de cada mamada. Ivermectina no piolho por peso, repetida em 10 dias; evitar abaixo de 15 kg, gestante e lactante."
   },
   {
     "id": "sorocaba-dermatite-fraldas",
@@ -4059,5 +4058,137 @@
     "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
     "observacao": "Dor forte sugere trombose; dor ao evacuar sugere fissura. Anuscopia antes de tratar. Sangramento ou idade de rastreamento: considerar colonoscopia. Pouca evidência para o banho de assento. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "huab-partograma-2021",
+    "titulo": "Partograma (PRT.DM.021)",
+    "orgao": "HUAB-UFRN / Ebserh",
+    "ano": 2021,
+    "citacao": "Hospital Universitário Ana Bezerra, UFRN/Ebserh. Protocolo PRT.DM.021, versão 1, 08/02/2021",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/huab-ufrn/documentos-institucionais/prt-dm-021.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "Abrir só na fase ativa, com 5 a 6 cm. Linha de alerta começa na hora seguinte ao 1º toque; linha de ação, 4 horas à direita. Dilatação normal de 0,8 a 1,5 cm/h. Cruzar a alerta pede mais atenção; atingir a de ação exige intervenção, que não é necessariamente cesárea. Toque a cada 2 horas; com bolsa rota, a cada 4."
+  },
+  {
+    "id": "ses-ro-partograma-2024",
+    "titulo": "Nota técnica informativa: partograma",
+    "orgao": "Secretaria de Estado da Saúde de Rondônia",
+    "ano": 2024,
+    "citacao": "SES-RO. Nota técnica informativa sobre o partograma, 2024",
+    "doi": "",
+    "url": "https://rondonia.ro.gov.br/wp-content/uploads/2024/09/NOTA_TECNICA_INFORMATIVA_PARTOGRAMA.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "A OMS (2018) recomenda não usar o limite de 1 cm por hora nem a linha de alerta, sozinhos, para julgar a evolução do parto. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "sanar-partograma",
+    "titulo": "Partograma: parto eutócico e distócico",
+    "orgao": "Sanar",
+    "ano": 0,
+    "citacao": "Sanar. Partograma: parto eutócico e distócico, a partir do manual Parto, aborto e puerpério do Ministério da Saúde",
+    "doi": "",
+    "url": "https://sanarmed.com/partograma-parto-eutocico-e-distocico-colunistas-2/",
+    "verificadoEm": "2026-12-22",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "As cinco distocias: fase ativa prolongada (menos de 1 cm/h), parada secundária da dilatação (mesma dilatação em 2 toques com 2 h ou mais), parto precipitado, período pélvico prolongado e parada secundária da descida. Fonte secundária: o manual do Ministério não foi lido. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "rbgo-dismenorreia-2020",
+    "titulo": "Dismenorreia primária: avaliação e tratamento",
+    "orgao": "Revista Brasileira de Ginecologia e Obstetrícia (Febrasgo)",
+    "ano": 2020,
+    "citacao": "Guimarães I, Póvoa AM. Rev Bras Ginecol Obstet. 2020;42(8):501-507",
+    "doi": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10309238/",
+    "verificadoEm": "2026-12-22",
+    "area": "Ginecologia e obstetrícia",
+    "observacao": "Começa cerca de 6 meses após a menarca; dura 8 a 72 h, pior nos dias 1 e 2. AINE é a 1ª linha: começar antes da dor e manter por 3 dias. Anticoncepcional hormonal é 2ª linha, ou 1ª em quem quer evitar gravidez. Calor local e exercício ajudam. Sem melhora em 3 meses: investigar causa secundária (endometriose). O artigo não traz doses: usar as da bula."
+  },
+  {
+    "id": "telessauders-urticaria",
+    "titulo": "Como tratar a urticária aguda?",
+    "orgao": "TelessaúdeRS-UFRGS",
+    "ano": 2019,
+    "citacao": "TelessaúdeRS-UFRGS. Perguntas da semana: urticária aguda, 2019",
+    "doi": "",
+    "url": "https://www.ufrgs.br/telessauders/perguntas/urticaria/",
+    "verificadoEm": "2026-12-22",
+    "area": "Dermatologia",
+    "observacao": "Anti-histamínico de 2ª geração todos os dias (loratadina 10 mg; 2 a 5 anos, 5 mg), até 2 a 4 vezes a dose, por 4 a 6 semanas. Prednisona 20 a 60 mg/dia por 3 a 10 dias se angioedema ou falha; criança, prednisolona 0,5 a 1 mg/kg/dia por 3 a 7 dias. Lesão fixa por mais de 24 h: vasculite. Exames só depois de 6 semanas. Adrenalina IM na anafilaxia."
+  },
+  {
+    "id": "asbai-urticaria-2025",
+    "titulo": "Urticária: material do Dia Mundial da Urticária",
+    "orgao": "ASBAI",
+    "ano": 2025,
+    "citacao": "Associação Brasileira de Alergia e Imunologia. Dia Mundial da Urticária, 2025",
+    "doi": "",
+    "url": "https://asbai.org.br/wp-content/uploads/2025/09/ASBAI-DIA-MUNDIAL-DA-URTICARIA_compressed.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Dermatologia",
+    "observacao": "Aguda: menos de 6 semanas, muitas vezes por infecção comum. Crônica: mais de 6 semanas, não é alergia; anti-histamínico de 2ª geração até 4 vezes a dose. Sem indicação de adrenalina na urticária isolada. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "ms-gvs-varicela",
+    "titulo": "Varicela e herpes-zóster: capítulo do Guia de Vigilância em Saúde",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Brasil. Ministério da Saúde. Guia de Vigilância em Saúde: varicela/herpes-zóster (cópia no site da Prefeitura de Arapiraca, AL)",
+    "doi": "",
+    "url": "https://web.arapiraca.al.gov.br/wp-content/uploads/2022/11/VaricelaherpeszsterInformaesGuiadeVigilnciaemSadeMinistriodaSade.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Infectologia",
+    "observacao": "Transmite de 1 a 2 dias antes até todas as lesões virarem crosta; incubação de 10 a 21 dias. Sem AAS (Reye). Aciclovir: criança 20 mg/kg por dose, 5 vezes ao dia, 5 dias; adulto 800 mg, 5 vezes ao dia, 7 dias; imunodeprimido, IV 10 mg/kg de 8 em 8 h. O guia imprime máximo de 800 mg \"ao dia\" na criança, o que não fecha com a dose por peso; e, na lista de quem recebe o oral, \"abaixo de 12 anos\", quando o risco maior é de adolescente e adulto. Vacina de bloqueio até 120 h; imunoglobulina até 96 h, 125 UI para cada 10 kg (máximo de 625). Notificar caso grave, óbito e surto."
+  },
+  {
+    "id": "telessauders-mao-pe-boca",
+    "titulo": "Qual é o tratamento para a doença mão-pé-boca?",
+    "orgao": "TelessaúdeRS-UFRGS",
+    "ano": 2023,
+    "citacao": "TelessaúdeRS-UFRGS. Perguntas da semana: doença mão-pé-boca, 2023",
+    "doi": "",
+    "url": "https://www.ufrgs.br/telessauders/perguntas/doenca-mao-pe-boca/",
+    "verificadoEm": "2026-12-22",
+    "area": "Pediatria",
+    "observacao": "Só suporte: analgésico, líquidos, manter a amamentação. Internar se não consegue beber. Afastar até sumirem os sintomas (em geral 5 a 7 dias) ou as bolhas secarem. O vírus sai nas fezes por semanas. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "ses-rs-mao-pe-boca-2024",
+    "titulo": "Síndrome mão-pé-boca (Nota Técnica nº 5/2024)",
+    "orgao": "CEVS / Secretaria da Saúde do RS",
+    "ano": 2024,
+    "citacao": "CEVS/SES-RS. Nota Técnica nº 5/2024",
+    "doi": "",
+    "url": "https://saude.rs.gov.br/upload/arquivos/202407/12141040-2024-07-nt-5-dve-smpb.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Pediatria",
+    "observacao": "Enterovírus (coxsackie); incubação de 3 a 6 dias; menores de 5 anos. Febre, depois feridas na boca e lesões em mãos e pés; some em 5 a 7 dias. Higiene das mãos. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "msd-dispepsia",
+    "titulo": "Dispepsia",
+    "orgao": "Manual MSD, versão para profissionais",
+    "ano": 2026,
+    "citacao": "Manual MSD, edição para profissionais. Dispepsia",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/gastroenterologia/sintomas-dos-dist%C3%BArbios-gastrointestinais/dispepsia",
+    "verificadoEm": "2026-12-22",
+    "area": "Gastroenterologia",
+    "observacao": "Endoscopia acima de 60 anos com sintoma novo; abaixo disso, caso a caso. Testar H. pylori; negativo ou sem melhora após erradicar: IBP por 4 a 8 semanas. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "usp-dispepsia-funcional",
+    "titulo": "Protocolo clínico e de regulação para dispepsia funcional",
+    "orgao": "USP Ribeirão Preto",
+    "ano": 0,
+    "citacao": "Protocolo clínico e de regulação para dispepsia funcional (capítulo de livro, material de aula da USP)",
+    "doi": "",
+    "url": "https://edisciplinas.usp.br/mod/resource/view.php?id=827490",
+    "verificadoEm": "2026-12-22",
+    "area": "Gastroenterologia",
+    "observacao": "Sinais de alarme: perda de peso, vômito recorrente, disfagia progressiva, odinofagia, sangramento, história familiar de câncer digestivo: endoscopia. Início recente acima de 50 anos: endoscopia mesmo sem alarme. Lido no trecho indexado pela busca."
   }
 ]

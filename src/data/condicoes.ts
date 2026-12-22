@@ -1948,6 +1948,7 @@ export const condicoes: Condicao[] = [
           'Anticoagular (classe I-A). DOAC é preferido à varfarina; varfarina com INR 2–3 se DOAC impossível. Doses no resumo de fibrilação atrial.',
           'Quando começar (resumo TelessaúdeRS): AVC pequeno logo; moderado após 5–7 dias; extenso após cerca de 2 semanas, sempre afastando sangramento na imagem.',
           'O estudo ELAN (2023) testou DOAC mais cedo, sem aumento de sangramento: até 48 h no AVC leve ou moderado e no 6º ou 7º dia no extenso. Decidir com a neurologia.',
+          'A diretriz da SBC (2025) não fixa o dia no AVC isquêmico. Depois de hemorragia intracraniana: esperar em geral 4 semanas ou mais e preferir DOAC.',
           'Idade avançada sozinha não contraindica anticoagulação.',
         ],
       },
@@ -3040,7 +3041,7 @@ export const condicoes: Condicao[] = [
     nome: 'Assadura (dermatite de fralda)',
     sistema: 'pediatria',
     catalogo: 'Assadura',
-    resumo: 'Trocar mais a fralda, lavar com água, secar bem e usar óxido de zinco em todas as trocas. Se pega as dobras e tem pontinhos em volta, é cândida: juntar nistatina creme.',
+    resumo: 'Trocar mais a fralda, lavar com água, secar bem e usar óxido de zinco em todas as trocas. Se pega as dobras e tem pontinhos em volta, é cândida: juntar miconazol creme.',
     secoes: [
       {
         titulo: 'Irritativa',
@@ -3054,7 +3055,7 @@ export const condicoes: Condicao[] = [
         titulo: 'Por cândida',
         itens: [
           'Vermelho vivo, pega as dobras e tem lesões satélites (pontinhos em volta). Comum depois de antibiótico.',
-          'Nistatina creme por baixo da pomada de barreira. Olhar a boca: pode ter sapinho.',
+          'Miconazol creme 2 a 3 vezes ao dia por 7 a 10 dias, antes da pomada de barreira. Alternativa: nistatina creme. Olhar a boca: pode ter sapinho.',
         ],
       },
       {
@@ -3280,6 +3281,521 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['fiocruz-hpp-2025', 'ms-zero-morte-materna-2017', 'hcufmg-hpp-2024'],
     ferramenta: { rota: '/plantao/hemorragia-pos-parto', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'urticaria',
+    nome: 'Urticária',
+    sistema: 'pele',
+    catalogo: 'Rinite e urticária',
+    resumo: 'Placas que coçam e somem em menos de 24 horas. Loratadina todo dia por 4 a 6 semanas, não só quando aparece. Falta de ar, vômito ou tontura junto é anafilaxia.',
+    secoes: [
+      {
+        titulo: 'Primeiro: é anafilaxia?',
+        itens: [
+          'Urticária com falta de ar, chiado, rouquidão, vômitos, dor abdominal, tontura ou desmaio: adrenalina IM na hora (tela Anafilaxia).',
+          'Urticária sozinha não precisa de adrenalina.',
+        ],
+      },
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Placas elevadas, com muita coceira, que mudam de lugar e somem em até 24 horas.',
+          'Aguda: menos de 6 semanas. Causas: virose, remédio, alimento, picada. Muitas vezes não se acha a causa.',
+          'Lesão que fica no mesmo lugar por mais de 24 horas, dói ou deixa mancha: pensar em vasculite. Circular com caneta e rever no dia seguinte.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Loratadina 10 mg 1 vez ao dia, todos os dias, por 4 a 6 semanas. De 2 a 5 anos: 5 mg.',
+          'Sem controle: aumentar o de 2ª geração para 2 a 4 vezes a dose (uso fora da bula).',
+          'Coceira que não deixa dormir: dexclorfeniramina 2 mg à noite. Evitar em idoso.',
+          'Angioedema ou lesões que persistem: prednisona 20 a 60 mg por dia por 3 a 10 dias; criança, prednisolona 0,5 a 1 mg/kg/dia por 3 a 7 dias.',
+          'Suspender o gatilho e evitar anti-inflamatório, AAS e álcool, que pioram.',
+        ],
+      },
+      {
+        titulo: 'Mais de 6 semanas (crônica)',
+        itens: [
+          'Não é alergia. Pedir hemograma, VSG, função renal e hepática e TSH, e encaminhar ao alergista ou dermatologista.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-urticaria', 'asbai-urticaria-2025'],
+    ferramenta: { rota: '/plantao/anafilaxia', nome: 'Anafilaxia no Plantão' },
+  },
+  {
+    id: 'dismenorreia',
+    nome: 'Cólica menstrual (dismenorreia)',
+    sistema: 'gestacao',
+    catalogo: 'Cólica menstrual',
+    resumo: 'Anti-inflamatório desde a véspera ou o primeiro sinal, por 3 dias. Quer evitar gravidez: anticoncepcional. Sem melhora em 3 meses, pensar em endometriose.',
+    secoes: [
+      {
+        titulo: 'Primária',
+        itens: [
+          'Cólica no baixo ventre que vai para as costas e coxas, pior nos dias 1 e 2, por 8 a 72 horas.',
+          'Começa meses depois da 1ª menstruação. Pode dar enjoo, diarreia e dor de cabeça. Exame normal.',
+        ],
+      },
+      {
+        titulo: 'Suspeitar de causa secundária',
+        itens: [
+          'Começou mais de 2 anos depois da menarca, piora com o tempo ou dói fora da menstruação.',
+          'Dor na relação ou ao evacuar, dificuldade de engravidar: endometriose.',
+          'Atraso menstrual ou sangramento anormal: fazer teste de gravidez.',
+          'Corrimento, febre: doença inflamatória pélvica. Dor desde a 1ª menstruação: malformação.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Ibuprofeno 600 mg de 8 em 8 horas, com comida, começando na véspera ou no primeiro sinal, por 3 dias.',
+          'Alternativa: butilbrometo de escopolamina, ou dipirona se não puder usar anti-inflamatório.',
+          'Anticoncepcional combinado (melhor sem pausa) ou DIU hormonal: 1ª escolha em quem também quer evitar gravidez.',
+          'DIU de cobre pode piorar a cólica.',
+        ],
+      },
+      {
+        titulo: 'Reavaliar',
+        itens: [
+          'Sem melhora em 3 meses: exame ginecológico e ultrassom transvaginal.',
+        ],
+      },
+    ],
+    referencias: ['rbgo-dismenorreia-2020', 'bula-ibuprofeno'],
+  },
+  {
+    id: 'catapora',
+    nome: 'Catapora (varicela)',
+    sistema: 'pediatria',
+    resumo: 'Bolhas, feridas e crostas ao mesmo tempo, com coceira. Antitérmico e anti-histamínico. Nunca AAS. Em casa até tudo virar crosta. Aciclovir para quem tem risco.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Febre e manchas que viram bolhas e depois crostas, em ondas: lesões de várias fases no mesmo lugar.',
+          'Transmite de 1 a 2 dias antes das manchas até todas virarem crosta. Incubação de 10 a 21 dias.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Dipirona ou paracetamol, e anti-histamínico por via oral para a coceira. Cortar as unhas.',
+          'Não usar AAS (síndrome de Reye). Evitar também ibuprofeno, ligado a infecção grave da pele.',
+          'Ferida com pus ou vermelhidão que cresce: antibiótico para estafilococo e estreptococo.',
+        ],
+      },
+      {
+        titulo: 'Aciclovir',
+        itens: [
+          'Para quem tem risco: adolescente e adulto, doença crônica de pele ou pulmão, uso prolongado de AAS ou de corticoide. De preferência nas primeiras 24 horas.',
+          'Adulto: 800 mg 5 vezes ao dia por 7 dias.',
+          'Criança: 20 mg/kg por dose, 5 vezes ao dia, por 5 dias. O guia do Ministério imprime máximo de 800 mg por dia, que não fecha com essa conta; o teto usual é de 800 mg por dose. Confirmar antes de prescrever.',
+          'Imunodeprimido, recém-nascido ou caso grave: internar, aciclovir IV 10 mg/kg de 8 em 8 horas.',
+        ],
+      },
+      {
+        titulo: 'Contatos',
+        itens: [
+          'Vacina de bloqueio até 120 horas do contato.',
+          'Gestante sem imunidade, imunodeprimido, menor de 9 meses e recém-nascido de mãe com catapora perto do parto: imunoglobulina até 96 horas, 125 UI para cada 10 kg (máximo de 625).',
+        ],
+      },
+      {
+        titulo: 'Alerta',
+        itens: [
+          'Falta de ar, sonolência, vômitos que não param, desequilíbrio ao andar, febre que volta depois de baixar.',
+          'Notificar caso grave, óbito e surto.',
+        ],
+      },
+    ],
+    referencias: ['ms-gvs-varicela', 'ms-herpes-zoster-2026'],
+  },
+  {
+    id: 'mao-pe-boca',
+    nome: 'Doença mão-pé-boca',
+    sistema: 'pediatria',
+    resumo: 'Febre, feridas na boca e bolinhas nas mãos e nos pés. Passa sozinha em 5 a 7 dias. O risco é a criança parar de beber.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Menor de 5 anos. Febre baixa e dor de garganta; 1 a 2 dias depois, feridas na boca e manchas ou bolhas em palmas, plantas e nádegas.',
+          'Em geral não coça. Semanas depois, pode descamar e soltar a unha: é benigno.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Dipirona ou paracetamol. Não há antiviral.',
+          'Líquidos frios e alimentos moles. Manter a amamentação.',
+          'Não usar antibiótico nem corticoide.',
+        ],
+      },
+      {
+        titulo: 'Contágio',
+        itens: [
+          'Pega por saliva, secreção, bolhas e fezes; nas fezes o vírus sai por semanas.',
+          'Afastar até sumirem a febre e os sintomas (5 a 7 dias) ou até as bolhas secarem. Lavar as mãos depois de trocar fraldas; limpar brinquedos.',
+          'Surto em creche: notificar.',
+        ],
+      },
+      {
+        titulo: 'Hospital se',
+        itens: [
+          'Não bebe, urina pouco, sonolência, vômitos, febre por mais de 3 dias, tremores ou dificuldade para andar.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-mao-pe-boca', 'ses-rs-mao-pe-boca-2024'],
+  },
+  {
+    id: 'sapinho',
+    nome: 'Sapinho (candidíase oral)',
+    sistema: 'pediatria',
+    catalogo: 'Sapinho (candidíase oral)',
+    resumo: 'Placas brancas na boca que não saem ao limpar. Nistatina 4 vezes ao dia por 7 a 14 dias, tratando a mãe junto. No adulto sem motivo, pedir teste de HIV.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Placas brancas na língua e na bochecha, que sangram ao raspar. Leite sai fácil com gaze; sapinho não.',
+          'No bebê é comum. Olhar também a assadura.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Nistatina 100.000 UI/mL: 1 a 2 mL em cada canto da boca, 4 vezes ao dia, por 7 a 14 dias, depois das mamadas.',
+          'Mãe que amamenta: miconazol creme nas mamas depois de cada mamada, durante o tratamento do bebê. Limpar antes da próxima.',
+          'Ferver bico, chupeta e mamadeira.',
+        ],
+      },
+      {
+        titulo: 'Adulto',
+        itens: [
+          'Usa bombinha com corticoide: espaçador e enxaguar a boca. Prótese: tirar à noite e limpar.',
+          'Sem explicação: teste de HIV e glicemia. Dor para engolir: candidíase do esôfago.',
+        ],
+      },
+    ],
+    referencias: ['jundiai-pediatria-2024'],
+  },
+  {
+    id: 'dispepsia',
+    nome: 'Gastrite e má digestão (dispepsia)',
+    sistema: 'gastro',
+    catalogo: 'Refluxo (DRGE)',
+    resumo: 'Queimação ou estufamento no alto da barriga. Procurar sinal de alarme, parar anti-inflamatório, tratar H. pylori e usar omeprazol por 4 a 8 semanas. Lembrar do coração.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Dor ou queimação na boca do estômago, estufamento, saciedade precoce.',
+          'Se o principal for azia que sobe: ver Refluxo.',
+        ],
+      },
+      {
+        titulo: 'Não deixar passar',
+        itens: [
+          'Dor de início súbito, com suor ou falta de ar, ou em quem tem risco cardíaco: ECG, pode ser infarto.',
+          'Dor à direita depois de comida gordurosa: vesícula. Dor que vai para as costas: pâncreas.',
+        ],
+      },
+      {
+        titulo: 'Endoscopia',
+        itens: [
+          'Sinal de alarme: perda de peso, sangramento, anemia, vômito recorrente, dificuldade ou dor para engolir, câncer gástrico na família.',
+          'Sintoma novo em pessoa mais velha: o corte varia de 45 a 60 anos conforme a fonte.',
+        ],
+      },
+      {
+        titulo: 'Sem alarme',
+        itens: [
+          'Suspender anti-inflamatório e AAS sem indicação; reduzir álcool e cigarro.',
+          'Testar e tratar H. pylori (ver o resumo).',
+          'Omeprazol 20 mg por dia, 30 minutos antes do café, por 4 a 8 semanas. Depois, tentar parar.',
+          '"Gastrite" na endoscopia é comum e nem sempre explica a dor.',
+        ],
+      },
+    ],
+    referencias: ['msd-dispepsia', 'usp-dispepsia-funcional'],
+  },
+  {
+    id: 'dor-de-dente',
+    nome: 'Dor de dente e abscesso dentário',
+    sistema: 'olho-ouvido-boca',
+    resumo: 'Remédio alivia, quem resolve é o dentista. Antibiótico só com inchaço, febre ou trismo. Inchaço no assoalho da boca ou no pescoço é emergência.',
+    secoes: [
+      {
+        titulo: 'Qual é',
+        itens: [
+          'Dói só com frio, doce ou pressão: cárie ou pulpite reversível.',
+          'Dói sozinha, contínua, pior à noite: pulpite irreversível.',
+          'Dor ao morder, dente "crescido", inchaço ou pus: abscesso.',
+          'Dor forte 1 a 2 dias depois de extrair: alveolite.',
+        ],
+      },
+      {
+        titulo: 'No plantão',
+        itens: [
+          'Paracetamol 750 mg de 6 em 6 horas (máximo de 4 g por dia) ou dipirona; ibuprofeno se não houver contraindicação.',
+          'Bochecho com água morna e sal. Nunca aspirina no dente: queima a gengiva.',
+          'Com inchaço, febre ou dificuldade para abrir a boca: amoxicilina 500 mg de 8 em 8 horas e reavaliar em 48 a 72 horas.',
+          'Encaminhar ao dentista em 24 a 48 horas em todos os casos.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Inchaço no assoalho da boca ou no pescoço, dificuldade para engolir ou respirar, língua empurrada para cima (angina de Ludwig).',
+          'Inchaço que chega ao olho, febre alta ou toxemia.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013'],
+  },
+  {
+    id: 'doenca-inflamatoria-pelvica',
+    nome: 'Doença inflamatória pélvica (DIP)',
+    sistema: 'gestacao',
+    catalogo: 'Doença inflamatória pélvica',
+    resumo: 'Dor no baixo ventre com dor ao mexer o colo: tratar já. Ceftriaxona 500 mg IM + doxiciclina + metronidazol por 14 dias. Gestante ou grave: internar.',
+    secoes: [
+      {
+        titulo: 'Suspeitar',
+        itens: [
+          'Dor no baixo ventre, dor à palpação dos anexos e à mobilização do colo.',
+          'Ajudam: febre, corrimento, massa pélvica, leucocitose, PCR alta.',
+          'Sempre: teste de gravidez (gravidez ectópica) e pensar em apendicite.',
+        ],
+      },
+      {
+        titulo: 'Tratamento em casa (PCDT)',
+        itens: [
+          'Ceftriaxona 500 mg IM em dose única + doxiciclina 100 mg de 12 em 12 horas por 14 dias + metronidazol 500 mg de 12 em 12 horas por 14 dias.',
+          'Rever em até 72 horas. DIU não precisa ser retirado.',
+        ],
+      },
+      {
+        titulo: 'Internar',
+        itens: [
+          'Abscesso tubo-ovariano, gestação, sem melhora em 72 horas, vômitos, estado geral ruim ou dúvida com emergência cirúrgica.',
+        ],
+      },
+      {
+        titulo: 'Parcerias',
+        itens: [
+          'Dos últimos 2 meses, mesmo sem sintoma: ceftriaxona 500 mg IM + azitromicina 1 g. Sem relação até o fim do tratamento.',
+          'Oferecer testes de HIV, sífilis e hepatites B e C.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-ist-2022'],
+  },
+  {
+    id: 'ulceras-genitais',
+    nome: 'Úlceras genitais',
+    sistema: 'infeccoes',
+    catalogo: 'Úlceras genitais',
+    resumo: 'Dolorosa com bolhinhas: herpes. Única, limpa e sem dor: sífilis. Dolorosa e com pus: cancroide. Na dúvida, tratar sífilis e cancroide no mesmo dia.',
+    secoes: [
+      {
+        titulo: 'Como separar',
+        itens: [
+          'Herpes: várias bolhinhas que viram feridas dolorosas e voltam.',
+          'Sífilis primária: ferida única, sem dor, fundo limpo, borda dura.',
+          'Cancroide: feridas dolorosas, fundo sujo, íngua que supura.',
+          'Linfogranuloma: feridinha que passa despercebida e íngua grande que drena por vários furos.',
+          'Donovanose: ferida que cresce devagar, vermelho vivo, sangra fácil, sem íngua.',
+        ],
+      },
+      {
+        titulo: 'Tratamento (PCDT)',
+        itens: [
+          'Herpes, 1º episódio: aciclovir 400 mg 3 vezes ao dia por 7 a 10 dias; recidiva, 5 dias.',
+          'Sífilis recente: penicilina benzatina 2,4 milhões UI IM em dose única.',
+          'Cancroide: azitromicina 1 g em dose única.',
+          'Linfogranuloma: doxiciclina 100 mg de 12 em 12 horas por 21 dias.',
+          'Donovanose: azitromicina 1 g por semana por 3 semanas ou mais.',
+        ],
+      },
+      {
+        titulo: 'Sem laboratório',
+        itens: [
+          'Sem bolhinhas: tratar sífilis e cancroide.',
+          'Mais de 4 semanas de ferida: incluir donovanose e fazer biópsia.',
+        ],
+      },
+      {
+        titulo: 'Sempre',
+        itens: [
+          'Testes de HIV, sífilis e hepatites, notificar quando couber, chamar as parcerias, preservativo e vacinas (hepatite B e HPV).',
+        ],
+      },
+    ],
+    referencias: ['pcdt-ist-2022'],
+  },
+  {
+    id: 'mordeduras',
+    nome: 'Mordedura de cão e gato',
+    sistema: 'urgencia',
+    catalogo: 'Mordeduras',
+    resumo: 'Lavar muito com água e sabão. Pensar em três coisas: raiva, tétano e infecção. Gato e ferida profunda na mão infectam mais.',
+    secoes: [
+      {
+        titulo: 'Na hora',
+        itens: [
+          'Lavar com água corrente e sabão, irrigar com soro. Não fechar ferida profunda, da mão ou infectada; no rosto, avaliar sutura.',
+          'Ver tendão, nervo, articulação e corpo estranho.',
+        ],
+      },
+      {
+        titulo: 'Antibiótico',
+        itens: [
+          'Superficial: não precisa.',
+          'Profunda sem infecção: amoxicilina com clavulanato 500/125 mg de 8 em 8 horas por 3 dias.',
+          'Com infecção: mesma dose por 5 a 7 dias. Criança: 50 a 90 mg/kg/dia.',
+          'Alergia à penicilina: clindamicina 300 a 450 mg de 8 em 8 horas + sulfametoxazol com trimetoprima 800/160 mg de 12 em 12 horas.',
+        ],
+      },
+      {
+        titulo: 'Raiva e tétano',
+        itens: [
+          'Raiva: observar cão ou gato por 10 dias; vacina e soro conforme a gravidade e o animal (tela Raiva).',
+          'Tétano: conforme as doses de vacina (tela Tétano).',
+        ],
+      },
+      {
+        titulo: 'Hospital',
+        itens: [
+          'Mão com inchaço ou dor ao mexer, articulação, febre, ferida extensa, imunodeprimido ou sem baço.',
+        ],
+      },
+    ],
+    referencias: ['hcfmusp-antimicrobianos-aps-2024'],
+    ferramenta: { rota: '/plantao/raiva', nome: 'Raiva: vacina e soro' },
+  },
+  {
+    id: 'diverticulite',
+    nome: 'Diverticulite aguda',
+    sistema: 'gastro',
+    catalogo: 'Diverticulite',
+    resumo: 'Dor no lado esquerdo do baixo ventre com febre. Tomografia confirma. Sem complicação: tratar em casa. Colonoscopia só depois de 6 semanas.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Dor contínua na fossa ilíaca esquerda, febre, mudança do intestino, leucocitose.',
+          'Tomografia com contraste confirma e procura abscesso ou perfuração.',
+        ],
+      },
+      {
+        titulo: 'Não complicada, em casa',
+        itens: [
+          'Ciprofloxacino 500 mg de 12 em 12 horas + metronidazol 500 mg de 8 em 8 horas, por 7 a 14 dias (o HC-UFMG usa 10 a 14).',
+          'Alternativa: amoxicilina com clavulanato.',
+          'Dieta líquida nos primeiros 2 dias, avançando conforme a melhora. Paracetamol para a dor; evitar anti-inflamatório.',
+          'Rever em 48 a 72 horas.',
+        ],
+      },
+      {
+        titulo: 'Internar',
+        itens: [
+          'Abscesso, perfuração, obstrução, peritonite, sepse, vômitos, imunodeprimido, comorbidade importante, ou sem melhora.',
+        ],
+      },
+      {
+        titulo: 'Depois',
+        itens: [
+          'Colonoscopia cerca de 6 semanas após a crise, para afastar câncer. Nunca durante a crise.',
+          'Fibras, água, exercício, parar de fumar.',
+        ],
+      },
+    ],
+    referencias: ['hc-ufmg-diverticulite-2025', 'acta-diverticulite'],
+  },
+  {
+    id: 'sangramento-uterino',
+    nome: 'Sangramento uterino aumentado',
+    sistema: 'gestacao',
+    catalogo: 'Sangramento menstrual aumentado',
+    resumo: 'Primeiro: teste de gravidez e estabilidade. Depois, a causa. Anti-inflamatório, ácido tranexâmico ou hormônio controlam; repor ferro.',
+    secoes: [
+      {
+        titulo: 'Primeiro',
+        itens: [
+          'Beta-hCG em toda mulher em idade fértil. Pulso e pressão: instável vai para o pronto-socorro.',
+          'Exame especular: de onde vem o sangue?',
+          'Hemograma; TSH, plaquetas e coagulação conforme a história.',
+        ],
+      },
+      {
+        titulo: 'Causas',
+        itens: [
+          'Estruturais: pólipo, adenomiose, mioma, câncer ou hiperplasia.',
+          'Não estruturais: coagulopatia (adolescente com fluxo intenso desde a menarca), falta de ovulação, remédio (anticoagulante, hormônio), DIU, infecção.',
+          'Depois da menopausa: ultrassom transvaginal e biópsia do endométrio, sempre.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Anti-inflamatório durante a menstruação: reduz o fluxo em 30 a 50%.',
+          'Ácido tranexâmico 500 mg de 8 em 8 horas por 3 a 4 dias, só na menstruação. Não usar com trombose.',
+          'Anticoncepcional combinado (se não houver contraindicação) ou medroxiprogesterona 10 mg por dia por 10 a 12 dias no ciclo sem ovulação.',
+          'DIU hormonal: bom resultado a longo prazo.',
+          'Anemia: ferro.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Falha do tratamento, massa pélvica, mais de 45 anos com sangramento novo, ou suspeita de câncer.',
+        ],
+      },
+    ],
+    referencias: ['ms-cab28-queixas-2013', 'bula-acido-tranexamico'],
+  },
+  {
+    id: 'cefaleia-em-salvas',
+    nome: 'Cefaleia em salvas',
+    sistema: 'neuro',
+    catalogo: 'Cefaleia em salvas',
+    resumo: 'Dor atroz em volta de um olho, por 15 minutos a 3 horas, com olho vermelho e lacrimejando. Oxigênio a 100% e sumatriptano subcutâneo. Verapamil previne.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Dor muito forte, sempre de um lado, ao redor do olho, com lacrimejamento, nariz escorrendo, pálpebra caída. A pessoa não para quieta.',
+          'Vem em salvas: todo dia, muitas vezes na mesma hora, por semanas. Mais em homens.',
+        ],
+      },
+      {
+        titulo: 'Crise',
+        itens: [
+          'Oxigênio a 100% por máscara não reinalante.',
+          'Sumatriptano 6 mg SC; repetir depois de 1 hora se preciso (máximo de 12 mg por dia). Não usar com doença coronariana ou AVC. A bula é para enxaqueca.',
+          'Analgésico comum e opioide não resolvem.',
+        ],
+      },
+      {
+        titulo: 'Prevenção na salva',
+        itens: [
+          'Verapamil 80 mg de 8 em 8 horas, com ECG antes e ao aumentar.',
+          'Ponte: prednisona 60 mg por dia, em curso curto com redução.',
+          'Evitar álcool no período das crises.',
+        ],
+      },
+      {
+        titulo: 'Investigar',
+        itens: [
+          '1ª crise: neurologista e ressonância. Dor súbita explosiva, febre ou déficit: emergência.',
+        ],
+      },
+    ],
+    referencias: ['msd-cefaleia-salvas', 'bula-sumatriptano-sc', 'bula-verapamil'],
   },
 ]
 

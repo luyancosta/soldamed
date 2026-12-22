@@ -10,7 +10,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, REACOES, velocidadeTaco } from '../lib/obstetricia'
+import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, ocitocinaMui, partograma, REACOES, velocidadeTaco } from '../lib/obstetricia'
 import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes, amoxicilinaOma, alternativasOma, clorpromazinaEnxaqueca, gravidadeCadPediatrica, planoCadPediatrica, potassioCadPediatrica, DEFICIT_CAD_PED } from '../lib/urgencias'
 
 const ABAS = [
@@ -87,6 +87,7 @@ const ABAS = [
   { id: 'transfusao-macica', nome: 'Transfusão maciça' },
   { id: 'hemorragia-pos-parto', nome: 'Hemorragia pós-parto' },
   { id: 'cardiotocografia', nome: 'Cardiotocografia' },
+  { id: 'partograma', nome: 'Partograma' },
   { id: 'otite-media', nome: 'Otite média aguda' },
   { id: 'orquiepididimite', nome: 'Orquiepididimite' },
   { id: 'calazio-hordeolo', nome: 'Calázio e hordéolo' },
@@ -3783,6 +3784,124 @@ function TransfusaoMacica() {
   )
 }
 
+function DesenhoPartograma({ inicial, horas, atual }: { inicial: number; horas?: number; atual?: number }) {
+  const x = (h: number) => 34 + h * 22
+  const y = (cm: number) => 14 + (10 - cm) * 22
+  const sobe = 10 - inicial
+  const linha = (t0: number) => `M${x(t0)} ${y(inicial)} L${x(Math.min(12, t0 + sobe))} ${y(inicial + Math.min(12, t0 + sobe) - t0)}`
+  return (
+    <svg viewBox="0 0 310 182" width="100%" role="img" aria-label="Partograma com linha de alerta, linha de ação e o ponto atual">
+      {[4, 5, 6, 7, 8, 9, 10].map((cm) => (
+        <g key={cm}><path d={`M34 ${y(cm)} H298`} stroke="#DCD3C2" /><text x="28" y={y(cm) + 4} fontSize="11" textAnchor="end" fill="#5C564B">{cm}</text></g>
+      ))}
+      {[0, 2, 4, 6, 8, 10, 12].map((h) => (
+        <g key={h}><path d={`M${x(h)} 14 V146`} stroke="#DCD3C2" /><text x={x(h)} y="160" fontSize="11" textAnchor="middle" fill="#5C564B">{h}</text></g>
+      ))}
+      <text x="166" y="176" fontSize="11" textAnchor="middle" fill="#5C564B">horas desde a abertura</text>
+      <path d={linha(1)} stroke="#B57400" strokeWidth="2.5" fill="none" />
+      <path d={linha(5)} stroke="#A3141B" strokeWidth="2.5" fill="none" />
+      <path d={`M${x(0)} ${y(inicial) - 6} l6 10 h-12 z`} fill="#1F4D3A" />
+      {horas !== undefined && atual !== undefined && horas <= 12 ? (
+        <>
+          <path d={`M${x(0)} ${y(inicial)} L${x(horas)} ${y(atual)}`} stroke="#1F4D3A" strokeWidth="2" strokeDasharray="4 3" fill="none" />
+          <path d={`M${x(horas)} ${y(atual) - 7} l7 12 h-14 z`} fill="#1F4D3A" />
+        </>
+      ) : null}
+    </svg>
+  )
+}
+
+const DISTOCIAS = [
+  { nome: 'Fase ativa prolongada', quando: 'Dilata devagar (menos de 1 cm por hora) e cruza a linha de alerta', conduta: 'Quase sempre falta contração. Caminhar, mudar de posição, analgesia, bexiga vazia; depois amniotomia e, se preciso, ocitocina.' },
+  { nome: 'Parada secundária da dilatação', quando: 'Mesma dilatação em 2 toques com 2 horas ou mais, já na fase ativa', conduta: 'Contração fraca: ocitocina. Contração boa: pensar em desproporção entre a cabeça e a bacia. Rever a posição da cabeça, amniotomia e analgesia; sem progresso, cesárea.' },
+  { nome: 'Período pélvico prolongado', quando: 'Dilatação completa, mas a descida é lenta', conduta: 'Contração, posição verticalizada e puxo orientado. Rever posição da cabeça. Fórceps ou vácuo se houver condições.' },
+  { nome: 'Parada secundária da descida', quando: 'Dilatação completa e a mesma altura em 2 toques com 1 hora ou mais', conduta: 'Reavaliar desproporção. Cabeça baixa (+2 ou +3) e bem posicionada: parto instrumental. Senão, cesárea.' },
+  { nome: 'Parto precipitado (taquitócico)', quando: 'Dilatação, descida e nascimento em até 4 horas', conduta: 'Suspender a ocitocina, vigiar o bebê, revisar colo e períneo e se preparar para hemorragia pós-parto.' },
+]
+
+function Partograma() {
+  const [ini, setIni] = useState('5')
+  const [h, setH] = useState('')
+  const [at, setAt] = useState('')
+  const [dist, setDist] = useState<number | null>(null)
+  const [parto, setParto] = useState<number | null>(null)
+  const [analg, setAnalg] = useState<number | null>(null)
+  const [sol, setSol] = useState<number | null>(0)
+  const [vaz, setVaz] = useState('')
+  const i = num(ini)
+  const r = partograma(i, num(h), num(at))
+  const o = ocitocinaMui(num(vaz), sol === 1 ? 10 : 5)
+  const iniOk = i !== undefined && i >= 4 && i <= 9 ? i : 5
+  return (
+    <>
+      <h2 className="titulo-secao">Partograma</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Abrir só na fase ativa: contrações regulares e 5 cm ou mais. Abrir antes, na fase latente, leva a ocitocina e cesárea sem necessidade.</div></div>
+      <div className="grade-2">
+        <Campo rotulo="Dilatação na abertura" valor={ini} onChange={setIni} unidade="cm" />
+        <Campo rotulo="Tempo desde a abertura" valor={h} onChange={setH} unidade="horas" />
+        <Campo rotulo="Dilatação agora" valor={at} onChange={setAt} unidade="cm" />
+      </div>
+      <section className="cartao" style={{ gap: 6 }}>
+        <DesenhoPartograma inicial={iniOk} horas={r ? num(h) : undefined} atual={r ? num(at) : undefined} />
+        <span style={{ fontSize: 14 }}><b style={{ color: '#8A5A00' }}>Amarela:</b> alerta. <b style={{ color: '#A3141B' }}>Vermelha:</b> ação, 4 horas depois. <b style={{ color: '#1F4D3A' }}>Triângulo:</b> dilatação.</span>
+      </section>
+      {r ? (
+        <div className={`resultado ${r.zona === 'acao' ? 'r-alto' : r.zona === 'entre' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{r.zona === 'acao' ? 'Na linha de ação ou além dela' : r.zona === 'entre' ? 'Passou da linha de alerta' : 'Dentro do esperado'}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>{r.zona === 'acao' ? 'O obstetra precisa agir agora: achar a causa e corrigir. Não quer dizer cesárea automática.' : r.zona === 'entre' ? 'Olhar com mais atenção: contrações, posição da cabeça, bexiga, bem-estar do bebê.' + (r.lento ? '' : ' Só cruzar a linha não é motivo para intervir.') : 'Manter o acompanhamento.'}</span>
+            <span>Ritmo médio: {fmt(r.ritmo, 1)} cm por hora.{r.lento ? ' Menos de 2 cm em 4 horas: dilatação lenta, procurar a distocia abaixo.' : ''}</span>
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>A OMS (2018) não usa mais o limite de 1 cm por hora sozinho para indicar intervenção: muitas mulheres dilatam mais devagar e têm parto normal.</li>
+        <li>Fase ativa: 8 a 18 horas no 1º parto; 5 a 12 horas nos seguintes.</li>
+        <li>Batimentos do bebê a cada 15 minutos; no expulsivo, a cada 5. Toque a cada 2 horas; com a bolsa rota, a cada 4. Contar as contrações em 10 minutos.</li>
+      </ul>
+      <Opcoes titulo="Qual distocia?" opcoes={DISTOCIAS.map((d) => d.quando)} valor={dist} onChange={setDist} />
+      {dist !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{DISTOCIAS[dist].nome}</div>
+          <div style={ESTILO_LINHAS}><span>{DISTOCIAS[dist].conduta}</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Período expulsivo: até quando esperar</div>
+      <Opcoes titulo="Parto" opcoes={['Primeiro parto', 'Já teve parto vaginal']} valor={parto} onChange={setParto} />
+      <Opcoes titulo="Analgesia (raqui ou peridural)" opcoes={['Sem analgesia', 'Com analgesia']} valor={analg} onChange={setAnalg} />
+      {parto !== null && analg !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Prolongado depois de {limiteExpulsivo(parto === 0, analg === 1)} horas</div>
+          <div style={ESTILO_LINHAS}><span>{parto === 0 ? 'Sem progresso por 1 hora' : 'Sem progresso por 30 minutos'}: já reavaliar e corrigir.</span></div>
+        </div>
+      ) : null}
+      <div className="rotulo">Ocitocina (não é de rotina)</div>
+      <Opcoes titulo="Solução em 500 mL de soro" opcoes={['5 UI (1 ampola)', '10 UI (2 ampolas)']} valor={sol} onChange={setSol} />
+      <Campo rotulo="Vazão da bomba" valor={vaz} onChange={setVaz} unidade="mL/h" />
+      {o ? (
+        <div className={`resultado ${o.acimaDoTeto ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{fmt(o.mui)} <span style={{ textTransform: 'none' }}>mUI/min (miliunidades)</span></div>
+          <div style={ESTILO_LINHAS}><span>{o.acimaDoTeto ? 'Acima do máximo de 40 mUI por minuto: reduzir.' : 'Dentro do limite de 40 mUI por minuto.'}</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Sempre em bomba. Começar com 2 mUI por minuto ({sol === 1 ? '6' : '12'} mL/h) e subir a cada 30 minutos, até 4 a 5 contrações em 10 minutos. Máximo: {sol === 1 ? '120' : '240'} mL/h.</li>
+        <li>Suspender com mais de 5 contrações em 10 minutos, contração de mais de 1 minuto ou desaceleração do bebê.</li>
+        <li>Novo toque 2 horas depois. Menos de 2 cm em 4 horas: falha de progressão.</li>
+        <li>Amniotomia: só na distocia. Auscultar antes e depois; novo toque em 2 horas.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/plantao/cardiotocografia" className="botao-link">Cardiotocografia →</Link>
+        <Link to="/plantao/hemorragia-pos-parto" className="botao-link">Hemorragia pós-parto →</Link>
+      </div>
+      <Fonte id="hcuftm-trabalho-parto-2026" />
+      <Fonte id="huab-partograma-2021" />
+      <Fonte id="ses-ro-partograma-2024" />
+      <Fonte id="sanar-partograma" />
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -3797,7 +3916,7 @@ export function Plantao() {
         <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

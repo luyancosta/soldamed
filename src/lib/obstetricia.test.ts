@@ -3,7 +3,7 @@ import referencias from '../data/referencias.json'
 import { medicamentos, SISTEMAS } from '../data/medicamentos'
 import { condicoes } from '../data/condicoes'
 import { medidas, medidasDaDoenca, ordenarMedidas, textoMedida } from '../data/medidas'
-import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, REACOES, velocidadeTaco } from './obstetricia'
+import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, ocitocinaMui, partograma, REACOES, velocidadeTaco } from './obstetricia'
 
 describe('hemorragia pós-parto', () => {
   it('grau do choque: vale o pior entre índice, pulso e pressão', () => {
@@ -37,6 +37,36 @@ describe('cardiotocografia intraparto', () => {
     CTG_BASE.forEach((o, i) => o.peso === 2 && expect(classificarCtg(i, 0, 0)).toBe('patologica'))
     CTG_VARIABILIDADE.forEach((o, i) => o.peso === 2 && expect(classificarCtg(0, i, 0)).toBe('patologica'))
     CTG_DESACELERACAO.forEach((o, i) => o.peso === 2 && expect(classificarCtg(0, 0, i)).toBe('patologica'))
+  })
+})
+
+describe('partograma', () => {
+  it('posição em relação às linhas', () => {
+    expect(partograma(5, 3, 7)?.zona).toBe('normal') // alerta em 7 cm na 3ª hora
+    expect(partograma(5, 4, 7)?.zona).toBe('entre')
+    expect(partograma(5, 3, 5)?.zona).toBe('entre') // parada curta ainda não é linha de ação
+    expect(partograma(5, 5, 5)?.zona).toBe('acao')
+    expect(partograma(5, 7, 7)?.zona).toBe('acao')
+    expect(partograma(5, 6.5, 7)?.zona).toBe('entre')
+  })
+  it('lento: menos de 2 cm em 4 horas', () => {
+    expect(partograma(5, 4, 6)).toMatchObject({ ritmo: 0.25, lento: true })
+    expect(partograma(5, 4, 7)?.lento).toBe(false)
+    expect(partograma(5, 2, 5)?.lento).toBe(false)
+    expect(partograma(6, 9, 10)?.lento).toBe(false)
+  })
+  it('recusa valores impossíveis', () => {
+    expect(partograma(5, 2, 4)).toBeNull()
+    expect(partograma(3, 2, 5)).toBeNull()
+    expect(partograma(5, undefined, 6)).toBeNull()
+  })
+  it('expulsivo e ocitocina', () => {
+    expect([limiteExpulsivo(true, false), limiteExpulsivo(false, false), limiteExpulsivo(true, true), limiteExpulsivo(false, true)]).toEqual([3, 2, 4, 3])
+    expect(ocitocinaMui(12, 5)).toEqual({ mui: 2, acimaDoTeto: false })
+    expect(ocitocinaMui(240, 5)).toEqual({ mui: 40, acimaDoTeto: false })
+    expect(ocitocinaMui(120, 10)).toEqual({ mui: 40, acimaDoTeto: false })
+    expect(ocitocinaMui(6, 10)?.mui).toBe(2)
+    expect(ocitocinaMui(252, 5)?.acimaDoTeto).toBe(true)
   })
 })
 
@@ -96,6 +126,15 @@ describe('doenças simples', () => {
   it('descongestionante nasal é sempre no máximo 3 dias', () => {
     const t = JSON.stringify([medidas, medicamentos, condicoes])
     expect(t).not.toMatch(/[Dd]escongestionante[^"]{0,60}3 a 5 dias/)
+  })
+})
+
+describe('fontes', () => {
+  it('nenhuma fonte ficou pendente', () => {
+    expect(referencias.filter((r) => 'pendente' in r).map((r) => r.id)).toEqual([])
+  })
+  it('AAS nunca é orientado na catapora', () => {
+    expect(JSON.stringify(medidasDaDoenca('catapora'))).toContain('Nunca dê AAS')
   })
 })
 

@@ -256,6 +256,19 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'afta': { cid10: ['K12.0'], cid11: [{ codigo: 'DA01.10', titulo: 'Afta oral ou ulceração semelhante a afta' }] },
   'tercol-calazio': { cid10: ['H00.0', 'H00.1'], cid11: [{ codigo: '9A01.2', titulo: 'Hordéolo' }, { codigo: '9A02.0', titulo: 'Calázio' }] },
   'hemorragia-pos-parto': { cid10: ['O72.1', 'O72.0', 'O72.2'], cid11: [{ codigo: 'JA43', titulo: 'Hemorragia pós-parto' }] },
+  'urticaria': { cid10: ['L50.9', 'L50.0'], cid11: [{ codigo: 'EB00.0', titulo: 'Urticária aguda' }, { codigo: 'EB00.1', titulo: 'Urticária crônica' }] },
+  'dismenorreia': { cid10: ['N94.4', 'N94.6'], cid11: [{ codigo: 'GA34.3', titulo: 'Dismenorreia' }] },
+  'catapora': { cid10: ['B01.9'], cid11: [{ codigo: '1E90', titulo: 'Varicela' }] },
+  'mao-pe-boca': { cid10: ['B08.4'], cid11: [{ codigo: '1F05.0', titulo: 'Estomatite vesicular por enterovírus' }] },
+  'sapinho': { cid10: ['B37.0'], cid11: [{ codigo: '1F23.0', titulo: 'Candidíase do lábio ou da mucosa oral' }] },
+  'dispepsia': { cid10: ['K30'], cid11: [{ codigo: 'DD90.3', titulo: 'Dispepsia funcional' }] },
+  'dor-de-dente': { cid10: ['K04.0', 'K04.7', 'K02.9'], cid11: [{ codigo: 'DA09.0', titulo: 'Pulpite' }, { codigo: 'DA09.6', titulo: 'Abscesso periapical' }, { codigo: 'DA08.0', titulo: 'Cárie dentária' }] },
+  'doenca-inflamatoria-pelvica': { cid10: ['N73.9', 'N70.9'], cid11: [{ codigo: 'GA05.0', titulo: 'Doença inflamatória pélvica feminina' }] },
+  'ulceras-genitais': { cid10: ['A60.0', 'A57', 'A55', 'N76.6'], cid11: [{ codigo: '1A94.0', titulo: 'Infecção por herpes simples da genitália ou do trato urogenital' }, { codigo: '1A90', titulo: 'Cancro mole' }] },
+  'mordeduras': { cid10: ['W54.9'], cid11: [{ codigo: 'PA75', titulo: 'Mordedura não intencional por animal' }] },
+  'diverticulite': { cid10: ['K57.3', 'K57.8'], cid11: [{ codigo: 'DC80', titulo: 'Diverticulite do intestino grosso' }] },
+  'sangramento-uterino': { cid10: ['N92.0', 'N93.8'], cid11: [{ codigo: 'GA20.50', titulo: 'Sangramento menstrual abundante' }] },
+  'cefaleia-em-salvas': { cid10: ['G44.0'], cid11: [{ codigo: '8A82', titulo: 'Cefalalgias autonômicas trigeminais' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */
