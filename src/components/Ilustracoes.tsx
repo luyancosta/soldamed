@@ -49,6 +49,11 @@ export const ilustracoes: Record<string, (p: Props) => React.JSX.Element> = {
       <Relogio x={60} y={38} r={26} texto="15 min" />
     </Base>
   ),
+  relogio30s: (p) => (
+    <Base {...p}>
+      <Relogio x={60} y={38} r={26} texto="30 segundos" />
+    </Base>
+  ),
   repetir: (p) => (
     <Base {...p}>
       <path d="M36 30 a26 26 0 1 1 -4 30" />

@@ -616,7 +616,7 @@ function Arritmias() {
         <li>Manobras vagais primeiro.</li>
         <li>Adenosina {ADENOSINA_MG[0]} mg em bolus rápido, seguida de 20 mL de soro fisiológico, com o braço elevado. Preferir veia proximal.</li>
         <li>Sem reversão em 1 a 2 minutos: adenosina {ADENOSINA_MG[1]} mg; se preciso, mais uma dose de {ADENOSINA_MG[2]} mg.</li>
-        <li>Asma: não usar adenosina. Uso de dipiridamol ou carbamazepina, ou transplante cardíaco: começar com 3 mg.</li>
+        <li>Asma: não usar adenosina. Uso de dipiridamol ou carbamazepina, transplante cardíaco ou acesso central: começar com 3 mg.</li>
         <li>Metoprolol 5 mg IV a cada 5 minutos, até 15 mg. Não usar com disfunção ventricular, asma ou distúrbio grave de condução.</li>
         <li>Verapamil 2,5 a 5 mg IV lento; pode repetir 5 a 10 mg após 15 a 30 minutos; teto de {VERAPAMIL_TETO_MG} mg. Não usar com hipotensão, insuficiência cardíaca, choque ou bloqueio AV.</li>
       </ul>
@@ -624,10 +624,11 @@ function Arritmias() {
       <ul>
         <li>Amiodarona {AMIODARONA_IV.ataqueMg} mg IV em 10 minutos, diluída em 100 mL de SG5%. O protocolo do SAMU permite repetir até 450 mg.</li>
         <li>Torsades de pointes: sulfato de magnésio 1 a 2 g IV. Instável ou sem pulso: desfibrilar.</li>
-        <li>Manutenção: {AMIODARONA_IV.fase1.mgPorMin} mg/min por {AMIODARONA_IV.fase1.horas} horas, depois {fmt(AMIODARONA_IV.fase2.mgPorMin)} mg/min por {AMIODARONA_IV.fase2.horas} horas. Total em 24 horas: {total} mg.</li>
+        <li>Manutenção: {AMIODARONA_IV.fase1.mgPorMin} mg/min por {AMIODARONA_IV.fase1.horas} horas, depois {fmt(AMIODARONA_IV.fase2.mgPorMin)} mg/min por {AMIODARONA_IV.fase2.horas} horas. Total em 24 horas: {total} mg (com doses repetidas, no máximo 2,2 g).</li>
         <li>Não usar verapamil nem outros bloqueadores do nó AV em QRS largo. A amiodarona pode causar hipotensão, sobretudo na dose de ataque.</li>
       </ul>
       <Fonte id="ms-samu-sav-2016" />
+      <Fonte id="sbc-rcp-2019" />
       <Fonte id="hcrp-taquiarritmia" />
     </>
   )
@@ -2091,7 +2092,7 @@ function Cocaina() {
       </ul>
       <div className="rotulo">Benzodiazepínico primeiro</div>
       <ul>
-        <li>Diazepam 5 a 10 mg IV, repetindo a cada 5 a 10 minutos se preciso.</li>
+        <li>Diazepam 5 a 10 mg IV, repetindo a cada 5 a 10 minutos até controlar (no máximo 1 mg/kg no total).</li>
         <li>Ou midazolam 2,5 a 5 mg IV ou IM, repetindo a cada 5 a 10 minutos.</li>
         <li>Pode precisar de doses altas. Trata agitação, convulsão, taquicardia e hipertensão.</li>
       </ul>
@@ -2106,6 +2107,7 @@ function Cocaina() {
         <li>Dúvidas: CIATox, 0800 722 6001.</li>
       </ul>
       <Fonte id="msd-cocaina" />
+      <Fonte id="covisa-sp-toxicologia-2017" />
       <Fonte id="einstein-intoxicacao-exogena" />
     </>
   )

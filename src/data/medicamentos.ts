@@ -1800,7 +1800,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Anti-inflamatório não esteroide (AINE): dor e inflamação musculoesquelética.',
       doseUsual: 'Adultos: 50 mg, 2 a 3 vezes ao dia (100 a 150 mg por dia); acima de 4 semanas, no máximo 100 mg por dia (bula).',
-      atencao: 'Risco cardiovascular e renal aumentado, sobretudo com doença cardíaca, hipertensão, diabetes ou tabagismo. Evitar com úlcera, sangramento digestivo ou insuficiência renal grave. Não somar com outros AINEs. Venda sob prescrição.',
+      atencao: 'Risco cardiovascular e renal aumentado, sobretudo com doença cardíaca, hipertensão, diabetes ou tabagismo. Contraindicado na insuficiência cardíaca, hepática ou renal grave; não recomendado com infarto, angina ou outra doença cardiovascular já conhecida, nem com pressão descontrolada. Evitar com úlcera ou sangramento digestivo. Não somar com outros AINEs. Venda sob prescrição.',
     },
     referencia: 'bula-diclofenaco',
   },
@@ -1938,7 +1938,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Análogo da histamina: melhora o fluxo sanguíneo do ouvido interno.',
       doseUsual: 'Adultos: 24 a 48 mg por dia, divididos em 2 ou 3 tomadas (bula).',
-      atencao: 'Pode causar desconforto no estômago: tomar com comida. Cuidado com úlcera péptica ativa. Não recomendado para menores de 18 anos.',
+      atencao: 'Pode causar desconforto no estômago: tomar com comida. Contraindicada no feocromocitoma. Cuidado com asma e úlcera péptica. Não recomendada para menores de 18 anos.',
     },
     referencia: 'bula-betaistina',
   },
@@ -1992,7 +1992,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Antidiarreico opioide que age na motilidade intestinal.',
       doseUsual: 'Adultos: dose inicial de 4 mg, depois 2 mg após cada evacuação líquida, até o máximo de 16 mg ao dia (bula; a dose de manutenção é menor).',
-      atencao: 'O Ministério da Saúde orienta não usar antidiarreico na diarreia aguda: a base é a hidratação oral. Não usar em crianças menores de 2 anos. Suspender se houver febre, sangue nas fezes ou dor abdominal intensa, porque pode mascarar disenteria. Pode causar sonolência e prisão de ventre.',
+      atencao: 'O Ministério da Saúde orienta não usar antidiarreico na diarreia aguda: a base é a hidratação oral. É só para adultos: não usar em crianças. Suspender se houver febre, sangue nas fezes ou dor abdominal intensa, porque pode mascarar disenteria. Pode causar sonolência e prisão de ventre.',
     },
     referencia: 'bula-loperamida',
   },
@@ -2590,7 +2590,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Progestágeno (dor da endometriose).',
       doseUsual: '2 mg por dia, contínuo, sem intervalo. A partir de 12 anos (bula).',
-      atencao: 'A eficácia como anticoncepcional não foi estudada: orientar outro método se for preciso evitar gravidez. Contraindicado com trombose venosa ativa e com sangramento vaginal sem causa esclarecida.',
+      atencao: 'A eficácia como anticoncepcional não foi estudada: orientar outro método se for preciso evitar gravidez. Contraindicado com trombose venosa ativa, infarto, AVC ou outra doença arterial, diabetes com lesão vascular, doença grave ou tumor do fígado, câncer dependente de hormônio e sangramento vaginal sem causa esclarecida. De 12 a 18 anos, pesar a perda de massa óssea.',
     },
     referencia: 'bula-dienogeste',
   },
@@ -2832,7 +2832,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Triptano injetável. Na cefaleia em salvas, o triptano por via oral não funciona; a via é subcutânea ou nasal.',
       doseUsual: '6 mg SC por crise; intervalo mínimo de 1 hora; máximo de 12 mg em 24 horas (bula). Na salva, o oxigênio a 100% por máscara não reinalante é a outra opção para a crise.',
-      atencao: 'A bula brasileira indica para enxaqueca; na cefaleia em salvas o uso é fora da bula. Triptanos são contraindicados com doença coronariana e AVC isquêmico; não usar até 24 horas depois de ergotamina ou di-hidroergotamina.',
+      atencao: 'A bula brasileira indica para enxaqueca; na cefaleia em salvas o uso é fora da bula. Triptanos são contraindicados com doença coronariana e AVC isquêmico; não usar até 24 horas depois de ergotamina ou di-hidroergotamina. Acima de 65 anos a experiência é limitada.',
     },
     referencia: 'bula-sumatriptano-sc',
   },
@@ -2849,7 +2849,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Bloqueador de canal de cálcio; preventivo de escolha na cefaleia em salvas (uso fora da bula).',
       doseUsual: 'Salvas: começar com 80 mg 3x/dia (240 mg/dia) e subir conforme a resposta, com ECG antes de começar e depois de cada aumento; acima de 480 mg/dia, só com especialista. Bula (hipertensão): 120 a 480 mg/dia em 3 tomadas.',
-      atencao: 'Contraindicado com bradicardia, bloqueio AV, hipotensão acentuada e disfunção ventricular esquerda. Reduzir aos poucos ao suspender. Interage com estatinas e outros remédios do coração.',
+      atencao: 'Contraindicado com bradicardia, bloqueio AV, hipotensão acentuada, disfunção ventricular esquerda e uso de ivabradina. Reduzir aos poucos ao suspender. Interage com estatinas e outros remédios do coração.',
     },
     referencia: 'bula-verapamil',
   },

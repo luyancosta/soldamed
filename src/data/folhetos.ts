@@ -54,11 +54,11 @@ export const folhetos: Folheto[] = [
       { ilustracao: 'expirar', texto: 'Sentado ou em pé, com as costas retas, solte todo o ar dos pulmões.' },
       { ilustracao: 'inspirar', texto: 'Coloque o bocal na boca, feche bem os lábios, aperte a bombinha 1 vez e puxe o ar devagar e fundo.' },
       { ilustracao: 'contar10', texto: 'Tire da boca e segure o ar por 10 segundos (ou o quanto aguentar).' },
-      { ilustracao: 'relogio15', texto: 'Se o médico passou mais de 1 jato, espere 30 segundos e repita tudo.' },
+      { ilustracao: 'relogio30s', texto: 'Se o médico passou mais de 1 jato, espere 30 segundos e repita tudo.' },
       { ilustracao: 'enxaguar', texto: 'Depois, enxágue a boca e faça gargarejo com água. Cuspa a água.' },
     ],
-    atencao: 'Com máscara (crianças pequenas e idosos): encoste bem a máscara no nariz e na boca, aperte 1 jato e respire normalmente por cerca de 20 segundos.',
-    referencia: 'cff-espacador',
+    atencao: 'Com máscara (crianças pequenas e idosos): encoste bem a máscara no nariz e na boca, aperte 1 jato e respire normalmente por cerca de 20 segundos. A cada 2 semanas, lave o espaçador por dentro com água e 3 gotas de detergente e deixe secar sozinho.',
+    referencia: 'ms-asma-tecnica-inalatoria',
   },
 ]
 

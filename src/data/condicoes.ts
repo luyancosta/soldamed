@@ -1904,6 +1904,7 @@ export const condicoes: Condicao[] = [
         itens: [
           'Anticoagular (classe I-A). DOAC é preferido à varfarina; varfarina com INR 2–3 se DOAC impossível. Doses no resumo de fibrilação atrial.',
           'Quando começar (resumo TelessaúdeRS): AVC pequeno logo; moderado após 5–7 dias; extenso após cerca de 2 semanas, sempre afastando sangramento na imagem.',
+          'O estudo ELAN (2023) testou DOAC mais cedo, sem aumento de sangramento: até 48 h no AVC leve ou moderado e no 6º ou 7º dia no extenso. Decidir com a neurologia.',
           'Idade avançada sozinha não contraindica anticoagulação.',
         ],
       },
@@ -1924,7 +1925,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['abn-reabilitacao-avc-2022', 'ms-linha-avc-2020', 'telessauders-avc-2016', 'sbc-fa-2025'],
+    referencias: ['abn-reabilitacao-avc-2022', 'ms-linha-avc-2020', 'telessauders-avc-2016', 'afya-elan-avc-fa-2023', 'sbc-fa-2025'],
     harrison: 'caps. 419 (Doenças cerebrovasculares) e 420 (AVC isquêmico)',
     ferramenta: { rota: '/plantao/ait', nome: 'ABCD2 do AIT' },
   },
@@ -2311,7 +2312,7 @@ export const condicoes: Condicao[] = [
         itens: [
           'Alta potência (perda ≥10% além do placebo), preferidas: semaglutida 2,4 mg/semana e tirzepatida.',
           'Baixa a média: liraglutida 3 mg/dia, naltrexona + bupropiona, sibutramina. Muito baixa: orlistate 120 mg 3x/dia.',
-          'DCV aterosclerótica sem diabetes: semaglutida 2,4 mg (sibutramina não recomendada). IC com FE preservada: semaglutida ou tirzepatida. Pré-diabetes: metformina, orlistate ou um GLP-1.',
+          'DCV aterosclerótica sem diabetes: semaglutida 2,4 mg; sem acesso a ela, liraglutida ou tirzepatida. Sibutramina não é recomendada na DCV nem no diabetes tipo 2 com fator de risco cardiovascular. IC com FE preservada: semaglutida ou tirzepatida. Pré-diabetes: metformina, orlistate ou um GLP-1.',
           'Não usar fórmulas manipuladas, nem associar dois GLP-1, nem sibutramina com naltrexona + bupropiona.',
         ],
       },

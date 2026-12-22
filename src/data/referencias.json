@@ -43,9 +43,8 @@
     "citacao": "Sobreira ML, Marques MA, Paschoa AF, et al. J Vasc Bras. 2024;23:e20230107",
     "doi": "10.1590/1677-5449.202301071",
     "url": "https://www.scielo.br/j/jvb/a/QrkKryFq4fDkCHZPLBbgpdJ/",
-    "verificadoEm": "2026-12-15",
-    "observacao": "Wells baixa probabilidade + D-dímero negativo exclui TVP; corte ajustado pela idade (>50 anos: idade × 10). Alta probabilidade: Doppler; se negativo, repetir em 3–7 dias. Rivaroxabana 15 mg 12/12h 21 dias → 20 mg/dia (extensão 10 mg); apixabana 10 mg 12/12h na fase inicial → 5 mg 12/12h (extensão 2,5 mg 12/12h após 6 meses); edoxabana 60 mg/dia e dabigatrana 150 mg 12/12h após ≥5 dias de heparina; edoxabana 30 mg se ClCr 15–50, ≤60 kg ou inibidor de P-gp. HNF EV 80 U/kg + 18 U/kg/h (TTPa 1,5–2,5×). Varfarina sobreposta à heparina ≥5 dias até INR 2–3 por 2 dias. Duração: provocada por fator transitório 3–6 meses; não provocada indefinida (dose padrão ou reduzida); recorrente/fator persistente indefinida. TVP não complicada: tratamento domiciliar com DOAC. Filtro de cava só com contraindicação formal à anticoagulação. Usar junto com escore de risco (Padua) e o protocolo de tromboprofilaxia da instituição.",
-    "pendente": "A duração da dose de ataque da apixabana (7 dias pela bula) e o texto completo sobre câncer e terapia compressiva não foram lidos (PDF cortado). Ver também se há diretriz brasileira específica de tromboprofilaxia em pacientes clínicos.",
+    "verificadoEm": "2026-12-22",
+    "observacao": "Wells baixa probabilidade + D-dímero negativo exclui TVP; corte ajustado pela idade (>50 anos: idade × 10). Alta probabilidade: Doppler; se negativo, repetir em 3–7 dias. Rivaroxabana 15 mg 12/12h 21 dias → 20 mg/dia (extensão 10 mg); apixabana 10 mg 12/12h na fase inicial → 5 mg 12/12h (extensão 2,5 mg 12/12h após 6 meses); edoxabana 60 mg/dia e dabigatrana 150 mg 12/12h após ≥5 dias de heparina; edoxabana 30 mg se ClCr 15–50, ≤60 kg ou inibidor de P-gp. HNF EV 80 U/kg + 18 U/kg/h (TTPa 1,5–2,5×). Varfarina sobreposta à heparina ≥5 dias até INR 2–3 por 2 dias. Duração: provocada por fator transitório 3–6 meses; não provocada indefinida (dose padrão ou reduzida); recorrente/fator persistente indefinida. TVP não complicada: tratamento domiciliar com DOAC. Filtro de cava só com contraindicação formal à anticoagulação. Usar junto com escore de risco (Padua) e o protocolo de tromboprofilaxia da instituição. Apixabana 10 mg 12/12h por 7 dias confirmada no Manual MSD e em protocolo do Einstein. O app não traz conduta de trombose no câncer nem de meia de compressão por esta fonte.",
     "area": "Hematologia"
   },
   {
@@ -152,18 +151,6 @@
     "url": "https://diretriz.diabetes.org.br/tecnicas-de-aplicacao-de-insulina/",
     "verificadoEm": "2026-12-14",
     "observacao": "Agulha de 4 mm preferida, 90°, prega dispensável exceto crianças < 6 anos e pessoas muito magras; rodízio dos locais; não reutilizar agulha."
-  },
-  {
-    "id": "cff-espacador",
-    "titulo": "Como usar inalador pressurizado (bombinha) com espaçador",
-    "orgao": "Conselho Federal de Farmácia",
-    "ano": 2017,
-    "citacao": "CFF. Material educativo 'Espaçadores acoplados' (refs. SBPT 2012, TelessaúdeRS 2015)",
-    "doi": "",
-    "url": "https://cff.org.br/userfiles/Espa%C3%A7adores%20acoplados.pdf",
-    "verificadoEm": "2026-12-14",
-    "observacao": "Ano do material não informado no documento (referências até 2017).",
-    "pendente": "Trocar por material do Ministério da Saúde ou da SBPT mais recente, se houver."
   },
   {
     "id": "datacao-ig",
@@ -525,10 +512,9 @@
     "citacao": "Rev Assoc Med Bras. 2011;57(5):499-507",
     "doi": "",
     "url": "https://www.scielo.br/j/ramb/a/Pc48t5v3LgRFXGsZDjCWS8f/",
-    "verificadoEm": "2026-12-14",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Sinais de alarme que indicam endoscopia antes de tratar: perda de peso, sangramento, odinofagia, disfagia.",
-    "pendente": "Diretriz diagnóstica de 2011: acompanhar atualização da FBG."
+    "observacao": "Sinais de alarme que indicam endoscopia antes de tratar: perda de peso, sangramento, odinofagia, disfagia. Usada só para os sinais de alarme, que conferem com a diretriz AMB/CFM. O tratamento segue a FBG (2024)."
   },
   {
     "id": "hcfmusp-antimicrobianos-aps-2024",
@@ -850,10 +836,9 @@
     "citacao": "Protocolo PRT.UCM.P007, versão 1, emissão 28/12/2021",
     "doi": "",
     "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/hupaa-ufal/acesso-a-informacao/procedimento-operacional-padrao/ucm/injuria-renal-aguda.pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Nefrologia",
-    "observacao": "Suspender nefrotóxicos e AINE, retirar IECA/BRA, evitar contraste (se indispensável em alto risco: SF 0,9% 1 mL/kg/h 12 h antes e depois), ajustar doses à função renal, manter euvolemia; rabdomiólise: SF para diurese ≥3 mL/kg/h. Diálise de urgência: síndrome urêmica (encefalopatia, pericardite, sangramento), hipervolemia refratária com edema pulmonar, hipercalemia grave refratária, ureia >200 ou creatinina >8. Internar: KDIGO 2–3, estágio 1 sem causa clara ou sem reversão, comorbidade descompensada.",
-    "pendente": "Revisão prevista para 12/2023 não localizada; usar junto com o protocolo HC-UFMG 2026."
+    "observacao": "Suspender nefrotóxicos e AINE, retirar IECA/BRA, evitar contraste (se indispensável em alto risco: SF 0,9% 1 mL/kg/h 12 h antes e depois), ajustar doses à função renal, manter euvolemia; rabdomiólise: SF para diurese ≥3 mL/kg/h. Diálise de urgência: síndrome urêmica (encefalopatia, pericardite, sangramento), hipervolemia refratária com edema pulmonar, hipercalemia grave refratária, ureia >200 ou creatinina >8. Internar: KDIGO 2–3, estágio 1 sem causa clara ou sem reversão, comorbidade descompensada. As indicações de diálise conferem com o protocolo do HC-UFMG de 2026, que é a fonte principal do app."
   },
   {
     "id": "acta-hiponatremia-2018",
@@ -902,7 +887,7 @@
     "verificadoEm": "2026-12-16",
     "area": "Neurologia",
     "observacao": "AAS 100–300 mg/dia ou clopidogrel 75 mg/dia. ABCD2: ≤4 → 0,4% de AVC em 7 dias; 5 → 12%; 6 → 31%. FA: iniciar anticoagulação logo no AVC pequeno, após 5–7 dias no moderado e após ~2 semanas no extenso. Estenose carotídea sintomática ≥70%: endarterectomia, de preferência nas 2 primeiras semanas; 50–69%: individualizar.",
-    "pendente": "Versão de 2016: conferir com a diretriz de FA da SBC 2025 e protocolos mais novos."
+    "pendente": "Falta ler, na diretriz de fibrilação atrial da SBC (2025), a seção sobre quando começar o anticoagulante depois do AVC."
   },
   {
     "id": "pcdt-alzheimer-2025",
@@ -1031,11 +1016,10 @@
     "ano": 2026,
     "citacao": "Gerchman F, et al. ABESO. 5ª ed. São Paulo: Scientific; 2026",
     "doi": "",
-    "url": "https://www.intramed.net/content/diretriz-abeso-2026-o-novo-paradigma-no-tratamento-farmacologico-da-obesidade",
-    "verificadoEm": "2026-12-16",
+    "url": "https://abeso.org.br/wp-content/uploads/2026/03/Diretrizes-ABESO_completo_20260320.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Endocrinologia",
-    "observacao": "Remédio com IMC ≥30, ou ≥27 com complicação da adiposidade (ou cintura/altura >0,5 com complicação), junto com estilo de vida desde o início. Alta potência (≥10%): semaglutida 2,4 mg e tirzepatida, preferidas. Baixa a média: liraglutida 3 mg, naltrexona + bupropiona, sibutramina. Muito baixa: orlistate 120 mg 3x/dia. DCV aterosclerótica sem diabetes: semaglutida 2,4 mg; IC com FE preservada: semaglutida ou tirzepatida; sibutramina não recomendada na DCV. Sem perda ≥5% em 12 semanas: considerar trocar. Manutenção prolongada. Não usar fórmulas manipuladas nem associar GLP-1 entre si.",
-    "pendente": "Texto completo não lido: recomendações conferidas pelo resumo publicado em maio de 2026. A titulação das canetas segue a bula."
+    "observacao": "Remédio com IMC ≥30, ou ≥27 com complicação da adiposidade (ou cintura/altura >0,5 com complicação), junto com estilo de vida desde o início. Alta potência (≥10%): semaglutida 2,4 mg e tirzepatida, preferidas. Baixa a média: liraglutida 3 mg, naltrexona + bupropiona, sibutramina. Muito baixa: orlistate 120 mg 3x/dia. DCV aterosclerótica sem diabetes: semaglutida 2,4 mg; IC com FE preservada: semaglutida ou tirzepatida; sibutramina não recomendada na DCV. Sem perda ≥5% em 12 semanas: considerar trocar. Manutenção prolongada. Não usar fórmulas manipuladas nem associar GLP-1 entre si. Recomendações conferidas em trechos do documento da ABESO (março de 2026) mostrados pela busca; o texto completo não foi lido. Sibutramina também não é recomendada no diabetes tipo 2 com fator de risco cardiovascular. DCV sem acesso à semaglutida: preferir liraglutida ou tirzepatida."
   },
   {
     "id": "conitec-glp1-obesidade-2025",
@@ -1093,10 +1077,9 @@
     "citacao": "Protocolo do serviço de cardiologia do HCRP-USP (revista de qualidade)",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/200/200.pdf",
-    "verificadoEm": "2026-12-17",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "pendente": "Adenosina e ataque de amiodarona conferem com o SAMU (Ministério da Saúde). Falta conferir o verapamil IV e a manutenção da amiodarona.",
-    "observacao": "Adenosina 6 mg, 12 mg e 12 mg com flush; verapamil 2,5–5 mg lento, repetir 5–10 mg após 15–30 min, máximo 20 mg; amiodarona 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. Conferir contra a diretriz SBC de arritmias ou ressuscitação antes de publicar."
+    "observacao": "Adenosina 6 mg, 12 mg e 12 mg com flush; verapamil 2,5–5 mg lento, repetir 5–10 mg após 15–30 min, máximo 20 mg; amiodarona 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h. Conferir contra a diretriz SBC de arritmias ou ressuscitação antes de publicar. Verapamil e manutenção da amiodarona conferem com a SBC (2019), que põe o teto da amiodarona em 2,2 g por dia. Outra revisão brasileira (2012) aceita verapamil até 30 mg; o app fica com 20 mg."
   },
   {
     "id": "bula-loratadina",
@@ -1117,24 +1100,22 @@
     "ano": 0,
     "citacao": "Bula de metoclopramida 10 mg comprimidos (Plasil e genéricos); data da bula não confirmada",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-17",
+    "url": "https://www.drogasil.com.br/bulas/plasil",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Adultos: 10 mg por dose, até 3 vezes ao dia; dose máxima de 30 mg por dia; duração máxima recomendada de 5 dias. Conferir a data da bula.",
-    "pendente": "Data da bula não confirmada."
+    "observacao": "Adultos: 10 mg por dose, até 3 vezes ao dia; dose máxima de 30 mg por dia; duração máxima recomendada de 5 dias. Conferir a data da bula. Conferida na bula do Plasil: 30 mg por dia, no máximo 5 dias."
   },
   {
     "id": "bula-diclofenaco",
     "titulo": "Diclofenaco sódico 50 mg – bula e parecer da Anvisa",
     "orgao": "Anvisa (Bulário Eletrônico e parecer de medicamentos isentos de prescrição)",
-    "ano": 0,
+    "ano": 2022,
     "citacao": "Bulas de diclofenaco sódico 50 mg (genéricos e de referência) e parecer GESEF/GGMED/Anvisa sobre prescrição obrigatória; data não confirmada",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-17",
+    "url": "https://www.geolab.com.br/wp-content/uploads/2021/09/Diclofenaco-sodico-Bula-Profissional.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Reumatologia",
-    "observacao": "Adultos: 50 mg 2 a 3 vezes ao dia; não passar de 100 mg por dia se o tratamento durar mais de 4 semanas. Parecer da Anvisa: venda sob prescrição pelo risco cardiovascular.",
-    "pendente": "Data não confirmada; conferir o risco cardiovascular na diretriz vigente."
+    "observacao": "Adultos: 50 mg 2 a 3 vezes ao dia; não passar de 100 mg por dia se o tratamento durar mais de 4 semanas. Parecer da Anvisa: venda sob prescrição pelo risco cardiovascular. Contraindicado na insuficiência cardíaca grave e na falência hepática ou renal; em geral não recomendado com doença cardiovascular estabelecida ou hipertensão não controlada."
   },
   {
     "id": "bula-butilbrometo",
@@ -1224,14 +1205,13 @@
     "id": "bula-betaistina",
     "titulo": "Dicloridrato de betaistina 16 mg (Betaserc) – bula",
     "orgao": "Anvisa (Bulário Eletrônico)",
-    "ano": 2018,
+    "ano": 2025,
     "citacao": "Bula do Betaserc (Abbott) aprovada pela Anvisa em 17/08/2018, e genéricos e similares",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-17",
+    "url": "https://www.geolab.com.br/wp-content/uploads/2021/05/bula_1769093384526.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "Adultos: 24 a 48 mg por dia, em 2 ou 3 tomadas; a melhora pode levar semanas. Não recomendado para menores de 18 anos.",
-    "pendente": "Bula de 2018 (versão do Betaserc): conferir se há atualização na Anvisa."
+    "observacao": "Adultos: 24 a 48 mg por dia, em 2 ou 3 tomadas; a melhora pode levar semanas. Não recomendado para menores de 18 anos. Conferida em bula de agosto de 2025 (Geolab). Contraindicada no feocromocitoma; cuidado na asma."
   },
   {
     "id": "bula-hidroxizina",
@@ -1261,14 +1241,13 @@
     "id": "bula-loperamida",
     "titulo": "Cloridrato de loperamida 2 mg – bula profissional",
     "orgao": "Anvisa (Bulário Eletrônico)",
-    "ano": 2026,
+    "ano": 2020,
     "citacao": "Bula profissional da loperamida (cápsulas e comprimidos 2 mg), Bulário Eletrônico da Anvisa",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-18",
+    "url": "https://www.cellerafarma.com.br/wp-content/uploads/2020/01/Imosec_-_Bula_Profissional.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Diarreia aguda: dose inicial de 4 mg, depois 2 mg após cada evacuação líquida. Não usar em menores de 2 anos.",
-    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
+    "observacao": "Diarreia aguda: dose inicial de 4 mg, depois 2 mg após cada evacuação líquida. Uso exclusivo em adultos: não usar em crianças. Máximo de 8 comprimidos (16 mg) por dia. Não é primeira escolha com sangue nas fezes e febre alta, nem na colite ulcerativa aguda."
   },
   {
     "id": "bula-sulfametoxazol-trimetoprima",
@@ -1625,7 +1604,7 @@
     "url": "https://www.scielo.br/j/abc/a/7hYYNQk4XHwckmPbFcFD7kP/?lang=pt",
     "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Bradicardia sintomática: atropina 0,5 mg IV a cada 3 a 5 min, máximo 3 mg (doses menores que 0,5 mg podem lentificar o ritmo); sem resposta, marca-passo transcutâneo, dopamina 2 a 20 mcg/kg/min ou adrenalina 2 a 10 mcg/min. O protocolo do SAMU do Ministério da Saúde traz a mesma atropina. Não achei atualização da SBC."
+    "observacao": "Bradicardia sintomática: atropina 0,5 mg IV a cada 3 a 5 min, máximo 3 mg (doses menores que 0,5 mg podem lentificar o ritmo); sem resposta, marca-passo transcutâneo, dopamina 2 a 20 mcg/kg/min ou adrenalina 2 a 10 mcg/min. O protocolo do SAMU do Ministério da Saúde traz a mesma atropina. Não achei atualização da SBC. Arritmias: verapamil 2,5 a 5 mg IV lento; amiodarona 150 mg em 100 mL em 10 a 20 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h, até 2,2 g por dia; adenosina pela metade da dose em acesso central."
   },
   {
     "id": "hcrp-bradicardia",
@@ -2216,13 +2195,12 @@
     "id": "bula-ciprofloxacino-hidrocortisona",
     "titulo": "Ciprofloxacino 2 mg/mL + hidrocortisona 10 mg/mL suspensão otológica (Otociriax; Cipro HC) – bula",
     "orgao": "Farmoquímica; Alcon; Anvisa",
-    "ano": 0,
+    "ano": 2020,
     "citacao": "Bulas do Otociriax (Farmoquímica) e do Cipro HC (Alcon)",
     "doi": "",
-    "url": "https://consultaremedios.com.br/ciprofloxacino-hidrocortisona/bula",
-    "verificadoEm": "2026-12-20",
-    "observacao": "Otite externa bacteriana aguda, acima de 1 ano: 3 gotas na orelha afetada 2 vezes ao dia por 7 dias. Contraindicado com perfuração timpânica e em infecção viral. Venda sob prescrição com retenção da receita. Frasco de 5 mL (Otociriax) ou 10 mL (Cipro HC).",
-    "pendente": "Ano da bula não identificado."
+    "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Otociriax-Profissional-Consulta-Remedios.pdf",
+    "verificadoEm": "2026-12-22",
+    "observacao": "Otite externa bacteriana aguda, acima de 1 ano: 3 gotas na orelha afetada 2 vezes ao dia por 7 dias. Contraindicado com perfuração timpânica e em infecção viral. Venda sob prescrição com retenção da receita. Frasco de 5 mL (Otociriax) ou 10 mL (Cipro HC). Conferida na bula profissional do Otociriax (texto de novembro de 2020)."
   },
   {
     "id": "bula-mometasona-nasal",
@@ -2267,11 +2245,10 @@
     "ano": 0,
     "citacao": "Bula do ácido tranexâmico 250 mg (Legrand Pharma/EMS)",
     "doi": "",
-    "url": "https://www.drogaraia.com.br/bulas/acido-tranexamico",
-    "verificadoEm": "2026-12-20",
+    "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Acido-Tranexamico-EMS-Profissional-Consulta-Remedios.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Ginecologia e obstetrícia",
-    "observacao": "Menorragia: 2 a 3 comprimidos de 250 mg, 3 a 4 vezes ao dia, por 3 a 4 dias, a partir do início do sangramento intenso; sem redução, não passar de 3 ciclos. Contraindicado na coagulação intravascular e na vasculopatia oclusiva aguda; cautela com tendência a trombose. Ajuste pela creatinina.",
-    "pendente": "Ano da bula não identificado."
+    "observacao": "Menorragia: 2 a 3 comprimidos de 250 mg, 3 a 4 vezes ao dia, por 3 a 4 dias, a partir do início do sangramento intenso; sem redução, não passar de 3 ciclos. Contraindicado na coagulação intravascular e na vasculopatia oclusiva aguda; cautela com tendência a trombose. Ajuste pela creatinina. Conferida na bula profissional da EMS e em outras quatro. Creatinina de 1,4 a 2,8: 25 mg/kg 2 vezes ao dia; de 2,8 a 5,7: 25 mg/kg 1 vez ao dia; acima de 5,7: 12,5 mg/kg 1 vez ao dia."
   },
   {
     "id": "bula-dienogeste",
@@ -2280,11 +2257,10 @@
     "ano": 0,
     "citacao": "Bula do Allurene (Bayer S.A.)",
     "doi": "",
-    "url": "https://consultaremedios.com.br/allurene/bula",
-    "verificadoEm": "2026-12-20",
+    "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Allurene-Profissional-Consulta-Remedios.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Ginecologia e obstetrícia",
-    "observacao": "Endometriose: 1 comprimido de 2 mg por dia, contínuo, sem pausa, iniciado em qualquer dia do ciclo; a partir de 12 anos. Contraindicado com tromboembolismo venoso ativo e sangramento vaginal sem diagnóstico. Eficácia anticoncepcional não investigada.",
-    "pendente": "Ano da bula não identificado."
+    "observacao": "Endometriose: 1 comprimido de 2 mg por dia, contínuo, sem pausa, iniciado em qualquer dia do ciclo; a partir de 12 anos. Contraindicado com tromboembolismo venoso ativo e sangramento vaginal sem diagnóstico. Eficácia anticoncepcional não investigada. Também contraindicado com doença cardiovascular arterial, diabetes com lesão vascular, hepatopatia grave, tumor hepático e câncer dependente de hormônio. De 12 a 18 anos, reduz um pouco a densidade óssea."
   },
   {
     "id": "bula-varfarina",
@@ -2330,10 +2306,9 @@
     "citacao": "TelessaúdeRS-UFRGS. Porto Alegre, 2018",
     "doi": "",
     "url": "https://ares.unasus.gov.br/acervo/bitstream/ARES/10273/1/Telessauders_fissura_anal.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Tratamento clínico de 1ª escolha: banho de assento morno 10–15 min 2–4x/dia e após evacuar; fibras 20–35 g/dia; laxativo osmótico se necessário; vasodilatador tópico manipulado por 8 semanas: diltiazem 2% 3x/dia (1ª escolha), nifedipino 0,2–0,3% 2–4x/dia, dinitrato de isossorbida 1% ou nitroglicerina 0,2% 2x/dia. Sem resposta em 8 semanas: proctologista.",
-    "pendente": "Resumo de 2018: conferir se há versão mais recente."
+    "observacao": "Tratamento clínico de 1ª escolha: banho de assento morno 10–15 min 2–4x/dia e após evacuar; fibras 20–35 g/dia; laxativo osmótico se necessário; vasodilatador tópico manipulado por 8 semanas: diltiazem 2% 3x/dia (1ª escolha), nifedipino 0,2–0,3% 2–4x/dia, dinitrato de isossorbida 1% ou nitroglicerina 0,2% 2x/dia. Sem resposta em 8 semanas: proctologista. As mesmas doses estão nos protocolos de Campinas e de Itu (2023)."
   },
   {
     "id": "bula-sumatriptano-sc",
@@ -2351,14 +2326,13 @@
     "id": "bula-verapamil",
     "titulo": "Cloridrato de verapamil 80 mg (Dilacoron) – bula",
     "orgao": "Abbott; Anvisa",
-    "ano": 0,
+    "ano": 2021,
     "citacao": "Bula do profissional do Dilacoron 80 mg (Abbott Laboratórios do Brasil)",
     "doi": "",
-    "url": "https://dam.abbott.com/pt-br/documents/pdfs/nossas-bulas/D/BU-11_Dilacoron-80mg-bula_profissional.pdf",
-    "verificadoEm": "2026-12-20",
+    "url": "https://dam.abbott.com/pt-br/documents/pdfs/nossas-bulas/D/BU-12-Dilacoron-80-mg-bula-profissional-FINAL.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "Hipertensão: 120 a 480 mg/dia em 3 tomadas; dose média de 240 a 360 mg/dia; não passar de 480 mg/dia em uso prolongado. Contraindicado com bradicardia, bloqueio AV, hipotensão acentuada e disfunção ventricular esquerda. Não suspender de forma abrupta. Engolir sem mastigar.",
-    "pendente": "Ano da bula não identificado."
+    "observacao": "Hipertensão: 120 a 480 mg/dia em 3 tomadas; dose média de 240 a 360 mg/dia; não passar de 480 mg/dia em uso prolongado. Contraindicado com bradicardia, bloqueio AV, hipotensão acentuada e disfunção ventricular esquerda. Não suspender de forma abrupta. Engolir sem mastigar. Contraindicado junto com ivabradina. Bula aprovada em novembro de 2021."
   },
   {
     "id": "msd-cefaleia-salvas",
@@ -2572,10 +2546,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Intoxicação exógena em adultos, v.1",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/Intoxica%C3%A7%C3%A3o%20ex%C3%B3gena%20em%20adultos%20v.1.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Cocaína: diazepam 5 a 10 mg EV ou midazolam 2,5 a 5 mg EV ou IM, repetindo em 5 a 10 min. Agitação tratada de preferência com benzodiazepínico. Contato com o CIATox.",
-    "pendente": "O PDF não abriu; doses lidas no trecho indexado pela busca. Ano não confirmado."
+    "observacao": "Cocaína: diazepam 5 a 10 mg EV ou midazolam 2,5 a 5 mg EV ou IM, repetindo em 5 a 10 min. Agitação tratada de preferência com benzodiazepínico. Contato com o CIATox. Dose de diazepam relida no trecho do documento mostrado pela busca, igual à do Manual de Toxicologia da cidade de São Paulo (2017)."
   },
   {
     "id": "sbd-hiperglicemia-hospitalar-2026",
@@ -2635,7 +2608,7 @@
     "url": "https://hcrp.usp.br/revistaqualidade/uploads/Artigos/171/171.pdf",
     "verificadoEm": "2026-12-22",
     "area": "Pneumologia",
-    "observacao": "Oxigênio para saturação de 88 a 92%. Antibiótico por 5 a 10 dias com os 3 sintomas cardinais, 2 deles com escarro purulento, ou ventilação mecânica: amoxicilina-clavulanato; levofloxacino 500 a 750 mg/dia se risco de Pseudomonas. VNI se pH ≤ 7,35 e/ou PaCO2 ≥ 45. Nebulizar com ar comprimido. Critérios de antibiótico e de VNI relidos no documento. O Telessaúde SC também usa o escarro purulento como critério e costuma tratar por 5 dias. Não achei protocolo Ebserh mais novo."
+    "observacao": "Oxigênio para saturação de 88 a 92%. Antibiótico por 5 a 10 dias com os 3 sintomas cardinais, 2 deles com escarro purulento, ou ventilação mecânica: amoxicilina-clavulanato; levofloxacino 500 a 750 mg/dia se risco de Pseudomonas. VNI se pH ≤ 7,35 e/ou PaCO2 ≥ 45. Nebulizar com ar comprimido. Critérios de antibiótico e de VNI relidos em trecho do documento mostrado pela busca. O Telessaúde SC também usa o escarro purulento como critério e costuma tratar por 5 dias. Não achei protocolo Ebserh mais novo."
   },
   {
     "id": "msd-dpoc-exacerbacao",
@@ -3205,14 +3178,13 @@
     "id": "bula-sumatriptano",
     "titulo": "Sumax (succinato de sumatriptana) – bula",
     "orgao": "Anvisa (bula Libbs)",
-    "ano": 0,
+    "ano": 2025,
     "citacao": "Libbs Farmacêutica. Sumax, solução injetável 6 mg/0,5 mL. Bula (reprodução)",
     "doi": "",
-    "url": "https://www.saudedireta.com.br/catinc/drugs/bulas/sumax.pdf",
-    "verificadoEm": "2026-12-21",
+    "url": "https://www.libbs.com.br/wp-content/uploads/2015/12/Bula-Profissional_Sumax-Inj-1.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "6 mg SC; segunda dose após pelo menos 1 h; máximo 12 mg em 24 h; nunca IV. Contraindicado em cardiopatia isquêmica, IAM, angina, AVC ou AIT, doença vascular periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, uso de IMAO ou ergotamina e insuficiência hepática grave.",
-    "pendente": "Reprodução da bula sem data; conferir no Bulário da Anvisa."
+    "observacao": "6 mg SC; segunda dose após pelo menos 1 h; máximo 12 mg em 24 h; nunca IV. Contraindicado em cardiopatia isquêmica, IAM, angina, AVC ou AIT, doença vascular periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, uso de IMAO ou ergotamina e insuficiência hepática grave. Conferida na bula profissional do fabricante (versão de 2025). A bula do paciente não indica acima de 65 anos."
   },
   {
     "id": "sbn-lombalgia-2025",
@@ -3681,5 +3653,41 @@
     "verificadoEm": "2026-12-22",
     "area": "Cirurgia",
     "observacao": "TWIST de 0 a 2 é baixo risco e de 5 ou mais é alto risco. O escore não deve ser usado sozinho para excluir a torção."
+  },
+  {
+    "id": "ms-asma-tecnica-inalatoria",
+    "titulo": "Asma: técnica inalatória (Linha de Cuidado)",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Ministério da Saúde. Linhas de Cuidado: asma, técnica inalatória",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/asma/tecnica-inalatoria/",
+    "verificadoEm": "2026-12-22",
+    "area": "Pneumologia",
+    "observacao": "O espaçador leva mais remédio ao pulmão e reduz rouquidão e candidíase; é indispensável em pré-escolares. Um jato por vez. Lavar o espaçador por dentro a cada 2 semanas com água e 3 gotas de detergente."
+  },
+  {
+    "id": "covisa-sp-toxicologia-2017",
+    "titulo": "Manual de Toxicologia Clínica",
+    "orgao": "COVISA / Secretaria Municipal da Saúde de São Paulo",
+    "ano": 2017,
+    "citacao": "São Paulo (cidade). Secretaria Municipal da Saúde, COVISA. Manual de Toxicologia Clínica, 2017",
+    "doi": "",
+    "url": "https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/saude/arquivos/manual_toxicologia_clinica-covisa-2017.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Urgência",
+    "observacao": "Cocaína, adulto: diazepam 5 a 10 mg IV a cada 5 a 10 min até controlar, no máximo 1 mg/kg. Criança: 0,25 a 0,4 mg/kg por dose IV, até 10 mg."
+  },
+  {
+    "id": "afya-elan-avc-fa-2023",
+    "titulo": "Anticoagulante precoce ou tardio no AVC isquêmico devido à FA (estudo ELAN)",
+    "orgao": "Portal Afya",
+    "ano": 2023,
+    "citacao": "Portal Afya. Anticoagulante precoce ou tardio no AVC isquêmico devido à FA, 2023",
+    "doi": "",
+    "url": "https://portal.afya.com.br/cardiologia/anticoagulante-precoce-ou-tardio-no-avc-isquemico-devido-a-fa-eis-a-questao",
+    "verificadoEm": "2026-12-22",
+    "area": "Neurologia",
+    "observacao": "ELAN: início precoce (até 48 h no AVC leve ou moderado; 6º ou 7º dia no extenso) comparado ao tardio (3º ou 4º dia no leve, 6º ou 7º no moderado, 12º a 14º no extenso)."
   }
 ]
