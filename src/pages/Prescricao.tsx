@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { condicoes } from '../data/condicoes'
-import { daCondicao, medicamentos, modelosEnfermaria, ROTULO_RECEITA, SISTEMAS, type Medicamento, type ModeloEnfermaria, type TipoReceita } from '../data/medicamentos'
+import { daCondicao, medicamentos, modelosAmbulatoriais, modelosEnfermaria, ROTULO_RECEITA, SISTEMAS, type Medicamento, type ModeloEnfermaria, type TipoReceita } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
@@ -241,16 +241,17 @@ function CartaoItem({ it, n, total, grupo, onMudar, onRemover, onMover }: { it: 
 
 const textoEnfermaria = (m: ModeloEnfermaria) => m.itens.map((it, i) => `${i + 1}. ${it.item}`).join('\n')
 
-/** Prescrição de enfermaria: modelos prontos (clínicos e pós-operatórios), com texto editável. */
+/** Prescrição: modelos prontos (enfermaria, pós-operatório e ambulatoriais), com texto editável. */
 function Enfermaria() {
-  const [modeloId, setModeloId] = useState(modelosEnfermaria[0].id)
-  const modelo = modelosEnfermaria.find((m) => m.id === modeloId) ?? modelosEnfermaria[0]
+  const todos = [...modelosEnfermaria, ...modelosAmbulatoriais]
+  const [modeloId, setModeloId] = useState(todos[0].id)
+  const modelo = todos.find((m) => m.id === modeloId) ?? todos[0]
   const [texto, setTexto] = useState(() => textoEnfermaria(modelo))
   const [copiado, setCopiado] = useState(false)
   const [abrirFontes, setAbrirFontes] = useState(false)
   const editado = texto !== textoEnfermaria(modelo)
   function escolher(id: string) {
-    const m = modelosEnfermaria.find((x) => x.id === id)
+    const m = todos.find((x) => x.id === id)
     if (!m) return
     if (editado && !window.confirm('Trocar de modelo apaga as suas edições. Continuar?')) return
     setModeloId(id)
@@ -262,6 +263,7 @@ function Enfermaria() {
   const grupos = [
     { nome: 'Clínica', itens: modelosEnfermaria.filter((m) => !m.id.startsWith('pos-op')) },
     { nome: 'Pós-operatório', itens: modelosEnfermaria.filter((m) => m.id.startsWith('pos-op')) },
+    { nome: 'Ambulatorial (VO)', itens: modelosAmbulatoriais },
   ]
   return (
     <div className="duas-colunas">

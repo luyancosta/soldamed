@@ -3070,3 +3070,94 @@ export const modelosEnfermaria: ModeloEnfermaria[] = [
     ],
   },
 ]
+
+/** Receitas ambulatoriais de antibiótico VO para infecções simples (fora da internação). Doses: guia Anvisa/HC-FMUSP (APS) e SBPT. */
+export const modelosAmbulatoriais: ModeloEnfermaria[] = [
+  {
+    id: 'amb-pielo-leve',
+    nome: 'Pielonefrite leve (VO)',
+    titulo: 'Ambulatorial: pielonefrite aguda leve, sem critério de internação e com via oral preservada',
+    itens: [
+      { item: 'Urina I e urocultura antes da 1ª dose', grupo: 'Exames', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Ciprofloxacino 500 mg VO 12/12h por 7 dias, ajustando pela urocultura', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa: levofloxacino 500–750 mg VO 1x/dia, pelo mesmo período', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Hidratação oral; dipirona 1 g VO 6/6h se febre ou dor', grupo: 'Sintomáticos' },
+      { item: 'Reavaliar em 48 h: melhora esperada em 24–48 h; sem melhora, pedir imagem para afastar obstrução ou abscesso', grupo: 'Retorno', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Voltar ou internar se vômitos que impedem a medicação, febre alta persistente, dor intensa ou sinais de sepse', grupo: 'Sinais de alarme', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+    ],
+  },
+  {
+    id: 'amb-cistite',
+    nome: 'Cistite não complicada',
+    titulo: 'Ambulatorial: cistite não complicada em mulher não gestante',
+    itens: [
+      { item: 'Fosfomicina 3 g VO, dose única', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa: nitrofurantoína 100 mg VO 6/6h por 3 a 5 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa: SMX-TMP 800/160 mg VO 12/12h por 3 dias, se o antibiograma local permitir', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Hidratação oral; dipirona 1 g VO 6/6h se dor', grupo: 'Sintomáticos' },
+      { item: 'Urocultura se sintomas persistentes, recorrentes ou sem resposta ao tratamento', grupo: 'Exames', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Voltar se febre, dor lombar ou vômitos: pensar em pielonefrite', grupo: 'Sinais de alarme', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+    ],
+  },
+  {
+    id: 'amb-faringoamigdalite',
+    nome: 'Faringoamigdalite',
+    titulo: 'Ambulatorial: faringoamigdalite estreptocócica (tratar quando houver critério clínico ou teste positivo)',
+    itens: [
+      { item: 'Penicilina benzatina 1.200.000 UI IM, dose única (≥30 kg; até 30 kg, 600.000 UI)', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa: amoxicilina 500 mg VO 8/8h por 10 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alergia à penicilina: azitromicina 500 mg VO 1x/dia por 5 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Dipirona 1 g VO 6/6h se febre ou dor de garganta; repouso e hidratação', grupo: 'Sintomáticos', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Retorno se dificuldade para engolir ou para respirar, febre que persiste ou manchas de sangue na garganta, ou sinais de complicação (abscesso)', grupo: 'Sinais de alarme' },
+    ],
+  },
+  {
+    id: 'amb-pneumonia-leve',
+    nome: 'Pneumonia leve',
+    titulo: 'Ambulatorial: pneumonia adquirida na comunidade, tratável em casa (CURB-65 0–1 ou CRB-65 0, SpO2 ≥92%)',
+    itens: [
+      { item: 'Amoxicilina 500 mg VO 8/8h por 5 a 7 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa para adulto previamente hígido: azitromicina 500 mg VO 1x/dia por 5 dias', grupo: 'Antibiótico', referencia: 'sbpt-pac-2018' },
+      { item: 'Com comorbidade ou antibiótico nos últimos 3 meses: amoxicilina + azitromicina ou levofloxacino 500–750 mg VO 1x/dia, por 5 a 7 dias', grupo: 'Antibiótico', referencia: 'sbpt-pac-2018' },
+      { item: 'Dipirona 1 g VO 6/6h se febre ou dor; hidratação oral e repouso', grupo: 'Sintomáticos' },
+      { item: 'Retorno em 48 a 72 h; internar se piora, saturação abaixo de 92%, confusão mental ou pressão baixa', grupo: 'Retorno', referencia: 'sbpt-pac-2018' },
+    ],
+  },
+  {
+    id: 'amb-erisipela-leve',
+    nome: 'Erisipela ou celulite leve',
+    titulo: 'Ambulatorial: erisipela ou celulite leve, sem sinais de sepse',
+    itens: [
+      { item: 'Cefalexina 1 g VO 6/6h por 5 a 7 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa: amoxicilina-clavulanato 500/125 mg VO 8/8h por 5 a 7 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Elevar o membro; tratar a porta de entrada (tinea pedis, úlcera, fissura)', grupo: 'Cuidados', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Dipirona 1 g VO 6/6h se dor ou febre', grupo: 'Sintomáticos' },
+      { item: 'Retorno em 48 a 72 h; internar se sepse, progressão rápida, dor desproporcional ou sinais de infecção necrotizante', grupo: 'Sinais de alarme', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+    ],
+  },
+  {
+    id: 'amb-mordedura',
+    nome: 'Mordedura de cão ou gato',
+    titulo: 'Ambulatorial: mordedura de cão ou gato, com ou sem infecção',
+    itens: [
+      { item: 'Lavar e irrigar a ferida com bastante soro; avaliar a gravidade', grupo: 'Cuidados', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Ferida superficial sem infecção: sem antibiótico. Ferida profunda sem infecção: amoxicilina-clavulanato 500/125 mg VO 8/8h por 3 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Ferida infectada: amoxicilina-clavulanato 500/125 mg VO 8/8h por 5 a 7 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alergia a penicilina: clindamicina 300–450 mg VO 8/8h + SMX-TMP 800/160 mg VO 12/12h (preferida) ou + ciprofloxacino', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Tétano conforme a vacinação; soro antitetânico 250 UI IM se menos de 3 doses', grupo: 'Profilaxia', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Raiva: conduta conforme a observação do animal (10 dias) e a gravidade da ferida; acionar a vigilância', grupo: 'Profilaxia', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+    ],
+  },
+  {
+    id: 'amb-itu-gestacao',
+    nome: 'ITU na gestação',
+    titulo: 'Ambulatorial: bacteriúria ou cistite na gestação, sem febre nem dor lombar',
+    itens: [
+      { item: 'Urina I e urocultura antes da 1ª dose', grupo: 'Exames', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Cefalexina 500 mg VO 6/6h por 5 a 7 dias', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Alternativa: amoxicilina 500 mg VO 8/8h por 5 a 7 dias, ou fosfomicina 3 g VO, dose única', grupo: 'Antibiótico', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Bacteriúria assintomática também se trata na gestação', grupo: 'Conduta', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+      { item: 'Febre ou dor lombar: pielonefrite na gestação, internar (ver a aba Pielonefrite)', grupo: 'Sinais de alarme', referencia: 'hcfmusp-antimicrobianos-aps-2024' },
+    ],
+  },
+]
