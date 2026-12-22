@@ -122,14 +122,14 @@ export const flashcards: Flashcard[] = [
     tema: 'Hipotireoidismo',
     pergunta: 'Como tomar a levotiroxina, e quando dosar o TSH de novo?',
     resposta: 'Em jejum, só com água, longe de cálcio, ferro e antiácidos. TSH 6–8 semanas após iniciar ou mudar a dose.',
-    referencia: 'amb-hipotireoidismo',
+    referencia: 'sbem-hipotireoidismo-2013',
   },
   {
     id: 'hipotireo-subclinico',
     tema: 'Hipotireoidismo',
     pergunta: 'Quando tratar o hipotireoidismo subclínico?',
     resposta: 'Quando o TSH persiste acima de 10 mU/L.',
-    referencia: 'amb-hipotireoidismo',
+    referencia: 'sbem-hipotireoidismo-2013',
   },
   {
     id: 'graves-gestacao',

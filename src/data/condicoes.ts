@@ -289,15 +289,15 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Tratamento',
         itens: [
-          'Dose plena em adulto jovem ≈1,2–1,7 mcg/kg/dia (média perto de 112 mcg).',
-          'Idosos e cardiopatas: começar baixo e subir devagar.',
+          'Dose plena abaixo de 60 anos: 1,6–1,8 mcg/kg/dia, pelo peso ideal.',
+          'Idoso frágil e coronariopata: começar com 12,5–25 mcg/dia e subir a cada 15–30 dias.',
           'Tomar em jejum, só com água, longe de cálcio, ferro e antiácidos.',
           'Subclínico: tratar quando o TSH persiste acima de 10 mU/L.',
         ],
       },
       { titulo: 'Seguimento', itens: ['TSH 6–8 semanas após iniciar ou mudar a dose; depois, 1 vez por ano.'] },
     ],
-    referencias: ['amb-hipotireoidismo'],
+    referencias: ['sbem-hipotireoidismo-2013', 'sms-sp-hipotireoidismo-2024'],
     harrison: 'cap. 376 (Hipotireoidismo)',
   },
   {

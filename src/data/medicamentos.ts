@@ -514,10 +514,10 @@ export const medicamentos: Medicamento[] = [
     continuo: true,
     porque: {
       classe: 'Hormônio tireoidiano (reposição no hipotireoidismo).',
-      doseUsual: 'Dose plena em adulto jovem ~1,2–1,7 mcg/kg/dia; idosos e cardiopatas começam baixo (ex.: 25–50 mcg) e sobem devagar. Dosar TSH 6–8 semanas após cada ajuste.',
+      doseUsual: 'Dose plena abaixo de 60 anos: 1,6–1,8 mcg/kg/dia (peso ideal). Idoso frágil e coronariopata: começar com 12,5–25 mcg e subir a cada 15–30 dias. Dosar TSH 6–8 semanas após cada ajuste.',
       atencao: 'Não tomar junto com cálcio, ferro ou antiácidos (separar horas). Palpitação ou dor no peito ao aumentar: reavaliar.',
     },
-    referencia: 'amb-hipotireoidismo',
+    referencia: 'sbem-hipotireoidismo-2013',
   },
   {
     id: 'metimazol-10',
@@ -1739,7 +1739,7 @@ export const medicamentos: Medicamento[] = [
     nome: 'Aciclovir 800 mg',
     categoria: 'Herpes-zóster',
     quantidade: '35 comprimidos',
-    posologia: 'Tomar 1 comprimido 5 vezes ao dia, a cada 4 horas (inclusive à noite), por 7 dias. Começar o quanto antes, de preferência nas primeiras 24 a 72 horas após as bolhas aparecerem. Beber bastante água.',
+    posologia: 'Tomar 1 comprimido 5 vezes ao dia, a cada 4 horas durante o dia, pulando a dose da madrugada (ex.: 6h, 10h, 14h, 18h e 22h), por 7 dias. Começar o quanto antes, de preferência nas primeiras 24 a 72 horas após as bolhas aparecerem. Beber bastante água.',
     periodos: [],
     comprimidos: 1,
     continuo: false,
@@ -2067,7 +2067,7 @@ export const medicamentos: Medicamento[] = [
     dias: 7,
     porque: {
       classe: 'Antiemético antagonista da dopamina periférico.',
-      doseUsual: 'Adultos: 10 mg até 3 vezes ao dia antes das refeições, podendo repetir ao deitar; máximo de 40 mg por dia (bula).',
+      doseUsual: 'Adultos: 10 mg até 3 vezes ao dia antes das refeições (30 mg/dia é o usual); máximo de 40 mg por dia. Usar a menor dose eficaz (bula).',
       atencao: 'Pode prolongar o intervalo QT: evitar em arritmias e com outros fármacos que prolongam o QT. Não usar em menores de 35 kg. Conferir na bula as contraindicações antes de prescrever.',
     },
     referencia: 'bula-domperidona',

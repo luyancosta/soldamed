@@ -149,8 +149,8 @@ export function faixaDopamina(pesoKg?: number) {
 // Edema agudo de pulmão (SBC IC 2026; protocolo HC-FMRP-USP)
 export const EAP = {
   furosemidaVirgemMg: [20, 40] as const,
-  nitroglicerinaMcgMin: [5, 200] as const,
-  nitroprussiatoMcgKgMin: [0.5, 10] as const,
+  nitroglicerinaMcgMin: [10, 200] as const,
+  nitroprussiatoMcgKgMin: [0.3, 5] as const,
   morfinaMg: [1, 3] as const,
 }
 /** Quem já usa furosemida: dose IV de 1 a 2 vezes a dose oral diária. */

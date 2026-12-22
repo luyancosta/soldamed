@@ -672,8 +672,9 @@ function EdemaPulmao() {
       </ul>
       <div className="rotulo">Vasodilatador (só com pressão adequada)</div>
       <ul>
-        <li>Nitroglicerina IV {EAP.nitroglicerinaMcgMin[0]} a {EAP.nitroglicerinaMcgMin[1]} mcg/min, diluída em SF. Escolha se houver suspeita de síndrome coronariana aguda.</li>
-        <li>Nitroprussiato {fmt(EAP.nitroprussiatoMcgKgMin[0])} a {EAP.nitroprussiatoMcgKgMin[1]} mcg/kg/min, em SG 5%, com frasco e equipo protegidos da luz. Melhor opção no EAP hipertensivo.</li>
+        <li>Nitroglicerina IV {EAP.nitroglicerinaMcgMin[0]} a {EAP.nitroglicerinaMcgMin[1]} mcg/min, diluída em SF, subindo 10 a 20 a cada 15 minutos. Escolha se houver suspeita de síndrome coronariana aguda.</li>
+        <li>Nitroprussiato {fmt(EAP.nitroprussiatoMcgKgMin[0])} a {EAP.nitroprussiatoMcgKgMin[1]} mcg/kg/min, em SG 5%, com frasco e equipo protegidos da luz, subindo 0,3 a 0,5 a cada 15 minutos. Melhor opção no EAP hipertensivo.</li>
+        <li>O Ministério da Saúde aceita vasodilatador com PAS a partir de 85 mmHg, com alvo de 110 a 130.</li>
       </ul>
       <div className="rotulo">Diurético</div>
       <ul>
@@ -687,6 +688,7 @@ function EdemaPulmao() {
           <div className="resultado-rotulo">Furosemida IV: {fmt(usuario.min, 0)} a {fmt(usuario.max, 0)} mg</div>
         </div>
       ) : null}
+      <Fonte id="ms-linha-ic" />
       <Fonte id="sbc-ic-2026" />
       <Fonte id="hcrp-eap" />
     </>
@@ -854,7 +856,7 @@ function DisseccaoAorta() {
       <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>A suspeita contraindica fibrinolítico, mesmo com supra de ST (o flap pode ocluir o óstio coronário). Não usar D-dímero para descartar.</div></div>
       <div className="rotulo">Metas</div>
       <ul>
-        <li>Frequência cardíaca abaixo de 60 bpm e PAS abaixo de 120 mmHg.</li>
+        <li>Frequência cardíaca abaixo de 60 bpm e PAS entre 90 e 120 mmHg, em 20 minutos.</li>
         <li>Analgesia com opioide.</li>
       </ul>
       <div className="rotulo">1. Betabloqueador primeiro</div>
@@ -865,7 +867,7 @@ function DisseccaoAorta() {
       </ul>
       <div className="rotulo">2. Só depois, vasodilatador</div>
       <ul>
-        <li>Nitroprussiato 0,5 a 10 mcg/kg/min, em SG 5% protegido da luz.</li>
+        <li>Nitroprussiato: começar com 0,25 a 0,5 mcg/kg/min e subir até a meta (máx. 10), em SG 5% protegido da luz.</li>
         <li>Vasodilatar antes do betabloqueador pode acelerar a FC e fazer a dissecção progredir.</li>
       </ul>
       <div className="rotulo">Tipo A ou tipo B</div>
@@ -873,8 +875,8 @@ function DisseccaoAorta() {
         <li>Stanford A (aorta ascendente): cirurgia de urgência.</li>
         <li>Stanford B: tratamento clínico; cirurgia se houver dor que não cede, isquemia de membro, acometimento renal com insuficiência renal, progressão da dissecção ou expansão da aorta.</li>
       </ul>
+      <Fonte id="sbc-ha-2025" />
       <Fonte id="hcrp-sindromes-aorticas" />
-      <Fonte id="hcrp-eap" />
     </>
   )
 }
@@ -1520,7 +1522,7 @@ function Snm() {
         <li>Suspender o fármaco. UTI, resfriamento rápido, hidratação e correção dos eletrólitos.</li>
         <li>Benzodiazepínico para agitação e rigidez leve.</li>
         <li>Bromocriptina 2,5 a 10 mg VO ou por sonda de 8/8h, ou amantadina.</li>
-        <li>Dantroleno IV 1 a 2 mg/kg, repetível, se a rigidez progride ou persiste ou se a hipertermia é importante.</li>
+        <li>Dantroleno IV 1 a 2 mg/kg, repetível (máx. 10 mg/kg/dia), se a rigidez progride ou persiste ou se a hipertermia é importante.</li>
         <li>Refratário, sobretudo com catatonia: eletroconvulsoterapia.</li>
       </ul>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
@@ -2252,8 +2254,8 @@ function CriseAsma() {
         <li>Salbutamol spray (100 mcg) com espaçador: 4 a 10 jatos a cada 20 minutos na 1ª hora; depois 4 a 10 jatos a cada 3 a 4 horas ou 6 a 10 a cada 1 a 2 horas, conforme a resposta.</li>
         <li>Resposta insuficiente ao salbutamol: associar ipratrópio 0,5 mg nebulizado a cada 20 minutos por até 3 doses.</li>
         <li>Prednisolona ou prednisona 40 a 50 mg/dia por 5 a 7 dias; sem desmame se for menos de 2 semanas.</li>
-        <li>Oxigênio para saturação acima de 90% (o protocolo do HC de Ribeirão Preto usa acima de 92%).</li>
-        <li>Grave que não responde: sulfato de magnésio 1 a 2 g IV em 30 minutos.</li>
+        <li>Oxigênio para saturação acima de 90%.</li>
+        <li>Grave que não responde: sulfato de magnésio 2 g em 50 mL de SF, IV em 20 minutos. Criança acima de 6 anos: 25 a 75 mg/kg (máx. 2 g).</li>
       </ul>
       <div className="rotulo">Criança de 6 a 11 anos</div>
       <Campo rotulo="Peso da criança" valor={peso} onChange={setPeso} unidade="kg" />
@@ -2272,7 +2274,7 @@ function CriseAsma() {
       </ul>
       <Fonte id="pcdt-asma-2026" />
       <Fonte id="msd-asma-crise" />
-      <Fonte id="hcrp-asma-2017" />
+      <Fonte id="ms-linha-asma" />
     </>
   )
 }
@@ -2703,7 +2705,7 @@ function PbeAscite() {
       ) : null}
       <div className="rotulo">Tratamento da PBE</div>
       <ul>
-        <li>Ceftriaxona ou cefotaxima IV por pelo menos 5 dias e até o líquido ter menos de 250 PMN. Ceftriaxona nos estudos: 2 g de 24/24h ou 1 g de 12/12h.</li>
+        <li>Ceftriaxona ou cefotaxima IV por pelo menos 5 dias e até o líquido ter menos de 250 PMN. Ceftriaxona: 1 g de 12/12h.</li>
         <li>Adquirida no hospital: piperacilina-tazobactam com daptomicina, ou meropenem.</li>
         <li>Flora mista na cultura sugere perfuração (peritonite secundária).</li>
       </ul>
@@ -2729,7 +2731,7 @@ function PbeAscite() {
       </ul>
       <Fonte id="msd-pbe" />
       <Fonte id="msd-ascite" />
-      <Fonte id="ceftriaxona-pbe-2014" />
+      <Fonte id="fmrp-pbe" />
     </>
   )
 }
@@ -3137,6 +3139,12 @@ function OtiteMediaAguda() {
   )
 }
 
+const ESQUEMA_EPIDIDIMITE = [
+  { dose: 'Ceftriaxona 500 mg IM dose única + doxiciclina 100 mg VO de 12/12h por 14 dias', nota: 'Testar para outras IST e tratar as parcerias. Encaminhar à APS.' },
+  { dose: 'Ceftriaxona 500 mg a 1 g IM dose única + levofloxacino 500 mg VO 1 vez ao dia por 10 a 14 dias', nota: 'O levofloxacino cobre clamídia e entéricos; a ceftriaxona cobre o gonococo. Tratar as parcerias.' },
+  { dose: 'Levofloxacino 500 mg VO 1 vez ao dia por 10 a 14 dias', nota: 'Colher urocultura. Se não der para afastar gonorreia, somar ceftriaxona em dose única (o Manual MSD já associa de rotina).' },
+]
+
 function Orquiepididimite() {
   const [perfil, setPerfil] = useState<number | null>(null)
   return (
@@ -3147,11 +3155,11 @@ function Orquiepididimite() {
         <li>Orquiepididimite: dor de início gradual, sintomas urinários, sinal de Prehn positivo (alívio ao elevar o testículo) e reflexo cremastérico presente.</li>
         <li>Abaixo de 35 anos predominam gonococo e clamídia; acima de 35, bacilos gram-negativos, em geral com alteração urológica, sonda ou procedimento recente.</li>
       </ul>
-      <Opcoes titulo="Origem provável" opcoes={['IST: adulto jovem sexualmente ativo', 'Entérica: acima de 35 anos, sonda, procedimento urológico ou sexo anal insertivo']} valor={perfil} onChange={setPerfil} />
+      <Opcoes titulo="Origem provável" opcoes={['IST: adulto jovem sexualmente ativo', 'IST e entérica: sexo anal insertivo', 'Só entérica: acima de 35 anos sem risco de IST, sonda ou procedimento urológico']} valor={perfil} onChange={setPerfil} />
       {perfil !== null ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
-          <div className="resultado-rotulo">{perfil === 0 ? 'Ceftriaxona 500 mg IM dose única + doxiciclina 100 mg VO de 12/12h por 14 dias' : 'Levofloxacino 500 mg VO 1 vez ao dia por 10 a 14 dias + ceftriaxona 1 g IM ou IV dose única'}</div>
-          <div style={ESTILO_LINHAS}><span>{perfil === 0 ? 'Doxiciclina é a preferida quando se suspeita de gonococo ou clamídia. Encaminhar à APS.' : 'Levofloxacino com dose única de ceftriaxona é o preferido no sexo anal ou com suspeita de entéricos.'}</span></div>
+          <div className="resultado-rotulo">{ESQUEMA_EPIDIDIMITE[perfil].dose}</div>
+          <div style={ESTILO_LINHAS}><span>{ESQUEMA_EPIDIDIMITE[perfil].nota}</span></div>
         </div>
       ) : null}
       <ul>

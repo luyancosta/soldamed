@@ -350,19 +350,6 @@
     "area": "Endocrinologia"
   },
   {
-    "id": "amb-hipotireoidismo",
-    "titulo": "Hipotireoidismo: tratamento",
-    "orgao": "AMB / SBEM (Projeto Diretrizes)",
-    "ano": 0,
-    "citacao": "Projeto Diretrizes AMB, Sociedade Brasileira de Endocrinologia e Metabologia",
-    "doi": "",
-    "url": "https://amb.org.br/files/ans/hipotireoidismo-tratamento.pdf",
-    "verificadoEm": "2026-12-14",
-    "observacao": "Levotiroxina: adulto jovem 1,2–1,7 mcg/kg/dia (média ~112 mcg/dia); idosos 1–1,5 mcg/kg/dia, começando com dose baixa. Manter a mesma marca. TSH 6–8 semanas após ajuste. Subclínico: tratar se TSH >10 (Consenso SBEM 2013).",
-    "pendente": "Documento do Projeto Diretrizes sem data clara: procurar posicionamento mais recente da SBEM sobre hipotireoidismo.",
-    "area": "Endocrinologia"
-  },
-  {
     "id": "sbem-hipertireoidismo-2013",
     "titulo": "Consenso brasileiro para o diagnóstico e tratamento do hipertireoidismo",
     "orgao": "SBEM (Departamento de Tireoide)",
@@ -479,10 +466,9 @@
     "citacao": "Bordini CA et al. Arq Neuropsiquiatr. 2016;74(3):262-71",
     "doi": "10.1590/0004-282X2015021",
     "url": "https://doi.org/10.1590/0004-282X2015021",
-    "verificadoEm": "2026-12-14",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "Dipirona 1–2 g por crise; paracetamol 1 g (máx. 4 g/dia). Sumatriptano VO 50 mg, 100 mg se resposta insatisfatória, repetir após 2 h, máx. 200 mg/dia; SC 6 mg (máx. 20 mg/dia). Rizatriptano 10 mg (máx. 30 mg/dia). Triptanos contraindicados em doença coronariana, AVC isquêmico, aura de tronco, hemiplégica ou prolongada, e com ergóticos. Evitar opioides.",
-    "pendente": "Consenso de 2016: acompanhar atualização da SBCe para a crise."
+    "observacao": "Dipirona 1–2 g por crise; paracetamol 1 g (máx. 4 g/dia). Sumatriptano VO 50 mg, 100 mg se resposta insatisfatória, repetir após 2 h, máx. 200 mg/dia; SC 6 mg (máx. 20 mg/dia). Rizatriptano 10 mg (máx. 30 mg/dia). Triptanos contraindicados em doença coronariana, AVC isquêmico, aura de tronco, hemiplégica ou prolongada, e com ergóticos. Evitar opioides. É a diretriz brasileira para a crise; o Ministério da Saúde não tem protocolo próprio de enxaqueca. No pronto-socorro, ver também a recomendação ABN/SBCe."
   },
   {
     "id": "sbce-profilaxia-2022",
@@ -626,10 +612,9 @@
     "citacao": "Guimarães FMG. Rev Bras Med Fam Comunidade. 2017;12(39):1-8",
     "doi": "10.5712/rbmfc12(39)1445",
     "url": "https://rbmfc.org.br/rbmfc/article/view/1445",
-    "verificadoEm": "2026-12-15",
+    "verificadoEm": "2026-12-22",
     "area": "Reumatologia",
-    "observacao": "Crise: colchicina 1 mg + 0,5 mg 1 h depois; após 12 h, 0,5 mg 3x/dia até resolver (metade se TFG <50; evitar se <30); naproxeno 500 mg 12/12h ou indometacina 50 mg 8/8h; prednisona 30–35 mg/dia por 5 dias; corticoide intra-articular em 1–2 articulações após excluir artrite séptica. Profilaxia: colchicina 0,5–1 mg/dia (ou naproxeno 250 mg 12/12h; prednisona ≤10 mg/dia) por ≥6 meses e ≥3 meses após a meta. Alopurinol 100 mg/dia, +100 mg a cada 2–5 semanas; refratários 600–800 mg/dia. Meta <6 mg/dL (<5 se tofos). Indicações de hipouricemiante: tofos, ≥2 crises/ano, litíase, DRC 2–5; considerar após 1ª crise se <40 anos, urato >8 ou comorbidades.",
-    "pendente": "Revisão de 2017. Procurar diretriz da SBR específica de tratamento da gota."
+    "observacao": "Crise: colchicina 1 mg + 0,5 mg 1 h depois; após 12 h, 0,5 mg 3x/dia até resolver (metade se TFG <50; evitar se <30); naproxeno 500 mg 12/12h ou indometacina 50 mg 8/8h; prednisona 30–35 mg/dia por 5 dias; corticoide intra-articular em 1–2 articulações após excluir artrite séptica. Profilaxia: colchicina 0,5–1 mg/dia (ou naproxeno 250 mg 12/12h; prednisona ≤10 mg/dia) por ≥6 meses e ≥3 meses após a meta. Alopurinol 100 mg/dia, +100 mg a cada 2–5 semanas; refratários 600–800 mg/dia. Meta <6 mg/dL (<5 se tofos). Indicações de hipouricemiante: tofos, ≥2 crises/ano, litíase, DRC 2–5; considerar após 1ª crise se <40 anos, urato >8 ou comorbidades. A dose da crise e a do alopurinol conferem com o Livro da SBR (2ª ed.) e com a revisão da Revista Brasileira de Reumatologia. Não há protocolo do Ministério da Saúde para gota."
   },
   {
     "id": "telessauders-gota",
@@ -639,10 +624,9 @@
     "citacao": "TelessaúdeRS-UFRGS. Pergunta da semana",
     "doi": "",
     "url": "https://www.ufrgs.br/telessauders/?p=2761",
-    "verificadoEm": "2026-12-15",
+    "verificadoEm": "2026-12-22",
     "area": "Reumatologia",
-    "observacao": "Alopurinol 2–4 semanas após a crise, com profilaxia (de preferência colchicina) iniciada 2 semanas antes e mantida 3–6 meses após estabilizar o urato. Início 100 mg/dia, +100 mg a cada 2–4 semanas, mínimo 300 mg; até a meta (<6, ou <5 com tofos) ou 800 mg/dia. DRC grau IV: começar com 50 mg, aumentos de 50 mg a cada 3–5 semanas. Ácido úrico, hemograma e transaminases mensais no início.",
-    "pendente": "Confirmar a data de publicação."
+    "observacao": "Alopurinol 2–4 semanas após a crise, com profilaxia (de preferência colchicina) iniciada 2 semanas antes e mantida 3–6 meses após estabilizar o urato. Início 100 mg/dia, +100 mg a cada 2–4 semanas, mínimo 300 mg; até a meta (<6, ou <5 com tofos) ou 800 mg/dia. DRC grau IV: começar com 50 mg, aumentos de 50 mg a cada 3–5 semanas. Ácido úrico, hemograma e transaminases mensais no início. A página não informa a data; as doses conferem com as outras fontes de gota do app."
   },
   {
     "id": "sbr-sbpc-urato-2024",
@@ -823,10 +807,9 @@
     "citacao": "Protocolo assistencial, HC-FMRP-USP",
     "doi": "",
     "url": "https://sites.usp.br/dcdrp/wp-content/uploads/sites/273/2017/05/protocolopbe.pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Diagnóstico: neutrófilos >250/mm³ no líquido ascítico (em ascite hemorrágica, descontar 1 neutrófilo para cada 250 hemácias). Tratamento: ceftriaxona 1 g IV 12/12h por 5 dias + albumina 1,5 g/kg (máx. 150 g) no 1º dia e 1 g/kg (máx. 100 g) no 3º dia.",
-    "pendente": "Protocolo institucional de 2017; conferir se há versão mais nova."
+    "observacao": "Diagnóstico: neutrófilos >250/mm³ no líquido ascítico (em ascite hemorrágica, descontar 1 neutrófilo para cada 250 hemácias). Tratamento: ceftriaxona 1 g IV 12/12h por 5 dias + albumina 1,5 g/kg (máx. 150 g) no 1º dia e 1 g/kg (máx. 100 g) no 3º dia. É a fonte brasileira do app para a dose de ceftriaxona e de albumina na PBE; não achei versão mais nova."
   },
   {
     "id": "hu-ufgd-ira-cirrose-2023",
@@ -995,10 +978,9 @@
     "citacao": "SMS-SP. Nota Técnica nº 01/2026, janeiro de 2026",
     "doi": "",
     "url": "https://coleta.prefeitura.sp.gov.br/documents/d/saude/nota-tecnica-naltrexona-no-ambito-do-programa-modera-sp-pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "Naltrexona 50 mg/dia VO por até 12 semanas no transtorno por uso de álcool moderado a grave. Contraindicada com opioide (exigir 7–10 dias sem opioide), hepatite aguda ou insuficiência hepática, gestação, amamentação e <18 anos. TGO/TGP, GGT e sorologias antes; TGO/TGP ou GGT >2x o normal contraindicam; enzimas mensais.",
-    "pendente": "Documento municipal. A Linha de Cuidado do MS para transtorno do uso de álcool no adulto não foi lida diretamente."
+    "observacao": "Naltrexona 50 mg/dia VO por até 12 semanas no transtorno por uso de álcool moderado a grave. Contraindicada com opioide (exigir 7–10 dias sem opioide), hepatite aguda ou insuficiência hepática, gestação, amamentação e <18 anos. TGO/TGP, GGT e sorologias antes; TGO/TGP ou GGT >2x o normal contraindicam; enzimas mensais. O Ministério da Saúde não fixa dose de naltrexona; o protocolo do DF usa os mesmos 50 mg/dia."
   },
   {
     "id": "abs-insonia-2023",
@@ -1020,10 +1002,9 @@
     "citacao": "Sociedade Brasileira de Cardiologia. Arq Bras Cardiol. 2025;122(9):e20250619",
     "doi": "10.36660/abc.20250619",
     "url": "https://www.scielo.br/j/abc/a/GKTmBKCfKXHmSdYCnyJv9PC/",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "AAS 75–100 mg/dia; estatina de alta intensidade com LDL <50 mg/dL e queda >50% (<40 se 2º evento em 2 anos); ezetimiba se não atingir. Betabloqueador (FC de repouso 55–60) e/ou bloqueador de canal de cálcio, escolha individualizada e combinação precoce; nitrato SL até 15 mg em 15 min; nitrato de longa ação com intervalo de 10–14 h; trimetazidina 35 mg 2x/dia (TFG <60: 1x/dia; <30: não usar); ivabradina 5 → 7,5 mg 2x/dia (só FC ≥70); ranolazina 500 → 1.000 mg 2x/dia. Colchicina 0,5 mg/dia no alto risco apesar da terapia otimizada. IECA/BRA se HAS, FEVE <40%, diabetes ou DRC. PA <130/80 (evitar <120/70). Após stent: AAS + clopidogrel ~6 meses (3 se alto risco de sangramento). Probabilidade pré-teste 15–85%: teste funcional ou anatômico.",
-    "pendente": "As tabelas com classe e nível de evidência não foram lidas (aparecem como imagens)."
+    "observacao": "AAS 75–100 mg/dia; estatina de alta intensidade com LDL <50 mg/dL e queda >50% (<40 se 2º evento em 2 anos); ezetimiba se não atingir. Betabloqueador (FC de repouso 55–60) e/ou bloqueador de canal de cálcio, escolha individualizada e combinação precoce; nitrato SL até 15 mg em 15 min; nitrato de longa ação com intervalo de 10–14 h; trimetazidina 35 mg 2x/dia (TFG <60: 1x/dia; <30: não usar); ivabradina 5 → 7,5 mg 2x/dia (só FC ≥70); ranolazina 500 → 1.000 mg 2x/dia. Colchicina 0,5 mg/dia no alto risco apesar da terapia otimizada. IECA/BRA se HAS, FEVE <40%, diabetes ou DRC. PA <130/80 (evitar <120/70). Após stent: AAS + clopidogrel ~6 meses (3 se alto risco de sangramento). Probabilidade pré-teste 15–85%: teste funcional ou anatômico. O app não informa classe nem nível de evidência desta diretriz."
   },
   {
     "id": "sbpt-tep-2025",
@@ -1033,10 +1014,9 @@
     "citacao": "Amado VM, Fernandes CJCS, Salibe-Filho W, et al. J Bras Pneumol. 2025;e20240314",
     "doi": "10.36416/1806-3756/e20240314",
     "url": "https://jornaldepneumologia.com.br/details/4090/en-US",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Pneumologia",
-    "observacao": "DOAC por pelo menos 3–6 meses em vez de varfarina (forte). Evitar DOAC na síndrome antifosfolípide (varfarina), gestação e amamentação (HBPM) e ClCr ≤30 (exceto apixabana). TEP não provocado: anticoagulação estendida após 3 meses, dose reduzida é alternativa; fator transitório maior: parar em 3 meses. Baixo risco: tratamento em casa. Risco intermediário-alto (disfunção de VD + troponina ou BNP): não trombolisar de rotina. Alto risco: trombólise sistêmica (alteplase 100 mg em 2 h). Câncer: DOAC preferido à HBPM, mínimo 6 meses.",
-    "pendente": "Volume da revista não confirmado."
+    "observacao": "DOAC por pelo menos 3–6 meses em vez de varfarina (forte). Evitar DOAC na síndrome antifosfolípide (varfarina), gestação e amamentação (HBPM) e ClCr ≤30 (exceto apixabana). TEP não provocado: anticoagulação estendida após 3 meses, dose reduzida é alternativa; fator transitório maior: parar em 3 meses. Baixo risco: tratamento em casa. Risco intermediário-alto (disfunção de VD + troponina ou BNP): não trombolisar de rotina. Alto risco: trombólise sistêmica (alteplase 100 mg em 2 h). Câncer: DOAC preferido à HBPM, mínimo 6 meses."
   },
   {
     "id": "ufc-tep-2017",
@@ -1092,14 +1072,13 @@
     "id": "ms-herpes-zoster-2026",
     "titulo": "Herpes (Cobreiro) – tratamento",
     "orgao": "Ministério da Saúde (Saúde de A a Z)",
-    "ano": 2026,
+    "ano": 0,
     "citacao": "Ministério da Saúde, página Herpes (Cobreiro): tratamento. Data da página não confirmada",
     "doi": "",
     "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/herpes/tratamento",
-    "verificadoEm": "2026-12-17",
+    "verificadoEm": "2026-12-22",
     "area": "Dermatologia",
-    "observacao": "Adultos sem imunocomprometimento: aciclovir 800 mg VO 5x/dia por 7 dias; efeito maior se iniciado nas primeiras 24 h; antiviral em até 72 h do rash reduz neuralgia pós-herpética. Imunocomprometido: aciclovir EV. A página não cita valaciclovir.",
-    "pendente": "Data da página não confirmada."
+    "observacao": "Adultos sem imunocomprometimento: aciclovir 800 mg VO 5x/dia por 7 dias; efeito maior se iniciado nas primeiras 24 h; antiviral em até 72 h do rash reduz neuralgia pós-herpética. Imunocomprometido: aciclovir EV. A página não cita valaciclovir. Mesma dose no capítulo varicela/herpes-zóster do Guia de Vigilância em Saúde. As 5 tomadas são de 4 em 4 horas, pulando a da madrugada."
   },
   {
     "id": "ms-nt-222-2025-contracepcao",
@@ -1344,11 +1323,10 @@
     "ano": 2025,
     "citacao": "Bulas de domperidona 10 mg (EMS, Eurofarma/Domperix, Multilab, Ranbaxy) e relatório do PRAC da EMA sobre restrição de dose",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-18",
+    "url": "https://bulas-hm.eurofarma.com.br/storage/etc/bula_externa_healthcare_227.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "10 mg até 3 vezes ao dia, máximo de 40 mg por dia; náusea aguda por no máximo 1 semana. A EMA restringiu a dose máxima em adultos.",
-    "pendente": "Conferir a versão vigente da bula e eventual restrição da Anvisa. Verificar a orientação sobre QT."
+    "observacao": "10 mg até 3 vezes ao dia, máximo de 40 mg por dia; náusea aguda por no máximo 1 semana. A EMA restringiu a dose máxima em adultos. Dose típica de 30 mg/dia, máximo de 40 mg; até 1 semana na náusea aguda."
   },
   {
     "id": "bula-dimenidrinato",
@@ -1619,15 +1597,14 @@
   },
   {
     "id": "anvisa-portaria-344-listas",
-    "titulo": "Portaria SVS/MS 344/1998 – Anexo I (listas de substâncias sujeitas a controle especial), atualização pela RDC 936/2024",
+    "titulo": "Portaria SVS/MS 344/1998 – Anexo I (listas de substâncias sujeitas a controle especial), RDC nº 1.036/2026",
     "orgao": "Anvisa",
-    "ano": 2024,
+    "ano": 2026,
     "citacao": "Anvisa. Atualização do Anexo I da Portaria SVS/MS nº 344/1998 (RDC nº 936/2024)",
     "doi": "",
-    "url": "https://antigo.anvisa.gov.br/documents/10181/6908313/RDC_936_2024_.pdf/4a3f7ccd-450d-4338-9b16-5d68681dec29",
-    "verificadoEm": "2026-12-18",
-    "observacao": "Lista C1 (Receita de Controle Especial em 2 vias): amitriptilina, carbamazepina, ácido valproico, fluoxetina, sertralina, escitalopram, lítio, trazodona, naltrexona, donepezila, memantina, pramipexol, gabapentina, fenitoína. Lista B1 (Notificação de Receita B): diazepam, zolpidem; fenobarbital está na B1, mas o adendo 2 manda os barbitúricos anticonvulsivantes para a Receita de Controle Especial em 2 vias. Tramadol: Lista A2; preparações com até 100 mg por unidade usam Receita de Controle Especial em 2 vias.",
-    "pendente": "Houve atualizações em 2026 (RDC 1.011, 1.017, 1.021, 1.023 e, segundo um portal, a RDC 1.036, de 09/07/2026). As que li mudaram outras substâncias; falta conferir cada remédio do app na lista vigente."
+    "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/lista-substancias",
+    "verificadoEm": "2026-12-22",
+    "observacao": "Lista C1 (Receita de Controle Especial em 2 vias): amitriptilina, carbamazepina, ácido valproico, fluoxetina, sertralina, escitalopram, lítio, trazodona, naltrexona, donepezila, memantina, pramipexol, gabapentina, fenitoína. Lista B1 (Notificação de Receita B): diazepam, zolpidem; fenobarbital está na B1, mas o adendo 2 manda os barbitúricos anticonvulsivantes para a Receita de Controle Especial em 2 vias. Tramadol: Lista A2; preparações com até 100 mg por unidade usam Receita de Controle Especial em 2 vias. Conferido remédio por remédio na RDC 1.011/2026; as atualizações seguintes, até a RDC 1.036 (09/07/2026, vigente), mexeram em outras substâncias."
   },
   {
     "id": "anvisa-rdc-1000-2025",
@@ -1685,10 +1662,9 @@
     "citacao": "Zancaner LF, Catto LFB. Revista Qualidade HC, HCFMRP-USP",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/173/173.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "VNI: CPAP 5 a 10, BiPAP com EPAP 5 a 10 e IPAP até 15; reavaliar em 30 a 120 min; contraindicações listadas. Nitroglicerina 5 a 200 mcg/min (escolha na SCA); nitroprussiato 0,5 a 10 mcg/kg/min, protegido da luz (EAP hipertensivo); morfina 1 a 3 mg, não necessária em todos os casos.",
-    "pendente": "Protocolo de 2017 (validade até 2018): a furosemida segue a Diretriz de IC da SBC 2026; conferir VNI e vasodilatadores contra fonte mais recente."
+    "observacao": "VNI: CPAP 5 a 10, BiPAP com EPAP 5 a 10 e IPAP até 15; reavaliar em 30 a 120 min; contraindicações listadas. Nitroglicerina 5 a 200 mcg/min (escolha na SCA); nitroprussiato 0,5 a 10 mcg/kg/min, protegido da luz (EAP hipertensivo); morfina 1 a 3 mg, não necessária em todos os casos. Usado só para os parâmetros e as contraindicações da VNI; as doses seguem a Linha de Cuidado do Ministério e a SBC 2026."
   },
   {
     "id": "ebserh-crise-adrenal",
@@ -1783,10 +1759,9 @@
     "citacao": "Almeida IP, Pazin Filho A. Revista Qualidade HC, HCFMRP-USP",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/201/201.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "Metas: FC <60 bpm e PAS <120 mmHg. Metoprolol 1 mg/mL, 1 mL por vez até a meta, máx. 15 mg, depois betabloqueador oral de ação longa. Nitroprussiato só após o betabloqueador. Stanford A: cirurgia; B: clínico, cirurgia se complicada. Sem trombolítico; não pedir D-dímero.",
-    "pendente": "Protocolo de 2017 (validade até 2019): conferir contra fonte mais recente."
+    "observacao": "Metas: FC <60 bpm e PAS <120 mmHg. Metoprolol 1 mg/mL, 1 mL por vez até a meta, máx. 15 mg, depois betabloqueador oral de ação longa. Nitroprussiato só após o betabloqueador. Stanford A: cirurgia; B: clínico, cirurgia se complicada. Sem trombolítico; não pedir D-dímero. As metas do app seguem a diretriz da SBC de 2025: FC abaixo de 60 e PAS de 90 a 120 em 20 minutos."
   },
   {
     "id": "einstein-hipopotassemia-2024",
@@ -1808,10 +1783,9 @@
     "citacao": "Revista Qualidade HC, HCFMRP-USP",
     "doi": "",
     "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/216/216.pdf",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Nefrologia",
-    "observacao": "KCl 19,1%: 1 mL = 2,5 mEq. Concentração máxima: periférica 50 mEq/L, central 100 mEq/L. Velocidade periférica 5–10 mEq/h (até 20 se necessário, acesso calibroso); central 20–30 mEq/h com ECG. Bomba se >40 mEq/L ou >10 mEq/h.",
-    "pendente": "Ano do protocolo não identificado: conferir a versão vigente."
+    "observacao": "KCl 19,1%: 1 mL = 2,5 mEq. Concentração máxima: periférica 50 mEq/L, central 100 mEq/L. Velocidade periférica 5–10 mEq/h (até 20 se necessário, acesso calibroso); central 20–30 mEq/h com ECG. Bomba se >40 mEq/L ou >10 mEq/h. Confere com o Einstein (2024) e com o protocolo de hipocalemia do HC-UFMG (até 40 mEq/h em veia central)."
   },
   {
     "id": "afya-hipernatremia-2019",
@@ -2174,10 +2148,9 @@
     "citacao": "Cal H. Portal Afya, 02/01/2017",
     "doi": "",
     "url": "https://portal.afya.com.br/neurologia/diagnosticos-esquecidos-no-plantao-sindromes-neuroleptica-e-serotoninergica",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "Bromocriptina 2,5–10 mg 8/8h; dantroleno 1–2 mg/kg, podendo repetir; benzodiazepínicos ajudam na rigidez.",
-    "pendente": "Artigo de portal de 2017 é a única fonte brasileira encontrada com as doses; procurar protocolo mais recente."
+    "observacao": "Bromocriptina 2,5–10 mg 8/8h; dantroleno 1–2 mg/kg, podendo repetir; benzodiazepínicos ajudam na rigidez. Revisão no Brazilian Journal of Health Review repete a bromocriptina (2,5 a 10 mg) e traz dantroleno até 2,5 mg/kg por dose, máximo de 10 mg/kg/dia."
   },
   {
     "id": "afya-snm-2024",
@@ -2211,10 +2184,9 @@
     "citacao": "Ables AZ, Nagubilli R. Am Fam Physician. 2010;81(9):1139-42",
     "doi": "",
     "url": "https://www.aafp.org/pubs/afp/issues/2010/0501/p1139.html",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "Critérios de Hunter completos. Ciproeptadina 12 mg e depois 2 mg a cada 2 h se persistir; manutenção 8 mg 6/6h após estabilizar.",
-    "pendente": "Fonte americana de 2010 para a dose de ciproeptadina; não há protocolo brasileiro com a dose."
+    "observacao": "Critérios de Hunter completos. Ciproeptadina 12 mg e depois 2 mg a cada 2 h se persistir; manutenção 8 mg 6/6h após estabilizar. A dose inicial de 12 mg de ciproeptadina aparece também em revisão brasileira (Brazilian Journal of Health Review)."
   },
   {
     "id": "om-cirurgia-pediatrica-twist",
@@ -2308,10 +2280,9 @@
     "citacao": "Bula do Daflon 500 mg e 1000 mg (Laboratórios Servier do Brasil)",
     "doi": "",
     "url": "https://www.drogaraia.com.br/bulas/daflon",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Crise hemorroidária: 6 comprimidos/dia nos 4 primeiros dias e 4/dia nos 3 seguintes. Doença venosa crônica: 2 comprimidos/dia. Não substitui o tratamento de outras doenças anais; crise por mais de 15 dias exige avaliação. Contraindicado em crianças.",
-    "pendente": "O texto da bula também cita 6 comprimidos/dia por 3 dias e 4/dia por 4 dias no pós-operatório de hemorroidectomia; o app usa o esquema da crise."
+    "observacao": "Crise hemorroidária: 6 comprimidos/dia nos 4 primeiros dias e 4/dia nos 3 seguintes. Doença venosa crônica: 2 comprimidos/dia. Não substitui o tratamento de outras doenças anais; crise por mais de 15 dias exige avaliação. Contraindicado em crianças. No pós-operatório de hemorroidectomia, a bula usa 6 por dia por 3 dias e 4 por dia por 4 dias."
   },
   {
     "id": "bula-acido-tranexamico",
@@ -2360,10 +2331,9 @@
     "citacao": "Hospital das Clínicas da UFMG/Ebserh. PRT.UGCD.302, versão 02, emitido em 15/01/2025",
     "doi": "",
     "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PRT_UGCD_302_Diverticulite_aguda_V02.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Não complicada: antibiótico com cobertura de anaeróbios (ciprofloxacino + metronidazol como 1ª escolha oral; amoxicilina-clavulanato como 2ª), em geral por 10 a 14 dias; dieta líquida ou semilíquida progredindo; paracetamol. Colonoscopia cerca de 6 semanas depois do episódio.",
-    "pendente": "O protocolo não traz as doses; as doses vêm do artigo da Acta Médica."
+    "observacao": "Não complicada: antibiótico com cobertura de anaeróbios (ciprofloxacino + metronidazol como 1ª escolha oral; amoxicilina-clavulanato como 2ª), em geral por 10 a 14 dias; dieta líquida ou semilíquida progredindo; paracetamol. Colonoscopia cerca de 6 semanas depois do episódio. As doses vêm da Acta Médica e conferem com outras fontes brasileiras."
   },
   {
     "id": "acta-diverticulite",
@@ -2373,10 +2343,9 @@
     "citacao": "Regert R, Bergmann GA, Fillmann LS. Acta Médica (Porto Alegre)",
     "doi": "",
     "url": "https://docs.bvsalud.org/biblioref/2018/02/879424/diagnostico-e-manejo-da-diverticulite-aguda.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Diverticulite não complicada ambulatorial: ciprofloxacino 500 mg 2x/dia + metronidazol 500 mg 3x/dia, por 10 a 14 dias; dieta líquida nos 2 primeiros dias. Imunossuprimidos ou com comorbidade importante: internar.",
-    "pendente": "Ano não identificado (depositado na BVS em 2018); procurar protocolo brasileiro mais recente com as doses."
+    "observacao": "Diverticulite não complicada ambulatorial: ciprofloxacino 500 mg 2x/dia + metronidazol 500 mg 3x/dia, por 10 a 14 dias; dieta líquida nos 2 primeiros dias. Imunossuprimidos ou com comorbidade importante: internar. Doses confirmadas em outras fontes. Duração: o HC-UFMG (2025) usa 10 a 14 dias; o Einstein, 7 dias."
   },
   {
     "id": "telessaude-fissura-2018",
@@ -2399,10 +2368,9 @@
     "citacao": "Bula do Sumax injetável",
     "doi": "",
     "url": "https://bula.com.br/original/sumax-injetavel",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "6 mg SC por crise; intervalo mínimo de 1 hora entre doses; máximo de 12 mg (2 injeções) em 24 horas. Uso adulto. Indicação em bula: crise de enxaqueca. Não usar até 24 horas depois de ergotamina ou di-hidroergotamina.",
-    "pendente": "Uso na cefaleia em salvas é fora da bula brasileira."
+    "observacao": "6 mg SC por crise; intervalo mínimo de 1 hora entre doses; máximo de 12 mg (2 injeções) em 24 horas. Uso adulto. Indicação em bula: crise de enxaqueca. Não usar até 24 horas depois de ergotamina ou di-hidroergotamina. O uso na cefaleia em salvas é fora da bula, e o app avisa isso."
   },
   {
     "id": "bula-verapamil",
@@ -2685,19 +2653,6 @@
     "observacao": "Salbutamol spray 4 a 10 jatos a cada 20 min por 3 doses. Ipratrópio nebulizado 0,5 mg a cada 20 min por até 3 doses no adulto. Oxigênio para saturação > 90%. Internar se não volta ao basal após 4 h; intubação se PaCO2 > 60, rebaixamento ou falha de VNI em 1 h."
   },
   {
-    "id": "hcrp-asma-2017",
-    "titulo": "Crise aguda de asma na sala de urgência",
-    "orgao": "HC-FMRP-USP (Revista Qualidade HC)",
-    "ano": 2017,
-    "citacao": "Zoppi D, Araújo Filho AB. Revista Qualidade HC, revisado em 24/07/2017",
-    "doi": "",
-    "url": "https://www.hcrp.usp.br/revistaqualidade/uploads/Artigos/158/158.pdf",
-    "verificadoEm": "2026-12-21",
-    "area": "Pneumologia",
-    "observacao": "Sulfato de magnésio na crise grave sem resposta: 1 a 2 g IV (MgSO4 10%, 10 a 20 mL em 100 mL de SF) em 30 min. Oxigênio para saturação > 92%. Terbutalina 0,25 a 0,5 mg SC no máximo de 6/6h nos casos críticos.",
-    "pendente": "Protocolo de 2017 com validade vencida em 2018; usado só para a dose de sulfato de magnésio, que o PCDT 2026 e o Manual MSD não trazem."
-  },
-  {
     "id": "hcrp-dpoc-2017",
     "titulo": "Exacerbação da DPOC na sala de urgência",
     "orgao": "HC-FMRP-USP (Revista Qualidade HC)",
@@ -2929,19 +2884,6 @@
     "verificadoEm": "2026-12-21",
     "area": "Gastroenterologia",
     "observacao": "Sódio 2.000 mg/dia; espironolactona com diurético de alça (refratária: 400 e 160 mg/dia). Paracentese > 5 L: albumina 6 a 8 g por litro. GASA ≥ 1,1 g/dL: hipertensão portal."
-  },
-  {
-    "id": "ceftriaxona-pbe-2014",
-    "titulo": "The need for antibiotic stewardship and treatment standardization in the care of cirrhotic patients with spontaneous bacterial peritonitis – effect of ceftriaxone dosing",
-    "orgao": "Revisão retrospectiva (PMC)",
-    "ano": 2014,
-    "citacao": "Estudo de coorte retrospectivo, 2014 (PMC4133760)",
-    "doi": "",
-    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4133760/",
-    "verificadoEm": "2026-12-21",
-    "area": "Gastroenterologia",
-    "observacao": "Nos ensaios clínicos de PBE, a ceftriaxona foi usada como 1 g de 12/12h ou 2 g de 24/24h IV, por 5 a 10 dias; 2 g/dia associou-se a melhor evolução que 1 g/dia.",
-    "pendente": "Fonte para a dose de ceftriaxona, que o Manual MSD não traz; não achei protocolo brasileiro atual com essa dose."
   },
   {
     "id": "rev-med-ufc-hdb-2025",
@@ -3228,10 +3170,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Guia do Episódio de Cuidado: Orquiepididimite no Adulto, versão 2",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/Orquiepididimite%20v.2.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Repouso relativo, elevação do escroto e gelo. Esquema com ceftriaxona 1 g IM ou IV dose única + levofloxacino 500 mg VO 1x/dia por 10 a 14 dias; alergia à ceftriaxona: gentamicina 240 mg IM + azitromicina 2 g VO em dose única.",
-    "pendente": "O PDF completo não abriu; os trechos foram lidos na busca. Confirmar a que grupo de pacientes o esquema com levofloxacino se aplica."
+    "observacao": "Repouso relativo, elevação do escroto e gelo. Esquema com ceftriaxona 1 g IM ou IV dose única + levofloxacino 500 mg VO 1x/dia por 10 a 14 dias; alergia à ceftriaxona: gentamicina 240 mg IM + azitromicina 2 g VO em dose única. O esquema com ceftriaxona e levofloxacino vale quando há risco de IST e de bactéria entérica (sexo anal insertivo)."
   },
   {
     "id": "msd-epididimite",
@@ -3376,10 +3317,9 @@
     "citacao": "Lima AR, Bacaltchuk J, Ferraz MPT. Rev Bras Psiquiatr. 2001;23(2)",
     "doi": "",
     "url": "https://www.scielo.br/j/rbp/a/vpnyJr7dFRRmkWnnBKYRzRL/?lang=pt",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Psiquiatria",
-    "observacao": "Revisão sistemática de 22 estudos. Betabloqueador de ação central (propranolol 20 a 120 mg; abaixo de 60 mg pior) é o mais eficaz; benzodiazepínicos (clonazepam 0,5 a 2,5 mg; lorazepam 2 mg) a seguir; anticolinérgicos menos eficazes.",
-    "pendente": "Revisão de 2001; não foi achada diretriz brasileira mais recente sobre acatisia."
+    "observacao": "Revisão sistemática de 22 estudos. Betabloqueador de ação central (propranolol 20 a 120 mg; abaixo de 60 mg pior) é o mais eficaz; benzodiazepínicos (clonazepam 0,5 a 2,5 mg; lorazepam 2 mg) a seguir; anticolinérgicos menos eficazes. O propranolol segue como 1ª escolha nas fontes atuais."
   },
   {
     "id": "msd-efeitos-antipsicoticos",
@@ -3536,5 +3476,53 @@
     "verificadoEm": "2026-12-22",
     "area": "Endocrinologia",
     "observacao": "Crise adrenal. Adulto: hidrocortisona 200 mg/dia (50 mg IV de 6/6h). Criança: 60 a 100 mg/m²/dia. Ataque IV: recém-nascido 20 mg; lactente e pré-escolar 50 mg; maiores 100 mg. Nessa dose não é preciso associar fludrocortisona."
+  },
+  {
+    "id": "ms-linha-asma",
+    "titulo": "Linha de Cuidado da asma: exacerbação no pronto atendimento",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Brasil. Ministério da Saúde. Linhas de Cuidado. Asma: Unidade de Pronto Atendimento, manejo inicial",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/asma/unidade-de-pronto-atendimento/manejo-inicial/",
+    "verificadoEm": "2026-12-22",
+    "area": "Pneumologia",
+    "observacao": "Crise grave sem resposta ao tratamento inicial: sulfato de magnésio 2 g em 50 mL de SF, IV em 20 minutos; acima de 6 anos, 25 a 75 mg/kg por dose. Ipratrópio só na crise moderada ou grave. Prednisolona 50 mg/dia no adulto por 5 a 7 dias; criança 1 a 2 mg/kg/dia (máx. 40 mg) por 3 a 5 dias."
+  },
+  {
+    "id": "ms-linha-ic",
+    "titulo": "Linha de Cuidado da insuficiência cardíaca no adulto: descompensação no pronto atendimento",
+    "orgao": "Ministério da Saúde",
+    "ano": 0,
+    "citacao": "Brasil. Ministério da Saúde. Linhas de Cuidado. Insuficiência cardíaca no adulto: Unidade de Pronto Atendimento, avaliação e conduta",
+    "doi": "",
+    "url": "https://linhasdecuidado.saude.gov.br/portal/insuficiencia-cardiaca-(IC)-no-adulto/unidade-de-pronto-atendimento/avaliacao-conduta/",
+    "verificadoEm": "2026-12-22",
+    "area": "Cardiologia",
+    "observacao": "Furosemida IV 20 a 40 mg sem uso prévio; em quem já usa, dose pelo menos igual à oral. Nitroglicerina 10 a 20 mcg/min, +10 a 20 a cada 15 min, máx. 200. Nitroprussiato 0,3 mcg/kg/min, +0,3 a 0,5 a cada 15 min, máx. 5. Vasodilatador com PAS a partir de 85 mmHg, alvo de 110 a 130; abaixo de 85, inotrópico (dobutamina 1 a 20 mcg/kg/min). VNI precoce se esforço respiratório; oxigênio se SpO2 <90%."
+  },
+  {
+    "id": "sbem-hipotireoidismo-2013",
+    "titulo": "Consenso brasileiro para a abordagem clínica e tratamento do hipotireoidismo em adultos",
+    "orgao": "SBEM (Departamento de Tireoide)",
+    "ano": 2013,
+    "citacao": "Sociedade Brasileira de Endocrinologia e Metabologia. Arq Bras Endocrinol Metab, 2013",
+    "doi": "",
+    "url": "https://www.scielo.br/j/abem/a/RyCDtMtQqCKP5vG8hVSwpQC/?lang=pt",
+    "verificadoEm": "2026-12-22",
+    "area": "Endocrinologia",
+    "observacao": "Hipotireoidismo clínico abaixo de 60 anos: levotiroxina 1,6 a 1,8 mcg/kg/dia de peso ideal. Tomar com 30 minutos de jejum, ou à noite. Não localizei protocolo do Ministério da Saúde para o adulto."
+  },
+  {
+    "id": "sms-sp-hipotireoidismo-2024",
+    "titulo": "Hipotireoidismo: protocolo municipal",
+    "orgao": "Secretaria Municipal da Saúde de São Paulo",
+    "ano": 2024,
+    "citacao": "São Paulo (SP). Secretaria Municipal da Saúde. Hipotireoidismo, 2024",
+    "doi": "",
+    "url": "https://prefeitura.sp.gov.br/documents/d/saude/hipotireoidismo-2024-pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Endocrinologia",
+    "observacao": "Adulto jovem: 1,6 a 1,8 mcg/kg/dia, começando com pelo menos 1 mcg/kg/dia. Idoso frágil e coronariopata: começar com 12,5 a 25 mcg/dia e subir a cada 15 a 30 dias. TSH persistente acima de 10: tratar."
   }
 ]
