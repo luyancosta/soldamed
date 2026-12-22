@@ -357,9 +357,8 @@
     "citacao": "Arq Bras Endocrinol Metab. 2013;57(3):205 e seguintes",
     "doi": "",
     "url": "https://www.scielo.br/j/abem/a/k5s3N3nf4gs8DxDsnPWBQ3r/",
-    "verificadoEm": "2026-12-14",
-    "observacao": "Metimazol é a droga de escolha fora do 1º trimestre: 10 mg/dia em casos leves e 20–30 mg/dia nos mais graves (TelessaúdeRS). PTU 200–400 mg/dia em 3 tomadas no 1º trimestre (FEBRASGO/SBEM 2022).",
-    "pendente": "Consenso de 2013: procurar atualização da SBEM.",
+    "verificadoEm": "2026-12-22",
+    "observacao": "Metimazol é a droga de escolha fora do 1º trimestre: 10 mg/dia em casos leves e 20–30 mg/dia nos mais graves (TelessaúdeRS). PTU 200–400 mg/dia em 3 tomadas no 1º trimestre (FEBRASGO/SBEM 2022). Não achei atualização da SBEM. O TelessaúdeRS aceita início de 15 a 60 mg/dia conforme a gravidade, com manutenção de 5 a 10 mg/dia.",
     "area": "Endocrinologia"
   },
   {
@@ -583,14 +582,13 @@
     "id": "sbd-dmg",
     "titulo": "Diretriz SBD: tratamento farmacológico do diabetes na gestação",
     "orgao": "Sociedade Brasileira de Diabetes",
-    "ano": 2024,
+    "ano": 2026,
     "citacao": "Diretriz Oficial da SBD (edição online)",
     "doi": "",
-    "url": "https://diretriz.diabetes.org.br/tratamento-farmacologico-do-dm2-e-dmg-na-gestacao/",
-    "verificadoEm": "2026-12-14",
+    "url": "https://diretriz.diabetes.org.br/tratamento-farmacologico-do-diabetes-na-gestacao/",
+    "verificadoEm": "2026-12-22",
     "area": "Ginecologia e obstetrícia",
-    "observacao": "Metas: jejum <95, 1 h pós-prandial <140, 2 h <120 mg/dL. Sem metas com dieta e atividade física: tratamento farmacológico, insulina como 1ª escolha (dose inicial em torno de 0,5 UI/kg/dia); metformina é alternativa. Reavaliar glicemia 6–8 semanas após o parto (TOTG 75 g).",
-    "pendente": "Conferir o ano da edição online vigente da Diretriz SBD."
+    "observacao": "Metas: jejum <95, 1 h pós-prandial <140, 2 h <120 mg/dL. Sem metas com dieta e atividade física: tratamento farmacológico, insulina como 1ª escolha (dose inicial em torno de 0,5 UI/kg/dia); metformina é alternativa. Reavaliar glicemia 6–8 semanas após o parto (TOTG 75 g). Atualização de 2026: dose total inicial de insulina de 0,3 a 1,0 UI/kg/dia, conforme a idade gestacional e a gravidade; metformina 500 mg 1 ou 2x/dia, até 2.500 mg/dia. O Ministério da Saúde (2022) usa 0,5 UI/kg/dia."
   },
   {
     "id": "pcdt-anemia-ferro-2014",
@@ -672,10 +670,9 @@
     "citacao": "Solé D, et al. Arq Asma Alerg Imunol. 2018;2(1)",
     "doi": "",
     "url": "https://www.sbp.com.br/flip/consenso-alergia-alimentar-parte-02/13/",
-    "verificadoEm": "2026-12-15",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Anafilaxia: adrenalina 1 mg/mL IM na face anterolateral da coxa, adulto/adolescente 0,2–0,5 mg, criança 0,01 mg/kg (máx. 0,3 mg pré-púbere, 0,5 mg adolescente), repetir a cada 5–15 min. Decúbito com membros inferiores elevados; O2. Volume: adulto 1–2 L de SF ou Ringer rápido; criança 5–10 mL/kg em 5 min e 30 mL/kg na 1ª hora. Salbutamol 100 mcg: adulto 4–8 jatos 20/20 min; criança 1 jato/2 kg (máx. 10). Difenidramina adulto 25–50 mg EV, criança 1 mg/kg (máx. 50 mg). Metilprednisolona 1–2 mg/kg/dia EV ou prednisona 0,5–1 mg/kg/dia VO (papel incerto). Adrenalina EV só em PCR ou hipotensão refratária. Autoinjetor 0,15 mg (7,5–25 kg) e 0,3 mg (≥25 kg).",
-    "pendente": "Existe a Atualização em Alergia Alimentar 2025 (ASBAI/SBP, Arq Asma Alerg Imunol 2025;9(1):5-96) e o Guia Prático de Anafilaxia da SBP (2021). Conferir as doses nesses textos completos."
+    "observacao": "Anafilaxia: adrenalina 1 mg/mL IM na face anterolateral da coxa, adulto/adolescente 0,2–0,5 mg, criança 0,01 mg/kg (máx. 0,3 mg pré-púbere, 0,5 mg adolescente), repetir a cada 5–15 min. Decúbito com membros inferiores elevados; O2. Volume: adulto 1–2 L de SF ou Ringer rápido; criança 5–10 mL/kg em 5 min e 30 mL/kg na 1ª hora. Salbutamol 100 mcg: adulto 4–8 jatos 20/20 min; criança 1 jato/2 kg (máx. 10). Difenidramina adulto 25–50 mg EV, criança 1 mg/kg (máx. 50 mg). Metilprednisolona 1–2 mg/kg/dia EV ou prednisona 0,5–1 mg/kg/dia VO (papel incerto). Adrenalina EV só em PCR ou hipotensão refratária. Autoinjetor 0,15 mg (7,5–25 kg) e 0,3 mg (≥25 kg). Dose de adrenalina confirmada pela ASBAI (novembro de 2024): 0,01 mg/kg IM, máximo de 0,5 mg no adulto e 0,3 mg na criança, a cada 5 a 15 min. A Atualização em Alergia Alimentar de 2025 não foi lida por inteiro."
   },
   {
     "id": "hgec-potassio-2020",
@@ -688,7 +685,7 @@
     "verificadoEm": "2026-12-15",
     "area": "Urgência",
     "observacao": "Urgência: sintomas, ECG alterado, arritmia ou K >6,5; ou K >5,5 com insuficiência renal, oligúria, lise celular, sangramento digestivo ou cirurgia de urgência. Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5% em 2–5 min (30 min se digitálico), repetir após 5 min se o ECG seguir alterado. Insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) em 10–30 min, até 4/4h; sem glicose se glicemia >250. Salbutamol ou fenoterol 10 gotas + 5 mL SF nebulizados até 4/4h. Bicarbonato de sódio 8,4% 1 mEq/kg em 15–20 min se acidose. Furosemida 40–80 mg EV se hipervolemia. Poliestirenossulfonato de cálcio 15–30 g VO a cada 4–6 h (não em íleo, pós-operatório, obstrução). Diálise se refratária ou DRC terminal. Suspender IECA, BRA, poupadores de K, AINE, betabloqueador não seletivo, digital, heparina, trimetoprim. Pseudo-hipercalemia: repetir coleta sem garrote.",
-    "pendente": "Protocolo institucional de 2020. Há protocolo Ebserh mais novo (HUAC-UFCG, PRT.UUE.001, versão 30/11/2024) que não pôde ser lido aqui; conferir as doses."
+    "pendente": "Há protocolo Ebserh mais novo (HUAC-UFCG, 30/11/2024), que não abriu. Faltam comparar as doses."
   },
   {
     "id": "pcdt-pep-2024",
@@ -868,10 +865,9 @@
     "citacao": "Curra MD, Tomasini FS, Seganfredo FB, Poli-de-Figueiredo CE",
     "doi": "",
     "url": "https://docs.bvsalud.org/biblioref/2018/04/882671/hiponatremia-uma-abordagem-pratica.pdf",
-    "verificadoEm": "2026-12-16",
+    "verificadoEm": "2026-12-22",
     "area": "Nefrologia",
-    "observacao": "Na <135. Aguda <48 h; crônica ≥48 h (risco de desmielinização se corrigida rápido). Classificar pela osmolalidade e depois pela volemia. Sintomas graves: NaCl 3% 150 mL em 20 min, checar Na e repetir até 2 vezes ou até subir 5 mmol/L; crônica com sintomas graves: bolus de 100 mL. Limite: <10–12 mmol/L em 24 h e <18 em 48 h; alto risco (desnutrido, alcoolista, hepatopata) cerca de 8 por dia. SIADH: restrição hídrica (~1 L/dia se razão eletrolítica urina/plasma <0,5), NaCl 2–3 g/dia, ureia 30–90 g/dia. Hipovolêmica: SF 0,9%. NaCl 3% caseiro: 850 mL de AD ou SG 5% + 150 mL de NaCl 20% (513 mEq/L).",
-    "pendente": "Artigo de revisão, não diretriz. Procurar recomendação da SBN sobre hiponatremia."
+    "observacao": "Na <135. Aguda <48 h; crônica ≥48 h (risco de desmielinização se corrigida rápido). Classificar pela osmolalidade e depois pela volemia. Sintomas graves: NaCl 3% 150 mL em 20 min, checar Na e repetir até 2 vezes ou até subir 5 mmol/L; crônica com sintomas graves: bolus de 100 mL. Limite: <10–12 mmol/L em 24 h e <18 em 48 h; alto risco (desnutrido, alcoolista, hepatopata) cerca de 8 por dia. SIADH: restrição hídrica (~1 L/dia se razão eletrolítica urina/plasma <0,5), NaCl 2–3 g/dia, ureia 30–90 g/dia. Hipovolêmica: SF 0,9%. NaCl 3% caseiro: 850 mL de AD ou SG 5% + 150 mL de NaCl 20% (513 mEq/L). O limite do app passou a ser 10 mEq/L em 24 h, como no protocolo do HC-UFMG."
   },
   {
     "id": "acerto-2017",
@@ -1284,11 +1280,10 @@
     "ano": 2026,
     "citacao": "Bula profissional do sulfametoxazol + trimetoprima (comprimidos 800/160 mg), Bulário Eletrônico da Anvisa",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-18",
+    "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Sulfametoxazol-Trimetoprima-Prati-Donaduzzi-Profissional-Consulta-Remedios.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Infectologia",
-    "observacao": "Cistite não complicada: 800/160 mg a cada 12 horas por 3 dias (bula; diretriz IDSA 2011). Diretrizes mais recentes (2025) também aceitam nitrofurantoína como 1ª linha.",
-    "pendente": "Conferir a versão vigente da bula no Bulário da Anvisa e a orientação da sociedade brasileira da especialidade."
+    "observacao": "Cistite não complicada: 800/160 mg a cada 12 horas por 3 dias (bula; diretriz IDSA 2011). Diretrizes mais recentes (2025) também aceitam nitrofurantoína como 1ª linha. Dose habitual confirmada: 1 comprimido de 800/160 mg de 12/12h. Os 3 dias na cistite seguem o guia Anvisa/HC-FMUSP."
   },
   {
     "id": "bula-cefuroxima",
@@ -1297,11 +1292,10 @@
     "ano": 2026,
     "citacao": "Bulas profissionais da axetilcefuroxima (Eurofarma, Mefex e Totacef), Bulário Eletrônico da Anvisa",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-18",
+    "url": "https://br.gsk.com/media/moucnngw/l1704_zinnat_com-rev_gds29_ipi09.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Infectologia",
-    "observacao": "Bula da axetilcefuroxima 250 mg: amigdalite, faringite e sinusite, 250 mg a cada 12 horas por 10 dias. O esquema de 500 mg a cada 12 horas aparece em diretrizes de sinusite em alergia à penicilina. Alergia a cefalosporina é contraindicação.",
-    "pendente": "Dose de 500 mg vs 250 mg para faringite e sinusite: conferir a diretriz vigente da SBI/ABORL-CCF antes de publicar."
+    "observacao": "Bula da axetilcefuroxima 250 mg: amigdalite, faringite e sinusite, 250 mg a cada 12 horas por 10 dias. O esquema de 500 mg a cada 12 horas aparece em diretrizes de sinusite em alergia à penicilina. Alergia a cefalosporina é contraindicação. Adulto: 250 mg de 12/12h na amigdalite, faringite, sinusite e bronquite; 500 mg de 12/12h só na pneumonia (bula do Zinnat)."
   },
   {
     "id": "bula-prometazina",
@@ -1310,11 +1304,10 @@
     "ano": 2025,
     "citacao": "Bulas de cloridrato de prometazina 25 mg (Fenergan, Profergan, Pamergan e genéricos) e protocolo de dispensação da SES-SP",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-18",
+    "url": "https://bula.gratis/sanofi_medley_farmaceutica_ltda/1/fenergan/profissional",
+    "verificadoEm": "2026-12-22",
     "area": "Dermatologia",
-    "observacao": "Alergias e náusea: doses por tomada e máximo de 150 mg por dia no protocolo da SES-SP. Contraindicado abaixo de 2 anos.",
-    "pendente": "Conferir a posologia na bula vigente: o intervalo de 2 a 6 comprimidos por dia veio do protocolo estadual, não da bula."
+    "observacao": "Alergias e náusea: doses por tomada e máximo de 150 mg por dia no protocolo da SES-SP. Contraindicado abaixo de 2 anos. A bula do Fenergan traz a mesma faixa: 2 a 6 comprimidos de 25 mg por dia, em 2 a 4 tomadas."
   },
   {
     "id": "bula-domperidona",
@@ -1335,11 +1328,10 @@
     "ano": 2025,
     "citacao": "Bulas de dimenidrinato (Dramin Capsgel, Neodrin, Dimenidrinato Capsgel)",
     "doi": "",
-    "url": "https://consultas.anvisa.gov.br/#/bulario/",
-    "verificadoEm": "2026-12-18",
+    "url": "https://img.drogasil.com.br/raiadrogasil_bula/DraminTakeda.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Neurologia",
-    "observacao": "Adultos acima de 12 anos: 50 a 100 mg a cada 4 a 6 horas, até 400 mg por dia.",
-    "pendente": "Fontes divergem sobre a concentração do comprimido (50 mg ou 100 mg). Conferir a caixa e a bula vigente antes de publicar."
+    "observacao": "Adultos acima de 12 anos: 50 a 100 mg a cada 4 a 6 horas, até 400 mg por dia. O Dramin comum tem 100 mg por comprimido (máximo de 4 por dia). O Dramin B6 tem 50 mg com piridoxina (máximo de 8 por dia)."
   },
   {
     "id": "bula-pantoprazol",
@@ -1396,11 +1388,10 @@
     "ano": 2021,
     "citacao": "Bula profissional do Higroton (clortalidona) e genéricos (EMS, Germed)",
     "doi": "",
-    "url": "https://portal.novartis.com.br/medicamentos/wp-content/uploads/2021/10/00_OLD_Bula-HIGROTON-Comprimido-Medico.pdf",
-    "verificadoEm": "2026-12-18",
+    "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Clortalidona-EMS-Profissional-Consulta-Remedios.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "Hipertensão: 12,5 a 50 mg por dia, início com 12,5 ou 25 mg; efeito completo em 3 a 4 semanas; potássio cai em média 0,5 mmol/L com 25 a 50 mg.",
-    "pendente": "A bula do Higroton encontrada é versão antiga (arquivo OLD da Novartis): conferir a versão vigente no Bulário da Anvisa."
+    "observacao": "Hipertensão: 12,5 a 50 mg por dia, início com 12,5 ou 25 mg; efeito completo em 3 a 4 semanas; potássio cai em média 0,5 mmol/L com 25 a 50 mg. Mesma faixa em bulas brasileiras atuais: 12,5 a 50 mg/dia, começando com 12,5 ou 25 mg."
   },
   {
     "id": "bula-glimepirida",
@@ -1795,10 +1786,9 @@
     "citacao": "Campos DCC. Portal Afya, 13/12/2019",
     "doi": "",
     "url": "https://portal.afya.com.br/medicina-de-emergencia/como-identificar-e-tratar-a-hipernatremia",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Nefrologia",
-    "observacao": "Queda segura: 10–12 mEq/L em 24 h; na crônica ou de tempo desconhecido, até 0,5 mEq/L por hora. Instável: primeiro SF 0,9% ou Ringer lactato. SG 5% para água livre; repor água VO quando possível. Exemplo do artigo: com Na 158, cada 1.000 mL de SG 5% baixa cerca de 4,1 mEq/L; sugere até cerca de 3 L/dia com monitorização.",
-    "pendente": "Artigo de portal médico: procurar protocolo institucional ou diretriz brasileira mais recente."
+    "observacao": "Queda segura: 10–12 mEq/L em 24 h; na crônica ou de tempo desconhecido, até 0,5 mEq/L por hora. Instável: primeiro SF 0,9% ou Ringer lactato. SG 5% para água livre; repor água VO quando possível. Exemplo do artigo: com Na 158, cada 1.000 mL de SG 5% baixa cerca de 4,1 mEq/L; sugere até cerca de 3 L/dia com monitorização. O limite de queda é compatível com o do Manual MSD (0,5 mOsm/L por hora na crônica). Não achei diretriz brasileira mais recente."
   },
   {
     "id": "acta-disturbios-he-2018",
@@ -1857,10 +1847,9 @@
     "citacao": "Boechat L. Portal Afya, 08/01/2019",
     "doi": "",
     "url": "https://portal.afya.com.br/medicina-de-emergencia/r-cirrose-na-emergencia-como-manejar-as-principais-complicacoes-parte-1",
-    "verificadoEm": "2026-12-18",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Terlipressina 2 mg 4/4h por 48 h e depois 1 mg 4/4h; octreotida 50 mcg em bolus + 50 mcg/h; vasoativo 3–5 dias. Ceftriaxona 1 g 1x/dia por 7 dias (ou norfloxacino 400 mg 12/12h). EDA em até 12 h. Transfusão restritiva: Hb <7, alvo 7–9.",
-    "pendente": "Artigo de portal médico; procurar consenso brasileiro (SBH/FBG) mais recente sobre hemorragia varicosa."
+    "observacao": "Terlipressina 2 mg 4/4h por 48 h e depois 1 mg 4/4h; octreotida 50 mcg em bolus + 50 mcg/h; vasoativo 3–5 dias. Ceftriaxona 1 g 1x/dia por 7 dias (ou norfloxacino 400 mg 12/12h). EDA em até 12 h. Transfusão restritiva: Hb <7, alvo 7–9. A ceftriaxona de 7 dias confere com o IMIP (2025) e a endoscopia em até 12 h com o HUPAA-UFAL (2025)."
   },
   {
     "id": "msd-varizes",
@@ -2048,10 +2037,9 @@
     "citacao": "Manual MSD, revisado em abr. 2026",
     "doi": "",
     "url": "https://www.msdmanuals.com/pt/profissional/cardiologia/miocardite-e-pericardite/pericardite",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Cardiologia",
-    "observacao": "Diagnóstico: 2 de 4 (dor característica, atrito, ECG, derrame). Internar com derrame moderado/grande ou sinais de alto risco (febre, início subagudo, imunossupressão, trauma, anticoagulação, falha do AINE, miopericardite). AAS 325–650 mg 4/4–6/6h ou ibuprofeno 600–800 mg 6/6–8/8h + colchicina 0,5 mg 1–2x/dia por 3 meses. Prednisona 0,2–0,5 mg/kg/dia em casos selecionados. Restringir exercício intenso ≥1 mês.",
-    "pendente": "Diretriz brasileira de doenças do pericárdio é de 2013; a diretriz europeia de 2025 exige licença para uso em software e não foi usada."
+    "observacao": "Diagnóstico: 2 de 4 (dor característica, atrito, ECG, derrame). Internar com derrame moderado/grande ou sinais de alto risco (febre, início subagudo, imunossupressão, trauma, anticoagulação, falha do AINE, miopericardite). AAS 325–650 mg 4/4–6/6h ou ibuprofeno 600–800 mg 6/6–8/8h + colchicina 0,5 mg 1–2x/dia por 3 meses. Prednisona 0,2–0,5 mg/kg/dia em casos selecionados. Restringir exercício intenso ≥1 mês. Fontes brasileiras usam colchicina 1x/dia abaixo de 70 kg e AAS em dose maior (500 a 1.000 mg)."
   },
   {
     "id": "msd-isquemia-mesenterica",
@@ -2073,10 +2061,9 @@
     "citacao": "Sousa NRP. Portal Afya, 03/04/2024",
     "doi": "",
     "url": "https://portal.afya.com.br/gastroenterologia/diagnostico-e-manejo-de-isquemia-mesenterica-aguda",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Cirurgia",
-    "observacao": "Angiotomografia bifásica sem atrasar por função renal; lactato normal não exclui; jejum; anticoagulação plena na trombose venosa e na embolia arterial; revascularização imediata da AMS; antibiótico na peritonite com ressecção; second look.",
-    "pendente": "Artigo de portal médico; não traz dose de heparina. Procurar protocolo brasileiro (SBACV/CBC)."
+    "observacao": "Angiotomografia bifásica sem atrasar por função renal; lactato normal não exclui; jejum; anticoagulação plena na trombose venosa e na embolia arterial; revascularização imediata da AMS; antibiótico na peritonite com ressecção; second look. Revisões brasileiras confirmam heparina não fracionada antes da cirurgia na causa oclusiva e antibiótico de amplo espectro. Não achei protocolo brasileiro específico com dose de heparina: o app mostra a dose da tromboembolia venosa (SBACV)."
   },
   {
     "id": "einstein-fratura-exposta-2022",
@@ -2086,10 +2073,9 @@
     "citacao": "Hospital Israelita Albert Einstein. Fraturas expostas, aprovado em 06/04/2022",
     "doi": "",
     "url": "https://medicalsuite.einstein.br/pratica-medica/Pathways/Fraturas-expostas.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Cirurgia",
-    "observacao": "Gustilo 1: cefazolina 1–2 g IV, 1 g 4/4h na cirurgia, 1 g 8/8h depois (alergia: clindamicina 600 mg 6/6h ou vancomicina 1 g 12/12h). Gustilo 2 e 3: clindamicina 600 mg 6/6h + gentamicina 3 mg/kg 1x/dia, ou ciprofloxacino 400 mg 12/12h. Irrigação e desbridamento só no centro cirúrgico; alinhar sem reduzir. Tabela de profilaxia do tétano.",
-    "pendente": "Existe versão 3 do guia que não pôde ser aberta; conferir se mudou o esquema."
+    "observacao": "Gustilo 1: cefazolina 1–2 g IV, 1 g 4/4h na cirurgia, 1 g 8/8h depois (alergia: clindamicina 600 mg 6/6h ou vancomicina 1 g 12/12h). Gustilo 2 e 3: clindamicina 600 mg 6/6h + gentamicina 3 mg/kg 1x/dia, ou ciprofloxacino 400 mg 12/12h. Irrigação e desbridamento só no centro cirúrgico; alinhar sem reduzir. Tabela de profilaxia do tétano. A versão 3 do guia não abriu. No app, fica como alternativa: os protocolos públicos usam cefazolina nos tipos I e II e somam gentamicina no tipo III."
   },
   {
     "id": "hc-uftm-profilaxia-2025",
@@ -2123,10 +2109,9 @@
     "citacao": "Berg W, Bastos RW, Dannebrock FA, Bolze CDG. Acta Médica (Porto Alegre)",
     "doi": "",
     "url": "https://docs.bvsalud.org/biblioref/2018/04/882666/fraturas-expostas-classificacao-e-manejo.pdf",
-    "verificadoEm": "2026-12-20",
+    "verificadoEm": "2026-12-22",
     "area": "Cirurgia",
-    "observacao": "Tipos I e II: cefazolina 2 g 8/8h; tipo III: cefazolina + gentamicina 240 mg/dia (opção: cefalosporina de 3ª geração).",
-    "pendente": "Ano da publicação não identificado (depositado na BVS em 2018)."
+    "observacao": "Tipos I e II: cefazolina 2 g 8/8h; tipo III: cefazolina + gentamicina 240 mg/dia (opção: cefalosporina de 3ª geração). Duração: 24 h, sem passar de 72 h."
   },
   {
     "id": "msd-snm",
@@ -2560,11 +2545,10 @@
     "ano": 2025,
     "citacao": "Cristália Produtos Químicos Farmacêuticos. Narcan, solução injetável 0,4 mg/mL. Bula atualizada em mar. 2025 (reproduzida pelo Consulta Remédios)",
     "doi": "",
-    "url": "https://consultaremedios.com.br/narcan/bula",
-    "verificadoEm": "2026-12-21",
+    "url": "https://www.cristalia.com.br/produto/128/bula-profissional",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Superdosagem: 0,4 a 2 mg IV, repetir a cada 2 a 3 min; sem resposta após 10 mg, questionar o diagnóstico. Dependente: 0,04 a 0,4 mg escalonado até 2 mg. Infusão: 2 mg em 500 mL = 0,004 mg/mL. Criança até 20 kg ou 5 anos: 0,1 mg/kg; acima: 2 mg.",
-    "pendente": "Lido em reprodução da bula; a bula da Hipolabor indica 0,01 mg/kg como dose inicial pediátrica, com 0,1 mg/kg na sequência."
+    "observacao": "Superdosagem: 0,4 a 2 mg IV, repetir a cada 2 a 3 min; sem resposta após 10 mg, questionar o diagnóstico. Dependente: 0,04 a 0,4 mg escalonado até 2 mg. Infusão: 2 mg em 500 mL = 0,004 mg/mL. Criança até 20 kg ou 5 anos: 0,1 mg/kg; acima: 2 mg. A bula da Cristália confirma adulto 0,4 a 2 mg e criança acima de 20 kg ou 5 anos 2 mg. A bula da Hipolabor começa a criança com 0,01 mg/kg e passa a 0,1 mg/kg se não responder."
   },
   {
     "id": "bula-flumazenil",
@@ -2573,11 +2557,10 @@
     "ano": 0,
     "citacao": "Flumazenil 0,5 mg/5 mL, solução injetável. Bula para o profissional (Fresenius Kabi); doses conferidas em resumos das bulas",
     "doi": "",
-    "url": "https://www.Fresenius-Kabi.com/br/documents/2.Flumazenil_bula_profissional.pdf",
-    "verificadoEm": "2026-12-21",
+    "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Flumazenil%20-%20Bula%20Profissional%20da%20Sa%C3%BAde.pdf.coredownload.inline.pdf",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "UTI ou inconsciência de causa desconhecida: 0,3 mg IV, repetir após 60 s até acordar ou 2 mg no total; ressedação: bolus ou 0,1 a 0,4 mg/h. Criança > 1 ano: 0,01 mg/kg (até 0,2 mg), até mais 4 vezes, total até 0,05 mg/kg ou 1 mg. Cuidado com antidepressivo cíclico, dependência, epilepsia e TCE.",
-    "pendente": "O PDF da Fresenius não abriu; as doses foram conferidas em resumos da bula (dr.consulta) e em trechos das bulas da Eurofarma e do Flumazen. Ano da bula não confirmado."
+    "observacao": "UTI ou inconsciência de causa desconhecida: 0,3 mg IV, repetir após 60 s até acordar ou 2 mg no total; ressedação: bolus ou 0,1 a 0,4 mg/h. Criança > 1 ano: 0,01 mg/kg (até 0,2 mg), até mais 4 vezes, total até 0,05 mg/kg ou 1 mg. Cuidado com antidepressivo cíclico, dependência, epilepsia e TCE. Conferido na bula da Fresenius: infusão de 0,1 a 0,4 mg/h; criança 0,01 mg/kg (até 0,2 mg) em 15 s, repetindo após 45 s; reversão de anestesia 0,2 mg em 15 s e depois 0,1 mg a cada 60 s até 1 mg. A dose inicial de 0,3 mg na UTI vem das bulas da Eurofarma e do Flumazen."
   },
   {
     "id": "msd-cocaina",
@@ -2697,10 +2680,9 @@
     "citacao": "Schuch TF, Boff CO, Castro JC. Distúrbios do cálcio na emergência",
     "doi": "",
     "url": "https://docs.bvsalud.org/biblioref/2018/04/882630/disturbios-do-calcio-na-emergencia.pdf",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Urgência",
-    "observacao": "Hipocalcemia sintomática ou cálcio < 7,5: gluconato de cálcio (94 mg de cálcio elementar em 10 mL) 2 ampolas IV em 10 a 20 min; manutenção 0,5 a 1,5 mg/kg/h de cálcio elementar por 4 a 6 h. Sem resposta: checar e repor magnésio. Hipercalcemia: zoledronato 2 a 4 mg em 15 a 20 min; pamidronato 30 a 90 mg em 2 a 4 h.",
-    "pendente": "Periódico e ano não aparecem no PDF (indexado em 2018; referências até 2013)."
+    "observacao": "Hipocalcemia sintomática ou cálcio < 7,5: gluconato de cálcio (94 mg de cálcio elementar em 10 mL) 2 ampolas IV em 10 a 20 min; manutenção 0,5 a 1,5 mg/kg/h de cálcio elementar por 4 a 6 h. Sem resposta: checar e repor magnésio. Hipercalcemia: zoledronato 2 a 4 mg em 15 a 20 min; pamidronato 30 a 90 mg em 2 a 4 h. A dose de gluconato confere com o Manual MSD."
   },
   {
     "id": "msd-hipocalcemia",
@@ -2795,10 +2777,9 @@
     "citacao": "Medway. Atualizado em 21/08/2026 (Tokyo Guidelines 2018 e WSES 2020)",
     "doi": "",
     "url": "https://www.medway.com.br/conteudos/o-que-e-colecistite-aguda-saiba-como-e-o-manejo-no-pronto-socorro/",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Cirurgia",
-    "observacao": "Critérios A (Murphy, dor), B (febre, leucocitose, PCR), C (imagem). Grau III: disfunção orgânica; grau II: leucócitos > 18.000, massa palpável, > 72 h ou inflamação local acentuada. Grau I: colecistectomia laparoscópica precoce; grau III: suporte e drenagem. Cirurgia em até 7 dias.",
-    "pendente": "Resumo educacional das Tokyo Guidelines 2018; os artigos originais (J Hepatobiliary Pancreat Sci 2018;25) não foram abertos."
+    "observacao": "Critérios A (Murphy, dor), B (febre, leucocitose, PCR), C (imagem). Grau III: disfunção orgânica; grau II: leucócitos > 18.000, massa palpável, > 72 h ou inflamação local acentuada. Grau I: colecistectomia laparoscópica precoce; grau III: suporte e drenagem. Cirurgia em até 7 dias. As condutas por grau conferem com o protocolo do HCPA (2025); o antibiótico, com o resumo do artigo original das Tokyo Guidelines 2018."
   },
   {
     "id": "cochrane-colangite-tg18",
@@ -2820,10 +2801,9 @@
     "citacao": "Lima L. Portal Afya, 25/12/2025",
     "doi": "",
     "url": "https://portal.afya.com.br/gastroenterologia/colangite-aguda-quanto-tempo-tenho-para-desobstruir",
-    "verificadoEm": "2026-12-21",
+    "verificadoEm": "2026-12-22",
     "area": "Gastroenterologia",
-    "observacao": "Tríade de Charcot com sensibilidade baixa. Tokyo 2018 em 3 graus; discute o momento da drenagem biliar.",
-    "pendente": "Lido pelo resumo da busca; as condutas por grau seguem as Tokyo Guidelines 2018."
+    "observacao": "Tríade de Charcot com sensibilidade baixa. Tokyo 2018 em 3 graus; discute o momento da drenagem biliar. A drenagem por grau e o tempo de antibiótico conferem com os resumos dos artigos originais das Tokyo Guidelines 2018."
   },
   {
     "id": "hcpa-colecistite-2025",
@@ -3524,5 +3504,79 @@
     "verificadoEm": "2026-12-22",
     "area": "Endocrinologia",
     "observacao": "Adulto jovem: 1,6 a 1,8 mcg/kg/dia, começando com pelo menos 1 mcg/kg/dia. Idoso frágil e coronariopata: começar com 12,5 a 25 mcg/dia e subir a cada 15 a 30 dias. TSH persistente acima de 10: tratar."
+  },
+  {
+    "id": "hcufmg-hiponatremia-2021",
+    "titulo": "Abordagem do paciente adulto com hiponatremia (Protocolo nº 297)",
+    "orgao": "HC-UFMG / Ebserh",
+    "ano": 2021,
+    "citacao": "HC-UFMG/Ebserh. Protocolo assistencial nº 297, versão 1, 2021",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PR_297_Abordagem_paciente_adulto_hiponatremia_V01.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Nefrologia",
+    "observacao": "Sintomas graves: NaCl 3% 100 mL em bolus a cada 10 min, até 3 doses, para subir 4 a 6 mmol/L. Sintomas leves a moderados: 0,5 a 2 mL/kg/h. Limite: 10 mmol/L em 24 h e 18 em 48 h; no alto risco de desmielinização, 8 por dia ou menos. Parar ao chegar a 130. Correção excessiva com sódio inicial <120: suspender, desmopressina 2 a 4 mcg de 8/8h e água livre (SG 5% 3 mL/kg/h), com sódio de hora em hora. Dosar o sódio a cada 4 a 6 h durante a salina hipertônica."
+  },
+  {
+    "id": "fhemig-fratura-exposta",
+    "titulo": "Tratamento primário das fraturas expostas (Protocolo Clínico 09)",
+    "orgao": "FHEMIG (Governo de Minas Gerais)",
+    "ano": 0,
+    "citacao": "Fundação Hospitalar do Estado de Minas Gerais. Protocolos Clínicos, 09: Tratamento primário das fraturas expostas",
+    "doi": "",
+    "url": "https://fhemig.mg.gov.br/",
+    "verificadoEm": "2026-12-22",
+    "area": "Cirurgia",
+    "observacao": "Tipos I e II: cefazolina 2 g IV, depois 2 g de 8/8h por 24 h. Tipo III, ou mais de 6 h do trauma: cefazolina 2 g de 8/8h + gentamicina 5 a 7 mg/kg/dia por 72 h. Alternativa: clindamicina 600 mg IV de 8/8h (com gentamicina no tipo III).",
+    "pendente": "Confirmar o link direto do PDF e o ano do protocolo. As doses foram lidas na busca."
+  },
+  {
+    "id": "imip-hda-2025",
+    "titulo": "Protocolo de hemorragia digestiva alta (PC-INS-035)",
+    "orgao": "IMIP (Recife)",
+    "ano": 2025,
+    "citacao": "Instituto de Medicina Integral Prof. Fernando Figueira. Protocolo institucional, 2025",
+    "doi": "",
+    "url": "https://imip-sistemas.org.br/sistemas/_scriptcase_producao_v9/file/doc/redoma/902/IMIP-PC-INS-035_Protocolo%20Hemorragia%20Digestiva%20Alta.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Gastroenterologia",
+    "observacao": "Suspeita de varizes: ceftriaxona 1 g IV 1x/dia por 7 dias, vasoativo e endoscopia após estabilizar. Hematimetria seriada de 12/12h."
+  },
+  {
+    "id": "tg18-antimicrobianos",
+    "titulo": "Tokyo Guidelines 2018: antimicrobianos na colangite e na colecistite agudas",
+    "orgao": "Journal of Hepato-Biliary-Pancreatic Sciences",
+    "ano": 2018,
+    "citacao": "Gomi H, et al. J Hepatobiliary Pancreat Sci, 2018",
+    "doi": "",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jhbp.518",
+    "verificadoEm": "2026-12-22",
+    "area": "Gastroenterologia",
+    "observacao": "Traz esquema de antibiótico para os graus I, II e III. Colangite: 4 a 7 dias depois de controlar o foco. Choque séptico: antibiótico em até 1 hora; nos demais, em até 6 horas."
+  },
+  {
+    "id": "huac-hipercalemia-2024",
+    "titulo": "Manejo clínico de paciente com hipercalemia (PRT.UUE.001)",
+    "orgao": "HUAC-UFCG / Ebserh",
+    "ano": 2024,
+    "citacao": "HUAC-UFCG/Ebserh. Protocolo PRT.UUE.001, versão 1, 30/11/2024",
+    "doi": "",
+    "url": "https://www.gov.br/ebserh/pt-br/hospitais-universitarios/regiao-nordeste/huac-ufcg/acesso-a-informacao/gestao-documental/protocolos-clinicos/gerencia-de-atencao-a-saude-gas/divisao-de-gestao-do-cuidado-e-apoio-diagnostico-e-terapeutico/unidade-de-urgencia-e-emergencia-uue-1/prt-uue-001-manejo-clinico-de-paciente-com-hipercalemia.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Nefrologia",
+    "observacao": "Cálcio IV se houver alteração no ECG ou potássio acima de 6,5 mEq/L.",
+    "pendente": "Lido só pelo trecho da busca: o PDF não abriu. Conferir as doses no texto completo."
+  },
+  {
+    "id": "telessauders-hipertireoidismo-2016",
+    "titulo": "Hipertireoidismo (resumo clínico)",
+    "orgao": "TelessaúdeRS-UFRGS",
+    "ano": 2016,
+    "citacao": "TelessaúdeRS-UFRGS. Resumos clínicos: hipertireoidismo, 2016",
+    "doi": "",
+    "url": "https://www.ufrgs.br/telessauders/documentos/protocolos_resumos/endocrino_resumo_hipertireoidismo_TSRS_20160324.pdf",
+    "verificadoEm": "2026-12-22",
+    "area": "Endocrinologia",
+    "observacao": "Metimazol é a primeira escolha: 15 a 60 mg/dia no início, conforme a gravidade, e 5 a 10 mg/dia na manutenção. Propiltiouracil fica para a crise tireotóxica e o 1º trimestre da gestação."
   }
 ]

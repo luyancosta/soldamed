@@ -2009,7 +2009,7 @@ export const medicamentos: Medicamento[] = [
     dias: 3,
     porque: {
       classe: 'Antibiótico (sulfonamida + trimetoprima), usado em infecção urinária baixa.',
-      doseUsual: 'Adultos: 1 comprimido de 800/160 mg a cada 12 horas por 3 dias em cistite não complicada (conferir a orientação vigente).',
+      doseUsual: 'Adultos: 1 comprimido de 800/160 mg a cada 12 horas por 3 dias na cistite não complicada (guia Anvisa/HC-FMUSP).',
       atencao: 'Alergia a sulfa é contraindicação. Risco de hipercalemia e de piora da função renal. Não usar no final da gestação. Suspender em caso de erupção cutânea.',
     },
     receita: 'retencao',
@@ -2017,10 +2017,10 @@ export const medicamentos: Medicamento[] = [
   },
   {
     id: 'cefuroxima-500',
-    nome: 'Cefuroxima axetila 500 mg',
+    nome: 'Cefuroxima axetila 250 mg',
     categoria: 'Faringite e sinusite',
     quantidade: '20 comprimidos',
-    posologia: 'Tomar 1 comprimido de 500 mg de 12 em 12 horas, com alimento, por 7 a 10 dias, somente se o médico indicar antibiótico. Em faringite e sinusite a primeira escolha costuma ser a amoxicilina; a cefuroxima entra principalmente quando há alergia à penicilina.',
+    posologia: 'Tomar 1 comprimido de 250 mg de 12 em 12 horas, com alimento, por 10 dias, somente se o médico indicar antibiótico. Em faringite e sinusite a primeira escolha costuma ser a amoxicilina; a cefuroxima entra principalmente quando há alergia à penicilina.',
     periodos: [],
     comprimidos: 1,
     continuo: false,
@@ -2028,7 +2028,7 @@ export const medicamentos: Medicamento[] = [
     dias: 10,
     porque: {
       classe: 'Cefalosporina de segunda geração (via oral).',
-      doseUsual: 'Adultos: a bula da axetilcefuroxima 250 mg indica 250 mg a cada 12 horas por 10 dias para amigdalite, faringite e sinusite. O esquema de 500 mg a cada 12 horas aparece em diretrizes de sinusite em caso de alergia à penicilina.',
+      doseUsual: 'Adultos: 250 mg de 12/12h na amigdalite, faringite, sinusite e bronquite; 500 mg de 12/12h na pneumonia (bula). Algumas diretrizes usam 500 mg de 12/12h também na sinusite.',
       atencao: 'Alergia a cefalosporinas é contraindicação. Em alergia à penicilina, usar só por indicação médica. Pode causar diarreia; procurar atendimento se a diarreia for intensa ou com sangue. Ajustar na insuficiência renal.',
     },
     receita: 'retencao',
@@ -2048,7 +2048,7 @@ export const medicamentos: Medicamento[] = [
     intervaloHoras: 6,
     porque: {
       classe: 'Anti-histamínico H1 de primeira geração, com efeito sedativo e antiemético.',
-      doseUsual: 'Adultos: de 2 a 6 comprimidos de 25 mg por dia, divididos em 2 a 4 doses, com a maior fração à noite (protocolo estadual de SP; conferir a bula).',
+      doseUsual: 'Adultos: de 2 a 6 comprimidos de 25 mg por dia, divididos em 2 a 4 doses, com a maior fração à noite (bula).',
       atencao: 'Contraindicado para menores de 2 anos. Sedação importante e risco de confusão em idosos. Pode mascarar sinais de ototoxicidade.',
     },
     referencia: 'bula-prometazina',
@@ -2087,7 +2087,7 @@ export const medicamentos: Medicamento[] = [
     porque: {
       classe: 'Anti-histamínico com ação antiemética e antivertiginosa (contém difenidramina).',
       doseUsual: 'Adultos acima de 12 anos: 50 a 100 mg a cada 4 a 6 horas, com máximo de 400 mg por dia (bula).',
-      atencao: 'Sonolência importante: não dirigir. Evitar álcool. Contraindicado para menores de 12 anos no comprimido. Contraindicado em porfiria. Conferir a concentração do comprimido na caixa.',
+      atencao: 'Sonolência importante: não dirigir. Evitar álcool. Contraindicado para menores de 12 anos no comprimido. Contraindicado em porfiria. O comprimido de 50 mg vem com piridoxina (Dramin B6). O Dramin comum tem 100 mg: tomar meio comprimido, no máximo 4 inteiros por dia.',
     },
     referencia: 'bula-dimenidrinato',
   },

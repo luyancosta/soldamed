@@ -210,8 +210,8 @@ describe('fibrilação atrial (SBC/SOBRAC 2025)', () => {
 
 describe('fratura exposta, TWIST, Hunter, dantroleno', () => {
   it('cefazolina 2 g até 120 kg; 3 g acima; gentamicina 3 mg/kg', () => {
-    expect(antibioticoFraturaExposta(80)).toEqual({ cefazolinaG: 2, gentamicinaMg: 240 })
-    expect(antibioticoFraturaExposta(130)).toEqual({ cefazolinaG: 3, gentamicinaMg: 390 })
+    expect(antibioticoFraturaExposta(80)).toEqual({ cefazolinaG: 2, gentamicinaMg: 400 })
+    expect(antibioticoFraturaExposta(130)).toEqual({ cefazolinaG: 3, gentamicinaMg: 650 })
   })
   it('TWIST', () => {
     expect(twist(new Set([2, 3]))).toEqual({ pontos: 2, risco: 'baixo' })

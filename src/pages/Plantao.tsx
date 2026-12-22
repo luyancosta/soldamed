@@ -438,7 +438,7 @@ function Hipercalemia() {
       </div>
       <section className="cartao" style={{ gap: 6, fontSize: 14, lineHeight: 1.45 }}>
         <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>Doses</h2>
-        <div><b>1. Cálcio (se ECG alterado):</b> gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5%, em 2–5 min (30 min se digitálico). Repetir após 5 min se o ECG seguir alterado.</div>
+        <div><b>1. Cálcio (se ECG alterado):</b> gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5%, em 2–5 min (30 min se digitálico). Repetir após 5 min se o ECG seguir alterado. O protocolo da Ebserh (HUAC-UFCG, 2024) indica cálcio também com K acima de 6,5, mesmo com ECG normal.</div>
         <div><b>2. Insulina + glicose:</b> insulina regular 10 UI + 100 mL de glicose 50% (ou 500 mL de SG 10%) EV em 10–30 min, até 4/4h. Glicemia &gt;250: sem glicose. Glicemia capilar.</div>
         <div><b>Beta-2:</b> salbutamol ou fenoterol 10 gotas + 5 mL de SF nebulizados, até 4/4h.</div>
         <div><b>Bicarbonato de sódio 8,4%:</b> 1 mEq/kg EV em 15–20 min, só com acidose metabólica.</div>
@@ -447,6 +447,7 @@ function Hipercalemia() {
       </section>
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <Link to="/doencas/hipercalemia" className="botao-link">Resumo completo de hipercalemia →</Link>
+        <Fonte id="huac-hipercalemia-2024" />
         <Fonte id="hgec-potassio-2020" />
       </div>
     </>
@@ -489,9 +490,11 @@ function Hiponatremia() {
         <div><b>Hipovolêmica:</b> SF 0,9% até euvolemia.</div>
         <div><b>SIADH:</b> restrição hídrica (~1 L/dia), NaCl oral 2–3 g/dia; ureia 30–90 g/dia se preciso.</div>
         <div><b>Hipervolêmica:</b> tratar IC ou cirrose e restringir água.</div>
+        <div><b>Subiu demais (sódio inicial abaixo de 120):</b> suspender a correção e, com o especialista, avaliar baixar o sódio: desmopressina 2 a 4 mcg de 8/8h ou água livre (SG 5% 3 mL/kg/h), com sódio de hora em hora.</div>
       </section>
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <Link to="/doencas/hiponatremia" className="botao-link">Resumo completo de hiponatremia →</Link>
+        <Fonte id="hcufmg-hiponatremia-2021" />
         <Fonte id="acta-hiponatremia-2018" />
       </div>
     </>
@@ -1000,6 +1003,7 @@ function HdaVaricosa() {
       </ul>
       <Fonte id="bula-terlipressina" />
       <Fonte id="hupaa-ufal-eda-2025" />
+      <Fonte id="imip-hda-2025" />
       <Fonte id="afya-cirrose-emergencia-2019" />
       <Fonte id="msd-varizes" />
     </>
@@ -1422,8 +1426,8 @@ function Pericardite() {
       </div>
       <div className="rotulo">Tratamento</div>
       <ul>
-        <li>Ibuprofeno 600 a 800 mg VO de 6/6h ou 8/8h, ou AAS 325 a 650 mg VO de 4/4h a 6/6h, até melhorar a dor e a inflamação.</li>
-        <li>Associar colchicina 0,5 mg 1 ou 2 vezes ao dia por 3 meses: reduz a recorrência.</li>
+        <li>Ibuprofeno 600 a 800 mg VO de 6/6h ou 8/8h, ou AAS 325 a 650 mg VO de 4/4h a 6/6h (outras fontes: 500 a 1.000 mg de 6/6h a 8/8h), até melhorar a dor e a inflamação.</li>
+        <li>Associar colchicina 0,5 mg por 3 meses, 1 vez ao dia abaixo de 70 kg ou 2 vezes ao dia acima: reduz a recorrência.</li>
         <li>Corticoide em dose baixa (prednisona 0,2 a 0,5 mg/kg/dia) fica para casos selecionados; não é a primeira escolha.</li>
         <li>Evitar exercício intenso, incluindo esporte competitivo, por pelo menos 1 mês e até sumirem os sintomas, a inflamação e as alterações do ECG.</li>
       </ul>
@@ -1449,12 +1453,13 @@ function IsquemiaMesenterica() {
       <div className="rotulo">Conduta</div>
       <ul>
         <li>Jejum, ressuscitação volêmica e antibiótico de amplo espectro.</li>
-        <li>Anticoagulação plena: é o tratamento principal na trombose venosa e também está indicada na embolia arterial.</li>
+        <li>Anticoagulação plena: é o tratamento principal na trombose venosa e também está indicada na oclusão arterial, com heparina não fracionada IV antes da cirurgia (na dose da tromboembolia venosa: bolus de 80 UI/kg e 18 UI/kg/h, ajustada pelo TTPa).</li>
         <li>Oclusão arterial: revascularização imediata da mesentérica superior (embolectomia, angioplastia com stent ou trombólise). Não oclusiva: papaverina intra-arterial pelo cateter da angiografia.</li>
         <li>Sinais de peritonite em qualquer momento: laparotomia imediata, com ressecção da alça necrosada. Se a viabilidade for duvidosa, nova laparotomia programada (second look).</li>
       </ul>
       <Fonte id="msd-isquemia-mesenterica" />
       <Fonte id="afya-ima-2024" />
+      <Fonte id="sbacv-tev" />
     </>
   )
 }
@@ -1481,21 +1486,23 @@ function FraturaExposta() {
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       {a ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
-          <div className="resultado-rotulo">Tipo I: cefazolina {a.cefazolinaG} g IV</div>
-          <div style={ESTILO_LINHAS}><span>Tipos II e III: clindamicina 600 mg IV + gentamicina {a.gentamicinaMg} mg IV 1 vez ao dia.</span></div>
+          <div className="resultado-rotulo">Tipos I e II: cefazolina {a.cefazolinaG} g IV</div>
+          <div style={ESTILO_LINHAS}><span>Tipo III: somar gentamicina {a.gentamicinaMg} mg IV 1 vez ao dia (5 mg/kg de peso real; no obeso, recalcular).</span></div>
         </div>
       ) : null}
       <div className="rotulo">Antibiótico</div>
       <ul>
-        <li>Tipo I: cefazolina 2 g IV (3 g acima de 120 kg); na cirurgia 1 g de 4/4h; depois 1 g de 8/8h. Alergia a betalactâmico: clindamicina 600 mg IV de 6/6h ou vancomicina 1 g IV de 12/12h.</li>
-        <li>Tipos II e III: clindamicina 600 mg IV de 6/6h + gentamicina 3 mg/kg IV 1 vez ao dia, ou ciprofloxacino 400 mg IV de 12/12h no lugar da gentamicina.</li>
-        <li>Outro esquema usado: tipo II com cefazolina 2 g de 8/8h; tipo III com cefazolina + gentamicina.</li>
+        <li>Tipos I e II: cefazolina 2 g IV (3 g acima de 120 kg), 1 g de 4/4h durante a cirurgia e depois 2 g de 8/8h por 24 horas.</li>
+        <li>Tipo III, ou mais de 6 horas do trauma: cefazolina 2 g de 8/8h + gentamicina 5 a 7 mg/kg IV 1 vez ao dia, por até 72 horas. Ajustar a gentamicina pela função renal; em obeso, não usar o peso real: calcular com a farmácia. Outros protocolos usam dose fixa de 240 mg por dia.</li>
+        <li>Alergia a betalactâmico: clindamicina 600 mg IV de 8/8h (com gentamicina no tipo III).</li>
+        <li>O Einstein usa clindamicina + gentamicina 3 mg/kg nos tipos II e III. Siga o protocolo do seu hospital.</li>
       </ul>
       <div className="rotulo">Tétano</div>
       <ul>
         <li>Menos de 3 doses ou histórico incerto: vacina e imunoglobulina.</li>
         <li>3 doses ou mais: última há menos de 5 anos, nada; entre 5 e 10 anos ou há mais de 10, vacina (sem imunoglobulina).</li>
       </ul>
+      <Fonte id="fhemig-fratura-exposta" />
       <Fonte id="einstein-fratura-exposta-2022" />
       <Fonte id="hc-uftm-profilaxia-2025" />
       <Fonte id="sesa-es-samu-fratura-2018" />
@@ -2044,7 +2051,7 @@ function Benzodiazepinicos() {
       {ped ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">Flumazenil {fmt(ped.doseMg)} mg IV em 15 segundos</div>
-          <div style={ESTILO_LINHAS}><span>Repetir a cada 60 segundos, no máximo mais 4 vezes; total até {fmt(ped.totalMaxMg)} mg.</span></div>
+          <div style={ESTILO_LINHAS}><span>Sem efeito em 45 segundos, repetir a cada 60 segundos, no máximo mais 4 vezes; total até {fmt(ped.totalMaxMg)} mg.</span></div>
         </div>
       ) : null}
       <ul>
@@ -2634,10 +2641,11 @@ function ColecistiteColangite() {
         </>
       ) : null}
       <ul>
-        <li>Antibiótico contra gram-negativos e anaeróbios (por exemplo, ceftriaxona ou ciprofloxacino com metronidazol), guiado pela microbiologia local; indicado nos graus II e III.</li>
+        <li>Antibiótico contra gram-negativos e anaeróbios (por exemplo, ceftriaxona ou ciprofloxacino com metronidazol), guiado pela microbiologia local. As Tokyo 2018 trazem esquema para os três graus; na colangite, manter por 4 a 7 dias depois de controlar o foco. No choque séptico, começar em até 1 hora.</li>
         <li>Colecistite: operar de preferência em até 7 dias do início, na mesma internação.</li>
         <li>Sepse de foco biliar: seguir a aba Sepse.</li>
       </ul>
+      <Fonte id="tg18-antimicrobianos" />
       <Fonte id="medway-colecistite-tg18" />
       <Fonte id="cochrane-colangite-tg18" />
       <Fonte id="afya-colangite-2025" />

@@ -310,7 +310,7 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Antitireoidianos',
         itens: [
-          'Metimazol 10 mg/dia nos casos leves; 20–30 mg/dia nos mais graves. Depois, a menor dose que mantenha o paciente eutireoideo.',
+          'Metimazol 10 mg/dia nos casos leves; 20–30 mg/dia nos mais graves (até 60 mg/dia nos muito graves). Depois, a menor dose que mantenha o paciente eutireoideo.',
           'Gestação: propiltiouracil 200–400 mg/dia em 3 tomadas no 1º trimestre; metimazol no 2º e 3º trimestres e na amamentação.',
         ],
       },
@@ -319,7 +319,7 @@ export const condicoes: Condicao[] = [
         itens: ['Febre ou dor de garganta em uso de antitireoidiano: suspender e pedir hemograma na hora (agranulocitose).'],
       },
     ],
-    referencias: ['sbem-hipertireoidismo-2013'],
+    referencias: ['sbem-hipertireoidismo-2013', 'telessauders-hipertireoidismo-2016'],
     harrison: 'cap. 377 (Hipertireoidismo)',
   },
   {
@@ -1015,7 +1015,7 @@ export const condicoes: Condicao[] = [
         itens: [
           'Metas: jejum <95, 1 h pós-refeição <140 e 2 h <120 mg/dL.',
           '1º: orientação nutricional, atividade física e glicemia capilar (jejum e pós-prandiais).',
-          'Sem metas com essas medidas: tratamento farmacológico. Insulina é a 1ª escolha (dose inicial em torno de 0,5 UI/kg/dia); metformina é alternativa.',
+          'Sem metas com essas medidas: tratamento farmacológico. Insulina é a 1ª escolha: dose total inicial de 0,3 a 1,0 UI/kg/dia, conforme a idade gestacional e a gravidade (SBD 2026; o Ministério da Saúde usa 0,5). Metformina é alternativa: 500 mg 1 ou 2x/dia, até 2.500 mg/dia.',
         ],
       },
       {
@@ -1385,6 +1385,7 @@ export const condicoes: Condicao[] = [
         titulo: '1. Proteger o coração (ECG alterado)',
         itens: [
           'Gluconato de cálcio 10% 10–20 mL em 100 mL de SF ou SG 5%, em 2–5 min (em 30 min se usa digitálico).',
+          'Com K >6,5 mEq/L, o protocolo da Ebserh (HUAC-UFCG, 2024) indica cálcio mesmo com ECG normal.',
           'Repetir após 5 min se o ECG continuar alterado. Não baixa o potássio; efeito de 30 a 60 min.',
         ],
       },
@@ -1412,7 +1413,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['hgec-potassio-2020'],
+    referencias: ['huac-hipercalemia-2024', 'hgec-potassio-2020'],
     ferramenta: { rota: '/plantao/hipercalemia', nome: 'Protocolo no Plantão' },
     harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
   },
@@ -1832,7 +1833,7 @@ export const condicoes: Condicao[] = [
     id: 'hiponatremia',
     nome: 'Hiponatremia',
     sistema: 'urgencia',
-    resumo: 'Na <135. Sintomas graves: NaCl 3% em bolus de 150 mL. Nunca subir mais de 10–12 mEq/L em 24 h (8 no alto risco), pelo risco de desmielinização osmótica. Fora disso, tratar pela volemia.',
+    resumo: 'Na <135. Sintomas graves: NaCl 3% em bolus de 150 mL. Nunca subir mais de 10 mEq/L em 24 h (8 no alto risco), pelo risco de desmielinização osmótica. Fora disso, tratar pela volemia.',
     secoes: [
       {
         titulo: 'Avaliação',
@@ -1845,7 +1846,7 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Sintomas graves (convulsão, rebaixamento, vômitos)',
         itens: [
-          'NaCl 3% 150 mL EV em 20 min; dosar Na e repetir até 2 vezes ou até subir 5 mEq/L.',
+          'NaCl 3% 150 mL EV em 20 min; dosar Na e repetir até 2 vezes ou até subir 5 mEq/L. Alternativa (HC-UFMG): 100 mL a cada 10 min, até 3 doses.',
           'Hiponatremia crônica com sintomas graves: bolus de 100 mL.',
           'NaCl 3%: 850 mL de água destilada (ou SG 5%) + 150 mL de NaCl 20%.',
         ],
@@ -1853,9 +1854,10 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Limite de correção',
         itens: [
-          'Até 10–12 mEq/L nas primeiras 24 h e 18 mEq/L em 48 h.',
+          'Até 10 mEq/L nas primeiras 24 h e 18 mEq/L em 48 h. Parar ao chegar a 130 mEq/L.',
           'Alto risco de desmielinização (desnutrido, alcoolista, hepatopata, hipocalemia): cerca de 8 mEq/L por dia.',
-          'Dosar o sódio com frequência durante a correção.',
+          'Dosar o sódio a cada 4 a 6 horas durante a salina hipertônica.',
+          'Subiu demais e o sódio inicial era <120: suspender a correção e, com o especialista, avaliar baixar o sódio: desmopressina 2–4 mcg de 8/8h ou água livre (SG 5% 3 mL/kg/h), com sódio de hora em hora.',
         ],
       },
       {
@@ -1867,7 +1869,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['acta-hiponatremia-2018'],
+    referencias: ['hcufmg-hiponatremia-2021', 'acta-hiponatremia-2018'],
     ferramenta: { rota: '/plantao/hiponatremia', nome: 'Calcular no Plantão' },
     harrison: 'cap. 49 (Distúrbios hidreletrolíticos)',
   },

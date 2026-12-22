@@ -51,7 +51,7 @@ export type CorrecaoNa = {
 
 /**
  * Hiponatremia: teto de correção e estimativa de volume de NaCl 3%.
- * Fonte: Curra et al. (Acta Médica, 2018): limite 10–12 mEq/L em 24 h (8 no alto risco);
+ * Fonte: Curra et al. (Acta Médica, 2018): limite 10 mEq/L em 24 h, como no HC-UFMG 2021 (8 no alto risco);
  * mEq = fração de água × peso × ΔNa (0,6 homem, 0,5 mulher, −10% em idoso); NaCl 3% = 513 mEq/L.
  */
 export function correcaoHiponatremia(na: number, pesoKg: number, mulher: boolean, idoso: boolean, altoRisco: boolean, cronica: boolean): CorrecaoNa | null {
@@ -440,7 +440,7 @@ export function esmolol(pesoKg: number | undefined) {
 // Fratura exposta (Einstein 2022; HC-UFTM 2025; SAMU-ES)
 export function antibioticoFraturaExposta(pesoKg: number | undefined) {
   if (!pesoKg || !(pesoKg > 0 && pesoKg <= 300)) return null
-  return { cefazolinaG: pesoKg > 120 ? 3 : 2, gentamicinaMg: Math.round(3 * pesoKg) }
+  return { cefazolinaG: pesoKg > 120 ? 3 : 2, gentamicinaMg: Math.round(5 * pesoKg) }
 }
 
 // ---------------------------------------------------------------------------
