@@ -6,6 +6,7 @@ import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
+import { ordenarMedidas, textoMedida, type Medida } from '../data/medidas'
 import { verificarPrescricao } from '../lib/verificador'
 import { foiEditado, grupoDe, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, moverNoGrupo, restaurar, salvarRascunho, separarPorReceita, textoReceita, validadeRetencao, type Grupo, type ItemReceita } from '../lib/receita'
 
@@ -51,7 +52,7 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
                       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
                         <span style={{ fontWeight: 650 }}>{m.nome}</span>
                         <span className="texto-2" style={{ fontSize: 'var(--fs-xs)', fontWeight: 500 }}>{m.porque.classe}</span>
-                        {m.receita ? <SeloReceita tipo={m.receita} /> : null}
+                        {m.receita ? <SeloReceita tipo={m.receita} /> : m.semReceita ? <SeloSemReceita /> : null}
                       </span>
                     </button>
                   )
@@ -81,9 +82,51 @@ const SELO: Record<TipoReceita, [string, string]> = {
   retencao: ['selo-conferir', 'Retenção de receita'],
 }
 
+function SeloSemReceita() {
+  return <span className="selo selo-ok" style={{ alignSelf: 'flex-start' }}>Venda sem receita</span>
+}
+
 function SeloReceita({ tipo }: { tipo: TipoReceita }) {
   const [classe, rotulo] = SELO[tipo]
   return <span className={`selo ${classe}`} style={{ alignSelf: 'flex-start' }}>{rotulo}</span>
+}
+
+/** Medidas não farmacológicas: blocos prontos que entram nas orientações da receita. */
+function MedidasNaoFarmacologicas({ categorias, orientacoes, onMudar }: { categorias: Set<string>; orientacoes: string; onMudar: (v: string) => void }) {
+  const { sugeridas, outras } = ordenarMedidas(categorias)
+  const [aberta, setAberta] = useState<string | null>(null)
+  const atual = [...sugeridas, ...outras].find((m) => m.id === aberta)
+  const chip = (m: Medida) => (
+    <button key={m.id} className="chip" aria-pressed={aberta === m.id} onClick={() => setAberta(aberta === m.id ? null : m.id)}>{m.nome}</button>
+  )
+  const texto = atual ? textoMedida(atual) : ''
+  const ja = !!texto && orientacoes.includes(texto)
+  return (
+    <section className="cartao nao-imprimir" aria-label="Medidas não farmacológicas">
+      <b style={{ fontSize: 15 }}>Medidas não farmacológicas</b>
+      {sugeridas.length ? (
+        <>
+          <small className="texto-2">Sugeridas pelos remédios da receita</small>
+          <div className="chips" role="group" aria-label="Medidas sugeridas">{sugeridas.map(chip)}</div>
+        </>
+      ) : <small className="texto-2">Orientações prontas por problema, para colocar na receita.</small>}
+      <details>
+        <summary style={{ fontWeight: 600, fontSize: 14, cursor: 'pointer', padding: '6px 0' }}>{sugeridas.length ? 'Ver outras' : 'Escolher o problema'} ({outras.length})</summary>
+        <div className="chips" role="group" aria-label="Todas as medidas" style={{ marginTop: 6 }}>{outras.map(chip)}</div>
+      </details>
+      {atual ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <ul style={{ margin: 0 }}>
+            {atual.itens.map((i) => <li key={i}>{i}</li>)}
+            {atual.alerta ? <li><b>{atual.alerta}</b></li> : null}
+          </ul>
+          {atual.nota ? <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Para o médico:</b> {atual.nota}</div></div> : null}
+          <button className="botao botao-secundario" disabled={ja} onClick={() => onMudar(orientacoes.trim() ? `${orientacoes.trim()}\n\n${texto}` : texto)}>{ja ? '✓ Já está nas orientações' : 'Colocar na receita'}</button>
+          {atual.referencias.map((r) => <Fonte key={r} id={r} />)}
+        </div>
+      ) : null}
+    </section>
+  )
 }
 
 type Cabecalho = { estabelecimento: string; endereco: string; nome: string; crm: string; uf: string; telefone: string; paciente: string; documento: string; idade: string; sexo: string }
@@ -227,6 +270,7 @@ function CartaoItem({ it, n, total, grupo, onMudar, onRemover, onMover }: { it: 
           <div><b>Dose usual:</b> {it.med.porque.doseUsual}</div>
           <div><b>Atenção:</b> {it.med.porque.atencao}</div>
           <Fonte id={it.med.referencia} />
+          {it.med.semReceita ? <><div><b>Receita:</b> pode ser vendido sem receita.</div>{it.med.semReceita === 'lista' ? <Fonte id="anvisa-in-285-2024" /> : null}</> : null}
           {it.med.receita ? (
             <>
               <div><b>Receita:</b> {ROTULO_RECEITA[it.med.receita]}</div>
@@ -337,6 +381,7 @@ export function Prescricao() {
     ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || [m.categoria, ...(m.outras ?? [])].some((c) => c.toLowerCase().includes(termo)))
     : []
   const naReceita = useMemo(() => new Set(meds.map((m) => m.id)), [meds])
+  const categoriasDaReceita = useMemo(() => new Set(meds.flatMap((m) => [m.categoria, ...(m.outras ?? [])])), [meds])
   const separados = useMemo(() => separarPorReceita(itens), [itens])
   const temEspeciais = itens.some((it) => grupoDe(it) !== 'comum')
 
@@ -476,6 +521,8 @@ export function Prescricao() {
               <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setItens((v) => [...v, itemLivre()])}>+ Escrever item</button>
               {itens.length ? <button className="botao botao-discreto" onClick={() => { if (window.confirm('Apagar todos os itens e orientações da receita?')) { setItens([]); setOrientacoes('') } }}>Limpar receita</button> : null}
             </div>
+
+            <MedidasNaoFarmacologicas categorias={categoriasDaReceita} orientacoes={orientacoes} onMudar={setOrientacoes} />
 
             <label className="cartao orientacoes-receita" style={{ gap: 6 }}>
               <span className="nao-imprimir">Orientações gerais (opcional)</span>

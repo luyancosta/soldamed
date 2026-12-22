@@ -1,6 +1,7 @@
 // Agrupa os protocolos do Modo plantão por área, para o menu recolhível.
 export const GRUPOS_PLANTAO: [string, string[]][] = [
-  ['Emergências gerais', ['sepse', 'anafilaxia', 'crise-adrenal', 'hemocomponentes']],
+  ['Emergências gerais', ['sepse', 'anafilaxia', 'crise-adrenal']],
+  ['Hemotransfusão', ['hemocomponentes', 'reacao-transfusional', 'transfusao-macica']],
   ['Cardiovascular', ['dor-toracica', 'iam-supra', 'iam-sem-supra', 'arritmias', 'bradicardia', 'fibrilacao-atrial', 'eap', 'pericardite', 'disseccao-aorta', 'crise-hipertensiva', 'tep']],
   ['Neurologia', ['avc', 'ait', 'hemorragia-cerebral', 'hsa', 'enxaqueca']],
   ['Infecções', ['curb65', 'meningite', 'neutropenia-febril', 'dengue-grave', 'leptospirose', 'pe-diabetico', 'fasciite', 'raiva', 'tetano']],
@@ -9,7 +10,8 @@ export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Abdome e urologia', ['hda-varicosa', 'hda-nao-varicosa', 'hdb', 'pancreatite', 'colecistite-colangite', 'encefalopatia-hepatica', 'pbe-ascite', 'apendicite', 'isquemia-mesenterica', 'colica-nefretica', 'torcao-testicular', 'orquiepididimite']],
   ['Intoxicações e animais peçonhentos', ['paracetamol', 'organofosforados', 'opioides', 'benzodiazepinicos', 'cocaina', 'intoxicacao-alcoolica', 'abstinencia', 'snm', 'serotoninergica', 'ofidismo', 'escorpionismo', 'araneismo']],
   ['Psiquiatria', ['agitacao', 'crise-panico', 'acatisia']],
-  ['Pediatria e obstetrícia', ['cad-pediatrica', 'otite-media', 'pre-eclampsia']],
+  ['Ginecologia e obstetrícia', ['hemorragia-pos-parto', 'cardiotocografia', 'pre-eclampsia']],
+  ['Pediatria', ['cad-pediatrica', 'otite-media']],
   ['Consultório e trauma', ['lombalgia', 'epistaxe', 'fratura-exposta', 'calazio-hordeolo', 'queimadura-solar']],
 ]
 

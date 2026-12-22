@@ -38,6 +38,8 @@ export type Medicamento = {
   dias?: number
   /** Receituário especial exigido (sem o campo = receita comum). */
   receita?: TipoReceita
+  /** Venda sem receita. 'lista': conferido na lista da Anvisa (IN 285/2024 e alterações). 'livre': venda livre (soro, vitamina, dipirona 500 mg), sem citar a lista. */
+  semReceita?: 'lista' | 'livre'
   porque: {
     classe: string
     doseUsual: string
@@ -151,6 +153,7 @@ export const medicamentos: Medicamento[] = [
     id: 'paracetamol-750',
     nome: 'Paracetamol 750 mg',
     categoria: 'Analgésicos e antitérmicos',
+    outras: ['Gripe e resfriado'],
     quantidade: '20 comprimidos',
     posologia: 'Tomar 1 comprimido de 6 em 6 horas, se dor ou febre. Não passar de 5 comprimidos por dia.',
     periodos: [],
@@ -158,6 +161,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     seNecessario: true,
     intervaloHoras: 6,
+    semReceita: 'lista',
     porque: {
       classe: 'Analgésico e antitérmico.',
       doseUsual: 'Adultos e maiores de 12 anos: 500 a 1.000 mg por dose, a cada 4 a 6 horas; máximo 4 g em 24 horas.',
@@ -177,6 +181,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     seNecessario: true,
     intervaloHoras: 6,
+    semReceita: 'lista',
     porque: {
       classe: 'Analgésico e antitérmico.',
       doseUsual: 'Adultos e maiores de 12 anos: 500 a 1.000 mg por dose, a cada 4 a 6 horas; máximo 4 g em 24 horas.',
@@ -188,7 +193,7 @@ export const medicamentos: Medicamento[] = [
     id: 'dipirona-500',
     nome: 'Dipirona 500 mg',
     categoria: 'Analgésicos e antitérmicos',
-    outras: ['Dengue'],
+    outras: ['Gripe e resfriado', 'Dengue'],
     quantidade: '20 comprimidos',
     posologia: 'Tomar 1 a 2 comprimidos de 6 em 6 horas, se dor ou febre. Não passar de 4 vezes por dia.',
     periodos: [],
@@ -196,6 +201,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     seNecessario: true,
     intervaloHoras: 6,
+    semReceita: 'livre',
     porque: {
       classe: 'Analgésico e antitérmico.',
       doseUsual: 'Adultos e maiores de 15 anos: 1 a 2 comprimidos de 500 mg até 4 vezes ao dia.',
@@ -215,6 +221,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     seNecessario: true,
     intervaloHoras: 6,
+    semReceita: 'lista',
     porque: {
       classe: 'Analgésico e antitérmico.',
       doseUsual: 'Adultos e maiores de 15 anos: ½ a 1 comprimido de 1 g até 4 vezes ao dia.',
@@ -772,6 +779,7 @@ export const medicamentos: Medicamento[] = [
     continuo: false,
     unidade: 'cápsula',
     dias: 56,
+    semReceita: 'lista',
     porque: {
       classe: 'Inibidor da bomba de prótons (IBP).',
       doseUsual: 'Dose padrão 1x/dia por 4–8 semanas; sem resposta em 4 semanas, pode-se dobrar (ganho pouco comprovado).',
@@ -2853,10 +2861,118 @@ export const medicamentos: Medicamento[] = [
     },
     referencia: 'bula-verapamil',
   },
+  // ───────── Sem receita e vitaminas ─────────
+  {
+    id: 'soro-nasal',
+    nome: 'Soro fisiológico 0,9% nasal',
+    categoria: 'Gripe e resfriado',
+    outras: ['Rinite e urticária'],
+    quantidade: '1 frasco ou 20 flaconetes de 10 mL',
+    posologia: 'Aplicar 1 a 2 mL em cada narina, 4 vezes ao dia, por 5 dias ou enquanto tiver secreção.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    unidade: 'aplicação',
+    intervaloHoras: 6,
+    dias: 5,
+    semReceita: 'livre',
+    porque: {
+      classe: 'Lavagem nasal: solta a secreção e desentope, em qualquer idade.',
+      doseUsual: '1 a 2 mL em cada narina, 4 vezes ao dia; pode repetir mais vezes se precisar.',
+      atencao: 'Usar soro próprio para o nariz ou flaconete novo. Descongestionante em gota não é soro: no máximo 3 a 5 dias, porque depois o nariz entope mais.',
+    },
+    referencia: 'jundiai-sindrome-gripal-2025',
+  },
+  {
+    id: 'vitamina-c-1g',
+    nome: 'Vitamina C (ácido ascórbico) 1 g efervescente',
+    categoria: 'Gripe e resfriado',
+    outras: ['Vitaminas e suplementos'],
+    quantidade: '10 comprimidos',
+    posologia: 'Dissolver 1 comprimido em um copo de água e tomar 1 vez ao dia. É opcional: não substitui repouso, hidratação nem o remédio para febre.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: false,
+    semReceita: 'livre',
+    porque: {
+      classe: 'Vitamina. Não trata gripe nem resfriado já instalado.',
+      doseUsual: 'Nos estudos: 200 mg a 1 g por dia. Tomada todo dia, encurta o resfriado em cerca de 8% no adulto e 14% na criança, sem evitar que ele aconteça. Começar só depois dos sintomas não mostrou efeito consistente (Cochrane).',
+      atencao: 'Evitar dose alta em quem já teve pedra nos rins, tem doença renal ou excesso de ferro. O efervescente tem sódio: cuidado na hipertensão e na insuficiência cardíaca. Zinco: pode encurtar o resfriado em cerca de 2 dias, com evidência fraca e mais enjoo.',
+    },
+    referencia: 'cochrane-vitamina-c-2013',
+  },
+  {
+    id: 'acido-folico-04',
+    nome: 'Ácido fólico 0,4 mg',
+    categoria: 'Pré-natal (suplementos)',
+    outras: ['Vitaminas e suplementos'],
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido por dia, desde pelo menos 30 dias antes de engravidar até a 12ª semana de gravidez.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: false,
+    porque: {
+      classe: 'Vitamina B9: previne defeitos do tubo neural do bebê.',
+      doseUsual: '0,4 mg por dia, de 30 dias antes da concepção até a 12ª semana (Ministério da Saúde).',
+      atencao: 'O comprimido de 5 mg é para tratar deficiência, não para prevenção de rotina. Filho anterior com defeito do tubo neural, epilepsia em tratamento ou diabetes: a dose costuma ser maior, decidir no pré-natal.',
+    },
+    referencia: 'ms-micronutrientes-2022',
+  },
+  {
+    id: 'ferro-prenatal-40',
+    nome: 'Sulfato ferroso 40 mg (prevenção no pré-natal)',
+    categoria: 'Pré-natal (suplementos)',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido por dia, 1 hora antes da refeição, com água ou suco de laranja, durante toda a gravidez e até 3 meses depois do parto.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: false,
+    porque: {
+      classe: 'Ferro oral em dose de prevenção.',
+      doseUsual: '40 mg de ferro elementar por dia, da confirmação da gravidez até o 3º mês após o parto (Ministério da Saúde).',
+      atencao: 'Se já houver anemia, a dose é de tratamento: ver Anemia ferropriva. Separar do cálcio, leite, café e antiácido. Fezes escuras são esperadas.',
+    },
+    referencia: 'ms-micronutrientes-2022',
+  },
+  {
+    id: 'cianocobalamina-1000',
+    nome: 'Cianocobalamina (vitamina B12) 1.000 mcg',
+    categoria: 'Vitaminas e suplementos',
+    quantidade: '30 comp/mês',
+    posologia: 'Tomar 1 comprimido por dia, por 2 a 3 meses, e repetir o exame.',
+    periodos: ['manha'],
+    comprimidos: 1,
+    continuo: false,
+    porque: {
+      classe: 'Vitamina B12: tratamento da deficiência comprovada.',
+      doseUsual: 'Leve a moderada: 1.000 a 2.000 mcg por dia VO. Grave, com sintoma neurológico ou má absorção: 1.000 mcg IM por dia por 7 dias, 1 vez por semana por 4 semanas e depois 1 vez por mês.',
+      atencao: 'Investigar a causa: metformina, IBP, dieta vegetariana ou vegana, bariátrica, gastrectomia. Não tratar anemia macrocítica só com ácido fólico sem dosar a B12: a lesão neurológica pode piorar.',
+    },
+    referencia: 'afya-b12-2026',
+  },
+  {
+    id: 'colecalciferol-50000',
+    nome: 'Colecalciferol (vitamina D) 50.000 UI',
+    categoria: 'Vitaminas e suplementos',
+    quantidade: '8 cápsulas',
+    posologia: 'Tomar 1 cápsula 1 vez por semana, sempre no mesmo dia, por 8 semanas. Depois, seguir com a dose de manutenção que o médico indicar.',
+    periodos: [],
+    comprimidos: 1,
+    continuo: false,
+    unidade: 'cápsula',
+    semanal: true,
+    porque: {
+      classe: 'Vitamina D: correção da deficiência em grupo de risco.',
+      doseUsual: '50.000 UI por semana por 6 a 8 semanas. Manutenção no tratamento da osteoporose: 800 a 1.000 UI por dia ou 7.000 UI por semana (PCDT).',
+      atencao: 'Pessoa saudável até 60 anos: não dosar nem suplementar de rotina. Dose alta sem controle causa cálcio alto, pedra nos rins e lesão renal. Não usar com hipercalcemia.',
+    },
+    referencia: 'afya-vitamina-d-2026',
+  },
 ]
 
 export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'dor', nome: 'Dor e febre', condicoes: ['Analgésicos e antitérmicos'] },
+  { id: 'sem-receita', nome: 'Gripe e vitaminas', condicoes: ['Gripe e resfriado', 'Vitaminas e suplementos'] },
   { id: 'cardio', nome: 'Cardiovascular', condicoes: ['Hipertensão', 'Insuficiência cardíaca', 'Fibrilação atrial', 'Colesterol', 'Doença coronariana'] },
   { id: 'endocrino', nome: 'Endocrinologia', condicoes: ['Diabetes', 'Tireoide', 'Obesidade'] },
   { id: 'nefro', nome: 'Rins', condicoes: ['Doença renal crônica'] },
@@ -2865,7 +2981,7 @@ export const SISTEMAS: { id: string; nome: string; condicoes: string[] }[] = [
   { id: 'gastro', nome: 'Gastro', condicoes: ['Refluxo (DRGE)', 'Cirrose', 'Náuseas e vômitos', 'Cólica abdominal', 'Diarreia aguda', 'Constipação', 'Doença hemorroidária', 'Fissura anal', 'Diverticulite'] },
   { id: 'neuro', nome: 'Neurologia', condicoes: ['Enxaqueca', 'Epilepsia', 'AVC (prevenção)', 'Demência', 'Parkinson', 'Vertigem', 'Dor neuropática', 'Cefaleia em salvas'] },
   { id: 'psiquiatria', nome: 'Saúde mental', condicoes: ['Depressão', 'Ansiedade', 'Bipolar', 'Álcool', 'Insônia'] },
-  { id: 'gestacao', nome: 'Gestação e ginecologia', condicoes: ['Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação', 'Contracepção de emergência', 'Contracepção', 'Sangramento menstrual aumentado', 'Endometriose'] },
+  { id: 'gestacao', nome: 'Gestação e ginecologia', condicoes: ['Pré-natal (suplementos)', 'Hipertensão na gestação', 'Prevenção de pré-eclâmpsia', 'ITU na gestação', 'Contracepção de emergência', 'Contracepção', 'Sangramento menstrual aumentado', 'Endometriose'] },
   { id: 'pediatria', nome: 'Pediatria', condicoes: [] },
   { id: 'hemato', nome: 'Sangue', condicoes: ['Anemia ferropriva', 'Trombose venosa (TVP)', 'Embolia pulmonar (TEP)'] },
   { id: 'reumato', nome: 'Reumatologia e ossos', condicoes: ['Gota', 'Osteoporose', 'Dor e inflamação'] },

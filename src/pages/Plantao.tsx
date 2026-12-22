@@ -10,6 +10,7 @@ import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/F
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
+import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, REACOES, velocidadeTaco } from '../lib/obstetricia'
 import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes, amoxicilinaOma, alternativasOma, clorpromazinaEnxaqueca, gravidadeCadPediatrica, planoCadPediatrica, potassioCadPediatrica, DEFICIT_CAD_PED } from '../lib/urgencias'
 
 const ABAS = [
@@ -82,6 +83,10 @@ const ABAS = [
   { id: 'pneumotorax', nome: 'Pneumotórax' },
   { id: 'epistaxe', nome: 'Epistaxe' },
   { id: 'hemocomponentes', nome: 'Hemocomponentes' },
+  { id: 'reacao-transfusional', nome: 'Reação transfusional' },
+  { id: 'transfusao-macica', nome: 'Transfusão maciça' },
+  { id: 'hemorragia-pos-parto', nome: 'Hemorragia pós-parto' },
+  { id: 'cardiotocografia', nome: 'Cardiotocografia' },
   { id: 'otite-media', nome: 'Otite média aguda' },
   { id: 'orquiepididimite', nome: 'Orquiepididimite' },
   { id: 'calazio-hordeolo', nome: 'Calázio e hordéolo' },
@@ -3111,6 +3116,10 @@ function Hemocomponentes() {
           </div>
         </div>
       ) : null}
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/plantao/reacao-transfusional" className="botao-link">Reação durante a transfusão →</Link>
+        <Link to="/plantao/transfusao-macica" className="botao-link">Transfusão maciça →</Link>
+      </div>
       <Fonte id="hc-ufmg-hemocomponentes-2026" />
       <Fonte id="hc-ufmg-hemocomponentes-pediatria" />
       <Fonte id="hc-ufmg-hemocomponentes-emergencia" />
@@ -3489,6 +3498,291 @@ function Tep() {
   )
 }
 
+const CORES_GRAU = { compensado: 'r-baixo', leve: 'r-intermediario', moderado: 'r-alto', grave: 'r-alto' } as const
+
+function HemorragiaPosParto() {
+  const [perda, setPerda] = useState('')
+  const [fc, setFc] = useState('')
+  const [pas, setPas] = useState('')
+  const [pad, setPad] = useState('')
+  const [marc, alternar] = useConjunto()
+  const c = choqueObstetrico(num(fc), num(pas))
+  const anormal = (num(fc) ?? 0) > 100 || (c?.indice ?? 0) > 1 || (num(pas) ?? 999) < 100 || (num(pad) ?? 999) < 60
+  const criterio = criterioHpp(num(perda), anormal)
+  return (
+    <>
+      <h2 className="titulo-secao">Hemorragia pós-parto</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Chame ajuda e marque a hora. Meta: controlar o sangramento em até 1 hora (hora de ouro). As medidas são feitas juntas, não uma depois da outra.</div></div>
+      <div className="grade-2">
+        <Campo rotulo="Perda medida" valor={perda} onChange={setPerda} unidade="mL" />
+        <Campo rotulo="Pulso" valor={fc} onChange={setFc} unidade="bpm" />
+        <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
+        <Campo rotulo="PA diastólica" valor={pad} onChange={setPad} unidade="mmHg" />
+      </div>
+      {criterio !== null ? (
+        <div className={`resultado ${criterio ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{criterio ? 'É hemorragia pós-parto: tratar agora' : 'Ainda sem critério: continuar medindo a perda'}</div>
+          <div style={ESTILO_LINHAS}><span>Critério: 500 mL ou mais, ou 300 mL ou mais com um sinal anormal (pulso acima de 100, índice de choque acima de 1, PAS abaixo de 100 ou PAD abaixo de 60), em 24 horas.</span></div>
+        </div>
+      ) : null}
+      {c ? (
+        <div className={`resultado ${CORES_GRAU[c.grau]}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Índice de choque {fmt(c.indice, 2)}: choque {c.grau}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>{c.grau === 'grave' ? 'Ativar o protocolo de transfusão maciça.' : c.grau === 'moderado' ? 'Em geral precisa de transfusão: pedir 2 concentrados de hemácias.' : c.grau === 'leve' ? 'Pode precisar de transfusão: reservar sangue.' : c.alterado ? 'Índice de 0,9 ou mais já é alterado na puérpera: vigiar de perto.' : 'Sem sinal de choque agora. A puérpera compensa bem e piora de repente.'}</span>
+            <span>Vale o pior entre índice (pulso ÷ PAS), pulso e pressão.</span>
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">1. Já, todos ao mesmo tempo</div>
+      <ul>
+        <li>Massagem uterina bimanual, sem parar, até o útero contrair. Esvaziar a bexiga (sonda).</li>
+        <li>Dois acessos calibrosos (14 ou 16), oxigênio 8 a 10 L/min, aquecer, elevar as pernas.</li>
+        <li>Hemograma, coagulograma, fibrinogênio e prova cruzada; no grave, lactato e gasometria.</li>
+        <li>Procurar a causa (4 Ts, abaixo) enquanto trata.</li>
+      </ul>
+      <div className="rotulo">2. Remédios</div>
+      <Checklist itens={['Hipertensa ou pré-eclâmpsia', 'Usa inibidor de protease (HIV)', 'O sangramento começou há mais de 3 horas']} marcados={marc} alternar={alternar} />
+      <ul>
+        <li><b>Ocitocina:</b> 5 UI IV em 3 minutos + 20 a 40 UI (4 a 8 ampolas) em 500 mL de SF a 250 mL/h; depois 125 mL/h por 4 horas. Nunca em bolus rápido.</li>
+        <li><b>Ácido tranexâmico:</b> {marc.has(2) ? 'depois de 3 horas não há benefício: não usar.' : '1 g IV em 10 minutos, já, junto com a ocitocina, dentro das primeiras 3 horas (cada 15 minutos de atraso tira cerca de 10% do efeito). Repetir 1 g se ainda sangrar após 30 minutos ou se voltar em 24 horas.'}</li>
+        <li><b>Metilergometrina:</b> {marc.has(0) || marc.has(1) ? `contraindicada (${marc.has(0) ? 'hipertensão' : 'inibidor de protease'}): pular para o misoprostol.` : '0,2 mg IM, repetir em 20 minutos se preciso; no grave, mais 3 doses de 4/4h. Máximo de 1 mg em 24 horas. Nunca em hipertensa.'}</li>
+        <li><b>Misoprostol:</b> 800 mcg via retal (4 comprimidos de 200). Demora 15 a 20 minutos: não esperar por ele.</li>
+      </ul>
+      <div className="rotulo">3. Não parou</div>
+      <ul>
+        <li><b>Balão intrauterino:</b> 350 a 500 mL de soro (nunca ar), por até 24 horas, com ocitocina de manutenção, sonda vesical e cefazolina. Não usar com rotura uterina, infecção ou sangramento arterial.</li>
+        <li><b>Traje antichoque:</b> se instável, enquanto resolve ou transfere. Não usar com feto vivo viável, cardiopatia grave, edema agudo de pulmão ou lesão acima do diafragma.</li>
+        <li><b>Cirurgia:</b> sutura compressiva (B-Lynch, Hayman), ligadura vascular; se falhar, histerectomia sem demora.</li>
+      </ul>
+      <div className="rotulo">Volume e sangue</div>
+      <ul>
+        <li>Cristaloide aquecido, reavaliando a cada 500 mL. Passou de 1.500 mL sem resposta: transfundir.</li>
+        <li>Metas: Hb acima de 8, plaquetas acima de 50.000, fibrinogênio acima de 200 e RNI até 1,5.</li>
+      </ul>
+      <div className="rotulo">Os 4 Ts: causa e conduta</div>
+      <ul>
+        <li><b>Tônus (cerca de 70%):</b> útero mole. É a sequência acima.</li>
+        <li><b>Trauma:</b> revisar colo, vagina e períneo e suturar. Rotura uterina: laparotomia. Inversão uterina: recolocar o útero com a mão (manobra de Taxe); se falhar, laparotomia.</li>
+        <li><b>Tecido:</b> placenta retida por mais de 30 a 45 minutos: extração manual e curetagem. Se estiver sangrando, não esperar esse tempo. Se não houver plano de clivagem, não insistir: pode ser acretismo.</li>
+        <li><b>Trombina:</b> coagulopatia: repor hemocomponentes e fibrinogênio, e tratar a causa.</li>
+      </ul>
+      <div className="rotulo">Prevenção, em todo parto</div>
+      <ul>
+        <li>Ocitocina 10 UI IM logo após o nascimento, no parto vaginal e na cesárea.</li>
+        <li>Clampear o cordão entre 1 e 3 minutos e fazer tração controlada (só quem é treinado).</li>
+        <li>Palpar o útero a cada 15 minutos nas primeiras 2 horas.</li>
+      </ul>
+      <div className="rotulo">Depois de controlar</div>
+      <ul>
+        <li>Vigilância rigorosa por pelo menos 24 horas.</li>
+      </ul>
+      <Fonte id="ms-zero-morte-materna-2017" />
+      <Fonte id="fiocruz-hpp-2025" />
+      <Fonte id="hcufmg-hpp-2024" />
+    </>
+  )
+}
+
+/** Desenho esquemático: batimento fetal (em cima) e contração (embaixo). */
+function DesenhoDesaceleracao({ tipo }: { tipo: 'precoce' | 'tardia' | 'variavel' }) {
+  const fcf = {
+    precoce: 'M4 22 H46 C58 22 62 44 72 44 C82 44 86 22 98 22 H140',
+    tardia: 'M4 22 H72 C84 22 90 44 100 44 C110 44 116 22 128 22 H140',
+    variavel: 'M4 22 H40 L44 18 L52 54 L60 18 L64 22 H140',
+  }[tipo]
+  return (
+    <svg viewBox="0 0 144 96" width="100%" style={{ maxWidth: 220 }} role="img" aria-label={`Desaceleração ${tipo === 'variavel' ? 'variável' : tipo}: relação com a contração`}>
+      <path d="M72 8 V90" stroke="#8A5A00" strokeWidth="1" strokeDasharray="3 3" />
+      <path d={fcf} fill="none" stroke="#A3141B" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M4 88 H40 C54 88 60 66 72 66 C84 66 90 88 104 88 H140" fill="none" stroke="#1F4D3A" strokeWidth="2.5" />
+    </svg>
+  )
+}
+
+function Cardiotocografia() {
+  const [fase, setFase] = useState<number | null>(null)
+  const [base, setBase] = useState<number | null>(null)
+  const [vari, setVari] = useState<number | null>(null)
+  const [des, setDes] = useState<number | null>(null)
+  const classe = classificarCtg(base, vari, des)
+  return (
+    <>
+      <h2 className="titulo-secao">Cardiotocografia</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Leia sempre na mesma ordem: linha de base, variabilidade, acelerações, desacelerações e contrações. Confira se é o coração do bebê, e não o da mãe.</div></div>
+      <Opcoes titulo="Momento" opcoes={['Antes do parto (anteparto)', 'Durante o trabalho de parto (intraparto)']} valor={fase} onChange={setFase} />
+      {fase === 0 ? (
+        <>
+          <div className="rotulo">Anteparto</div>
+          <ul>
+            <li>Em geral a partir de 32 semanas; nos casos graves, desde 26 a 28.</li>
+            <li>Pelo menos 20 minutos, de lado ou semi-sentada. Evitar deitada de costas.</li>
+            <li><b>Aceleração:</b> sobe 15 bpm por 15 segundos. Antes de 32 semanas: 10 bpm por 10 segundos.</li>
+            <li><b>Reativa:</b> 2 ou mais acelerações em 20 minutos. Bebê bem.</li>
+            <li><b>Não reativa:</b> faltam acelerações mesmo após 40 minutos. O bebê pode só estar dormindo: chamar a obstetrícia e completar a avaliação, em geral com perfil biofísico ou Doppler.</li>
+          </ul>
+        </>
+      ) : null}
+      {fase === 1 ? (
+        <>
+          <Opcoes titulo="Linha de base" opcoes={CTG_BASE.map((o) => o.texto)} valor={base} onChange={setBase} />
+          <Opcoes titulo="Variabilidade" opcoes={CTG_VARIABILIDADE.map((o) => o.texto)} valor={vari} onChange={setVari} />
+          <Opcoes titulo="Desacelerações" opcoes={CTG_DESACELERACAO.map((o) => o.texto)} valor={des} onChange={setDes} />
+          {classe ? (
+            <div className={`resultado ${classe === 'patologica' ? 'r-alto' : classe === 'suspeita' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">{classe === 'patologica' ? 'Patológica' : classe === 'suspeita' ? 'Suspeita' : 'Normal'}</div>
+              <div style={ESTILO_LINHAS}><span>{classe === 'patologica' ? 'Alta chance de hipóxia. Reanimação intrauterina já, afastar prolapso de cordão, descolamento de placenta e rotura uterina, e preparar para antecipar o parto.' : classe === 'suspeita' ? 'Corrigir o que for reversível e vigiar mais de perto. Estimular o couro cabeludo do bebê no toque: se não acelerar, pode ser hora de antecipar o parto.' : 'Vigilância de rotina.'}</span></div>
+            </div>
+          ) : null}
+          <div className="rotulo">Reanimação intrauterina</div>
+          <ul>
+            <li>Suspender a ocitocina e retirar o misoprostol.</li>
+            <li>Mudar para decúbito lateral. Se já está, virar para o outro lado.</li>
+            <li>Toque vaginal: afastar prolapso de cordão e ver a dilatação.</li>
+            <li>Suspender os puxos no período expulsivo.</li>
+            <li>Ringer lactato 500 mL só se a mãe estiver hipotensa ou hipovolêmica. Oxigênio só se a mãe tiver hipóxia.</li>
+            <li>Taquissistolia (mais de 5 contrações em 10 minutos) que não cede: terbutalina 0,25 mg SC.</li>
+          </ul>
+        </>
+      ) : null}
+      <div className="rotulo">Desacelerações: como reconhecer</div>
+      <p style={{ fontSize: 'var(--fs-sm)' }}>Linha vermelha: batimento do bebê. Linha verde: contração. Tracejado: pico da contração.</p>
+      <section className="cartao" style={{ gap: 6 }}>
+        <b>Precoce (DIP I)</b>
+        <DesenhoDesaceleracao tipo="precoce" />
+        <span style={{ fontSize: 14 }}>Espelho da contração: cai devagar e o ponto mais baixo coincide com o pico. Compressão da cabeça. Não indica hipóxia.</span>
+      </section>
+      <section className="cartao" style={{ gap: 6 }}>
+        <b>Tardia (DIP II)</b>
+        <DesenhoDesaceleracao tipo="tardia" />
+        <span style={{ fontSize: 14 }}>Começa mais de 20 segundos depois da contração e o ponto mais baixo vem após o pico. Falta de oxigênio pela placenta. Pior se recorrente.</span>
+      </section>
+      <section className="cartao" style={{ gap: 6 }}>
+        <b>Variável (DIP III)</b>
+        <DesenhoDesaceleracao tipo="variavel" />
+        <span style={{ fontSize: 14 }}>Queda brusca, em V, sem relação fixa com a contração. Compressão do cordão. Preocupa se vira U, perde a variabilidade ou passa de 3 minutos.</span>
+      </section>
+      <ul>
+        <li><b>Prolongada:</b> dura mais de 2 a 3 minutos. Indica hipóxia; acima de 5 minutos já é patológica.</li>
+        <li><b>Sinusoidal:</b> onda regular, 5 a 15 bpm, 3 a 5 ciclos por minuto, sem acelerações. Pensar em anemia fetal grave.</li>
+        <li><b>Taquicardia:</b> acima de 160 por mais de 10 minutos. Pensar em febre ou infecção materna, remédio, hipóxia.</li>
+        <li>Gestação de baixo risco: ausculta intermitente. A cardiotocografia de rotina tem muito falso positivo.</li>
+      </ul>
+      <Fonte id="meac-ctg-2026" />
+      <Fonte id="hcuftm-trabalho-parto-2026" />
+    </>
+  )
+}
+
+function ReacaoTransfusional() {
+  const [q, setQ] = useState<number | null>(null)
+  const [peso, setPeso] = useState('')
+  const r = q === null ? null : REACOES[q]
+  const v = velocidadeTaco(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Reação transfusional</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div><b>Pare a transfusão.</b> Mantenha a veia com soro fisiológico em equipo novo, veja os sinais vitais, confira a identificação do paciente e da bolsa e ligue para a agência transfusional. Não jogue a bolsa fora.</div></div>
+      <Opcoes titulo="Quadro que mais parece" opcoes={REACOES.map((x) => x.quadro)} valor={q} onChange={setQ} />
+      {r ? (
+        <div className={`resultado ${r.grave ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{r.nome}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>{r.reiniciar ? 'Pode reiniciar depois de resolvida.' : 'Não religar a bolsa.'}</span>
+            {r.conduta.map((c) => <span key={c}>• {c}</span>)}
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">Febre: não assuma que é a benigna</div>
+      <ul>
+        <li>Febre pode ser o primeiro sinal de hemólise ou de bolsa contaminada. Na dúvida, trate como grave até afastar.</li>
+        <li>Registrar no prontuário e notificar, mesmo as leves.</li>
+      </ul>
+      <div className="rotulo">Antes de instalar</div>
+      <ul>
+        <li>Dois profissionais conferem, à beira do leito, nome completo, registro, tipo sanguíneo, número e validade da bolsa.</li>
+        <li>Correr devagar nos primeiros 10 minutos, com alguém ao lado: é quando aparecem as reações graves.</li>
+        <li>Acabar em até 4 horas. Acesso só para o sangue: nenhum remédio no mesmo equipo.</li>
+      </ul>
+      <div className="rotulo">Risco de sobrecarga: velocidade</div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {v ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{v.inicioMlH} mL/h nos primeiros 15 minutos</div>
+          <div style={ESTILO_LINHAS}><span>Depois, até {v.depoisMlH} mL/h, sem passar de 4 horas (1 e depois 5 mL/kg/h; tetos de 50 e 150 mL/h).</span></div>
+        </div>
+      ) : null}
+      <Fonte id="hcufmg-reacoes-transfusionais-2026" />
+    </>
+  )
+}
+
+function TransfusaoMacica() {
+  const [paciente, setPaciente] = useState<number | null>(0)
+  const [peso, setPeso] = useState('')
+  const [fc, setFc] = useState('')
+  const [pas, setPas] = useState('')
+  const l = limiarTransfusaoMacica(num(peso), paciente === 2)
+  const f = num(fc), p = num(pas)
+  const ic = f && p && f >= 30 && f <= 250 && p >= 30 && p <= 260 ? Math.round((f / p) * 100) / 100 : null
+  return (
+    <>
+      <h2 className="titulo-secao">Transfusão maciça</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Ative cedo, no sangramento grave com choque, sem esperar exame. Controlar a fonte do sangramento é o tratamento; o sangue ganha tempo.</div></div>
+      <Opcoes titulo="Paciente" opcoes={['Adulto', 'Puérpera (hemorragia pós-parto)', 'Criança']} valor={paciente} onChange={setPaciente} />
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Pulso" valor={fc} onChange={setFc} unidade="bpm" />
+        <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
+      </div>
+      {ic !== null && paciente !== 2 ? (
+        <div className={`resultado ${ic >= 1.3 ? 'r-alto' : ic >= 0.9 ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Índice de choque {fmt(ic, 2)}</div>
+          <div style={ESTILO_LINHAS}><span>{ic > 1.7 ? 'Choque grave: ativar o protocolo.' : ic >= 1.3 ? 'Choque moderado: avaliar ativar o protocolo.' : ic >= 1 ? 'Abordagem agressiva: chamar ajuda e reservar sangue.' : ic >= 0.9 ? 'Perda significativa: vigiar de perto.' : 'Abaixo de 0,9.'}</span></div>
+        </div>
+      ) : null}
+      {l ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Perda maciça para este peso</div>
+          <div style={ESTILO_LINHAS}><span>{l.em3h.min === l.em3h.max ? l.em3h.min.toLocaleString('pt-BR') : `${l.em3h.min.toLocaleString('pt-BR')} a ${l.em3h.max.toLocaleString('pt-BR')}`} mL em 3 horas, ou {l.em24h.min === l.em24h.max ? l.em24h.min.toLocaleString('pt-BR') : `${l.em24h.min.toLocaleString('pt-BR')} a ${l.em24h.max.toLocaleString('pt-BR')}`} mL em 24 horas.</span></div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Também conta: 3 concentrados de hemácias ou mais em 1 hora.</li>
+      </ul>
+      <div className="rotulo">Sangue sem prova cruzada</div>
+      <ul>
+        <li>Mulher abaixo de 50 anos: O negativo. Homem ou mulher de 50 anos ou mais: O negativo, ou O positivo se o estoque estiver baixo.</li>
+        <li>Colher a amostra antes de transfundir e passar para sangue compatível assim que a prova sair.</li>
+      </ul>
+      <div className="rotulo">Pacotes</div>
+      <ul>
+        {paciente === 2 ? (
+          <li>1º e 2º: hemácias 20 mL/kg + plasma 20 mL/kg, sem passar do pacote do adulto (2 de cada). 3º: plaquetas 15 mL/kg e crioprecipitado conforme o fibrinogênio.</li>
+        ) : paciente === 1 ? (
+          <li>1º e 2º: 2 hemácias + 2 plasmas. 3º: 10 unidades de crioprecipitado, e 1 pool de plaquetas se abaixo de 100.000. Na puérpera o fibrinogênio cai cedo.</li>
+        ) : (
+          <li>1º e 2º: 2 hemácias + 2 plasmas. 3º: 1 pool de plaquetas se abaixo de 100.000, e crioprecipitado conforme o fibrinogênio.</li>
+        )}
+        <li>Depois, recomeçar o ciclo até controlar o sangramento.</li>
+      </ul>
+      <div className="rotulo">Junto</div>
+      <ul>
+        <li><b>Cálcio:</b> manter o iônico em 1,1 mmol/L ou mais. Abaixo de 1: gluconato 10%, 10 a 30 mL IV em 5 a 10 minutos. Entre 1 e 1,2: 10 a 20 mL em 2 horas. Alternativa ao gluconato: cloreto 10%, 5 a 10 mL em 5 a 10 minutos.</li>
+        <li><b>Ácido tranexâmico:</b> 1 g IV em 10 minutos na hemorragia pós-parto, até 3 horas. Não usar na hemorragia digestiva alta.</li>
+        <li><b>Aquecer</b> o paciente e o sangue. Vigiar potássio e acidose; bicarbonato só em caso especial.</li>
+      </ul>
+      <div className="rotulo">Metas (e quando parar)</div>
+      <ul>
+        <li>Hb de 7 a 8 g/dL; TAP abaixo de 1,5 vez o controle; plaquetas de 50.000 a 100.000; fibrinogênio acima de {paciente === 1 ? '200' : '150'} mg/dL.</li>
+        <li>Parar quando o sangramento maciço estiver controlado, e avisar a agência transfusional.</li>
+      </ul>
+      <Fonte id="hcufmg-transfusao-macica-2026" />
+      <Fonte id="hc-ufmg-hemocomponentes-emergencia" />
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -3503,7 +3797,7 @@ export function Plantao() {
         <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )
