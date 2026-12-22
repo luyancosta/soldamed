@@ -249,7 +249,9 @@ describe('raiva: profilaxia pós-exposição (NT 8/2022 e 134/2022)', () => {
     expect(profilaxiaRaiva('silvestre', 'leve')).toMatchObject({ vacina: true, soro: true })
     expect(profilaxiaRaiva('roedor', 'grave')).toMatchObject({ vacina: false, soro: false, observar: false })
     expect(profilaxiaRaiva('cao-gato-risco', 'indireto')).toMatchObject({ vacina: false, soro: false })
-    expect(profilaxiaRaiva('producao', 'grave').avaliarVigilancia).toBe(true)
+    expect(profilaxiaRaiva('producao', 'leve')).toMatchObject({ vacina: true, soro: false })
+    expect(profilaxiaRaiva('producao', 'grave')).toMatchObject({ vacina: true, soro: true })
+    expect(profilaxiaRaiva('producao', 'indireto')).toMatchObject({ vacina: false, soro: false })
   })
   it('SAR 40 UI/kg a 200 UI/mL e IGHAR 20 UI/kg a 150 UI/mL (exemplos da NT 8/2022)', () => {
     expect(soroAntirrabico(10)).toEqual({ sarUi: 400, sarMl: 2, igharUi: 200, igharMl: 1.3 })

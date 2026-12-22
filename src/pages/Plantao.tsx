@@ -1591,7 +1591,6 @@ const EXPOSICOES_RAIVA: { id: ExposicaoRaiva; nome: string }[] = [
 ]
 
 function textoRaiva(c: CondutaRaiva): string {
-  if (c.avaliarVigilancia) return 'Avaliar com a vigilância epidemiológica: a indicação é caso a caso, sobretudo para quem teve contato com a boca de animal com raiva.'
   if (c.observar) return `Lavar com água e sabão e observar o animal por 10 dias, sem iniciar a profilaxia. Se ele morrer, sumir ou adoecer: ${c.seAnimalAdoecer?.soro ? 'soro + vacina' : 'vacina (4 doses)'}.`
   if (c.vacina && c.soro) return 'Lavar com água e sabão. Soro (SAR ou IGHAR) + vacina, 4 doses.'
   if (c.vacina) return 'Lavar com água e sabão. Vacina, 4 doses (sem soro).'
@@ -1613,7 +1612,7 @@ function Raiva() {
       <Opcoes titulo="Exposição" opcoes={EXPOSICOES_RAIVA.map((e) => e.nome)} valor={exposicao} onChange={setExposicao} />
       {c ? (
         <div className={`resultado ${c.soro ? 'r-alto' : c.vacina ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
-          <div className="resultado-rotulo">{c.soro ? 'Soro + vacina' : c.vacina ? 'Vacina' : c.observar ? 'Observar o animal' : c.avaliarVigilancia ? 'Caso a caso' : 'Sem profilaxia'}</div>
+          <div className="resultado-rotulo">{c.soro ? 'Soro + vacina' : c.vacina ? 'Vacina' : c.observar ? 'Observar o animal' : 'Sem profilaxia'}</div>
           <div style={ESTILO_LINHAS}><span>{textoRaiva(c)}</span></div>
         </div>
       ) : null}
@@ -1637,17 +1636,17 @@ function Raiva() {
             </div>
           ) : null}
           <ul>
-            <li>Infiltrar a maior quantidade possível dentro e ao redor das lesões. O que sobrar vai IM, em músculo diferente do da vacina.</li>
+            <li>Infiltrar a maior quantidade possível dentro e ao redor das lesões. O que sobrar vai IM, no músculo mais próximo da lesão e diferente do da vacina.</li>
             <li>Na falta de soro, a nota do Ministério manda só infiltrar, sem aplicar o restante IM, exceto nas agressões por morcego e outros silvestres.</li>
             <li>Dar o quanto antes. Sem soro disponível na hora, ele pode ser feito até o 7º dia após a 1ª dose da vacina; depois disso, está contraindicado.</li>
-            <li>Alguns estados limitam a dose (3.000 UI de SAR e 1.500 UI de IGHAR); a nota técnica nacional não traz teto.</li>
+            <li>Alguns estados limitam a dose (3.000 UI de SAR e 1.500 UI de IGHAR); as notas nacionais não trazem teto.</li>
             <li>Há desabastecimento de soro desde 2025 e o Ministério importou soro em 2026: seguir a nota do seu estado para saber onde fazer a infiltração.</li>
           </ul>
         </>
       ) : null}
       <div className="rotulo">Reexposição (quem já fez profilaxia)</div>
       <ul>
-        <li>Não se usa soro.</li>
+        <li>Não se usa soro, exceto em imunossuprimidos: eles recebem soro e vacina, com sorologia após o 14º dia.</li>
         <li>Até 90 dias de profilaxia pós-exposição completa: nada. Incompleta: completar as doses que faltam. Só 1 dose feita: começar de novo.</li>
         <li>Depois de 90 dias, com pelo menos 2 doses feitas: vacina nos dias 0 e 3.</li>
         <li>Pré-exposição completa: vacina nos dias 0 e 3.</li>
@@ -1656,7 +1655,7 @@ function Raiva() {
         <li>Notificar no Sinan todo atendimento antirrábico.</li>
       </ul>
       <Link to="/plantao/tetano" className="botao-link">Profilaxia do tétano →</Link>
-      <Fonte id="ms-nt-8-2022-raiva" />
+      <Fonte id="gvs-raiva-2024" />
       <Fonte id="ms-nt-134-2022-raiva" />
       <Fonte id="sesa-es-raiva-2025" />
       <Fonte id="ms-nt-35-2026-soro-antirrabico" />
@@ -1706,7 +1705,7 @@ function Tetano() {
         <li>IGHAT no lugar do SAT em quem já reagiu a soro heterólogo e em imunodeprimidos.</li>
         <li>A bula do SAT também indica o soro no ferimento de alto risco com última dose há mais de 10 anos; o Guia de Vigilância reserva esse caso às situações especiais.</li>
       </ul>
-      <Fonte id="sms-rio-quadro-tetano-raiva" />
+      <Fonte id="gvs-tetano-2023" />
       <Fonte id="ses-go-tetano-2025" />
       <Fonte id="bula-soro-antitetanico" />
     </>

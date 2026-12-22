@@ -735,6 +735,7 @@ export const condicoes: Condicao[] = [
           'Fenobarbital: 50 mg/dia, +50 mg por semana, até 300 mg/dia.',
           'Lamotrigina: 25 mg/dia por 2 semanas, 50 mg/dia por 2 semanas, depois +50–100 mg a cada 1–2 semanas, até 500 mg/dia.',
           'Topiramato: 25 mg/dia, +25–50 mg por semana, até 400 mg/dia.',
+          'Levetiracetam (adjuvante na crise focal; mioclônica juvenil): 1.000 mg/dia em 2 tomadas, +1.000 mg/dia a cada 2–4 semanas, até 3.000 mg/dia.',
         ],
       },
       {
@@ -926,13 +927,14 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Remédios',
         itens: [
-          'Antibiótico só na disenteria com comprometimento do estado geral ou cólera grave: até 10 anos/30 kg, azitromicina 10 mg/kg no 1º dia e 5 mg/kg por mais 4 dias, ou ceftriaxona 50–100 mg/kg/dia por 3–5 dias.',
+          'Antibiótico só na disenteria com comprometimento do estado geral ou cólera grave: até 10 anos/30 kg, azitromicina 10 mg/kg no 1º dia e 5 mg/kg por mais 4 dias, ou ceftriaxona 50 mg/kg IM 1x/dia por 3–5 dias. Acima de 10 anos/30 kg e adultos: ciprofloxacino 500 mg 12/12h por 3 dias. Reavaliar em 2 dias.',
+          'Antidiarreico (loperamida) não deve ser usado.',
           'Metoclopramida é proibida em menores de 18 anos (Anvisa). Antiparasitário só em casos específicos.',
           'Probióticos com cepas estudadas (ex.: Saccharomyces boulardii) encurtam a diarreia em cerca de 1 dia.',
         ],
       },
     ],
-    referencias: ['sbp-diarreia-2023'],
+    referencias: ['ms-diarreia-2023', 'sbp-diarreia-2023'],
     ferramenta: { rota: '/calculadoras/hidratacao', nome: 'Calcular hidratação pediátrica' },
   },
   {
@@ -2076,6 +2078,7 @@ export const condicoes: Condicao[] = [
         titulo: 'Internado',
         itens: [
           'Benzodiazepínico guiado por sintomas: medicar quando CIWA-Ar >8. Diazepam 5–10 mg VO repetido até sedação leve, com despertar fácil. EV em convulsão, delirium ou sem via oral.',
+          'Convulsão na abstinência (Ministério da Saúde): diazepam 10 mg EV, até de hora em hora, máximo de 50 mg.',
           'Hepatopatia grave ou idoso frágil: lorazepam (meia-vida curta).',
           'Refratário a altas doses: fenobarbital, em ambiente monitorado. Delirium tremens de difícil controle: haloperidol 5 mg IM como adjuvante ao benzodiazepínico.',
           'Tiamina 300 mg parenteral nos primeiros dias, antes de soro glicosado. Repor potássio, magnésio e fósforo; hidratar.',
@@ -2097,7 +2100,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['hcufmg-saa-2023', 'hcfmb-sarad-2025', 'sms-sp-naltrexona-2026'],
+    referencias: ['ms-linha-alcool-2021', 'hcufmg-saa-2023', 'hcfmb-sarad-2025', 'sms-sp-naltrexona-2026'],
     harrison: 'cap. 445 (Álcool e transtornos por uso de álcool)',
     ferramenta: { rota: '/plantao/abstinencia', nome: 'CIWA-Ar (abstinência)' },
   },

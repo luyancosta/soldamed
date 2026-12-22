@@ -482,22 +482,20 @@ export function dantroleno(pesoKg: number | undefined) {
 }
 
 // ---------------------------------------------------------------------------
-// Raiva: profilaxia pós-exposição (NT 8/2022 e NT 134/2022-CGZV/DEIDT/SVS/MS)
+// Raiva: profilaxia pós-exposição (Guia de Vigilância em Saúde, 6ª ed. rev., 2024; NT 134/2022)
 export type AnimalRaiva = 'cao-gato-observavel' | 'cao-gato-risco' | 'silvestre' | 'producao' | 'roedor'
 export type ExposicaoRaiva = 'indireto' | 'leve' | 'grave'
 export type CondutaRaiva = {
   vacina: boolean
   soro: boolean
   observar: boolean
-  avaliarVigilancia: boolean
   /** Para cão ou gato em observação: o que fazer se ele morrer, sumir ou adoecer. */
   seAnimalAdoecer: { vacina: boolean; soro: boolean } | null
 }
 export function profilaxiaRaiva(animal: AnimalRaiva, exposicao: ExposicaoRaiva): CondutaRaiva {
-  const nada: CondutaRaiva = { vacina: false, soro: false, observar: false, avaliarVigilancia: false, seAnimalAdoecer: null }
+  const nada: CondutaRaiva = { vacina: false, soro: false, observar: false, seAnimalAdoecer: null }
   if (animal === 'roedor' || exposicao === 'indireto') return nada
   if (animal === 'silvestre') return { ...nada, vacina: true, soro: true }
-  if (animal === 'producao') return { ...nada, avaliarVigilancia: true }
   if (animal === 'cao-gato-observavel') return { ...nada, observar: true, seAnimalAdoecer: { vacina: true, soro: exposicao === 'grave' } }
   return { ...nada, vacina: true, soro: exposicao === 'grave' }
 }

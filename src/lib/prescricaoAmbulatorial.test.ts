@@ -20,4 +20,10 @@ describe('prescrição ambulatorial (antibiótico VO)', () => {
     expect(new Set(modelosAmbulatoriais.map((m) => m.id)).size).toBe(modelosAmbulatoriais.length)
     for (const m of modelosAmbulatoriais) expect(m.id.startsWith('amb-')).toBe(true)
   })
+  it('mordedura: dose certa de soro (SAT 5.000 UI) e de imunoglobulina (IGHAT 250 UI)', () => {
+    const t = modelosAmbulatoriais.find((m) => m.id === 'amb-mordedura')!.itens.map((i) => i.item).join(' ')
+    expect(t).toContain('SAT 5.000 UI')
+    expect(t).toContain('IGHAT 250 UI')
+    expect(t).not.toMatch(/soro antitetânico 250/)
+  })
 })
