@@ -10,6 +10,7 @@ import { Campo, Checklist, Opcoes, fmt, num, numMilhar, useConjunto } from '../c
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
+import { COMPARTIMENTAL, lidocainaOmbro, manitolGlaucoma, OLHO_ALERTA, OTTAWA, OTTAWA_EXCECOES, raioXOttawa } from '../lib/ortopedia'
 import { anestesicoLocal, choqueTrauma, dosesHerniacao, FIOS, hidratacaoQueimado, OBSTRUCAO_GRAVE, QUEIMADO_CENTRO, REGRA_NOVE, TCE_1H, TCE_8H, TCE_CRIANCA, TCE_CRIANCA_SEMPRE, tomografiaAdulto, tomografiaCrianca, type Queimado } from '../lib/trauma'
 import { ALVO_SATURACAO_RN, altoFluxo, alvoSaturacaoRn, avaliarBronquiolite, avaliarIctericia, avaliarPneumonia, BVA_GRAVE, BVA_MODERADA, BVA_OUTROS, condutaItuCrianca, CRUPE_NIVEIS, DESIDRATACAO_GRAVES, DESIDRATACAO_SINAIS, dosesAsmaCrianca, dosesConvulsao, dosesCrupe, dosesFalciforme, dosesFebre, dosesItuCrianca, dosesPneumonia, FEBRE_FAIXAS, febreSemFoco, ITU_VENOSO, limiteTaquipneia, planoHidratacao, PNEUMONIA_PERIGO, reanimacaoRn, volumesHidratacao } from '../lib/pediatria'
 import { choqueObstetrico, classificarCtg, condutaBolsaRota, condutaPrematuro, CORIO_ITENS, corioamnionite, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, elegibilidadeEstrogenio, ESTROGENIO_EVITAR, ESTROGENIO_NAO, limiarTransfusaoMacica, limiteExpulsivo, metotrexatoEctopica, ocitocinaMui, partograma, quedaBeta, REACOES, velocidadeTaco, type Indicacao } from '../lib/obstetricia'
@@ -119,6 +120,11 @@ const ABAS = [
   { id: 'queimadura', nome: 'Queimadura' },
   { id: 'sutura', nome: 'Sutura' },
   { id: 'obstrucao-intestinal', nome: 'Obstrução intestinal' },
+  { id: 'entorse', nome: 'Entorse (Ottawa)' },
+  { id: 'fraturas', nome: 'Fraturas' },
+  { id: 'luxacao', nome: 'Luxação de ombro e cotovelo' },
+  { id: 'olho-vermelho', nome: 'Olho vermelho' },
+  { id: 'olho-trauma', nome: 'Trauma no olho' },
 ]
 const ITENS_MENU = itensAgrupados(ABAS)
 
@@ -5138,6 +5144,353 @@ function ObstrucaoIntestinal() {
   )
 }
 
+function Entorse() {
+  const [onde, setOnde] = useState<number | null>(null)
+  const [t, altT] = useConjunto()
+  const [p, altP] = useConjunto()
+  const [j, altJ] = useConjunto()
+  const [e, altE] = useConjunto()
+  const [m, alt] = onde === 1 ? [p, altP] : onde === 2 ? [j, altJ] : [t, altT]
+  const r = raioXOttawa(m.size, e.size)
+  return (
+    <>
+      <h2 className="titulo-secao">Torceu: precisa de raio-X?</h2>
+      <Opcoes titulo="Onde dói" opcoes={OTTAWA.map((o) => o.nome)} valor={onde} onChange={setOnde} />
+      {onde !== null ? (
+        <>
+          <div className="rotulo">Regra de Ottawa</div>
+          <Checklist key={onde} itens={[...OTTAWA[onde].itens]} marcados={m} alternar={alt} />
+          <div className="rotulo">A regra não vale se</div>
+          <Checklist itens={OTTAWA_EXCECOES} marcados={e} alternar={altE} />
+          <div className={`resultado ${r === 'nao' ? 'r-baixo' : r === 'sim' ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+            <div className="resultado-rotulo">{r === 'sim' ? 'Pedir raio-X' : r === 'fora' ? 'Decidir pelo exame, com raio-X na dúvida' : 'Não precisa de raio-X'}</div>
+            <div style={ESTILO_LINHAS}>
+              {onde === 2 ? (
+                <>
+                  <span>• Inchou em menos de 2 horas: sangue na articulação. Pensar em cruzado anterior ou fratura.</span>
+                  <span>• Travado, sem esticar: menisco. Ortopedista em até 1 semana.</span>
+                </>
+              ) : (
+                <>
+                  <span>• Apertar a fíbula até o joelho e a base do 5º metatarso.</span>
+                  <span>• Apertar a panturrilha: o pé tem que mexer (tendão de Aquiles).</span>
+                </>
+              )}
+              {r === 'nao' ? <span>• Ainda dói muito em 1 semana: reexaminar.</span> : null}
+            </div>
+          </div>
+        </>
+      ) : null}
+      <div className="rotulo">Tratar</div>
+      <ul>
+        <li>Gelo com pano por 10 a 15 minutos, a cada 4 a 6 horas, por 3 dias. Faixa e perna para cima.</li>
+        <li>Dipirona 1 g ou paracetamol 750 mg de 6 em 6 horas. Não bastou: anti-inflamatório por 3 a 7 dias.</li>
+        <li><b>Grau 1</b> (anda): tornozeleira rígida, pisar conforme a dor, exercício em casa.</li>
+        <li><b>Grau 2</b> (roxo, manca) <b>e 3</b> (solto, não pisa): bota ou tala, muletas, fisioterapia a partir da 3ª semana. Tornozeleira até 6 semanas; no esporte, 12.</li>
+        <li><b>Joelho instável:</b> imobilizador, muletas e ortopedista.</li>
+      </ul>
+      <div className="rotulo">Mandar na hora</div>
+      <ul>
+        <li>Fratura, osso torto, pé frio ou sem pulso.</li>
+        <li>Joelho que saiu do lugar, mesmo que tenha voltado: risco de lesão da artéria.</li>
+        <li>Joelho quente e com febre: puncionar.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/doencas/entorse-tornozelo" className="botao-link">Entorse de tornozelo →</Link>
+        <Link to="/doencas/joelho-trauma" className="botao-link">Joelho: menisco e ligamento →</Link>
+      </div>
+      <Fonte id="msd-entorse-tornozelo" />
+      <Fonte id="wikem-joelho" />
+      <Fonte id="einstein-entorse-2023" />
+    </>
+  )
+}
+
+function Fraturas() {
+  const [onde, setOnde] = useState<number | null>(null)
+  const [c, altC] = useConjunto()
+  return (
+    <>
+      <h2 className="titulo-secao">Fraturas</h2>
+      <div className="rotulo">Tem sinal de síndrome compartimental?</div>
+      <Checklist itens={COMPARTIMENTAL} marcados={c} alternar={altC} />
+      {c.size ? (
+        <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Pensar em síndrome compartimental: urgência</div>
+          <div style={ESTILO_LINHAS}>
+            <span>• Abrir o gesso, a tala e o curativo inteiros, dos dois lados. Membro na altura do coração, não acima.</span>
+            <span>• Corrigir a pressão, oxigênio, analgesia. Potássio, creatinina e CPK.</span>
+            <span>• Chamar o cirurgião já. Pressão no compartimento acima de 30 mmHg, ou a menos de 30 da diastólica, confirma. Quadro claro: fasciotomia sem medir.</span>
+          </div>
+        </div>
+      ) : null}
+      <Opcoes titulo="Onde" opcoes={['Punho', 'Base do polegar (escafoide)', 'Cotovelo da criança', 'Quadril do idoso']} valor={onde} onChange={setOnde} />
+      {onde !== null ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{['Rádio distal', 'Escafoide', 'Supracondiliana e outras', 'Fêmur: operar em até 48 horas'][onde]}</div>
+          <div style={ESTILO_LINHAS}>
+            {onde === 0 ? (
+              <>
+                <span>• Testar o mediano: ponta do indicador e juntar o polegar com o mínimo.</span>
+                <span>• Raio-X de frente e perfil. Desviada: reduzir com analgesia ou bloqueio do hematoma.</span>
+                <span>• Tala com o punho estendido de 15 a 30 graus. Ortopedista em 1 semana.</span>
+                <span>• Exposta, dentro da articulação, encurtada ou que não reduz: cirurgia.</span>
+              </>
+            ) : onde === 1 ? (
+              <>
+                <span>• Dói na tabaqueira anatômica ou ao empurrar o polegar.</span>
+                <span>• Raio-X normal não afasta: perde cerca de 30%.</span>
+                <span>• Tala que inclui o polegar e reexame em 1 semana. Ainda dói: nova imagem, de preferência ressonância.</span>
+              </>
+            ) : onde === 2 ? (
+              <>
+                <span>• Queda com o braço esticado, 3 a 11 anos. Ver pulso, cor e mão: mediano (sinal de ok), radial (esticar o punho), ulnar (abrir os dedos).</span>
+                <span>• No perfil, gordura atrás do cotovelo quer dizer fratura, mesmo sem ver o traço.</span>
+                <span>• Não forçar a flexão. Tala na posição em que está e ortopedia na urgência se há desvio.</span>
+                <span>• Sem pulso ou mão pálida: emergência.</span>
+                <span>• Fratura em bebê que não anda, ou história que não combina: pensar em violência.</span>
+              </>
+            ) : (
+              <>
+                <span>• Perna curta e rodada para fora. Pode ainda andar, se não tem desvio.</span>
+                <span>• Raio-X normal e dor para pisar: ressonância, ou tomografia.</span>
+                <span>• Dipirona ou paracetamol e bloqueio do nervo femoral cedo. Opioide com metade da dose. Sem tração.</span>
+                <span>• Heparina de baixo peso na admissão. Parar 12 horas antes da cirurgia.</span>
+                <span>• AAS e clopidogrel não atrasam a cirurgia.</span>
+              </>
+            )}
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">Para toda fratura</div>
+      <ul>
+        <li>Pulso, cor, sensibilidade e movimento, antes e depois de mexer. Escrever no prontuário.</li>
+        <li>Tirar anéis. Analgesia primeiro, raio-X depois.</li>
+        <li>Raio-X em 2 posições, pegando a articulação de cima e a de baixo.</li>
+        <li>Pele aberta perto da fratura: <Link to="/plantao/fratura-exposta">fratura exposta</Link>.</li>
+        <li>Tala nos primeiros dias, porque incha. Pegar a articulação de cima e a de baixo.</li>
+        <li>Pé ou mão sem pulso e osso torto: alinhar já, sem esperar o raio-X.</li>
+        <li>Criança com dor em cima da cartilagem de crescimento e raio-X normal: imobilizar e reavaliar.</li>
+        <li>Alta com orientação de gesso por escrito.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/doencas/fratura-punho" className="botao-link">Punho, escafoide e cuidados com o gesso →</Link>
+        <Link to="/doencas/fratura-quadril" className="botao-link">Quadril no idoso →</Link>
+      </div>
+      <Fonte id="msd-fraturas" />
+      <Fonte id="msd-compartimental" />
+      <Fonte id="msd-radio-distal" />
+      <Fonte id="msd-escafoide" />
+      <Fonte id="msd-umero-distal" />
+      <Fonte id="ms-fratura-femur-idoso-2018" />
+    </>
+  )
+}
+
+function Luxacao() {
+  const [onde, setOnde] = useState<number | null>(0)
+  const [peso, setPeso] = useState('')
+  const l = lidocainaOmbro(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Luxação</h2>
+      <Opcoes titulo="Qual" opcoes={['Ombro', 'Criança que não mexe o braço (cotovelo da babá)']} valor={onde} onChange={setOnde} />
+      {onde === 0 ? (
+        <>
+          <div className="rotulo">Antes de reduzir</div>
+          <ul>
+            <li>Pulso, cor e mão. Nervo axilar: sensibilidade na lateral do ombro.</li>
+            <li>Raio-X de frente, perfil da escápula e axilar. Ver fratura.</li>
+            <li>Depois de convulsão ou choque, braço rodado para dentro: luxação posterior, fácil de passar batida no raio-X de frente.</li>
+            <li>Fratura grande, mais de 7 a 10 dias ou lesão de vaso: ortopedista, não puxar.</li>
+          </ul>
+          <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+          <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Analgesia</div>
+            <div style={ESTILO_LINHAS}>
+              <span>• Lidocaína a 1% sem adrenalina dentro da articulação: {l ? (l.min === l.max ? `${l.max} mL` : `${l.min} a ${l.max} mL`) : '10 a 20 mL, dentro do máximo por peso'}. Agulha 2 cm abaixo da borda do acrômio, onde afundou. Aspirar antes.</span>
+              <span>• Esperar 15 a 20 minutos. Ou sedação, com monitor e material de via aérea.</span>
+            </div>
+          </div>
+          <div className="rotulo">Reduzir (escolher uma, devagar)</div>
+          <ul>
+            <li><b>Rotação externa:</b> cotovelo a 90 graus junto do corpo, rodar o braço para fora bem devagar, por 5 a 10 minutos, parando se doer.</li>
+            <li><b>Stimson:</b> de bruços, braço pendurado com peso no punho, por até 30 minutos.</li>
+            <li><b>Manipular a escápula:</b> empurrar a ponta de baixo para dentro, com o braço puxado.</li>
+            <li><b>Tração e contratração:</b> lençol no tórax e tração do braço a 45 graus. Precisa de sedação.</li>
+            <li><b>Não usar</b> Kocher nem o calcanhar na axila.</li>
+          </ul>
+          <div className="rotulo">Depois</div>
+          <ul>
+            <li>Repetir exame de nervo e pulso e novo raio-X. Tipoia.</li>
+            <li>Mais de 40 anos: tipoia por 5 a 7 dias e mexer cedo, para não congelar. Mais novo: em geral 2 a 3 semanas.</li>
+            <li>Idoso que não levanta o braço depois: rotura do manguito.</li>
+            <li>Ortopedista: 1ª vez antes dos 30 anos, ou 2 vezes em qualquer idade. Não reduziu: na hora.</li>
+          </ul>
+          <Fonte id="msd-luxacao-ombro" />
+          <Fonte id="msd-reducao-ombro" />
+          <Fonte id="einstein-luxacao-ombro" />
+          <Fonte id="telessauders-ortopedia-2026" />
+        </>
+      ) : onde === 1 ? (
+        <>
+          <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>De 1 a 4 anos, puxada pela mão, braço parado e virado para dentro, sem inchaço. Pode reduzir sem raio-X e sem anestesia.</div></div>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Inchado, roxo, torto, caiu ou ninguém viu: raio-X antes. Febre: pensar em infecção.</div></div>
+          <div className="rotulo">Hiperpronação (funciona mais na 1ª vez)</div>
+          <ul>
+            <li>Criança no colo. Segurar o cotovelo dobrado a 90 graus, com o polegar na cabeça do rádio (lado de fora).</li>
+            <li>Com a outra mão no punho, virar a palma para baixo e continuar girando, rápido e firme. Sentir o estalo.</li>
+          </ul>
+          <div className="rotulo">Não deu: supinação com flexão</div>
+          <ul><li>Virar a palma para cima e dobrar todo o cotovelo, num movimento só.</li></ul>
+          <div className="rotulo">Depois</div>
+          <ul>
+            <li>Chora uns minutos e volta a usar o braço em até 30 minutos. Oferecer um brinquedo do lado do braço.</li>
+            <li>Não usou: tentar mais uma vez. Continua: raio-X, ou tipoia e rever no dia seguinte.</li>
+            <li>Deu certo: não imobilizar. Ensinar a pegar pelas axilas, nunca puxar pela mão. Pode repetir até os 5 anos.</li>
+          </ul>
+          <Fonte id="msd-cotovelo-baba" />
+        </>
+      ) : null}
+    </>
+  )
+}
+
+const OLHO_QUADROS = [
+  'Secreção ou coceira, visão boa, sem dor',
+  'Mancha de sangue viva, sem dor',
+  'Dor forte, visão embaçada, vômito, pupila média e parada',
+  'Dor com a luz, vermelho em volta da íris, pupila pequena',
+  'Lente de contato ou mancha branca na córnea',
+  'Bolhas na testa ou no nariz, ou desenho em ramo na córnea',
+  'Dor funda que acorda à noite, vermelho arroxeado',
+]
+
+function OlhoVermelho() {
+  const [q, setQ] = useState<number | null>(null)
+  const [a, altA] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const mn = manitolGlaucoma(num(peso))
+  const nomes = ['Conjuntivite', 'Hemorragia subconjuntival', 'Glaucoma agudo: tratar já', 'Uveíte anterior', 'Ceratite ou úlcera de córnea', 'Herpes no olho', 'Esclerite']
+  const leve = q === 0 || q === 1
+  return (
+    <>
+      <h2 className="titulo-secao">Olho vermelho</h2>
+      <div className="rotulo">Tem algum alerta?</div>
+      <Checklist itens={OLHO_ALERTA} marcados={a} alternar={altA} />
+      {a.size ? (
+        <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Não é conjuntivite simples: oftalmologista hoje</div>
+          {a.has(7) ? <div style={ESTILO_LINHAS}><span>• Recém-nascido com secreção: pode ser gonorreia ou clamídia. Colher e internar.</span></div> : null}
+          {a.has(5) ? <div style={ESTILO_LINHAS}><span>• Trauma ou produto químico: ver a tela <Link to="/plantao/olho-trauma" style={{ color: 'inherit' }}>Trauma no olho</Link>.</span></div> : null}
+        </div>
+      ) : null}
+      <Opcoes titulo="Qual parece mais" opcoes={OLHO_QUADROS} valor={q} onChange={setQ} />
+      {q !== null ? (
+        <div className={`resultado ${q === 2 ? 'r-alto' : leve && !a.size ? 'r-baixo' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{nomes[q]}</div>
+          <div style={ESTILO_LINHAS}>
+            {q === 0 ? (
+              <span>• Viral, bacteriana ou alérgica: <Link to="/doencas/conjuntivite" style={{ color: 'inherit' }}>como tratar</Link>. {a.size ? 'Com alerta marcado, não tratar como conjuntivite.' : ''}</span>
+            ) : q === 1 ? (
+              <span>• Some sozinha em cerca de 2 semanas. Medir a pressão, perguntar por anticoagulante e por batida.</span>
+            ) : q === 2 ? (
+              <>
+                <span>• Acetazolamida 500 mg por boca (na veia se vomita). Não usar na anemia falciforme nem com pedra nos rins.</span>
+                <span>• Colírios, 1 gota, com 1 minuto entre eles: timolol 0,5% (não na asma, bloqueio ou coração descompensado); brimonidina 0,2%; pilocarpina 2% de 5 em 5 minutos, 3 vezes.</span>
+                <span>• Manitol a 20%, 1 a 2 g/kg, a 80 a 100 gotas por minuto{mn ? `: ${fmt(mn[0], 0)}${mn[0] !== mn[1] ? ` a ${fmt(mn[1], 0)}` : ''} mL` : ''}, se a pressão do olho não cedeu. Não usar com coração ou rim ruim, edema de pulmão ou anúria.</span>
+                <span>• Analgésico e antiemético. Deitar de barriga para cima.</span>
+                <span>• Oftalmologista na hora: medir a pressão do olho em 2 horas e fazer o laser, nos dois olhos.</span>
+              </>
+            ) : q === 3 ? (
+              <span>• Oftalmologista em até 24 horas. Corticoide e dilatação, só depois da lâmpada de fenda.</span>
+            ) : q === 4 ? (
+              <span>• Tirar a lente e guardar para cultura. Não tampar. Antibiótico que cubra Pseudomonas e oftalmologista no mesmo dia.</span>
+            ) : q === 5 ? (
+              <span>• Nunca corticoide. Zóster: antiviral por boca já (<Link to="/doencas/herpes-zoster" style={{ color: 'inherit' }}>doses</Link>). Oftalmologista no mesmo dia.</span>
+            ) : (
+              <span>• Oftalmologista em 24 horas. Muitas vezes vem de doença reumática.</span>
+            )}
+          </div>
+        </div>
+      ) : null}
+      {q === 2 ? <Campo rotulo="Peso (para o manitol)" valor={peso} onChange={setPeso} unidade="kg" /> : null}
+      <div className="rotulo">Exame rápido</div>
+      <ul>
+        <li>Visão de cada olho, com os óculos. Pupilas. Fluoresceína.</li>
+        <li>Pingou anestésico e a dor sumiu: córnea. Não sumiu: uveíte, glaucoma ou esclerite.</li>
+        <li>Pálpebra inchada e quente com dor ao mexer o olho, olho saltado ou visão dupla: celulite da órbita, internar.</li>
+        <li>Não receitar colírio com corticoide nem anestésico.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/olho-vermelho-grave" className="botao-link">Mais sobre cada causa →</Link></div>
+      <Fonte id="msd-olho-vermelho" />
+      <Fonte id="hcufmg-glaucoma-agudo-2017" />
+      <Fonte id="msd-glaucoma-agudo" />
+    </>
+  )
+}
+
+function OlhoTrauma() {
+  const [q, setQ] = useState<number | null>(null)
+  return (
+    <>
+      <h2 className="titulo-secao">Trauma no olho</h2>
+      <Opcoes titulo="O que aconteceu" opcoes={['Caiu produto químico', 'Cisco ou arranhão', 'Pode ter furado (martelo, esmeril, vidro, faca)', 'Luz de solda, sem óculos', 'Pancada']} valor={q} onChange={setQ} />
+      {q !== null ? (
+        <div className={`resultado ${q === 0 || q === 2 ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{['Lavar agora, antes de examinar', 'Corpo estranho ou arranhão', 'Suspeita de olho perfurado', 'Queimadura pela luz', 'Pancada no olho'][q]}</div>
+          <div style={ESTILO_LINHAS}>
+            {q === 0 ? (
+              <>
+                <span>• Soro ou Ringer, ou água da torneira se é o que tem: 1 a 2 litros, por 30 minutos ou mais.</span>
+                <span>• Uma gota de anestésico ajuda a abrir o olho. Virar a pálpebra e tirar restos com cotonete.</span>
+                <span>• Parar só quando o pH ficar entre 7,0 e 7,2. Conferir de novo depois de 5 a 10 minutos.</span>
+                <span>• Cal, cimento, soda e desentupidor (bases) são os piores: continuam entrando no olho.</span>
+                <span>• Oftalmologista no mesmo dia. Olho branco e córnea opaca é sinal de gravidade, não de melhora.</span>
+              </>
+            ) : q === 1 ? (
+              <>
+                <span>• Anestésico, visão, fluoresceína e virar a pálpebra. Riscos verticais: cisco preso em cima.</span>
+                <span>• Lavar ou tirar com cotonete úmido. Agulha fina, só com aumento e treino, de lado.</span>
+                <span>• Encravado, com ferrugem ou no centro da córnea: oftalmologista.</span>
+                <span>• Antibiótico em colírio ou pomada até fechar e analgésico por boca. Usa lente: cobrir Pseudomonas.</span>
+                <span>• Sem tampão, sem corticoide, sem anestésico para casa. Rever em 1 a 2 dias.</span>
+              </>
+            ) : q === 2 ? (
+              <>
+                <span>• Não apertar, não lavar, não pingar nada e não tirar o objeto.</span>
+                <span>• Protetor rígido ou copo de papel apoiado no osso, sem encostar no olho.</span>
+                <span>• Jejum, cabeceira elevada, antiemético e analgesia: vômito e tosse pioram.</span>
+                <span>• Antibiótico na veia, tétano e tomografia da órbita. Nada de ressonância se pode ser metal.</span>
+                <span>• Oftalmologista na hora. Sinais: pupila em gota, fluoresceína escorrendo, visão muito ruim.</span>
+              </>
+            ) : q === 3 ? (
+              <>
+                <span>• Dor forte nos dois olhos 6 a 12 horas depois. Fluoresceína com pontinhos.</span>
+                <span>• Analgésico por boca, pomada de antibiótico, ambiente escuro. Melhora em 1 a 2 dias.</span>
+                <span>• Não levar anestésico para casa.</span>
+              </>
+            ) : (
+              <>
+                <span>• Sangue na frente da íris (hifema): cabeceira a 30 graus, sem AAS nem anti-inflamatório, oftalmologista no mesmo dia.</span>
+                <span>• Visão dupla, dormência na bochecha ou olho fundo: fratura da órbita. Tomografia e não assoar o nariz.</span>
+                <span>• Moscas, clarões ou cortina na visão: descolamento de retina, oftalmologista hoje.</span>
+                <span>• Olho saltado, duro e perdendo visão: sangue atrás do olho. Emergência, abrir o canto (cantotomia) sem esperar tomografia.</span>
+              </>
+            )}
+          </div>
+        </div>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/doencas/olho-arranhado" className="botao-link">Arranhão no olho: receita e orientações →</Link>
+        <Link to="/plantao/tetano" className="botao-link">Tétano →</Link>
+      </div>
+      <Fonte id="msd-queimadura-ocular" />
+      <Fonte id="msd-abrasao-corneana" />
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -5152,7 +5505,7 @@ export function Plantao() {
         <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'bolsa-rota' ? <BolsaRota /> : aba === 'bronquiolite' ? <Bronquiolite /> : aba === 'crupe' ? <Crupe /> : aba === 'reanimacao-neonatal' ? <ReanimacaoNeonatal /> : aba === 'asma-crianca' ? <AsmaCrianca /> : aba === 'itu-crianca' ? <ItuCrianca /> : aba === 'falciforme' ? <Falciforme /> : aba === 'trauma' ? <Trauma /> : aba === 'trauma-cranio' ? <TraumaCranio /> : aba === 'queimadura' ? <Queimadura /> : aba === 'sutura' ? <Sutura /> : aba === 'obstrucao-intestinal' ? <ObstrucaoIntestinal /> : aba === 'febre-sem-foco' ? <FebreSemFoco /> : aba === 'convulsao-febril' ? <ConvulsaoFebril /> : aba === 'desidratacao' ? <Desidratacao /> : aba === 'pneumonia-crianca' ? <PneumoniaCrianca /> : aba === 'ictericia' ? <Ictericia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'bolsa-rota' ? <BolsaRota /> : aba === 'bronquiolite' ? <Bronquiolite /> : aba === 'crupe' ? <Crupe /> : aba === 'reanimacao-neonatal' ? <ReanimacaoNeonatal /> : aba === 'asma-crianca' ? <AsmaCrianca /> : aba === 'itu-crianca' ? <ItuCrianca /> : aba === 'falciforme' ? <Falciforme /> : aba === 'trauma' ? <Trauma /> : aba === 'trauma-cranio' ? <TraumaCranio /> : aba === 'queimadura' ? <Queimadura /> : aba === 'sutura' ? <Sutura /> : aba === 'obstrucao-intestinal' ? <ObstrucaoIntestinal /> : aba === 'entorse' ? <Entorse /> : aba === 'fraturas' ? <Fraturas /> : aba === 'luxacao' ? <Luxacao /> : aba === 'olho-vermelho' ? <OlhoVermelho /> : aba === 'olho-trauma' ? <OlhoTrauma /> : aba === 'febre-sem-foco' ? <FebreSemFoco /> : aba === 'convulsao-febril' ? <ConvulsaoFebril /> : aba === 'desidratacao' ? <Desidratacao /> : aba === 'pneumonia-crianca' ? <PneumoniaCrianca /> : aba === 'ictericia' ? <Ictericia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

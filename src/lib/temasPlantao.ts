@@ -1,7 +1,7 @@
 // Agrupa os protocolos do Modo plantão por área, para o menu recolhível.
 export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Emergências gerais', ['sepse', 'anafilaxia', 'crise-adrenal', 'falciforme']],
-  ['Trauma e queimadura', ['trauma', 'trauma-cranio', 'queimadura', 'sutura', 'fratura-exposta']],
+  ['Trauma e ortopedia', ['trauma', 'trauma-cranio', 'queimadura', 'sutura', 'fraturas', 'fratura-exposta', 'luxacao', 'entorse']],
   ['Hemotransfusão', ['hemocomponentes', 'reacao-transfusional', 'transfusao-macica']],
   ['Cardiovascular', ['dor-toracica', 'iam-supra', 'iam-sem-supra', 'arritmias', 'bradicardia', 'fibrilacao-atrial', 'eap', 'pericardite', 'disseccao-aorta', 'crise-hipertensiva', 'tep']],
   ['Neurologia', ['avc', 'ait', 'hemorragia-cerebral', 'hsa', 'enxaqueca']],
@@ -13,7 +13,8 @@ export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Psiquiatria', ['agitacao', 'crise-panico', 'acatisia']],
   ['Ginecologia e obstetrícia', ['partograma', 'cardiotocografia', 'parto-prematuro', 'bolsa-rota', 'hemorragia-pos-parto', 'pre-eclampsia', 'sangramento-gestacao', 'contracepcao']],
   ['Pediatria', ['reanimacao-neonatal', 'asma-crianca', 'itu-crianca', 'febre-sem-foco', 'convulsao-febril', 'desidratacao', 'pneumonia-crianca', 'bronquiolite', 'crupe', 'ictericia', 'cad-pediatrica', 'otite-media']],
-  ['Consultório', ['lombalgia', 'epistaxe', 'calazio-hordeolo', 'queimadura-solar']],
+  ['Olhos', ['olho-vermelho', 'olho-trauma', 'calazio-hordeolo']],
+  ['Consultório', ['lombalgia', 'epistaxe', 'queimadura-solar']],
 ]
 
 /** Itens do menu na ordem dos grupos; protocolo sem grupo vai para "Outros", no fim. */

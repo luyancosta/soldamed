@@ -313,6 +313,16 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'artrite-reumatoide': { cid10: ['M06.9', 'M05.9', 'M06.0'], cid11: [{ codigo: 'FA20.Z', titulo: 'Artrite reumatoide com sorologia não especificada' }, { codigo: 'FA20.0', titulo: 'Artrite reumatoide soropositiva' }] },
   'lupus': { cid10: ['M32.9', 'M32.1'], cid11: [{ codigo: '4A40.0Z', titulo: 'Lúpus eritematoso sistêmico, não especificado' }] },
   'anemia-crianca': { cid10: ['D50.9', 'D50.8'], cid11: [{ codigo: '3A00.Z', titulo: 'Anemia por deficiência de ferro, não especificada' }] },
+  'entorse-tornozelo': { cid10: ['S93.4'], cid11: [{ codigo: 'ND14.7Z', titulo: 'Distensão ou entorse do tornozelo, não especificada' }] },
+  'joelho-trauma': { cid10: ['S83.6', 'S83.5', 'S83.2'], cid11: [{ codigo: 'NC93.Z', titulo: 'Luxação ou distensão ou entorse das articulações ou ligamentos do joelho, não especificadas' }, { codigo: 'NC93.3Z', titulo: 'Rompimento do menisco, atual, não especificado' }] },
+  'dor-ombro': { cid10: ['M75.1', 'M75.5', 'M75.0'], cid11: [{ codigo: 'FB53.1', titulo: 'Síndrome do manguito rotador' }, { codigo: 'FB53.0', titulo: 'Capsulite adesiva do ombro' }] },
+  'epicondilite': { cid10: ['M77.1', 'M77.0'], cid11: [{ codigo: 'FB55.1', titulo: 'Epicondilite lateral do cotovelo' }, { codigo: 'FB55.0', titulo: 'Epicondilite medial do cotovelo' }] },
+  'tunel-carpo': { cid10: ['G56.0'], cid11: [{ codigo: '8C10.0', titulo: 'Síndrome do túnel do carpo' }] },
+  'fascite-plantar': { cid10: ['M72.2'], cid11: [{ codigo: 'FB40.1', titulo: 'Fasciíte plantar' }] },
+  'fratura-punho': { cid10: ['S52.5', 'S62.0'], cid11: [{ codigo: 'NC32.5', titulo: 'Fratura da extremidade distal do rádio' }, { codigo: 'NC53.0', titulo: 'Fratura do osso escafoide da mão' }] },
+  'fratura-quadril': { cid10: ['S72.0', 'S72.1'], cid11: [{ codigo: 'NC72.2Z', titulo: 'Fratura do colo do fêmur não especificada' }, { codigo: 'NC72.31', titulo: 'Fratura pertrocantérica do fêmur' }] },
+  'olho-vermelho-grave': { cid10: ['H40.2', 'H20.0', 'H16.9', 'H11.3'], cid11: [{ codigo: '9C61.14', titulo: 'Fechamento angular agudo com bloqueio pupilar' }, { codigo: '9A96.Z', titulo: 'Uveíte anterior, não especificada' }, { codigo: '9A71', titulo: 'Ceratite infecciosa' }] },
+  'olho-arranhado': { cid10: ['S05.0', 'T15.0', 'T15.1', 'T26.6'], cid11: [{ codigo: 'NA06.4', titulo: 'Lesão da conjuntiva ou abrasão da córnea sem menção de corpo estranho' }, { codigo: 'ND70.0', titulo: 'Corpo estranho na córnea' }, { codigo: 'NE00', titulo: 'Queimadura de olho ou anexos oculares' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

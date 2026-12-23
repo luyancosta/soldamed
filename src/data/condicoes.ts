@@ -2607,6 +2607,7 @@ export const condicoes: Condicao[] = [
       },
     ],
     referencias: ['ms-cab28-queixas-2013', 'bula-tobramicina-colirio', 'bula-olopatadina'],
+    ferramenta: { rota: '/plantao/olho-vermelho', nome: 'Será que é só conjuntivite?' },
   },
   {
     id: 'otite-externa',
@@ -5732,6 +5733,454 @@ export const condicoes: Condicao[] = [
       },
     ],
     referencias: ['sbp-ferro-2026', 'pcdt-anemia-ferro-2014'],
+  },
+  {
+    id: 'entorse-tornozelo',
+    nome: 'Entorse de tornozelo',
+    sistema: 'reumato',
+    catalogo: 'Dor e inflamação',
+    resumo: 'Usar a regra de Ottawa antes do raio-X. Gelo, compressão, elevação e tornozeleira. Pisar cedo, conforme a dor. Fisioterapia evita que vire crônico.',
+    secoes: [
+      {
+        titulo: 'Graus',
+        itens: [
+          '1: dor e inchaço pequenos, anda. Melhora em dias.',
+          '2: inchado e roxo, anda com dor. Dias a semanas.',
+          '3: muito inchado, instável, não pisa. 6 a 8 semanas.',
+          'O teste da gaveta é melhor depois de alguns dias, com menos inchaço.',
+        ],
+      },
+      {
+        titulo: 'Não esquecer',
+        itens: [
+          'Palpar a base do 5º osso do pé e a fíbula até o joelho: fratura longe do tornozelo.',
+          'Tendão de Aquiles: apertar a panturrilha e ver se o pé mexe.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Gelo com pano por 10 a 15 minutos, a cada 4 a 6 horas, por 3 dias. Faixa e perna para cima.',
+          'Dipirona ou paracetamol. Anti-inflamatório por 3 a 7 dias se não bastar.',
+          'Grau 1: tornozeleira rígida e exercício em casa.',
+          'Grau 2 e 3: bota ou tala no começo, fisioterapia a partir da 3ª semana, e tornozeleira até completar 6 semanas.',
+        ],
+      },
+      {
+        titulo: 'Voltar ao esporte',
+        itens: [
+          'Correr e pular em um pé só, sem dor. Tornozeleira no esporte até 12 semanas.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Fratura, tornozelo solto ou suspeita de rotura completa: ortopedia na urgência.',
+          'Dói com 6 semanas: ressonância. Dói e incha há 6 meses, mesmo tratando: ortopedista.',
+        ],
+      },
+    ],
+    referencias: ['msd-entorse-tornozelo', 'einstein-entorse-2023', 'telessauders-ortopedia-2026'],
+    ferramenta: { rota: '/plantao/entorse', nome: 'Precisa de raio-X?' },
+  },
+  {
+    id: 'joelho-trauma',
+    nome: 'Joelho: menisco e ligamento',
+    sistema: 'reumato',
+    catalogo: 'Dor e inflamação',
+    resumo: 'Inchou em até 2 horas: sangue na articulação, pensar em ligamento cruzado ou fratura. Joelho que trava e não estica: menisco. Raio-X pela regra de Ottawa.',
+    secoes: [
+      {
+        titulo: 'História',
+        itens: [
+          'Estalo na hora, inchaço rápido e joelho que falseia: cruzado anterior.',
+          'Inchaço no dia seguinte, dor na linha do joelho, trava: menisco.',
+          'Pancada de lado: ligamento colateral.',
+        ],
+      },
+      {
+        titulo: 'Exame',
+        itens: [
+          'Lachman (joelho a 30 graus) e gaveta anterior (90 graus): cruzado anterior.',
+          'Forçar para dentro e para fora a 30 graus: colaterais.',
+          'McMurray com dor ou estalo: menisco.',
+          'Levantar a perna esticada: se não consegue, rotura do tendão ou fratura da patela.',
+        ],
+      },
+      {
+        titulo: 'No começo',
+        itens: [
+          'Gelo, faixa, perna para cima, muletas se não pisa.',
+          'Instável ou impossível de examinar: imobilizador e rever em 1 semana.',
+          'Fortalecer a coxa cedo.',
+        ],
+      },
+      {
+        titulo: 'Ortopedista',
+        itens: [
+          'Joelho travado, cruzado em pessoa de 18 a 35 anos ou muito ativa, mais de um ligamento, menisco com cruzado: não esperar.',
+          'Menisco sem travar: tratar por 6 semanas e encaminhar se não melhorar.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Joelho que saiu do lugar, mesmo que tenha voltado: ver pulso e circulação, risco de lesão da artéria.',
+          'Quente, inchado e com febre: puncionar, pensar em infecção.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-ortopedia-2026', 'wikem-joelho'],
+    ferramenta: { rota: '/plantao/entorse', nome: 'Precisa de raio-X?' },
+  },
+  {
+    id: 'dor-ombro',
+    nome: 'Dor no ombro',
+    sistema: 'reumato',
+    catalogo: 'Dor e inflamação',
+    resumo: 'Dói ao levantar o braço e à noite: manguito ou bursa. Duro para todos os lados: ombro congelado. A maioria melhora com exercício por 12 semanas, sem imagem no começo.',
+    secoes: [
+      {
+        titulo: 'Qual é',
+        itens: [
+          'Manguito e bursite: dor entre 60 e 120 graus, dorme mal do lado. Mexe passivo sem limite.',
+          'Rotura completa: fraqueza para rodar para fora ou para segurar o braço levantado, principalmente depois de queda.',
+          'Ombro congelado: perde movimento passivo, sobretudo rodar para fora. Mais em diabético e doença da tireoide.',
+          'Dor que desce do pescoço para a mão: coluna.',
+        ],
+      },
+      {
+        titulo: 'Pode vir de fora do ombro',
+        itens: [
+          'Coração, vesícula, pulmão e gravidez ectópica: examinar o ombro. Se mexe normal, procurar outra causa.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Evitar levantar peso e trabalhar com o braço acima da cabeça. Não imobilizar.',
+          'Fisioterapia por 12 semanas ou mais: é o que mais resolve.',
+          'Anti-inflamatório na menor dose. Não pode: dipirona ou paracetamol.',
+          'Sem melhora em 6 a 8 semanas de fisioterapia: infiltração.',
+        ],
+      },
+      {
+        titulo: 'Ortopedista',
+        itens: [
+          'Rotura completa com perda de função. Parcial que não melhora em 3 meses.',
+          'Bursite por mais de 2 meses. Dor por mais de 6 meses. Ombro congelado que não melhora em 6 a 12 meses.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Luxação, fratura, articulação quente com febre.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-ortopedia-2026'],
+    ferramenta: { rota: '/plantao/luxacao', nome: 'Ombro fora do lugar' },
+  },
+  {
+    id: 'epicondilite',
+    nome: 'Dor no cotovelo (epicondilite)',
+    sistema: 'reumato',
+    catalogo: 'Dor e inflamação',
+    resumo: 'Dor do lado de fora do cotovelo ao pegar ou torcer (de dentro, mais raro). Mudar o esforço e exercitar por 12 semanas. Infiltração só depois disso.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Dor ao apertar o osso do lado de fora e ao levantar o punho contra a mão do examinador.',
+          'Do lado de dentro: dói ao dobrar o punho. Ver o nervo ulnar (formiga o dedo mínimo).',
+          'Não precisa de imagem no começo.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Ajustar o trabalho e o esporte. Afastar se for preciso.',
+          'Fisioterapia por pelo menos 12 semanas.',
+          'Cinta de cotovelo ou órtese por 3 a 6 semanas.',
+          'Anti-inflamatório por 2 a 4 semanas, na menor dose, ou em gel.',
+          'Sem melhora em 8 semanas de fisioterapia: infiltração.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Dor por mais de 6 meses tratando. Formigamento do ulnar por 3 a 6 meses, fraqueza ou músculo afinando.',
+          'Estalo com força e bola no braço (rotura do bíceps): emergência.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-ortopedia-2026'],
+  },
+  {
+    id: 'tunel-carpo',
+    nome: 'Síndrome do túnel do carpo',
+    sistema: 'reumato',
+    catalogo: 'Túnel do carpo',
+    resumo: 'Formiga polegar, indicador e médio, piora à noite e melhora sacudindo a mão. Órtese de punho para dormir. Fraqueza ou polegar afinando: cirurgia.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Tinel (bater no punho) e Phalen (dobrar o punho por 1 minuto).',
+          'Dedo mínimo poupado. Se formiga também, pensar no ulnar ou na coluna.',
+          'Procurar: gravidez, hipotireoidismo, diabetes, artrite reumatoide, trabalho repetitivo.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Órtese rígida com punho reto, principalmente à noite.',
+          'Fisioterapia e pausa no trabalho repetitivo.',
+          'Prednisona 20 mg de manhã por 14 dias, ou infiltração feita por quem tem treino.',
+          'Na gravidez: órtese. Costuma sumir depois do parto.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Perda de força ou da massa do polegar.',
+          'Dormência contínua por 3 meses. Sem melhora em 6 meses.',
+          'Eletroneuromiografia com lesão grave do mediano.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-ortopedia-2026'],
+  },
+  {
+    id: 'fascite-plantar',
+    nome: 'Dor no calcanhar (fascite plantar)',
+    sistema: 'reumato',
+    catalogo: 'Dor e inflamação',
+    resumo: 'Dor embaixo do calcanhar nos primeiros passos da manhã, que melhora em 5 a 10 minutos. Alongar todo dia e palmilha. Demora meses, mas quase sempre resolve sem cirurgia.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Dor ao apertar o calcanhar por dentro, com o pé para cima.',
+          'Esporão no raio-X não é a causa: nem precisa pedir.',
+          'Pensar em outra coisa: dor à noite, os dois lados com rigidez nas costas, formigamento, atleta com dor ao apertar o osso dos lados (fratura de estresse).',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Alongar a panturrilha e a sola do pé todo dia.',
+          'Palmilha com apoio do arco e calcanhar macio. Não andar descalço.',
+          'Tala noturna ajuda. Gelo rolando uma garrafa gelada.',
+          'Perder peso, trocar corrida por bicicleta ou natação.',
+          'Anti-inflamatório por pouco tempo.',
+        ],
+      },
+      {
+        titulo: 'Cuidado',
+        itens: [
+          'Infiltração repetida pode romper a fáscia e afinar o coxim do calcanhar.',
+        ],
+      },
+      {
+        titulo: 'Ortopedista',
+        itens: [
+          'Sem melhora em 6 meses tratando direito.',
+        ],
+      },
+    ],
+    referencias: ['msd-fascite-plantar', 'telessauders-ortopedia-2026'],
+  },
+  {
+    id: 'fratura-punho',
+    nome: 'Fratura de punho e escafoide',
+    sistema: 'urgencia',
+    resumo: 'Queda sobre a mão. Punho torto: rádio distal, reduzir e imobilizar. Dor na base do polegar com raio-X normal: tratar como escafoide e repetir a imagem.',
+    secoes: [
+      {
+        titulo: 'Rádio distal (Colles)',
+        itens: [
+          'Punho em dorso de garfo. Testar o nervo mediano: ponta do indicador e juntar polegar com mínimo.',
+          'Raio-X de frente e perfil.',
+          'Reduzir com analgesia ou bloqueio do hematoma. Tala com o punho estendido de 15 a 30 graus.',
+          'Ortopedista em 1 semana. Exposta, dentro da articulação, encurtada ou que não reduz: cirurgia.',
+        ],
+      },
+      {
+        titulo: 'Escafoide',
+        itens: [
+          'Dor na tabaqueira anatômica ou ao empurrar o polegar.',
+          'Raio-X inicial mostra só cerca de 70%.',
+          'Suspeita com raio-X normal: tala incluindo o polegar e reexaminar em 1 semana, com nova imagem se ainda doer.',
+          'Sem desvio: gesso por 6 a 8 semanas. Sem tratar, o osso morre e o punho desgasta.',
+        ],
+      },
+      {
+        titulo: 'Todo dia, em casa',
+        itens: [
+          'Mexer dedos, cotovelo e ombro. Mão para cima.',
+        ],
+      },
+      {
+        titulo: 'Depois dos 50 anos',
+        itens: [
+          'Fratura por queda da própria altura é sinal de osteoporose: investigar e tratar.',
+        ],
+      },
+    ],
+    referencias: ['msd-radio-distal', 'msd-escafoide'],
+    ferramenta: { rota: '/plantao/fraturas', nome: 'Fraturas no plantão' },
+  },
+  {
+    id: 'fratura-quadril',
+    nome: 'Fratura de quadril no idoso',
+    sistema: 'urgencia',
+    catalogo: 'Osteoporose',
+    resumo: 'Caiu, dói a virilha e não levanta a perna, que fica curta e rodada para fora. Operar em até 48 horas. Bloqueio do nervo femoral dói menos e confunde menos que opioide.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Raio-X de bacia, perfil do quadril e frente com 10 graus de rotação interna.',
+          'Normal e continua com dor para pisar: ressonância, ou tomografia nas primeiras 24 horas.',
+          'Perguntar por que caiu: desmaio, remédio, infecção, AVC. Quanto tempo ficou no chão (CPK).',
+        ],
+      },
+      {
+        titulo: 'Na chegada',
+        itens: [
+          'Dipirona ou paracetamol e bloqueio do nervo femoral cedo. Rever a dor em 30 a 60 minutos.',
+          'Evitar anti-inflamatório. Opioide só com metade da dose.',
+          'Não colocar tração.',
+          'Heparina de baixo peso já na admissão. Parar 12 horas antes da cirurgia e voltar 12 horas depois.',
+        ],
+      },
+      {
+        titulo: 'Cirurgia',
+        itens: [
+          'Até 48 horas da fratura. AAS e clopidogrel não atrasam.',
+          'Cefazolina 2 g IV até 60 minutos antes.',
+          'Transfundir em torno de 7 g/dL; com doença do coração, limite mais alto.',
+        ],
+      },
+      {
+        titulo: 'Depois',
+        itens: [
+          'Sentar e andar com ajuda em até 48 horas.',
+          'Prevenir trombose por 28 a 30 dias depois da alta.',
+          'Prevenir confusão, ferida de pressão, prisão de ventre e desnutrição.',
+        ],
+      },
+      {
+        titulo: 'Nova fratura',
+        itens: [
+          'É osteoporose, mesmo sem densitometria: cálcio, vitamina D e bisfosfonato (não com clearance de 30 ou menos).',
+          'Rever remédio que derruba, visão, tapete e banheiro.',
+        ],
+      },
+    ],
+    referencias: ['ms-fratura-femur-idoso-2018'],
+    ferramenta: { rota: '/plantao/fraturas', nome: 'Fraturas no plantão' },
+  },
+  {
+    id: 'olho-vermelho-grave',
+    nome: 'Olho vermelho que não é conjuntivite',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Glaucoma agudo',
+    resumo: 'Dor de verdade, visão pior, luz que incomoda ou pupila diferente: oftalmologista no mesmo dia. Pensar em glaucoma agudo, uveíte, ceratite e herpes.',
+    secoes: [
+      {
+        titulo: 'Glaucoma agudo',
+        itens: [
+          'Dor forte, dor de cabeça, vômito, halos nas luzes. Córnea embaçada, pupila média e parada, olho duro.',
+          'É confundido com enxaqueca e virose. Começar o tratamento na hora (tela do Plantão).',
+        ],
+      },
+      {
+        titulo: 'Uveíte anterior',
+        itens: [
+          'Dor com a luz, vermelho em volta da íris, pupila pequena ou irregular.',
+          'Oftalmologista em até 24 horas. Procurar doença reumática, toxoplasmose, sífilis, tuberculose.',
+        ],
+      },
+      {
+        titulo: 'Ceratite e úlcera de córnea',
+        itens: [
+          'Sensação de areia, dor, mancha branca. Lente de contato é o maior risco.',
+          'Tirar a lente, não tampar o olho, oftalmologista no mesmo dia.',
+        ],
+      },
+      {
+        titulo: 'Herpes',
+        itens: [
+          'Desenho em ramo na fluoresceína: herpes simples. Bolhas na testa e na ponta do nariz: zóster.',
+          'Colírio de corticoide sem diagnóstico pode cegar.',
+        ],
+      },
+      {
+        titulo: 'Sem urgência',
+        itens: [
+          'Hemorragia subconjuntival: mancha viva, sem dor, visão normal. Some em 2 semanas. Medir a pressão e ver anticoagulante.',
+          'Episclerite: vermelho em um pedaço só, pouco incômodo.',
+        ],
+      },
+      {
+        titulo: 'Dica',
+        itens: [
+          'Pingou anestésico e a dor sumiu: o problema é na córnea. Não sumiu: uveíte, glaucoma ou esclerite.',
+        ],
+      },
+    ],
+    referencias: ['msd-olho-vermelho', 'hcufmg-glaucoma-agudo-2017', 'msd-glaucoma-agudo'],
+    ferramenta: { rota: '/plantao/olho-vermelho', nome: 'Olho vermelho no plantão' },
+  },
+  {
+    id: 'olho-arranhado',
+    nome: 'Arranhão e corpo estranho no olho',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Arranhão no olho',
+    resumo: 'Virar a pálpebra, corar com fluoresceína e tirar com cotonete úmido. Antibiótico e analgésico por boca. Sem tampão, sem corticoide e sem anestésico para casa.',
+    secoes: [
+      {
+        titulo: 'Exame',
+        itens: [
+          'Medir a visão antes. Uma gota de anestésico ajuda a examinar.',
+          'Riscos verticais na córnea: cisco preso embaixo da pálpebra de cima.',
+          'Perguntar: martelo, esmeril, furadeira, explosão. Risco de ter entrado no olho.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Lavar ou tirar com cotonete úmido. Encravado, com ferrugem ou no centro: oftalmologista.',
+          'Colírio ou pomada de antibiótico até fechar, em geral 1 a 3 dias.',
+          'Dipirona, paracetamol ou anti-inflamatório por boca.',
+          'Usa lente de contato: cobrir Pseudomonas (ciprofloxacino 0,3%) e oftalmologista no mesmo dia.',
+        ],
+      },
+      {
+        titulo: 'Não fazer',
+        itens: [
+          'Tampar o olho: não alivia e aumenta infecção.',
+          'Anestésico para casa: impede de fechar. Corticoide: piora fungo e herpes.',
+        ],
+      },
+      {
+        titulo: 'Rever',
+        itens: [
+          'Oftalmologista em 1 a 2 dias. Lente só depois de curado.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Pupila deformada, líquido saindo, visão muito ruim ou objeto espetado: proteger sem apertar e encaminhar.',
+          'Produto químico: lavar já, por 30 minutos ou mais.',
+        ],
+      },
+    ],
+    referencias: ['msd-abrasao-corneana', 'msd-queimadura-ocular'],
+    ferramenta: { rota: '/plantao/olho-trauma', nome: 'Trauma no olho no plantão' },
   },
 ]
 
