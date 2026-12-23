@@ -222,7 +222,7 @@ a.lista-linha:hover, button.lista-linha:hover:not(:disabled) { background: var(-
 .secao-titulo { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--verde); padding: 4px 0; }
 
 /* Critérios (escores) */
-.criterio { display: flex; align-items: center; gap: var(--e-3); min-height: 52px; padding: 0 14px; border-radius: var(--r-md); cursor: pointer; background: var(--branco); color: var(--tinta); border: 1px solid var(--borda-forte); width: 100%; text-align: left; font-weight: 600; }
+.criterio { display: flex; align-items: center; gap: var(--e-3); min-height: 52px; padding: 7px 14px; border-radius: var(--r-md); cursor: pointer; background: var(--branco); color: var(--tinta); border: 1px solid var(--borda-forte); width: 100%; text-align: left; font-weight: 600; }
 .criterio:hover { border-color: var(--verde); }
 .criterio .letra { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: var(--fs-sm); background: var(--papel-2); color: var(--tinta); flex-shrink: 0; }
 .criterio[aria-pressed='true'] { background: var(--verde); color: var(--papel); border-color: var(--verde); }

@@ -3,7 +3,7 @@ import referencias from '../data/referencias.json'
 import { medicamentos, SISTEMAS } from '../data/medicamentos'
 import { condicoes } from '../data/condicoes'
 import { medidas, medidasDaDoenca, ordenarMedidas, textoMedida } from '../data/medidas'
-import { choqueObstetrico, classificarCtg, classificarIpss, condutaPrematuro, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, metotrexatoEctopica, ocitocinaMui, partograma, quedaBeta, elegibilidadeEstrogenio, ESTROGENIO_EVITAR, ESTROGENIO_NAO, IPSS_ITENS, REACOES, velocidadeTaco } from './obstetricia'
+import { choqueObstetrico, classificarCtg, classificarIpss, condutaBolsaRota, condutaPrematuro, CORIO_ITENS, corioamnionite, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, metotrexatoEctopica, ocitocinaMui, partograma, quedaBeta, elegibilidadeEstrogenio, ESTROGENIO_EVITAR, ESTROGENIO_NAO, IPSS_ITENS, REACOES, velocidadeTaco } from './obstetricia'
 
 describe('hemorragia pós-parto', () => {
   it('grau do choque: vale o pior entre índice, pulso e pressão', () => {
@@ -91,6 +91,35 @@ describe('parto prematuro', () => {
     expect(condutaPrematuro(21, 6, nada)).toBeNull()
     expect(condutaPrematuro(37, 0, nada)).toBeNull()
     expect(condutaPrematuro(30, 7, nada)).toBeNull()
+  })
+})
+
+describe('bolsa rota', () => {
+  const nada = { infeccao: false, sofrimento: false, iminente: false, cicloPrevio: false }
+  it('24 a 33s6d: esperar com antibiótico e corticoide', () => {
+    expect(condutaBolsaRota(24, 0, nada)).toEqual({ resolver: 'nao', latencia: 'sim', corticoide: 'sim', magnesio: 'nao' })
+    expect(condutaBolsaRota(33, 6, nada)).toMatchObject({ resolver: 'nao', latencia: 'sim', corticoide: 'sim' })
+  })
+  it('34 semanas em diante: resolver, sem antibiótico de latência', () => {
+    expect(condutaBolsaRota(34, 0, nada)).toMatchObject({ resolver: 'sim', latencia: 'nao', corticoide: 'individualizar' })
+    expect(condutaBolsaRota(39, 0, nada)).toMatchObject({ resolver: 'sim', corticoide: 'nao', magnesio: 'nao' })
+  })
+  it('infecção resolve em qualquer idade; magnésio abaixo de 32', () => {
+    expect(condutaBolsaRota(28, 0, { ...nada, infeccao: true })).toEqual({ resolver: 'sim', latencia: 'nao', corticoide: 'nao', magnesio: 'sim' })
+    expect(condutaBolsaRota(32, 0, { ...nada, iminente: true })).toMatchObject({ resolver: 'nao', latencia: 'nao', magnesio: 'nao' })
+    expect(condutaBolsaRota(31, 6, { ...nada, iminente: true })?.magnesio).toBe('sim')
+  })
+  it('antes da viabilidade não dá corticoide nem magnésio', () => {
+    expect(condutaBolsaRota(19, 0, nada)).toEqual({ resolver: 'individualizar', latencia: 'nao', corticoide: 'nao', magnesio: 'nao' })
+    expect(condutaBolsaRota(22, 0, nada)).toMatchObject({ resolver: 'individualizar', latencia: 'individualizar', corticoide: 'nao' })
+    expect(condutaBolsaRota(15, 6, nada)).toBeNull()
+    expect(condutaBolsaRota(30, 7, nada)).toBeNull()
+  })
+  it('corioamnionite: febre sozinha ou dois outros', () => {
+    expect(CORIO_ITENS[0]).toMatch(/Febre/)
+    expect(corioamnionite(new Set([0]))).toBe(true)
+    expect(corioamnionite(new Set([3]))).toBe(false)
+    expect(corioamnionite(new Set([1, 5]))).toBe(true)
   })
 })
 

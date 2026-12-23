@@ -10,8 +10,8 @@ export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Abdome e urologia', ['hda-varicosa', 'hda-nao-varicosa', 'hdb', 'pancreatite', 'colecistite-colangite', 'encefalopatia-hepatica', 'pbe-ascite', 'apendicite', 'isquemia-mesenterica', 'colica-nefretica', 'torcao-testicular', 'orquiepididimite']],
   ['Intoxicações e animais peçonhentos', ['paracetamol', 'organofosforados', 'opioides', 'benzodiazepinicos', 'cocaina', 'intoxicacao-alcoolica', 'abstinencia', 'snm', 'serotoninergica', 'ofidismo', 'escorpionismo', 'araneismo']],
   ['Psiquiatria', ['agitacao', 'crise-panico', 'acatisia']],
-  ['Ginecologia e obstetrícia', ['partograma', 'cardiotocografia', 'parto-prematuro', 'hemorragia-pos-parto', 'pre-eclampsia', 'sangramento-gestacao', 'contracepcao']],
-  ['Pediatria', ['cad-pediatrica', 'otite-media']],
+  ['Ginecologia e obstetrícia', ['partograma', 'cardiotocografia', 'parto-prematuro', 'bolsa-rota', 'hemorragia-pos-parto', 'pre-eclampsia', 'sangramento-gestacao', 'contracepcao']],
+  ['Pediatria', ['bronquiolite', 'crupe', 'cad-pediatrica', 'otite-media']],
   ['Consultório e trauma', ['lombalgia', 'epistaxe', 'fratura-exposta', 'calazio-hordeolo', 'queimadura-solar']],
 ]
 

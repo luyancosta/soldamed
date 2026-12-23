@@ -3869,7 +3869,7 @@ export const condicoes: Condicao[] = [
         titulo: 'Tratamento',
         itens: [
           'Qualquer grau: adapaleno 0,1% com peróxido de benzoíla, 1 vez ao dia, à noite, no rosto todo. Leva 12 semanas; depois, manter.',
-          'Inflamada moderada a grave: somar doxiciclina 100 mg por dia (dose habitual), por no máximo 3 meses.',
+          'Inflamada moderada a grave: somar doxiciclina 100 mg por dia, por 8 a 12 semanas. Só a partir de 12 anos.',
           'Nunca antibiótico sozinho, nem tópico nem oral: cria resistência. Tópico (clindamicina), no máximo 8 semanas.',
           'Grave, com cicatriz ou sem resposta: isotretinoína, 120 a 150 mg/kg no total, com dermatologista.',
         ],
@@ -3889,7 +3889,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['bvs-acne-revisao', 'gpnotebook-acne', 'ms-isotretinoina-2015'],
+    referencias: ['bvs-acne-revisao', 'gpnotebook-acne', 'jundiai-dermatologia-2024', 'ms-isotretinoina-2015'],
   },
   {
     id: 'bronquite-aguda',
@@ -4174,7 +4174,7 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['hcuftm-abortamento-2026'],
+    referencias: ['hcuftm-abortamento-2026', 'fiocruz-doenca-hemolitica-2022'],
     ferramenta: { rota: '/plantao/sangramento-gestacao', nome: 'Abrir no Plantão' },
   },
   {
@@ -4210,11 +4210,11 @@ export const condicoes: Condicao[] = [
       {
         titulo: 'Sempre',
         itens: [
-          'Rh negativo: imunoglobulina anti-D.',
+          'Rh negativo com Coombs indireto negativo: imunoglobulina anti-D 300 mcg IM, até 72 horas.',
         ],
       },
     ],
-    referencias: ['hcufmg-ectopica-2022'],
+    referencias: ['hcufmg-ectopica-2022', 'fiocruz-doenca-hemolitica-2022'],
     ferramenta: { rota: '/plantao/sangramento-gestacao', nome: 'Abrir no Plantão' },
   },
   {
@@ -4250,7 +4250,7 @@ export const condicoes: Condicao[] = [
         titulo: 'Depois do parto',
         itens: [
           'Amamentando: DIU, implante, pílula só de progestagênio ou injetável trimestral (depois de 6 semanas). Sem estrogênio até 6 meses.',
-          'DIU: nas primeiras 48 horas ou depois de 4 semanas.',
+          'DIU: até 10 minutos depois da placenta ou nas primeiras 48 horas; passou disso, depois de 4 semanas. Implante: a partir de 24 horas do parto.',
         ],
       },
       {
@@ -4260,8 +4260,382 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['einstein-contracepcao-2024', 'medway-contracepcao', 'ms-nt-222-2025-contracepcao'],
+    referencias: ['einstein-contracepcao-2024', 'medway-contracepcao', 'ms-nt-31-2026-larc', 'bula-medroxiprogesterona', 'ms-nt-222-2025-contracepcao'],
     ferramenta: { rota: '/plantao/contracepcao', nome: 'Pode usar estrogênio?' },
+  },
+  {
+    id: 'bronquiolite',
+    nome: 'Bronquiolite viral aguda',
+    sistema: 'pediatria',
+    resumo: 'Menor de 2 anos com resfriado que vira chiado e cansaço entre o 3º e o 5º dia. Tratamento é suporte: nariz limpo, líquido e oxigênio se a saturação for de 92% ou menos. Sem salbutamol, corticoide ou antibiótico de rotina.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Começa com coriza; o peito aperta entre o 3º e o 5º dia. O diagnóstico é clínico, sem raio-X nem exame de sangue de rotina.',
+          'Respiração rápida: mais de 60 por minuto abaixo de 2 meses, mais de 50 de 2 meses a 1 ano, mais de 40 depois de 1 ano.',
+        ],
+      },
+      {
+        titulo: 'Gravidade',
+        itens: [
+          'Leve: saturação acima de 92%, mama bem, sem esforço.',
+          'Moderada: 90 a 92%, tiragem moderada, irritado.',
+          'Grave: abaixo de 90%, gemência, batimento de asa do nariz, letargia, apneia ou não mama.',
+        ],
+      },
+      {
+        titulo: 'Internar',
+        itens: [
+          'Apneia, saturação abaixo de 92% que persiste, desconforto, desidratação, mamando menos ou idade abaixo de 2 meses.',
+          'Pesar: prematuro, cardiopata, doença pulmonar, imunodeficiência, síndrome de Down, família sem condição de vigiar ou longe do hospital.',
+        ],
+      },
+      {
+        titulo: 'O que funciona',
+        itens: [
+          'Soro no nariz e aspiração suave, antes de mamar. Mamadas pequenas e frequentes; se não der, sonda. Soro na veia só se desidratado, nunca hipotônico.',
+          'Oxigênio com saturação de 92% ou menos. Alto fluxo na moderada e grave.',
+        ],
+      },
+      {
+        titulo: 'O que não usar',
+        itens: [
+          'Salbutamol, adrenalina, ipratrópio e montelucaste.',
+          'De rotina: corticoide, salina hipertônica, antibiótico, fisioterapia respiratória.',
+        ],
+      },
+      {
+        titulo: 'Prevenir',
+        itens: [
+          'Gestante: vacina contra o vírus sincicial a partir de 28 semanas, dose única.',
+          'Nirsevimabe, dose única: prematuro até 36 semanas e 6 dias, e criança até 23 meses com cardiopatia grave, displasia broncopulmonar, imunodepressão, Down, fibrose cística, doença neuromuscular ou malformação de via aérea.',
+          'Mãos limpas, aleitamento, ninguém fumando perto.',
+        ],
+      },
+    ],
+    referencias: ['ms-bronquiolite-2026'],
+    ferramenta: { rota: '/plantao/bronquiolite', nome: 'Classificar no Plantão' },
+  },
+  {
+    id: 'crupe',
+    nome: 'Crupe (laringite viral)',
+    sistema: 'pediatria',
+    resumo: 'Tosse de cachorro, rouquidão e chiado ao puxar o ar, de 6 meses a 3 anos, pior à noite. Dexametasona 0,6 mg/kg em dose única para todos. Estridor com agitação: adrenalina inalatória e observar 4 horas.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Resfriado por 1 a 2 dias, depois tosse de cachorro, rouquidão e estridor. Piora à noite e melhora de manhã.',
+          'Diagnóstico clínico. Raio-X só na dúvida.',
+        ],
+      },
+      {
+        titulo: 'Não é crupe se',
+        itens: [
+          'Toxemia, baba, dor forte para engolir, criança sentada para a frente: epiglotite. Não examinar a garganta à força; chamar anestesista e otorrino.',
+          'Engasgo súbito sem febre: corpo estranho.',
+          'Piora rápida com febre alta depois do crupe: traqueíte bacteriana.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Dexametasona 0,6 mg/kg, dose única, máximo de 10 mg, por boca, músculo ou veia.',
+          'Estridor em repouso com agitação: somar adrenalina inalatória e observar por 4 horas, porque o efeito passa em 2 horas.',
+          'Manter a criança calma, no colo. Oxigênio se a saturação ficar abaixo de 92%.',
+        ],
+      },
+      {
+        titulo: 'Não ajuda',
+        itens: [
+          'Antibiótico e umidificador.',
+        ],
+      },
+      {
+        titulo: 'Alta e retorno',
+        itens: [
+          'Alta sem desconforto e com saturação boa.',
+          'Voltar se tiver falta de ar, estridor em repouso, prostração ou febre por mais de 72 horas.',
+        ],
+      },
+    ],
+    referencias: ['einstein-laringite-2022', 'msd-crupe'],
+    ferramenta: { rota: '/plantao/crupe', nome: 'Calcular as doses' },
+  },
+  {
+    id: 'bolsa-rota',
+    nome: 'Bolsa rota antes do parto (amniorrexe prematura)',
+    sistema: 'gestacao',
+    resumo: 'Perda de líquido antes das contrações. Não fazer toque abaixo de 37 semanas. De 24 a 34: internar, esperar, antibiótico e corticoide. A partir de 34, ou com infecção em qualquer idade: resolver.',
+    secoes: [
+      {
+        titulo: 'Confirmar',
+        itens: [
+          'Exame especular: líquido saindo pelo colo ou no fundo da vagina. Pedir para tossir.',
+          'Teste de cristalização ou pH vaginal acima de 6,5. Sêmen, urina, sangue e vaginose dão falso positivo.',
+          'Na dúvida, teste rápido de proteína (AmniSure ou IGFBP-1).',
+          'Abaixo de 37 semanas não fazer toque: aumenta a infecção.',
+        ],
+      },
+      {
+        titulo: 'O que fazer',
+        itens: [
+          'Conduta e doses por idade gestacional, e critérios de infecção: tela no Plantão.',
+        ],
+      },
+      {
+        titulo: 'Vigiar quem espera',
+        itens: [
+          'Hemograma e proteína C reativa a cada 3 dias, cardiotocografia todo dia depois de 30 semanas, ultrassom com Doppler toda semana.',
+          'Febre, útero dolorido, secreção com mau cheiro, coração da mãe ou do bebê acelerado: infecção. Resolver.',
+        ],
+      },
+      {
+        titulo: 'Ensinar',
+        itens: [
+          'Líquido claro que molha a roupa ou escorre na perna, com ou sem dor: ir à maternidade na hora, mesmo sem contração.',
+        ],
+      },
+    ],
+    referencias: ['hcuftm-rpmo-2026', 'hcufmg-rotura-2024', 'einstein-rpmo'],
+    ferramenta: { rota: '/plantao/bolsa-rota', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'endometriose',
+    nome: 'Endometriose',
+    sistema: 'gestacao',
+    catalogo: 'Endometriose',
+    resumo: 'Cólica forte que piora com os anos, dor na relação, ao evacuar ou urinar, dificuldade de engravidar. Exame normal não descarta. Pode tratar sem laparoscopia: anticoncepcional ou progestagênio contínuo.',
+    secoes: [
+      {
+        titulo: 'Suspeitar',
+        itens: [
+          'Cólica que atrapalha a vida, dor pélvica por mais de 6 meses, dor profunda na relação, dor ao evacuar ou urinar na menstruação, infertilidade, cansaço.',
+          'Mais raro: dor no ombro, tosse com sangue ou dor em cicatriz que vem com a menstruação.',
+        ],
+      },
+      {
+        titulo: 'Exames',
+        itens: [
+          'Ultrassom transvaginal com preparo intestinal ou ressonância: confirmam e planejam cirurgia. Normais não excluem: cerca de 70% são superficiais e podem não aparecer.',
+          'Não pedir CA-125.',
+          'Laparoscopia só para quem vai precisar de análogo de GnRH, danazol ou cirurgia.',
+        ],
+      },
+      {
+        titulo: '1ª linha (pode começar sem confirmar)',
+        itens: [
+          'Dor há mais de 6 meses sem melhora com anti-inflamatório, com outras causas afastadas.',
+          'Etinilestradiol 0,03 mg + levonorgestrel 0,15 mg, se puder usar estrogênio.',
+          'Desogestrel 0,075 mg por dia sem pausa; medroxiprogesterona 10 mg VO 3 vezes ao dia ou 150 mg IM a cada 12 a 13 semanas.',
+          'DIU hormonal: se não puder usar ou não aderir ao combinado.',
+          'Dienogeste 2 mg: tem bula para isso, mas não foi incorporado ao SUS (2025).',
+        ],
+      },
+      {
+        titulo: 'Encaminhar ao ginecologista',
+        itens: [
+          'Sem melhora em 6 meses. 2ª linha: goserrelina 3,6 mg SC por mês, ou similar, por até 6 meses, com reposição hormonal junto; ou danazol.',
+          'Cirurgia: sintoma grave sem resposta, endometrioma acima de 4 cm ou crescendo, intestino ou ureter obstruído, infertilidade.',
+          'Quer engravidar: hormônio não aumenta a chance. Não atrasar o encaminhamento.',
+        ],
+      },
+      {
+        titulo: 'Acompanhar',
+        itens: [
+          'Densitometria depois de 12 meses de medroxiprogesterona, desogestrel ou análogo de GnRH, conforme o caso.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-endometriose-2026', 'conitec-dienogeste-2025', 'bula-dienogeste'],
+  },
+  {
+    id: 'rh-negativo',
+    nome: 'Gestante Rh negativo',
+    sistema: 'gestacao',
+    resumo: 'Rh negativo com Coombs indireto negativo: anti-D 300 mcg com 28 semanas, depois do parto se o bebê for Rh positivo, e em todo sangramento ou perda. De preferência em até 72 horas.',
+    secoes: [
+      {
+        titulo: 'No pré-natal',
+        itens: [
+          'Tipo sanguíneo, Rh e Coombs indireto na 1ª consulta. Pedir o Rh do pai.',
+          'Coombs negativo: repetir a cada 4 semanas a partir de 24 semanas.',
+          'Coombs positivo sem ter tomado anti-D: já sensibilizada. Encaminhar ao alto risco; o anti-D não ajuda mais.',
+        ],
+      },
+      {
+        titulo: 'Anti-D 300 mcg IM',
+        itens: [
+          'Entre 28 e 34 semanas.',
+          'Depois do parto, se o bebê for Rh positivo. Passou de 72 horas: ainda vale fazer até 28 dias.',
+          'Abortamento, ameaça com sangramento, ectópica, mola, sangramento na gravidez, amniocentese, versão externa, morte fetal.',
+        ],
+      },
+      {
+        titulo: 'Cuidado',
+        itens: [
+          'Depois do anti-D o Coombs pode ficar positivo fraco por algumas semanas. Anotar a data no cartão.',
+          'Se o bebê nascer Rh negativo, não precisa da dose do pós-parto.',
+        ],
+      },
+    ],
+    referencias: ['febrasgo-isoimunizacao', 'fiocruz-doenca-hemolitica-2022'],
+  },
+  {
+    id: 'itu-repeticao',
+    nome: 'Infecção urinária de repetição (mulher)',
+    sistema: 'infeccoes',
+    catalogo: 'Infecção urinária de repetição',
+    resumo: '2 em 6 meses ou 3 em 1 ano, com urocultura. Primeiro hábitos; na pós-menopausa, estrogênio vaginal. Se continuar: nitrofurantoína à noite ou depois da relação, ou fosfomicina a cada 10 dias, por 6 a 12 meses.',
+    secoes: [
+      {
+        titulo: 'Confirmar',
+        itens: [
+          'Urocultura em cada episódio. Sem sintoma, não pedir nem tratar, a não ser na gravidez ou antes de cirurgia urológica.',
+          'Ultrassom e cistoscopia só com suspeita de cálculo, obstrução ou tumor.',
+        ],
+      },
+      {
+        titulo: 'Sem antibiótico',
+        itens: [
+          'Beber mais água, não segurar a urina, urinar depois da relação, limpar da frente para trás, sem ducha. A prova é fraca, mas o risco é nenhum.',
+          'Pós-menopausa: estriol creme vaginal 0,5 mg por dia por 2 semanas, depois 2 vezes por semana; ou promestrieno 10 mg por dia por 20 dias, depois 2 vezes por semana. Teve câncer de mama: decidir com o oncologista.',
+          'Cranberry e vacina oral OM-89: prova insuficiente, conversar. D-manose, probiótico e metenamina: as sociedades brasileiras não recomendam.',
+        ],
+      },
+      {
+        titulo: 'Com antibiótico, por 6 a 12 meses',
+        itens: [
+          'Nitrofurantoína 100 mg à noite; ou 100 mg só depois da relação, se as crises vêm com ela.',
+          'Fosfomicina 3 g a cada 10 dias.',
+          'Não usar ciprofloxacino nem norfloxacino para prevenir. Trocar de antibiótico de tempos em tempos não ajuda.',
+          'Protege só enquanto usa. Nitrofurantoína por muito tempo pode dar inflamação no pulmão: tosse ou falta de ar, parar. Evitar com rim ruim e em idosa.',
+        ],
+      },
+      {
+        titulo: 'Gestante',
+        itens: [
+          '2ª cistite na gravidez, ou 1ª em quem já tinha repetição: prevenir até o parto com cefalexina 250 a 500 mg ou nitrofurantoína 100 mg à noite (não depois de 37 semanas).',
+        ],
+      },
+    ],
+    referencias: ['sbi-febrasgo-sbu-itu-2020'],
+  },
+  {
+    id: 'dermatite-seborreica',
+    nome: 'Dermatite seborreica e caspa',
+    sistema: 'pele',
+    catalogo: 'Dermatite seborreica',
+    resumo: 'Descamação gordurosa e vermelha no couro cabeludo, sobrancelha, canto do nariz, atrás da orelha e no peito. Xampu de cetoconazol 2 vezes por semana e creme na pele. Volta: é controle, não cura.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Caspa, escama amarelada, coceira leve. Piora no frio, com estresse e com cansaço.',
+          'Bebê: aparece nas primeiras semanas de vida, no couro cabeludo, rosto e fralda, e some sozinha em semanas ou meses.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Couro cabeludo: xampu de cetoconazol 2 vezes por semana, por 6 semanas.',
+          'Rosto, atrás da orelha e peito: cetoconazol creme 1 vez ao dia, por até 2 semanas.',
+          'Voltou: repetir o mesmo esquema.',
+          'Lavar com água morna para fria.',
+        ],
+      },
+      {
+        titulo: 'Pensar em outra coisa',
+        itens: [
+          'Placa grossa e bem marcada que passa da linha do cabelo, cotovelo e joelho: psoríase.',
+          'Falha no cabelo com pelos quebrados na criança: micose, precisa de comprimido.',
+          'Muito extensa ou que não responde: oferecer teste de HIV.',
+        ],
+      },
+    ],
+    referencias: ['jundiai-dermatologia-2024'],
+  },
+  {
+    id: 'dermatite-contato',
+    nome: 'Dermatite de contato',
+    sistema: 'pele',
+    catalogo: 'Dermatite de contato',
+    resumo: 'Vermelhidão e coceira no formato do que encostou: brinco, relógio, luva, esmalte, produto de limpeza. O tratamento é tirar a causa. Corticoide em creme por 1 a 2 semanas.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Irritativa: arde, vem logo, comum em quem lava muito (mãos). Alérgica: coça, vem 1 a 3 dias depois, pode passar do lugar.',
+          'Perguntar: trabalho, produtos novos, bijuteria, esmalte, tinta de cabelo, planta, pomada (neomicina).',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Achar e afastar a causa. Sem isso, volta.',
+          'Dexametasona creme, camada fina, 2 vezes ao dia: melhora em 1 a 2 semanas; na crônica, até 1 mês.',
+          'Lesão molhada: compressa de soro fisiológico antes do creme. Não usar pomada em lesão molhada nem nas dobras.',
+          'Muito extensa: prednisona 20 mg de manhã por cerca de 1 semana. Cuidado com diabetes, pressão alta, glaucoma e gastrite.',
+        ],
+      },
+      {
+        titulo: 'Mãos',
+        itens: [
+          'Luva de algodão por baixo da luva impermeável. Alergia ao látex: luva de vinil. Hidratante depois de lavar.',
+          'Bolhinhas nas palmas e nos lados dos dedos: eczema disidrótico. Mesmo tratamento; procurar micose no pé.',
+        ],
+      },
+      {
+        titulo: 'Infectou ou não melhora',
+        itens: [
+          'Pus ou crosta amarela: cefalexina por 7 a 10 dias.',
+          'Causa não encontrada ou sem melhora: dermatologista, para teste de contato.',
+        ],
+      },
+    ],
+    referencias: ['jundiai-dermatologia-2024'],
+  },
+  {
+    id: 'picada-inseto',
+    nome: 'Picada de inseto (prurigo estrófulo)',
+    sistema: 'pele',
+    catalogo: 'Picada de inseto',
+    resumo: 'Bolinhas que coçam muito, em grupo ou em fila, principalmente de 2 a 10 anos. Duram até 2 semanas. Compressa fria, corticoide em creme e anti-histamínico. O principal é evitar a picada.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Pápula vermelha com um pontinho no meio, às vezes bolha. Mosquito: área exposta. Pulga: tronco. Percevejo: tronco, rosto e pálpebra.',
+          'Raro antes de 6 meses de vida.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Compressa fria. Corticoide em creme de média potência na lesão por poucos dias.',
+          'Anti-histamínico por boca se a coceira atrapalha.',
+          'Pus ou crosta amarela: tratar como impetigo.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Falta de ar, inchaço no rosto ou na língua, vômito, tontura ou placas pelo corpo depois da picada: anafilaxia. Adrenalina IM já.',
+          'Escorpião, aranha, muitas ferroadas de abelha: ver o Plantão.',
+        ],
+      },
+      {
+        titulo: 'Repelente por idade',
+        itens: [
+          'Menos de 3 meses: não usar, só tela e roupa.',
+          '3 a 6 meses: icaridina, só se não der para evitar.',
+          '6 meses a 2 anos: icaridina ou IR3535, 1 vez ao dia.',
+          '2 a 7 anos: infantil, até 2 vezes ao dia. De 7 anos em diante: até 3 vezes.',
+        ],
+      },
+    ],
+    referencias: ['sbp-prurigo-2022', 'sbp-repelentes-2025'],
   },
 ]
 

@@ -175,3 +175,33 @@ export function classificarIpss(total: number) {
   if (total <= 19) return { nivel: 'intermediario' as const, faixa: 'Moderado (8–19)', conduta: 'Medidas e alfabloqueador, se incomoda. Próstata grande: somar finasterida.' }
   return { nivel: 'alto' as const, faixa: 'Grave (20–35)', conduta: 'Começar o alfabloqueador e encaminhar ao urologista com prioridade.' }
 }
+
+/** Bolsa rota antes do parto (HC-UFTM, PRT.HC-UFTM-UMUL.012, 2026). */
+export function condutaBolsaRota(semanas: number | undefined, dias: number | undefined, o: { infeccao: boolean; sofrimento: boolean; iminente: boolean; cicloPrevio: boolean }) {
+  const d = dias ?? 0
+  if (semanas === undefined || !Number.isInteger(semanas) || !Number.isInteger(d) || d < 0 || d > 6) return null
+  const ig = semanas * 7 + d
+  if (ig < 16 * 7 || ig > 42 * 7) return null
+  const resolver: Indicacao = o.infeccao || o.sofrimento || ig >= 34 * 7 ? 'sim' : ig < 24 * 7 ? 'individualizar' : 'nao'
+  const nascendo = o.iminente || o.infeccao || o.sofrimento
+  const ind = (x: Indicacao) => x
+  return {
+    resolver,
+    latencia: ind(resolver === 'sim' || o.iminente || ig < 20 * 7 ? 'nao' : ig < 24 * 7 ? 'individualizar' : 'sim'),
+    corticoide: ind(o.infeccao || ig < 23 * 7 || ig >= 37 * 7 ? 'nao' : ig < 24 * 7 ? 'individualizar' : ig < 34 * 7 ? 'sim' : o.cicloPrevio ? 'nao' : 'individualizar'),
+    magnesio: ind(!nascendo || ig < 23 * 7 || ig >= 32 * 7 ? 'nao' : ig < 24 * 7 ? 'individualizar' : 'sim'),
+  }
+}
+
+/** Corioamnionite (HC-UFTM, 2026): febre de 37,8 °C ou mais, ou dois outros critérios. O 1º item é a febre. */
+export const CORIO_ITENS = [
+  'Febre de 37,8 °C ou mais',
+  'Coração da mãe acima de 100 por minuto',
+  'Coração do bebê acima de 160 por minuto',
+  'Útero irritado, com contrações irregulares',
+  'Secreção com pus ou mau cheiro saindo do colo',
+  'Leucócitos acima de 15.000, ou subiram 20%',
+  'Proteína C reativa subiu 20%',
+  'Bebê sem movimentos respiratórios no ultrassom',
+]
+export const corioamnionite = (marcados: ReadonlySet<number>) => marcados.has(0) || marcados.size >= 2

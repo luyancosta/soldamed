@@ -280,6 +280,15 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'abortamento': { cid10: ['O03.9', 'O20.0', 'O03.4', 'O02.1', 'O03.0'], cid11: [{ codigo: 'JA00.0', titulo: 'Aborto espontâneo' }, { codigo: 'JA40.0', titulo: 'Ameaça de aborto' }, { codigo: 'JA03', titulo: 'Aborto retido' }] },
   'gravidez-ectopica': { cid10: ['O00.9', 'O00.1'], cid11: [{ codigo: 'JA01', titulo: 'Gravidez ectópica' }] },
   'contracepcao': { cid10: ['Z30.0'], cid11: [{ codigo: 'QA21', titulo: 'Pessoa em contato com os serviços de saúde para manejo de contracepção' }] },
+  'bronquiolite': { cid10: ['J21.9', 'J21.0'], cid11: [{ codigo: 'CA41', titulo: 'Bronquiolite aguda' }] },
+  'crupe': { cid10: ['J05.0', 'J04.2'], cid11: [{ codigo: 'CA06.0', titulo: 'Laringite aguda obstrutiva' }] },
+  'bolsa-rota': { cid10: ['O42.9', 'O42.0', 'O42.1'], cid11: [{ codigo: 'JA89', titulo: 'Assistência prestada à mãe por ruptura prematura das membranas' }] },
+  'endometriose': { cid10: ['N80.9', 'N80.3', 'N80.1'], cid11: [{ codigo: 'GA10', titulo: 'Endometriose' }] },
+  'rh-negativo': { cid10: ['O36.0', 'Z29.1'], cid11: [{ codigo: 'JA86.Y', titulo: 'Assistência prestada à mãe por outros problemas fetais especificados' }] },
+  'itu-repeticao': { cid10: ['N39.0', 'N30.9'], cid11: [{ codigo: 'GC08', titulo: 'Infecção do trato urinário, localização não especificada' }, { codigo: 'GC00', titulo: 'Cistite' }] },
+  'dermatite-seborreica': { cid10: ['L21.9', 'L21.0', 'L21.1'], cid11: [{ codigo: 'EA81', titulo: 'Dermatite seborreica e condições relacionadas' }] },
+  'dermatite-contato': { cid10: ['L25.9', 'L23.9', 'L24.9', 'L30.1'], cid11: [{ codigo: 'EK00', titulo: 'Dermatite alérgica de contato' }, { codigo: 'EK02', titulo: 'Dermatites de contato por irritantes' }] },
+  'picada-inseto': { cid10: ['L28.2', 'W57.0'], cid11: [{ codigo: 'EK50.0', titulo: 'Reações cutâneas de picadas de insetos' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */
