@@ -144,7 +144,7 @@ export function Parada() {
         <>
           <Opcoes titulo="Quem" opcoes={['Adulto (ou adolescente que já entrou na puberdade)', 'Criança ou bebê']} valor={crianca} onChange={(i) => { setCrianca(i); memoria.crianca = i }} />
           {crianca === 1 ? <Campo rotulo="Peso" valor={peso} onChange={(v) => { setPeso(v); memoria.peso = v }} unidade="kg" /> : null}
-          {crianca === 1 && peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Conferir o peso: vale de 2 a 60 kg. Acima disso, usar adulto.</div></div> : null}
+          {crianca === 1 && peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Conferir o peso: vale de 2 a 60 kg. Acima disso, usar adulto.</div></div> : null}
           <button type="button" className="botao botao-primario" style={{ minHeight: 64, fontSize: 18 }} onClick={() => { const t = Date.now(); setAgora(t); setP({ inicio: t, eventos: [] }) }}>Começar agora</button>
           <ul>
             <li>Não responde e não respira, ou só dá suspiros. Pulso por no máximo 10 segundos. Na dúvida, comprimir.</li>
@@ -216,7 +216,7 @@ export function Parada() {
             </>
           ) : e.situacao === 'pulso' ? (
             <>
-              <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>Voltou o pulso. O capnógrafo sobe de repente quando isso acontece.</div></div>
+              <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div>Voltou o pulso. O capnógrafo sobe de repente quando isso acontece.</div></div>
               <div className="rotulo">Cuidados depois da parada{crianca === 1 ? ' (números do adulto)' : ''}</div>
               <ul>
                 {POS_PARADA.map((x) => <li key={x}>{x}</li>)}
@@ -225,7 +225,7 @@ export function Parada() {
               <button type="button" className="botao botao-perigo" style={botao} onClick={() => marcar('parou-de-novo')}>Parou de novo</button>
             </>
           ) : (
-            <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Manobras encerradas às {hora(p.eventos.at(-1)!.t)}. Falar com a família em lugar reservado, sentado, com palavras claras.</div></div>
+            <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Manobras encerradas às {hora(p.eventos.at(-1)!.t)}. Falar com a família em lugar reservado, sentado, com palavras claras.</div></div>
           )}
 
           <details className="cartao" open={e.situacao !== 'rcp'}>
@@ -291,13 +291,13 @@ export function Intubacao() {
   return (
     <>
       <h2 className="titulo-secao">Intubação: dose por peso</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Oxigênio, pressão e plano B antes do remédio. Quem para na intubação, em geral, estava com pressão ou oxigênio baixos.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Oxigênio, pressão e plano B antes do remédio. Quem para na intubação, em geral, estava com pressão ou oxigênio baixos.</div></div>
       <Opcoes titulo="Quem" opcoes={['Adulto', 'Criança (1 ano ou mais)', 'Bebê (menos de 1 ano)']} valor={idade} onChange={setIdade} />
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
-      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Conferir o peso: vale de 2 a 250 kg.</div></div> : null}
+      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Conferir o peso: vale de 2 a 250 kg.</div></div> : null}
       <Opcoes titulo="Como está" opcoes={SITUACOES_IOT} valor={sit} onChange={setSit} />
       {sit === 1 ? (
-        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Subir a pressão antes: soro e noradrenalina já correndo. Sem bomba pronta, adrenalina em bolus pequeno (veja abaixo).</div></div>
+        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Subir a pressão antes: soro e noradrenalina já correndo. Sem bomba pronta, adrenalina em bolus pequeno (veja abaixo).</div></div>
       ) : null}
       {d ? (
         <div className="resultado r-intermediario" aria-live="polite" style={{ ...ESTILO_RES, gap: 8 }}>
@@ -310,7 +310,7 @@ export function Intubacao() {
       ) : null}
       <div className="rotulo">Succinilcolina: não usar se</div>
       <Checklist itens={SEM_SUCCINILCOLINA} marcados={n} alternar={altN} />
-      {n.size ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Usar rocurônio. A succinilcolina saiu da lista acima.</div></div> : null}
+      {n.size ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Usar rocurônio. A succinilcolina saiu da lista acima.</div></div> : null}
 
       <details className="cartao">
         <summary>Passo a passo</summary>
@@ -412,10 +412,10 @@ export function DrogasBomba() {
         <span><b>Dose:</b> {fmt(d.min, 3)} a {fmt(d.max, 3)} {d.unidade}. Começar com {fmt(d.inicio, 3)}.</span>
       </div>
       {pesa ? <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" /> : null}
-      {pesa && peso !== '' && !pesoOk ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Conferir o peso: vale de 2 a 300 kg.</div></div> : null}
+      {pesa && peso !== '' && !pesoOk ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Conferir o peso: vale de 2 a 300 kg.</div></div> : null}
       {pesoOk ? (
         <>
-          <table className="tabela-bomba" style={{ width: '100%', borderCollapse: 'collapse', background: '#fff', borderRadius: 12, overflow: 'hidden', fontVariantNumeric: 'tabular-nums' }}>
+          <table className="tabela-bomba" style={{ width: '100%', borderCollapse: 'collapse', background: 'var(--branco)', borderRadius: 12, overflow: 'hidden', fontVariantNumeric: 'tabular-nums' }}>
             <thead><tr style={{ textAlign: 'left', background: 'var(--verde-suave)' }}><th style={{ padding: '8px 12px' }}>{d.unidade}</th><th style={{ padding: '8px 12px' }}>mL/h</th></tr></thead>
             <tbody>
               {d.passos.map((x) => {
@@ -424,7 +424,7 @@ export function DrogasBomba() {
               })}
             </tbody>
           </table>
-          {vazaoBomba(d.unidade, pr.conc, d.inicio, kg)! < 1 ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Menos de 1 mL por hora a bomba não é precisa. Usar solução mais diluída, do protocolo da pediatria.</div></div> : null}
+          {vazaoBomba(d.unidade, pr.conc, d.inicio, kg)! < 1 ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Menos de 1 mL por hora a bomba não é precisa. Usar solução mais diluída, do protocolo da pediatria.</div></div> : null}
           <div className="grade-2">
             <Campo rotulo="Quero esta dose" valor={dose} onChange={(x) => { setDose(x); setMl('') }} unidade={d.unidade} />
             <Campo rotulo="Está correndo" valor={ml} onChange={(x) => { setMl(x); setDose('') }} unidade="mL/h" />
@@ -438,7 +438,7 @@ export function DrogasBomba() {
         </>
       ) : null}
       <ul>{d.cuidados.map((x) => <li key={x}>{x}</li>)}</ul>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Seu hospital pode diluir diferente. A conta só vale para o preparo escrito acima. Outro preparo: <Link to="/calculadoras/diluicao">calcular com a sua diluição</Link>.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Seu hospital pode diluir diferente. A conta só vale para o preparo escrito acima. Outro preparo: <Link to="/calculadoras/diluicao">calcular com a sua diluição</Link>.</div></div>
       <Opcoes titulo="Que choque é, e por onde começar" opcoes={CHOQUES.map((x) => x.nome)} valor={ch} onChange={setCh} />
       {ch !== null ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>

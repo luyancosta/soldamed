@@ -9,7 +9,7 @@ import { IconeVoltar } from '../components/Icones'
 function Lista() {
   return (
     <>
-      <p className="leitura" style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: '#3D3A33' }}>
+      <p className="leitura" style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: 'var(--texto-corpo)' }}>
         Resumos de manejo baseados nas diretrizes brasileiras mais recentes, com os remédios de cada doença no catálogo da prescrição.
       </p>
       <div className="grade-cartoes alvenaria">
@@ -58,7 +58,7 @@ function Detalhe({ id }: { id: string }) {
             {m.itens.map((i) => <li key={i}>{i}</li>)}
             {m.alerta ? <li><b>{m.alerta}</b></li> : null}
           </ul>
-          <Link to="/prescricao" className="botao-link">Colocar na receita: Prescrição, Medidas não farmacológicas →</Link>
+          <Link to={c.catalogo && remedios.length ? `/prescricao?doenca=${encodeURIComponent(c.catalogo)}` : '/prescricao'} className="botao-link">Colocar na receita →</Link>
         </section>
       ))}
       {remedios.length ? (
@@ -67,7 +67,7 @@ function Detalhe({ id }: { id: string }) {
           <div className="chips">
             {remedios.map((m) => <span key={m.id} className="chip" style={{ display: 'inline-flex', alignItems: 'center', cursor: 'default' }}>{m.nome}</span>)}
           </div>
-          <Link to="/prescricao" className="botao-link">Abrir a prescrição →</Link>
+          <Link to={`/prescricao?doenca=${encodeURIComponent(c.catalogo!)}`} className="botao botao-primario" style={{ alignSelf: 'flex-start' }}>Montar receita</Link>
         </section>
       ) : null}
       <CidDaDoenca id={c.id} />

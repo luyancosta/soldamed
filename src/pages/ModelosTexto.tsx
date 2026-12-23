@@ -78,7 +78,7 @@ function Editor({ titulo, original, referencia, meuId, nomeInicial }: Props) {
       <Topo titulo={titulo} />
       <main className="conteudo">
         <div className="aviso aviso-verde">
-          <IconeAlerta cor="#1F4D3A" />
+          <IconeAlerta cor="var(--verde)" />
           <div>Edite à vontade e copie para o prontuário. O que você digita aqui não é salvo nem enviado. Use iniciais, nunca o nome do paciente.</div>
         </div>
 
@@ -124,7 +124,7 @@ function Editor({ titulo, original, referencia, meuId, nomeInicial }: Props) {
             </p>
             {aviso.length ? (
               <div className="aviso aviso-pequi" role="alert">
-                <IconeAlerta cor="#8A5A00" />
+                <IconeAlerta cor="var(--alerta-icone)" />
                 <div>
                   O texto parece ter dados que identificam alguém: {aviso.join('; ')}. Apague antes de salvar.
                   <div style={{ marginTop: 8 }}>

@@ -42,7 +42,7 @@ export function Cadastro({ aoSalvar, botao = 'Começar' }: { aoSalvar: () => voi
         <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} />
         <span>Tenho 18 anos ou mais, sou estudante de medicina ou médico, e aceito os <Link to="/termos" target="_blank">Termos de uso</Link> e a <Link to="/privacidade" target="_blank">Política de privacidade</Link>.</span>
       </label>
-      {erro ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>{erro}</div></div> : null}
+      {erro ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>{erro}</div></div> : null}
       <button className="botao botao-primario" disabled={salvando}>{salvando ? 'Salvando…' : botao}</button>
     </form>
   )

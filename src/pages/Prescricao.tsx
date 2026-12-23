@@ -1,10 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { condicoes } from '../data/condicoes'
 import { daCondicao, medicamentos, modelosAmbulatoriais, modelosEnfermaria, ROTULO_RECEITA, SISTEMAS, type Medicamento, type ModeloEnfermaria, type TipoReceita } from '../data/medicamentos'
 import { Pictogramas } from '../components/Pictogramas'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '../components/Icones'
+import { AvisosDoItem, PainelAlergias, PainelFigado, type AvisoItem } from '../components/ReceitaPaciente'
+import { ReceitaPorDoenca } from '../components/ReceitaPorDoenca'
+import { marcasDe } from '../data/marcas'
+import { ajusteFigado, type Classe } from '../lib/figado'
+import { avisosAlergia, interacoesDaReceita } from '../lib/interacoes'
+import { buscarKits, buscarRemedios, kitPorNome } from '../lib/receitaDoenca'
 import { useModo } from '../lib/modo'
 import { ordenarMedidas, textoMedida, type Medida } from '../data/medidas'
 import { verificarPrescricao } from '../lib/verificador'
@@ -12,7 +18,7 @@ import { ajusteRim, calcularRim, type ItemRim, type Rim } from '../lib/rim'
 import { pegarRim } from '../lib/pacienteRim'
 import { categoriaTfg } from '../lib/escores'
 import { num } from '../lib/numero'
-import { foiEditado, grupoDe, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, moverNoGrupo, restaurar, salvarRascunho, separarPorReceita, textoReceita, validadeRetencao, type Grupo, type ItemReceita } from '../lib/receita'
+import { foiEditado, grupoDe, textoProntuario, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, moverNoGrupo, restaurar, salvarRascunho, separarPorReceita, textoReceita, validadeRetencao, type Grupo, type ItemReceita } from '../lib/receita'
 
 /** Catálogo navegável: Sistema → condição → medicamentos (como no Cuidado Para Todos). */
 function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicionar: (m: Medicamento) => void }) {
@@ -47,15 +53,15 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
                     <button
                       key={m.id}
                       className="lista-linha botao-link"
-                      style={{ width: '100%', color: '#1A1A17', textAlign: 'left', alignItems: 'center' }}
+                      style={{ width: '100%', color: 'var(--tinta)', textAlign: 'left', alignItems: 'center' }}
                       onClick={() => onAdicionar(m)}
                       disabled={ja}
                       aria-label={ja ? `${m.nome} (já na receita)` : `Adicionar ${m.nome}`}
                     >
-                      <span style={{ color: ja ? 'var(--texto-2)' : '#1F4D3A', fontWeight: 800, width: 16 }}>{ja ? '✓' : '+'}</span>
+                      <span style={{ color: ja ? 'var(--texto-2)' : 'var(--verde)', fontWeight: 800, width: 16 }}>{ja ? '✓' : '+'}</span>
                       <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
                         <span style={{ fontWeight: 650 }}>{m.nome}</span>
-                        <span className="texto-2" style={{ fontSize: 'var(--fs-xs)', fontWeight: 500 }}>{m.porque.classe}</span>
+                        <span className="texto-2" style={{ fontSize: 'var(--fs-xs)', fontWeight: 500 }}>{m.porque.classe}{marcasDe(m.id).length ? ` · ${marcasDe(m.id).join(', ')}` : ''}</span>
                         {m.receita ? <SeloReceita tipo={m.receita} /> : m.semReceita ? <SeloSemReceita /> : null}
                       </span>
                     </button>
@@ -124,7 +130,7 @@ function MedidasNaoFarmacologicas({ categorias, orientacoes, onMudar }: { catego
             {atual.itens.map((i) => <li key={i}>{i}</li>)}
             {atual.alerta ? <li><b>{atual.alerta}</b></li> : null}
           </ul>
-          {atual.nota ? <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Para o médico:</b> {atual.nota}</div></div> : null}
+          {atual.nota ? <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div><b>Para o médico:</b> {atual.nota}</div></div> : null}
           <button className="botao botao-secundario" disabled={ja} onClick={() => onMudar(orientacoes.trim() ? `${orientacoes.trim()}\n\n${texto}` : texto)}>{ja ? '✓ Já está nas orientações' : 'Colocar na receita'}</button>
           {atual.referencias.map((r) => <Fonte key={r} id={r} />)}
         </div>
@@ -234,7 +240,7 @@ function AvisoRim({ x }: { x: ItemRim }) {
   if (x.nivel === 'ok' || x.nivel === 'sem-dado') return null // entram no resumo, embaixo
   return (
     <div className={`aviso ${ESTILO_RIM[x.nivel]} nao-imprimir`} role={x.nivel === 'grave' ? 'alert' : undefined}>
-      <IconeAlerta cor={x.nivel === 'grave' ? '#A3141B' : '#8A5A00'} />
+      <IconeAlerta cor={x.nivel === 'grave' ? 'var(--vermelho-escuro)' : 'var(--alerta-icone)'} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <span><b>Rim{x.conta ? ` (${x.conta})` : ''}:</b> {x.texto}</span>
         {x.nivel !== 'falta-peso' ? x.refs.map((r) => <Fonte key={r} id={r} />) : null}
@@ -290,7 +296,7 @@ function PainelRim({ creatinina, peso, idade, sexo, rim, itens, origem, onMudar 
   )
 }
 
-function CartaoItem({ it, n, total, grupo, rim, onMudar, onRemover, onMover }: { it: ItemReceita; n: number; total: number; grupo?: string; rim?: ItemRim; onMudar: (x: ItemReceita) => void; onRemover: () => void; onMover: (d: -1 | 1) => void }) {
+function CartaoItem({ it, n, total, grupo, rim, avisos, onMudar, onRemover, onMover }: { it: ItemReceita; n: number; total: number; grupo?: string; rim?: ItemRim; avisos: AvisoItem[]; onMudar: (x: ItemReceita) => void; onRemover: () => void; onMover: (d: -1 | 1) => void }) {
   const rot = `Item ${n}${grupo ? ` (${grupo})` : ''}`
   const { modo } = useModo()
   const [abrir, setAbrir] = useState<boolean | null>(null)
@@ -304,6 +310,8 @@ function CartaoItem({ it, n, total, grupo, rim, onMudar, onRemover, onMover }: {
         <input className="campo receita-titulo" value={it.titulo} placeholder="Remédio e dose ------ quantidade" aria-label={`${rot}: nome, dose e quantidade`} onChange={(e) => onMudar({ ...it, titulo: e.target.value })} />
       </div>
       <TextoAuto valor={it.corpo} rotulo={`${rot}: como usar`} placeholder="Como usar: quantas vezes, por quantos dias…" onChange={(v) => onMudar({ ...it, corpo: v })} />
+      {it.med && marcasDe(it.med.id).length ? <small className="texto-2 nao-imprimir">Também conhecido como {marcasDe(it.med.id).join(', ')}</small> : null}
+      <AvisosDoItem avisos={avisos} />
       {rim ? <AvisoRim x={rim} /> : null}
       {it.med && it.pictos ? <Pictogramas med={it.med} /> : null}
       {it.med && it.receita ? <div className="nao-imprimir"><SeloReceita tipo={it.receita} /></div> : null}
@@ -320,7 +328,7 @@ function CartaoItem({ it, n, total, grupo, rim, onMudar, onRemover, onMover }: {
       ) : null}
       {editado ? (
         <div className="aviso aviso-pequi nao-imprimir" style={{ padding: '8px 12px' }}>
-          <IconeAlerta cor="#8A5A00" />
+          <IconeAlerta cor="var(--alerta-icone)" />
           <div style={{ fontSize: 'var(--fs-sm)' }}>Texto alterado. {it.pictos ? 'Confira se os pictogramas ainda batem com a nova posologia.' : 'Pictogramas ocultos.'}</div>
         </div>
       ) : null}
@@ -390,7 +398,7 @@ function Enfermaria() {
             </div>
           </section>
         ))}
-        <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos, monitorização e plano de alta. Ajuste doses ao peso e à função renal.</div></div>
+        <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div><b>Checklist:</b> dieta, hidratação, tratamento da causa, profilaxia de TEV, sintomáticos, monitorização e plano de alta. Ajuste doses ao peso e à função renal.</div></div>
       </div>
       <div className="coluna">
         <div className="nao-imprimir">
@@ -435,39 +443,54 @@ export function Prescricao() {
   const [orientacoes, setOrientacoes] = useState(rascunho?.orientacoes ?? '')
   useEffect(() => salvarRascunho(itens, orientacoes), [itens, orientacoes])
   const [busca, setBusca] = useState('')
+  const [params, setParams] = useSearchParams()
+  const kit = kitPorNome(params.get('doenca'))
+  const abrirKit = (nome: string | null) => { setBusca(''); setParams(nome ? { doenca: nome } : {}, { replace: true }) }
   // Cabeçalho e dados do paciente ficam só na memória desta tela (não vão para o rascunho nem para a nuvem).
   const [trazido] = useState(pegarRim)
   const [cab, setCab] = useState<Cabecalho>({ estabelecimento: '', endereco: '', nome: '', crm: '', uf: '', telefone: '', paciente: '', documento: '', idade: trazido?.idade ?? '', sexo: trazido?.sexo === 'F' ? 'Feminino' : trazido?.sexo === 'M' ? 'Masculino' : '' })
   const [creatinina, setCreatinina] = useState(trazido?.creatinina ?? '')
   const [peso, setPeso] = useState('')
-  const [copiado, setCopiado] = useState(false)
+  const [alergias, setAlergias] = useState<Set<string>>(new Set())
+  const [figado, setFigado] = useState<Classe | null>(null)
+  const [copiado, setCopiado] = useState<'' | 'receita' | 'prontuario'>('')
 
   const meds = useMemo(() => medsDaReceita(itens), [itens])
   const alertas = useMemo(() => verificarPrescricao(meds), [meds])
+  const interacoes = useMemo(() => interacoesDaReceita(meds), [meds])
+  const itensFigado = useMemo(() => (figado ? meds.map((m) => ajusteFigado(m, figado)) : []), [figado, meds])
+  const avisosDe = (m: Medicamento | null): AvisoItem[] => {
+    if (!m) return []
+    const f = figado ? ajusteFigado(m, figado) : null
+    return [
+      ...avisosAlergia(m, alergias).map((a) => ({ ...a, rotulo: 'Alergia' })),
+      ...(f && (f.nivel === 'grave' || f.nivel === 'atencao') ? [{ nivel: f.nivel, rotulo: `Fígado (Child-Pugh ${figado})`, texto: f.texto, refs: f.refs }] : []),
+    ]
+  }
   const rim = useMemo(() => {
     if (/m[eê]s|dia/i.test(cab.idade)) return null // bebê: a conta não vale
     return calcularRim({ creatinina: num(creatinina), peso: num(peso), idade: num(cab.idade.replace(/[^\d.,]/g, '')), sexo: cab.sexo === 'Feminino' ? 'F' : cab.sexo === 'Masculino' ? 'M' : undefined })
   }, [creatinina, peso, cab.idade, cab.sexo])
   const itensRim = useMemo(() => (rim ? meds.map((m) => ajusteRim(m, rim)) : []), [rim, meds])
+  const gravesNosItens = meds.reduce((s, m, i) => s + avisosDe(m).filter((a) => a.nivel === 'grave').length + (itensRim[i]?.nivel === 'grave' ? 1 : 0), 0)
+  const graves = gravesNosItens + interacoes.filter((x) => x.nivel === 'grave').length + alertas.filter((a) => a.nivel === 'grave').length
   const adicionar = (m: Medicamento) => setItens((v) => [...v, itemDoCatalogo(m)])
   const mudar = (x: ItemReceita) => setItens((v) => v.map((y) => (y.uid === x.uid ? x : y)))
   const texto = textoReceita(itens, orientacoes)
-  const termo = busca.trim().toLowerCase()
-  const sugestoes = termo
-    ? medicamentos.filter((m) => m.nome.toLowerCase().includes(termo) || [m.categoria, ...(m.outras ?? [])].some((c) => c.toLowerCase().includes(termo)))
-    : []
+  const sugestoes = useMemo(() => buscarRemedios(busca), [busca])
+  const kits = useMemo(() => buscarKits(busca), [busca])
   const naReceita = useMemo(() => new Set(meds.map((m) => m.id)), [meds])
   const categoriasDaReceita = useMemo(() => new Set(meds.flatMap((m) => [m.categoria, ...(m.outras ?? [])])), [meds])
   const separados = useMemo(() => separarPorReceita(itens), [itens])
   const temEspeciais = itens.some((it) => grupoDe(it) !== 'comum')
 
-  async function copiar() {
+  async function copiar(qual: 'receita' | 'prontuario') {
     try {
-      await navigator.clipboard.writeText(texto)
-      setCopiado(true)
-      setTimeout(() => setCopiado(false), 2000)
+      await navigator.clipboard.writeText(qual === 'receita' ? texto : textoProntuario(itens, orientacoes))
+      setCopiado(qual)
+      setTimeout(() => setCopiado(''), 2000)
     } catch {
-      setCopiado(false)
+      setCopiado('')
     }
   }
 
@@ -525,20 +548,39 @@ export function Prescricao() {
             </details>
 
             <label className="busca nao-imprimir">
-              <IconeBusca cor="#6B6458" />
-              <input type="search" placeholder="Buscar remédio ou doença…" aria-label="Adicionar medicamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
+              <IconeBusca cor="var(--texto-3)" />
+              <input type="search" placeholder="Doença, CID, remédio ou marca…" aria-label="Adicionar medicamento" value={busca} onChange={(e) => setBusca(e.target.value)} />
             </label>
+            {kits.length ? (
+              <div className="cartao nao-imprimir" style={{ padding: '10px 16px 4px', gap: 0 }}>
+                <span className="rotulo">Receita por doença</span>
+                {kits.map((k) => (
+                  <button key={k.nome} className="lista-linha botao-link" style={{ width: '100%', color: 'var(--tinta)' }} onClick={() => abrirKit(k.nome)}>
+                    <span style={{ flex: 1 }}>{k.nome} <span className="texto-2" style={{ fontWeight: 500 }}>· {k.meds.length} {k.meds.length === 1 ? 'opção' : 'opções'}{k.cids.length ? ` · ${k.cids[0]}` : ''}</span></span>
+                    <span aria-hidden="true" style={{ color: 'var(--verde)' }}>→</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
             {sugestoes.length ? (
-              <div className="cartao nao-imprimir" style={{ padding: '4px 16px', gap: 0 }}>
+              <div className="cartao nao-imprimir" style={{ padding: '10px 16px 4px', gap: 0 }}>
+                <span className="rotulo">Remédios</span>
                 {sugestoes.map((m) => (
                   <button key={m.id} className="lista-linha botao-link" style={{ width: '100%', color: 'var(--tinta)' }} onClick={() => { adicionar(m); setBusca('') }}>
-                    + {m.nome} <span className="texto-2" style={{ fontWeight: 500 }}>· {m.categoria}</span>
+                    <span>+ {m.nome} <span className="texto-2" style={{ fontWeight: 500 }}>· {m.categoria}{marcasDe(m.id).length ? ` · ${marcasDe(m.id).join(', ')}` : ''}</span></span>
                   </button>
                 ))}
               </div>
             ) : null}
 
-            {busca.trim() && !sugestoes.length ? <div className="aviso aviso-pequi nao-imprimir">Nada encontrado para “{busca.trim()}”. Tente o nome do princípio ativo ou da doença.</div> : null}
+            {busca.trim().length > 1 && !sugestoes.length && !kits.length ? <div className="aviso aviso-pequi nao-imprimir">Nada encontrado para “{busca.trim()}”. Tente o nome do remédio, a marca, a doença ou o CID-10.</div> : null}
+
+            {kit && !busca.trim() ? (
+              <ReceitaPorDoenca
+                kit={kit} naReceita={meds.map((m) => m.id)} orientacoes={orientacoes} onOrientacoes={setOrientacoes}
+                onAdicionar={adicionar} onRemover={(id) => setItens((v) => v.filter((x) => x.med?.id !== id))} onFechar={() => abrirKit(null)}
+              />
+            ) : null}
 
             <Catalogo naReceita={naReceita} onAdicionar={adicionar} />
             </div>
@@ -548,14 +590,21 @@ export function Prescricao() {
               <h2 className="titulo-secao">Receita</h2>
               <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>{itens.length} {itens.length === 1 ? 'item' : 'itens'}</span>
             </div>
+            {graves ? (
+              <button type="button" className="aviso aviso-vermelho aviso-botao nao-imprimir" onClick={() => document.getElementById('verificador')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                <IconeAlerta cor="var(--vermelho-escuro)" />
+                <span><b>{graves} {graves === 1 ? 'alerta grave' : 'alertas graves'} nesta receita.</b> {gravesNosItens ? 'Veja nos remédios e no verificador.' : 'Ver no verificador, no fim da receita.'}</span>
+              </button>
+            ) : null}
             {itens.length === 0 ? (
               <div className="cartao nao-imprimir" style={{ alignItems: 'center', textAlign: 'center', padding: 'var(--e-8) var(--e-5)' }}>
-                <IconeReceita cor="#1F4D3A" tamanho={32} />
+                <IconeReceita cor="var(--verde)" tamanho={32} />
                 <b>Nenhum remédio na receita</b>
                 <span className="texto-2" style={{ fontSize: 'var(--fs-sm)' }}>Toque nos remédios do catálogo ou da busca: cada um entra aqui com o texto pronto, e você pode reescrever a dose, a quantidade e o modo de usar. Também dá para escrever um item do zero.</span>
               </div>
             ) : null}
 
+            <PainelAlergias marcadas={alergias} onMudar={setAlergias} />
             <PainelRim
               creatinina={creatinina} peso={peso} idade={cab.idade} sexo={cab.sexo} rim={rim} itens={itensRim} origem={trazido?.dataExame ?? ''}
               onMudar={(p) => {
@@ -564,6 +613,7 @@ export function Prescricao() {
                 if (p.idade !== undefined || p.sexo !== undefined) setCab((c) => ({ ...c, ...(p.idade !== undefined ? { idade: p.idade } : {}), ...(p.sexo !== undefined ? { sexo: p.sexo } : {}) }))
               }}
             />
+            <PainelFigado classe={figado} itens={itensFigado} onMudar={setFigado} />
 
             {GRUPOS.map((g) => {
               const lista = itens.filter((x) => grupoDe(x) === g.chave)
@@ -573,7 +623,7 @@ export function Prescricao() {
                   {temEspeciais ? <h3 className="secao-titulo nao-imprimir" style={{ margin: '4px 0 0' }}>{g.titulo}</h3> : null}
                   {g.chave === 'retencao' ? (
                     <div className="aviso aviso-pequi">
-                      <IconeAlerta cor="#8A5A00" />
+                      <IconeAlerta cor="var(--alerta-icone)" />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                         <span>Antimicrobianos e agonistas de GLP-1 saem numa receita separada, em <b>2 vias</b>: a farmácia retém a 2ª via. Validade: {validadeRetencao(lista)}. Preencha no cabeçalho o nome completo, a idade e o sexo do paciente e o endereço do serviço.</span>
                         <Fonte id="anvisa-in-360-2025" />
@@ -582,7 +632,7 @@ export function Prescricao() {
                   ) : null}
                   {g.chave === 'controle-especial' ? (
                     <div className="aviso aviso-pequi">
-                      <IconeAlerta cor="#8A5A00" />
+                      <IconeAlerta cor="var(--alerta-icone)" />
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                         <span>Estes itens saem numa <b>Receita de Controle Especial</b> separada, em 2 vias (1ª via retida pela farmácia, 2ª via com o paciente). Preencha no cabeçalho o nome completo e o CPF (ou passaporte) do paciente, obrigatórios desde a RDC 1000/2025.</span>
                         <Fonte id="anvisa-rdc-1000-2025" />
@@ -591,12 +641,12 @@ export function Prescricao() {
                   ) : null}
                   {g.chave === 'notificacao-b' ? (
                     <div className="aviso aviso-vermelho" role="note">
-                      <IconeAlerta cor="#A3141B" />
+                      <IconeAlerta cor="var(--vermelho-escuro)" />
                       <div>Estes itens exigem <b>Notificação de Receita B (azul)</b>, um talonário numerado fornecido pela Vigilância Sanitária. O app não emite a notificação: eles <b>não saem na impressão</b>. Transcreva para o talonário.</div>
                     </div>
                   ) : null}
                   {lista.map((it, i) => (
-                    <CartaoItem key={it.uid} it={it} n={i + 1} total={lista.length} grupo={temEspeciais ? g.titulo : undefined} rim={it.med && rim ? ajusteRim(it.med, rim) : undefined} onMudar={mudar} onMover={(d) => setItens((v) => moverNoGrupo(v, it.uid, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
+                    <CartaoItem key={it.uid} it={it} n={i + 1} total={lista.length} grupo={temEspeciais ? g.titulo : undefined} rim={it.med && rim ? ajusteRim(it.med, rim) : undefined} avisos={avisosDe(it.med)} onMudar={mudar} onMover={(d) => setItens((v) => moverNoGrupo(v, it.uid, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
                   ))}
                 </div>
               )
@@ -604,7 +654,7 @@ export function Prescricao() {
 
             <div className="nao-imprimir" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setItens((v) => [...v, itemLivre()])}>+ Escrever item</button>
-              {itens.length ? <button className="botao botao-discreto" onClick={() => { if (window.confirm('Apagar todos os itens e orientações da receita?')) { setItens([]); setOrientacoes(''); setCreatinina(''); setPeso('') } }}>Limpar receita</button> : null}
+              {itens.length ? <button className="botao botao-discreto" onClick={() => { if (window.confirm('Apagar todos os itens e orientações da receita?')) { setItens([]); setOrientacoes(''); setCreatinina(''); setPeso(''); setAlergias(new Set()); setFigado(null) } }}>Limpar receita</button> : null}
             </div>
 
             <MedidasNaoFarmacologicas categorias={categoriasDaReceita} orientacoes={orientacoes} onMudar={setOrientacoes} />
@@ -616,13 +666,22 @@ export function Prescricao() {
             </label>
 
             {itens.length ? (
-              <div className="nao-imprimir" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {alertas.length === 0 ? (
-                  <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Verificador:</b> nenhum alerta.</div></div>
+              <div id="verificador" className="nao-imprimir" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {interacoes.map((x) => (
+                  <div key={x.nome} className={`aviso ${x.nivel === 'grave' ? 'aviso-vermelho' : 'aviso-pequi'}`} role={x.nivel === 'grave' ? 'alert' : undefined}>
+                    <IconeAlerta cor={x.nivel === 'grave' ? 'var(--vermelho-escuro)' : 'var(--alerta)'} />
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      <span><b>Interação: {x.itens[0]} + {x.itens[1]}.</b> {x.texto[0].toUpperCase() + x.texto.slice(1)}</span>
+                      {x.refs.map((r) => <Fonte key={r} id={r} />)}
+                    </div>
+                  </div>
+                ))}
+                {alertas.length === 0 && !interacoes.length ? (
+                  <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div><b>Verificador:</b> nenhum alerta.</div></div>
                 ) : (
                   alertas.map((a) => (
                     <div key={a.texto} className={`aviso ${a.nivel === 'grave' ? 'aviso-vermelho' : 'aviso-verde'}`} role={a.nivel === 'grave' ? 'alert' : undefined}>
-                      <IconeAlerta cor={a.nivel === 'grave' ? '#A3141B' : '#1F4D3A'} />
+                      <IconeAlerta cor={a.nivel === 'grave' ? 'var(--vermelho-escuro)' : 'var(--verde)'} />
                       <div><b>Verificador:</b> {a.texto}</div>
                     </div>
                   ))
@@ -630,8 +689,9 @@ export function Prescricao() {
               </div>
             ) : null}
 
-            <div className="nao-imprimir" style={{ display: 'flex', gap: 10 }}>
-              <button className="botao botao-secundario" style={{ flex: 1 }} onClick={copiar} disabled={!texto} aria-live="polite">{copiado ? 'Copiado!' : 'Copiar texto'}</button>
+            <div className="nao-imprimir" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button className="botao botao-secundario" style={{ flex: '1 1 150px' }} onClick={() => copiar('receita')} disabled={!texto} aria-live="polite">{copiado === 'receita' ? 'Copiado!' : 'Copiar receita'}</button>
+              <button className="botao botao-secundario" style={{ flex: '1 1 150px' }} onClick={() => copiar('prontuario')} disabled={!texto} aria-live="polite">{copiado === 'prontuario' ? 'Copiado!' : 'Copiar p/ prontuário'}</button>
               <button className="botao botao-primario" style={{ flex: 1.3 }} onClick={() => window.print()} disabled={!texto}>Imprimir ilustrada</button>
             </div>
             </div>

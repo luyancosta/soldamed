@@ -12,7 +12,7 @@ export function TextoLegal({ secoes, rodape }: { secoes: SecaoLegal[]; rodape?: 
             {i + 1}. {s.titulo}
           </h2>
           {s.itens.map((t, j) => (
-            <p key={j} style={{ margin: 0, fontSize: 'var(--fs-md)', lineHeight: 1.55, color: '#3D3A33' }}>{t}</p>
+            <p key={j} style={{ margin: 0, fontSize: 'var(--fs-md)', lineHeight: 1.55, color: 'var(--texto-corpo)' }}>{t}</p>
           ))}
         </section>
       ))}

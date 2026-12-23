@@ -6,7 +6,9 @@ import '@fontsource-variable/open-sans'
 import './index.css'
 import App from './App.tsx'
 import { iniciarSync } from './lib/sync'
+import { iniciarTema } from './lib/tema'
 
+iniciarTema()
 void iniciarSync()
 
 createRoot(document.getElementById('root')!).render(

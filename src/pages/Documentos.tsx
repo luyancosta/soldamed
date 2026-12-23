@@ -18,12 +18,12 @@ function Topo({ titulo, voltar }: { titulo: string; voltar: string }) {
 function ItemLista({ para, nome, descricao }: { para: string; nome: string; descricao: string }) {
   return (
     <Link to={para} className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-      <IconeDocumento cor="#1F4D3A" />
+      <IconeDocumento cor="var(--verde)" />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <b style={{ fontSize: 15 }}>{nome}</b>
         <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>{descricao}</span>
       </div>
-      <IconeSeta cor="#5E584D" />
+      <IconeSeta cor="var(--texto-2)" />
     </Link>
   )
 }
@@ -39,7 +39,7 @@ function Lista() {
       <Topo titulo="Modelos e documentos" voltar="/" />
       <main className="conteudo">
         <div className="aviso aviso-verde">
-          <IconeAlerta cor="#1F4D3A" />
+          <IconeAlerta cor="var(--verde)" />
           <div>Modelos de anamnese, evolução e alta para editar e copiar para o prontuário. O que você digita não é salvo nem enviado. Use iniciais em vez do nome.</div>
         </div>
         <div className="chips" role="group" aria-label="Tipo de modelo">
@@ -90,7 +90,7 @@ function Editor({ id }: { id: string }) {
       <Topo titulo={modelo.nome} voltar="/documentos" />
       <main className="conteudo">
         {modelo.aviso ? (
-          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>{modelo.aviso}</div></div>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>{modelo.aviso}</div></div>
         ) : null}
         {modelo.campos.map((c) =>
           c.tipo === 'checkbox' ? (

@@ -7,6 +7,7 @@ import { IconeAlerta, IconeVoltar } from '../components/Icones'
 import { avaliarPeso, categoriaTfg, ckdEpi2021, cockcroftGault, GLASGOW, gravidadeGlasgow } from '../lib/escores'
 import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
 import { useModo } from '../lib/modo'
+import { errosGaso, lerGasometria } from '../lib/gasometria'
 import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
 import { classificarIpss, IPSS_ITENS, IPSS_OPCOES } from '../lib/obstetricia'
 import { AR_ITENS, LUPUS_GRUPOS, pontosAr, pontosLupus } from '../lib/reumato'
@@ -16,6 +17,7 @@ import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao,
 
 const ABAS = [
   { id: 'renal', nome: 'Função renal' },
+  { id: 'gasometria', nome: 'Gasometria' },
   { id: 'glasgow', nome: 'Glasgow' },
   { id: 'peso', nome: 'IMC e cintura' },
   { id: 'diluicao', nome: 'Diluições' },
@@ -62,6 +64,48 @@ function Peso() {
       <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
         <Link to="/doencas/obesidade" className="botao-link">Resumo de obesidade →</Link>
         <Fonte id="abeso-farmaco-2026" />
+      </div>
+    </>
+  )
+}
+
+function Gasometria() {
+  const [v, setV] = useState({ ph: '', pco2: '', hco3: '', na: '', cl: '', albumina: '', pao2: '', fio2: '' })
+  const [copiado, setCopiado] = useState(false)
+  const e = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, num(x)])) as Record<keyof typeof v, number | undefined>
+  const erros = errosGaso(e)
+  const r = lerGasometria(e)
+  const campo = (k: keyof typeof v, rotulo: string, unidade: string) => <Campo rotulo={rotulo} valor={v[k]} onChange={(x) => setV({ ...v, [k]: x })} unidade={unidade} />
+  return (
+    <>
+      <h2 className="titulo-secao">Gasometria interpretada</h2>
+      <div className="grade-2">
+        {campo('ph', 'pH', '')}
+        {campo('pco2', 'PaCO₂', 'mmHg')}
+        {campo('hco3', 'HCO₃', 'mEq/L')}
+        {campo('na', 'Sódio', 'mEq/L')}
+        {campo('cl', 'Cloro', 'mEq/L')}
+        {campo('albumina', 'Albumina', 'g/dL')}
+        {campo('pao2', 'PaO₂', 'mmHg')}
+        {campo('fio2', 'FiO₂', '%')}
+      </div>
+      {erros.map((x) => <div key={x} className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>{x}</div></div>)}
+      <div className={`resultado ${r && r.passos.some((p) => p.alerta) ? 'r-alto' : 'r-intermediario'}`} aria-live="polite">
+        <div className="resultado-rotulo">{r ? r.titulo : 'Informe pH, PaCO₂ e HCO₃. Os outros são opcionais.'}</div>
+      </div>
+      {r ? (
+        <>
+          <ol className="cartao" style={{ margin: 0, paddingLeft: 34, gap: 8, fontSize: 'var(--fs-sm)', lineHeight: 1.5 }}>
+            {r.passos.map((p) => <li key={p.nome}><b>{p.nome}:</b> {p.texto}</li>)}
+          </ol>
+          {r.causas.length ? <div className="cartao" style={{ gap: 6, fontSize: 'var(--fs-sm)' }}><b>Pensar em</b>{r.causas.map((c) => <span key={c}>{c}</span>)}</div> : null}
+          <button type="button" className="botao botao-secundario" style={{ alignSelf: 'flex-start' }} onClick={async () => { try { await navigator.clipboard.writeText(r.linha); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch { setCopiado(false) } }} aria-live="polite">{copiado ? 'Copiado!' : 'Copiar para o prontuário'}</button>
+        </>
+      ) : null}
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', gap: 6 }}>
+        <span>Vale para sangue arterial. As contas mostram o que é compatível: a causa vem da história e do exame.</span>
+        <Fonte id="msd-acido-base" />
+        <Fonte id="gasometria-valores" />
       </div>
     </>
   )
@@ -140,7 +184,7 @@ function Diluicao() {
     <>
       <h2 className="titulo-secao">Infusão contínua (mcg/kg/min → mL/h)</h2>
       <div className="aviso aviso-pequi">
-        <IconeAlerta cor="#8A5A00" />
+        <IconeAlerta cor="var(--alerta-icone)" />
         <div>Use a diluição padrão e a faixa de dose do protocolo do seu serviço. A calculadora só faz a conta, não sugere valores. Com preparo pronto: <Link to="/plantao/drogas-bomba">drogas em bomba</Link>.</div>
       </div>
       <div className="grade-2">
@@ -200,7 +244,7 @@ function Gestacao() {
           </div>
           {r.diferenca !== undefined ? (
             <div className={`aviso ${r.usarUsg ? 'aviso-pequi' : 'aviso-verde'}`}>
-              <IconeAlerta cor={r.usarUsg ? '#8A5A00' : '#1F4D3A'} />
+              <IconeAlerta cor={r.usarUsg ? 'var(--alerta-icone)' : 'var(--verde)'} />
               <div>Diferença DUM × USG: {r.diferenca} dia(s); limite para a IG desta USG: {r.limite} dias. {r.usarUsg ? 'Corrigir a datação pela USG.' : 'Manter a DUM.'}</div>
             </div>
           ) : null}
@@ -247,13 +291,13 @@ function Phq9() {
   return (
     <>
       <h2 className="titulo-secao">PHQ-9 (rastreio de depressão)</h2>
-      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
+      <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-corpo)' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
       {PHQ9_ITENS.map((t, i) => (
         <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={PHQ9_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => { const n = [...r]; n[i] = j; setR(n) }} />
       ))}
       {item9 ? (
         <div className="aviso aviso-vermelho" role="alert">
-          <IconeAlerta cor="#A3141B" />
+          <IconeAlerta cor="var(--vermelho-escuro)" />
           <div><b>Item 9 positivo:</b> avaliar risco de suicídio agora, na consulta (ideação, plano, meios, tentativas prévias). Em risco imediato, não deixe a pessoa sozinha e acione o SAMU (192). Apoio emocional: CVV, 188, 24 horas, gratuito.</div>
         </div>
       ) : null}
@@ -283,7 +327,7 @@ function Ipss() {
   return (
     <>
       <h2 className="titulo-secao">IPSS (sintomas da próstata)</h2>
-      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>No último mês, com que frequência:</div>
+      <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-corpo)' }}>No último mês, com que frequência:</div>
       {IPSS_ITENS.map((t, i) => (
         <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={IPSS_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => mudar(i, j)} />
       ))}
@@ -318,7 +362,7 @@ function Antitermicos() {
     <>
       <h2 className="titulo-secao">Antitérmicos em pediatria</h2>
       <div className="aviso aviso-pequi">
-        <IconeAlerta cor="#8A5A00" />
+        <IconeAlerta cor="var(--alerta-icone)" />
         <div>Calcule em mg e mL, nunca em gotas: o tamanho da gota muda entre frascos. Use a concentração escrita no rótulo do frasco que a família tem.</div>
       </div>
       <div className="abas" role="tablist" aria-label="Medicamento">
@@ -340,7 +384,7 @@ function Antitermicos() {
         </label>
       </div>
       {r?.bloqueado ? (
-        <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>{r.bloqueado}</div></div>
+        <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>{r.bloqueado}</div></div>
       ) : (
         <div className="resultado r-baixo" aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
           <div className="resultado-rotulo">{a.nome} · {a.mgKgMin}–{a.mgKgMax} mg/kg/dose, {a.intervalo}</div>
@@ -370,7 +414,7 @@ function Antibioticos() {
     <>
       <h2 className="titulo-secao">Antibióticos orais em pediatria</h2>
       <div className="aviso aviso-pequi">
-        <IconeAlerta cor="#8A5A00" />
+        <IconeAlerta cor="var(--alerta-icone)" />
         <div>Confira a concentração no rótulo do frasco: a mesma amoxicilina existe em 250 mg/5 mL (50 mg/mL) e 400 mg/5 mL (80 mg/mL). Dose em mL, com seringa dosadora.</div>
       </div>
       <div className="abas" role="tablist" aria-label="Antibiótico">
@@ -455,7 +499,7 @@ function Gad7() {
   return (
     <>
       <h2 className="titulo-secao">GAD-7 (ansiedade generalizada)</h2>
-      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
+      <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-corpo)' }}>Nas últimas 2 semanas, com que frequência o paciente foi incomodado por:</div>
       {GAD7_ITENS.map((t, i) => (
         <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={PHQ9_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => { const n = [...r]; n[i] = j; setR(n) }} />
       ))}
@@ -481,7 +525,7 @@ function ArtriteReumatoide() {
   return (
     <>
       <h2 className="titulo-secao">Artrite reumatoide (critérios de 2010)</h2>
-      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Só para quem tem pelo menos 1 articulação inchada sem outra explicação.</div>
+      <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-corpo)' }}>Só para quem tem pelo menos 1 articulação inchada sem outra explicação.</div>
       {AR_ITENS.map((it, i) => (
         <Opcoes key={it.titulo} titulo={it.titulo} opcoes={it.opcoes.map(([o, p]) => `${o} (${p})`)} valor={r[i]} onChange={(j) => { const x = [...r]; x[i] = j; setR(x) }} />
       ))}
@@ -509,10 +553,10 @@ function Lupus() {
     <>
       <h2 className="titulo-secao">Lúpus (critérios de 2019)</h2>
       <Opcoes titulo="FAN de 1:80 ou mais, em algum momento" opcoes={['Sim', 'Não']} valor={fan} onChange={setFan} />
-      {fan === 1 ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sem FAN positivo, não classifica como lúpus por estes critérios.</div></div> : null}
+      {fan === 1 ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Sem FAN positivo, não classifica como lúpus por estes critérios.</div></div> : null}
       {fan === 0 ? (
         <>
-          <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Marque só o que não tem explicação melhor. Em cada grupo conta o item de maior valor.</div>
+          <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-corpo)' }}>Marque só o que não tem explicação melhor. Em cada grupo conta o item de maior valor.</div>
           {LUPUS_GRUPOS.map((g, i) => (
             <fieldset key={g.titulo} style={{ border: 0, padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <legend className="rotulo" style={{ marginBottom: 6 }}>{g.titulo}</legend>
@@ -546,7 +590,7 @@ export function Calculadoras() {
   return (
     <>
       <header className="hero">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="hero-titulo">
           <Link to="/" className="voltar" aria-label="Voltar" style={{ background: 'rgba(255,255,255,0.15)', border: 0 }}>
             <IconeVoltar cor="#FAF6EE" />
           </Link>
@@ -554,7 +598,7 @@ export function Calculadoras() {
         </div>
         <MenuTemas itens={ABAS} atual={aba} base="/calculadoras" rotulo="Calculadora" extras={[{ nome: 'CURB-65', para: '/plantao/curb65' }, { nome: 'HEART', para: '/plantao/dor-toracica' }]} />
       </header>
-      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'ipss' ? <Ipss /> : aba === 'artrite-reumatoide' ? <ArtriteReumatoide /> : aba === 'lupus' ? <Lupus /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
+      <main className="conteudo">{aba === 'gasometria' ? <Gasometria /> : aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'ipss' ? <Ipss /> : aba === 'artrite-reumatoide' ? <ArtriteReumatoide /> : aba === 'lupus' ? <Lupus /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
     </>
   )
 }

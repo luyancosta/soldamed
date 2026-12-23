@@ -62,15 +62,15 @@ export function Conta() {
       <main className="conteudo">
         <section className="cartao" style={{ gap: 10 }}>
           <b style={{ fontSize: 16 }}>{sync.sessao ? `Conectado como ${sync.sessao.user.email}` : 'Usando sem conta'}</b>
-          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: '#3D3A33' }}>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--texto-corpo)' }}>
             {sync.sessao
               ? 'Seu logbook, cartões e questões sincronizam entre aparelhos.'
               : 'Tudo funciona sem conta: seu logbook, cartões e questões ficam salvos só neste aparelho. A conta serve para levar os dados para outro aparelho.'}
           </p>
           {sync.sessao ? (
             <>
-              <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>{sync.sincronizando ? 'Sincronizando…' : sync.ultimaSync ? `Última sincronização: ${new Date(sync.ultimaSync).toLocaleString('pt-BR')}` : 'Pronto para sincronizar.'}</div></div>
-              {sync.erro ? <div className="aviso aviso-vermelho"><IconeAlerta cor="#A3141B" /><div>{sync.erro}</div></div> : null}
+              <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div>{sync.sincronizando ? 'Sincronizando…' : sync.ultimaSync ? `Última sincronização: ${new Date(sync.ultimaSync).toLocaleString('pt-BR')}` : 'Pronto para sincronizar.'}</div></div>
+              {sync.erro ? <div className="aviso aviso-vermelho"><IconeAlerta cor="var(--vermelho-escuro)" /><div>{sync.erro}</div></div> : null}
               {editando || sync.estadoPerfil === 'falta' ? (
                 <Cadastro botao="Salvar" aoSalvar={() => { setEditando(false); setMsg('Cadastro salvo.') }} />
               ) : sync.perfil ? (
@@ -91,14 +91,14 @@ export function Conta() {
               <small style={{ color: 'var(--texto-2)' }}>Sem senha: você recebe um código no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta.</small>
             </>
           ) : (
-            <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A conta ainda não foi ativada nesta versão do app. Seus dados continuam salvos neste aparelho.</div></div>
+            <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>A conta ainda não foi ativada nesta versão do app. Seus dados continuam salvos neste aparelho.</div></div>
           )}
-          {msg ? <div className="aviso aviso-verde" role="status"><IconeCheck cor="#1F4D3A" /><div>{msg}</div></div> : null}
+          {msg ? <div className="aviso aviso-verde" role="status"><IconeCheck cor="var(--verde)" /><div>{msg}</div></div> : null}
         </section>
 
         <section className="cartao" style={{ gap: 10 }}>
           <b style={{ fontSize: 16 }}>Seus dados ({qtd} registros)</b>
-          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: '#3D3A33' }}>Você pode levar seus dados com você ou apagá-los quando quiser.</p>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--texto-corpo)' }}>Você pode levar seus dados com você ou apagá-los quando quiser.</p>
           <div style={{ display: 'flex', gap: 10 }}>
             <button className="botao botao-secundario" style={{ flex: 1 }} onClick={baixar}>Baixar (JSON)</button>
             <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => void copiar()}>{copiado ? 'Copiado!' : 'Copiar'}</button>
@@ -110,7 +110,7 @@ export function Conta() {
               <div><b>Isso apaga de vez</b> o logbook, os cartões, o histórico de revisão e as respostas{sync.sessao ? ', neste aparelho e na nuvem' : ' deste aparelho'}. Não dá para desfazer.</div>
               <div style={{ display: 'flex', gap: 10, width: '100%' }}>
                 <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setConfirmarApagar(false)}>Cancelar</button>
-                <button className="botao" style={{ flex: 1, border: 0, background: 'var(--vermelho-escuro)', color: '#fff' }} onClick={() => void apagarTudo()}>Apagar tudo</button>
+                <button className="botao" style={{ flex: 1, border: 0, background: 'var(--vermelho)', color: '#fff' }} onClick={() => void apagarTudo()}>Apagar tudo</button>
               </div>
             </div>
           )}
@@ -122,7 +122,7 @@ export function Conta() {
                 <div><b>Excluir a conta</b> apaga seu cadastro (e-mail) e todos os registros, no servidor e neste aparelho. Não dá para desfazer.</div>
                 <div style={{ display: 'flex', gap: 10, width: '100%' }}>
                   <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setConfirmarConta(false)}>Cancelar</button>
-                  <button className="botao" style={{ flex: 1, border: 0, background: 'var(--vermelho-escuro)', color: '#fff' }} onClick={() => void excluirConta()}>Excluir conta</button>
+                  <button className="botao" style={{ flex: 1, border: 0, background: 'var(--vermelho)', color: '#fff' }} onClick={() => void excluirConta()}>Excluir conta</button>
                 </div>
               </div>
             )

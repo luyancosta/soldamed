@@ -54,7 +54,7 @@ export function Exames() {
         <h1>Colar exames</h1>
       </div>
       <main className="conteudo">
-        <div className="aviso aviso-verde"><IconeAlerta cor="#1F4D3A" /><div>Cole o laudo ou a evolução, em qualquer formato. O app lê aqui mesmo, no aparelho: nada é salvo nem enviado, e o nome do paciente não entra no texto pronto.</div></div>
+        <div className="aviso aviso-verde"><IconeAlerta cor="var(--verde)" /><div>Cole o laudo ou a evolução, em qualquer formato. O app lê aqui mesmo, no aparelho: nada é salvo nem enviado, e o nome do paciente não entra no texto pronto.</div></div>
 
         <div className="duas-colunas">
           <div className="coluna">
@@ -105,7 +105,7 @@ export function Exames() {
 
             {leitura.conferir.length ? (
               <div className="aviso aviso-vermelho" role="alert">
-                <IconeAlerta cor="#A3141B" />
+                <IconeAlerta cor="var(--vermelho-escuro)" />
                 <div><b>Confira no laudo:</b>
                   <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{leitura.conferir.map((x) => <li key={x}>{x}</li>)}</ul>
                 </div>

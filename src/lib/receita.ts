@@ -3,6 +3,7 @@
 // na impressão e no "Copiar texto". O verificador continua olhando o remédio de origem.
 
 import { GLP1, type Medicamento, type TipoReceita } from '../data/medicamentos'
+import { viaDe } from './receitaDoenca'
 
 export type ItemReceita = {
   uid: string
@@ -82,6 +83,25 @@ export function textoReceita(itens: ItemReceita[], orientacoes = ''): string {
   if (notificacaoB.length) partes.push(`Emitir à parte, em Notificação de Receita B (azul):\n${numerar(notificacaoB)}`)
   const extra = orientacoes.trim()
   if (extra) partes.push(`Orientações:\n${extra}`)
+  return partes.join('\n\n')
+}
+
+/** Uma linha por remédio, com via, modo de usar e quantidade, para colar no prontuário. */
+export function textoProntuario(itens: ItemReceita[], orientacoes = ''): string {
+  const { comum, controleEspecial, notificacaoB, retencao } = separarPorReceita(itens)
+  let n = 0
+  const linha = (it: ItemReceita) => {
+    const [nome, quantidade] = it.titulo.split(/\s*-{3,}\s*/)
+    const uso = it.corpo.replace(/\s*\n+\s*/g, ' ').trim().replace(/\.$/, '')
+    return `${++n}. ${[nome.trim(), it.med ? viaDe(it.med) : '', uso].filter(Boolean).join(', ')}${quantidade?.trim() ? ` (${quantidade.trim()})` : ''}.`
+  }
+  const partes: string[] = []
+  const bloco = (titulo: string, lista: ItemReceita[]) => { if (lista.length) partes.push(`${titulo}:\n${lista.map(linha).join('\n')}`) }
+  bloco('Prescrição', comum)
+  bloco('Com retenção de receita (antimicrobiano ou GLP-1)', retencao)
+  bloco('Controle especial', controleEspecial)
+  bloco('Notificação de Receita B', notificacaoB)
+  if (orientacoes.trim()) partes.push(`Orientações dadas:\n${orientacoes.trim()}`)
   return partes.join('\n\n')
 }
 

@@ -32,7 +32,7 @@ export function Campo({ rotulo, valor, onChange, unidade }: { rotulo: string; va
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
       {rotulo}
-      <span className="busca" style={{ background: '#fff', border: '1px solid #DCD3C2' }}>
+      <span className="busca" style={{ background: 'var(--branco)', border: '1px solid var(--borda-forte)' }}>
         <input inputMode="decimal" value={valor} onChange={(e) => onChange(e.target.value)} aria-label={rotulo} />
         <span style={{ color: 'var(--texto-2)', fontWeight: 500 }}>{unidade}</span>
       </span>

@@ -40,25 +40,25 @@ function Lista() {
     <>
       <Topo titulo="Paciente" voltar="/" />
       <main className="conteudo">
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: '#3D3A33' }}>
+        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--texto-corpo)' }}>
           Orientações ilustradas, em linguagem simples, para entregar ou mostrar ao paciente e à família.
         </p>
-        <Link to="/paciente/alta" className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 14, background: '#FFF6DD', borderColor: '#F2D27A' }}>
-          <IconeAlerta cor="#8A5A00" />
+        <Link to="/paciente/alta" className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 14, background: 'var(--alerta-fundo)', borderColor: '#F2D27A' }}>
+          <IconeAlerta cor="var(--alerta-icone)" />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
             <b style={{ fontSize: 15 }}>Alta: quando voltar ao serviço</b>
             <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>Você escolhe os sinais de alerta e a data de retorno</span>
           </div>
-          <IconeSeta cor="#5E584D" />
+          <IconeSeta cor="var(--texto-2)" />
         </Link>
         {folhetos.map((f) => (
           <Link key={f.id} to={`/paciente/${f.id}`} className="cartao" style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <IconePessoa cor="#1F4D3A" />
+            <IconePessoa cor="var(--verde)" />
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
               <b style={{ fontSize: 15 }}>{f.titulo}</b>
               <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>{f.passos.length} passos ilustrados</span>
             </div>
-            <IconeSeta cor="#5E584D" />
+            <IconeSeta cor="var(--texto-2)" />
           </Link>
         ))}
       </main>
@@ -76,7 +76,7 @@ function VerFolheto({ id }: { id: string }) {
         <h2 className="folheto-titulo">{f.titulo}</h2>
         <p className="folheto-sub">{f.subtitulo}</p>
         {f.passos.map((p, i) => <Passo key={i} n={i + 1} ilustracao={p.ilustracao} texto={p.texto} />)}
-        {f.atencao ? <div className="aviso aviso-pequi folheto-atencao"><IconeAlerta cor="#8A5A00" /><div>{f.atencao}</div></div> : null}
+        {f.atencao ? <div className="aviso aviso-pequi folheto-atencao"><IconeAlerta cor="var(--alerta-icone)" /><div>{f.atencao}</div></div> : null}
         <Fonte id={f.referencia} />
         <Imprimir />
       </main>
@@ -123,7 +123,7 @@ function Alta() {
           {retorno.trim() ? <p className="folheto-sub" style={{ margin: 0 }}><b>Retorno:</b> {retorno}</p> : null}
           {local.trim() ? <p className="folheto-sub" style={{ margin: 0 }}><b>Onde procurar:</b> {local}</p> : null}
           <div className="aviso aviso-vermelho folheto-atencao">
-            <IconeAlerta cor="#A3141B" />
+            <IconeAlerta cor="var(--vermelho-escuro)" />
             <div>Em emergência, ligue <b>192 (SAMU)</b>.</div>
           </div>
         </section>

@@ -91,13 +91,13 @@ export function Cid() {
       <div className="topo"><h1>CID-10 e CID-11</h1></div>
       <main className="conteudo">
         <div className="aviso aviso-verde">
-          <IconeAlerta cor="#1F4D3A" />
+          <IconeAlerta cor="var(--verde)" />
           <div>
             No SUS vale a <b>CID-10</b> (tabela do DATASUS). A <b>CID-11</b> começa a ser adotada a partir de janeiro de 2027, aos poucos: por isso as doenças do app mostram as duas.
           </div>
         </div>
         <label className="busca" style={{ background: 'var(--papel-2, #fff)' }}>
-          <IconeBusca cor="#6B6458" />
+          <IconeBusca cor="var(--texto-3)" />
           <input
             type="search"
             placeholder="Código (J18) ou palavras (pneumonia)"
@@ -106,7 +106,7 @@ export function Cid() {
             onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
           />
         </label>
-        {erro ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>Não consegui carregar a tabela. Abra o app com internet uma vez para ela ficar disponível sem conexão.</div></div> : null}
+        {erro ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Não consegui carregar a tabela. Abra o app com internet uma vez para ela ficar disponível sem conexão.</div></div> : null}
         {pronto ? <Resultados q={q} /> : !erro ? <p role="status" style={{ margin: 0 }}>Carregando a tabela da CID-10…</p> : null}
         {!q.trim() ? <DoApp /> : null}
         <div className="cartao" style={{ fontSize: 'var(--fs-xs)', lineHeight: 1.5, gap: 4, color: 'var(--texto-2)' }}>

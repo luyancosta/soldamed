@@ -95,7 +95,7 @@ export function Diretrizes() {
         <h1>Diretrizes</h1>
       </div>
       <main className="conteudo">
-        <p className="leitura" style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: '#3D3A33' }}>
+        <p className="leitura" style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: 'var(--texto-corpo)' }}>
           Diretrizes, PCDTs e protocolos brasileiros usados no app, com link para o documento oficial e as doenças em que cada um aparece.
           Cada documento mostra a data da última conferência; passa para "Conferir" depois de {PRAZO_REVISAO_DIAS} dias ou quando há algo pendente.
         </p>
@@ -109,7 +109,7 @@ export function Diretrizes() {
         </div>
 
         <label className="busca">
-          <IconeBusca cor="#6B6458" />
+          <IconeBusca cor="var(--texto-3)" />
           <input type="search" placeholder="Buscar por doença, órgão, ano ou título…" aria-label="Buscar diretriz" value={q} onChange={(e) => mudar('q', e.target.value)} />
         </label>
 

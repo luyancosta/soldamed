@@ -100,7 +100,7 @@ export function Anamnese() {
         <h1>Anamnese guiada</h1>
       </div>
       <main className="conteudo">
-        <div className="aviso aviso-verde"><IconeAlerta cor="#1F4D3A" /><div>Nada aqui é salvo nem enviado: fica só nesta tela e some ao sair. Não escreva nome, iniciais, prontuário ou outro dado que identifique o paciente.</div></div>
+        <div className="aviso aviso-verde"><IconeAlerta cor="var(--verde)" /><div>Nada aqui é salvo nem enviado: fica só nesta tela e some ao sair. Não escreva nome, iniciais, prontuário ou outro dado que identifique o paciente.</div></div>
 
         <section className="cartao anamnese-secao">
           <h2 className="titulo-secao">Identificação</h2>
@@ -167,7 +167,7 @@ export function Anamnese() {
             <h2 className="titulo-secao">{q.alertas.titulo}</h2>
             <Pesquisa titulo="Pergunte sempre" itens={q.alertas.itens} respostas={e.alertas} mudar={(r) => mudar({ alertas: r })} alerta />
             {Object.values(e.alertas).includes('sim') ? (
-              <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Sinal de alerta presente: veja o protocolo antes de seguir.</div></div>
+              <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Sinal de alerta presente: veja o protocolo antes de seguir.</div></div>
             ) : null}
             {q.alertas.fontes.map((f) => <Fonte key={f} id={f} />)}
           </section>
@@ -197,7 +197,7 @@ export function Anamnese() {
         <section className="cartao anamnese-secao" aria-live="polite">
           <h2 className="titulo-secao">Texto para o prontuário</h2>
           {achados.length ? (
-            <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>Parece haver dado que identifica o paciente ({achados.map((a) => a.tipo).join(', ')}). Apague antes de copiar.</div></div>
+            <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Parece haver dado que identifica o paciente ({achados.map((a) => a.tipo).join(', ')}). Apague antes de copiar.</div></div>
           ) : null}
           {texto ? <pre className="anamnese-saida">{texto}</pre> : <p className="anamnese-dica">Escolha a queixa e marque as respostas: o texto aparece aqui.</p>}
           <div className="chips">

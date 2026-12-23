@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Marca } from '../components/Logo'
 import { IconeBusca, IconeCalculadora, IconeCartoes, IconeEstetoscopio, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeta, IconeTexto } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { buscar } from '../lib/busca'
+import { buscarKits } from '../lib/receitaDoenca'
 import { useBaralho } from './Estudo'
+import { CampoIa } from '../components/CampoIa'
+import { MeusFavoritos } from '../components/Favoritos'
 
 const RODIZIOS = ['Clínica', 'Cirurgia', 'Pediatria', 'GO', 'MFC / APS', 'Saúde mental', 'Urgência']
 
@@ -75,6 +78,8 @@ export function Inicio() {
   }
   const [consulta, setConsulta] = useState('')
   const resultados = buscar(consulta)
+  const ir = useNavigate()
+  const kits = buscarKits(consulta, 3)
   const { fila } = useBaralho()
   return (
     <>
@@ -87,8 +92,8 @@ export function Inicio() {
           </div>
         </div>
         <label className="busca">
-          <IconeBusca cor="#6B6458" />
-          <input type="search" placeholder="Buscar remédio, conduta, escore…" aria-label="Buscar" value={consulta} onChange={(e) => setConsulta(e.target.value)} />
+          <IconeBusca cor="var(--texto-3)" />
+          <input type="search" placeholder="Doença, remédio, marca, escore…" aria-label="Buscar" value={consulta} onChange={(e) => setConsulta(e.target.value)} />
         </label>
         <div className="nota-modo">
           {modo === 'didatico'
@@ -101,10 +106,16 @@ export function Inicio() {
         {consulta.trim() ? (
           <section aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div className="rotulo">{resultados.length ? `${resultados.length} resultado(s)` : 'Nada encontrado no app'}</div>
-            <Link to={`/perguntar?q=${encodeURIComponent(consulta.trim())}`} className="cartao" style={{ padding: '10px 16px', gap: 2 }}>
+            {kits.map((k) => (
+              <Link key={k.nome} to={`/prescricao?doenca=${encodeURIComponent(k.nome)}`} className="cartao" style={{ padding: '10px 16px', gap: 2, borderColor: 'var(--verde)' }}>
+                <b style={{ fontSize: 15 }}>Montar receita: {k.nome}</b>
+                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Remédios, orientações e sinais de alarme</span>
+              </Link>
+            ))}
+            <button type="button" className="cartao botao-cartao" style={{ padding: '10px 16px', gap: 2 }} onClick={() => ir('/perguntar', { state: { pergunta: consulta.trim() } })}>
               <b style={{ fontSize: 15 }}>Perguntar à IA: “{consulta.trim()}”</b>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Resposta com o conteúdo do app e as fontes</span>
-            </Link>
+            </button>
             <Link to={`/cid?q=${encodeURIComponent(consulta.trim())}`} className="cartao" style={{ padding: '10px 16px', gap: 2 }}>
               <b style={{ fontSize: 15 }}>Procurar “{consulta.trim()}” na CID-10</b>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Código ou nome da doença</span>
@@ -116,7 +127,22 @@ export function Inicio() {
               </Link>
             ))}
           </section>
-        ) : null}
+        ) : <CampoIa />}
+        <Link to="/plantao" className="faixa faixa-vermelha">
+          <IconePulso cor="#fff" tamanho={26} />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <div className="faixa-titulo">Modo plantão</div>
+            <div style={{ fontSize: 'var(--fs-sm)' }}>117 protocolos: sepse, AVC, dor torácica, trauma</div>
+          </div>
+          <IconeSeta cor="#fff" />
+        </Link>
+        <nav className="grade-3" aria-label="Emergência agora">
+          <Link to="/plantao/parada" className="atalho-emergencia">Parada cardíaca</Link>
+          <Link to="/plantao/intubacao" className="atalho-emergencia">Intubação</Link>
+          <Link to="/plantao/drogas-bomba" className="atalho-emergencia">Drogas em bomba</Link>
+        </nav>
+
+        <MeusFavoritos />
         <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="rotulo">Seu rodízio</div>
           <div className="chips">
@@ -133,36 +159,23 @@ export function Inicio() {
           </div>
         </section>
 
-        <Link to="/plantao" className="faixa faixa-vermelha">
-          <IconePulso cor="#fff" tamanho={26} />
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <div className="faixa-titulo">Modo plantão</div>
-            <div style={{ fontSize: 'var(--fs-sm)' }}>117 protocolos: sepse, AVC, dor torácica, trauma</div>
-          </div>
-          <IconeSeta cor="#fff" />
-        </Link>
-        <nav className="grade-3" aria-label="Emergência agora">
-          <Link to="/plantao/parada" className="atalho-emergencia">Parada cardíaca</Link>
-          <Link to="/plantao/intubacao" className="atalho-emergencia">Intubação</Link>
-          <Link to="/plantao/drogas-bomba" className="atalho-emergencia">Drogas em bomba</Link>
-        </nav>
-
         <div className="grade-2">
-          <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>
-          <Link to="/exames" className="atalho"><IconeTexto cor="#1F4D3A" tamanho={26} /><b>Colar exames</b><small>Cole o laudo e receba padronizado</small></Link>
-          <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
-          <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="#1F4D3A" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
-          <Link to="/documentos" className="atalho"><IconeTexto cor="#1F4D3A" tamanho={26} /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
-          <Link to="/paciente" className="atalho"><IconePessoa cor="#1F4D3A" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
-          <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="#1F4D3A" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
-          <Link to="/cid" className="atalho"><IconeBusca cor="#1F4D3A" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
-          <Link to="/diretrizes" className="atalho"><IconeMarcador cor="#1F4D3A" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
+          <Link to="/prescricao" className="atalho"><IconeReceita cor="var(--verde)" tamanho={26} /><b>Prescrição</b><small>Por doença, remédio ou marca, e de enfermaria</small></Link>
+          <Link to="/exames" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Colar exames</b><small>Cole o laudo e receba padronizado</small></Link>
+          <Link to="/texto" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Escrever prontuário</b><small>Escreva solto e receba em termos médicos</small></Link>
+          <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="var(--verde)" /><b>Calculadoras</b><small>Função renal, gasometria, infusão em mL/h</small></Link>
+          <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
+          <Link to="/documentos" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
+          <Link to="/paciente" className="atalho"><IconePessoa cor="var(--verde)" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
+          <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
+          <Link to="/cid" className="atalho"><IconeBusca cor="var(--verde)" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
+          <Link to="/diretrizes" className="atalho"><IconeMarcador cor="var(--verde)" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
         </div>
 
-        <Link to="/guias" className="faixa" style={{ background: '#E3EDE6', color: '#1F4D3A', padding: '14px 16px', borderRadius: 18 }}>
-          <IconeRaio cor="#1F4D3A" tamanho={24} />
+        <Link to="/guias" className="faixa" style={{ background: 'var(--verde-claro)', color: 'var(--verde)', padding: '14px 16px', borderRadius: 18 }}>
+          <IconeRaio cor="var(--verde)" tamanho={24} />
           <div style={{ flex: 1, fontSize: 14 }}><b>Consulta rápida:</b> vacinas e exames do pré-natal</div>
-          <IconeSeta cor="#1F4D3A" />
+          <IconeSeta cor="var(--verde)" />
         </Link>
 
         <Link to="/estudo/revisao" className="faixa faixa-pequi" style={{ padding: '14px 16px', borderRadius: 18 }}>

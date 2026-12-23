@@ -18,6 +18,9 @@ import { Doencas } from './pages/Doencas'
 import { Diretrizes } from './pages/Diretrizes'
 import { Termos } from './pages/Termos'
 import { Anamnese } from './pages/Anamnese'
+import { Texto } from './pages/Texto'
+import { BotaoFavorito } from './components/Favoritos'
+import { EscolhaTema } from './components/EscolhaTema'
 import { Exames } from './pages/Exames'
 import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
@@ -38,6 +41,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/calculadoras', nome: 'Calculadoras', icone: <IconeCalculadora tamanho={20} /> },
       { rota: '/exames', nome: 'Colar exames', icone: <IconeTexto tamanho={20} /> },
+      { rota: '/texto', nome: 'Escrever prontuário', icone: <IconeTexto tamanho={20} /> },
       { rota: '/anamnese', nome: 'Anamnese guiada', icone: <IconeTexto tamanho={20} /> },
       { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeTexto tamanho={20} /> },
     ],
@@ -125,6 +129,8 @@ function Gaveta({ fechar }: { fechar: () => void }) {
             <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')}>Didático</button>
             <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')}>Rápido</button>
           </div>
+          <div className="rotulo">Tema</div>
+          <EscolhaTema />
           <div className="gaveta-links">
             <NavLink to="/referencias" onClick={fechar}>Referências</NavLink>
             <NavLink to="/privacidade" onClick={fechar}>Privacidade</NavLink>
@@ -171,6 +177,7 @@ function Lateral() {
           <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')} aria-label="Modo didático">{recolhido ? 'D' : 'Didático'}</button>
           <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')} aria-label="Modo rápido">{recolhido ? 'R' : 'Rápido'}</button>
         </div>
+        {recolhido ? null : <><div className="rotulo">Tema</div><EscolhaTema /></>}
         <NavLink to="/referencias">Referências</NavLink>
         <NavLink to="/privacidade">Privacidade</NavLink>
         <NavLink to="/termos">Termos de uso</NavLink>
@@ -212,6 +219,7 @@ export default function App() {
             <Route path="/guias" element={<Guias />} />
             <Route path="/anamnese" element={<Anamnese />} />
             <Route path="/exames" element={<Exames />} />
+            <Route path="/texto" element={<Texto />} />
             <Route path="/perguntar" element={<Perguntar />} />
             <Route path="/guias/:aba" element={<Guias />} />
             <Route path="/paciente/:id" element={<Paciente />} />
@@ -220,6 +228,7 @@ export default function App() {
             <Route path="/documentos/texto/:id" element={<ModeloTextoPagina />} />
             <Route path="/documentos/meus/:id" element={<MeuModeloPagina />} />
           </Routes>
+          <BotaoFavorito />
           <footer className="aviso-global nao-imprimir">
             <p style={{ margin: 0 }}>Uso exclusivo de estudantes de medicina e médicos, para estudo e apoio. Não substitui a avaliação e a conduta médica.</p>
             <p style={{ margin: '4px 0 0' }}>

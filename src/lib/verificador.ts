@@ -8,16 +8,19 @@ const INRA = new Set(['sacubitril-valsartana-50'])
 /** Classes em que dois itens juntos costumam ser duplicidade terapêutica. */
 const CLASSES: { nome: string; ids: Set<string> }[] = [
   { nome: 'duas estatinas', ids: new Set(['sinvastatina-40', 'atorvastatina-40']) },
-  { nome: 'duas sulfonilureias', ids: new Set(['gliclazida-mr-30', 'glibenclamida-5']) },
+  { nome: 'duas sulfonilureias', ids: new Set(['gliclazida-mr-30', 'glibenclamida-5', 'glimepirida-1']) },
   { nome: 'dois anticoagulantes', ids: new Set(['apixabana-5', 'rivaroxabana-20', 'rivaroxabana-15', 'varfarina-5']) },
   { nome: 'dois remédios com tenofovir', ids: new Set(['tdf-3tc-300-300', 'tdf-ftc-300-200', 'tenofovir-300-hbv']) },
-  { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25']) },
+  { nome: 'dois betabloqueadores', ids: new Set(['carvedilol-3125', 'metoprolol-succinato-25', 'atenolol-50', 'propranolol-40', 'propranolol-40-varizes']) },
   { nome: 'dois betalactâmicos orais', ids: new Set(['amoxicilina-500', 'amoxicilina-clavulanato-875']) },
   { nome: 'dois antibióticos para cistite', ids: new Set(['fosfomicina-3g', 'nitrofurantoina-100']) },
   { nome: 'dois antidepressivos ISRS', ids: new Set(['fluoxetina-20', 'sertralina-50', 'escitalopram-10']) },
   { nome: 'dois anticonvulsivantes iniciados juntos (preferir monoterapia)', ids: new Set(['carbamazepina-200', 'valproato-250']) },
   { nome: 'dois sedativos (benzodiazepínico e zolpidem)', ids: new Set(['diazepam-10-saa', 'zolpidem-10']) },
   { nome: 'dois agonistas de GLP-1 (não associar)', ids: new Set(['semaglutida-24', 'tirzepatida-25']) },
+  { nome: 'dois diuréticos tiazídicos', ids: new Set(['hctz-25', 'clortalidona-25']) },
+  { nome: 'dois protetores de estômago (omeprazol e pantoprazol)', ids: new Set(['omeprazol-20', 'pantoprazol-40']) },
+  { nome: 'dois remédios para enjoo da mesma classe', ids: new Set(['metoclopramida-10', 'bromoprida-10', 'domperidona-10']) },
 ]
 const MEXEM_POTASSIO = new Set(['enalapril-10', 'losartana-50', 'hctz-25', 'espironolactona-25', 'sacubitril-valsartana-50'])
 

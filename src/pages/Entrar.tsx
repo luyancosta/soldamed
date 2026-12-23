@@ -19,7 +19,7 @@ function Moldura({ titulo, children }: { titulo: string; children: React.ReactNo
   )
 }
 
-const Erro = ({ texto }: { texto: string | null }) => (texto ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div>{texto}</div></div> : null)
+const Erro = ({ texto }: { texto: string | null }) => (texto ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>{texto}</div></div> : null)
 
 /** E-mail → código → (primeira vez) cadastro. Sem senha. */
 export function Entrar({ destino }: { destino?: string }) {

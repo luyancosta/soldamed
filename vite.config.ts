@@ -9,6 +9,21 @@ const versao = JSON.parse(readFileSync(new URL('./package.json', import.meta.url
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(versao) },
   base: './',
+  build: {
+    rolldownOptions: {
+      output: {
+        // Conteúdo, bibliotecas e telas em arquivos separados: cada um cabe no cache offline (2 MiB)
+        // e só baixa de novo o que mudou. Todos carregam na abertura, então nada falta sem internet.
+        codeSplitting: {
+          groups: [
+            { name: 'bibliotecas', test: /node_modules/, priority: 3 },
+            { name: 'referencias', test: /src[\\/]data[\\/]referencias\.json/, priority: 2 },
+            { name: 'conteudo', test: /src[\\/]data[\\/]/, priority: 1 },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({

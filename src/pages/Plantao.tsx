@@ -240,7 +240,7 @@ function Cad() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-live="polite">
         {passos.map((p) => (
           <div key={p.titulo} className={`aviso ${cor[p.nivel]}`}>
-            {p.nivel === 'ok' ? <IconeCheck cor="#1F4D3A" /> : <IconeAlerta cor={p.nivel === 'bloqueio' ? '#A3141B' : '#8A5A00'} />}
+            {p.nivel === 'ok' ? <IconeCheck cor="var(--verde)" /> : <IconeAlerta cor={p.nivel === 'bloqueio' ? 'var(--vermelho-escuro)' : 'var(--alerta-icone)'} />}
             <div><b>{p.titulo}:</b> {p.texto}</div>
           </div>
         ))}
@@ -295,7 +295,7 @@ function DorToracica() {
       <div className="rotulo">ECG: padrões de oclusão e alto risco</div>
       <Checklist itens={PADROES_OCLUSAO} marcados={padroes} alternar={alternarPadroes} />
       {padroes.size > 0 ? (
-        <div className="aviso aviso-vermelho"><IconeAlerta cor="#A3141B" /><div><b>Padrão de oclusão/alto risco marcado:</b> acionar imediatamente o fluxo de reperfusão/hemodinâmica do serviço.</div></div>
+        <div className="aviso aviso-vermelho"><IconeAlerta cor="var(--vermelho-escuro)" /><div><b>Padrão de oclusão/alto risco marcado:</b> acionar imediatamente o fluxo de reperfusão/hemodinâmica do serviço.</div></div>
       ) : null}
       <h2 className="titulo-secao" style={{ marginTop: 8 }}>Escore HEART</h2>
       {HEART.map((h) => (
@@ -345,7 +345,7 @@ function Avc() {
   return (
     <>
       <h2 className="titulo-secao">AVC isquêmico: trombólise</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Glicemia capilar antes de tudo: hipoglicemia imita AVC. Escala recomendada: NIHSS.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Glicemia capilar antes de tudo: hipoglicemia imita AVC. Escala recomendada: NIHSS.</div></div>
       <div className="rotulo">Critérios de inclusão · {inc.size} de {INCLUSAO_AVC.length}</div>
       <Checklist itens={INCLUSAO_AVC} marcados={inc} alternar={alternarInc} />
       <div className="rotulo">Contraindicações presentes · {exc.size}</div>
@@ -389,7 +389,7 @@ function PreEclampsia() {
   return (
     <>
       <h2 className="titulo-secao">Pré-eclâmpsia grave e eclâmpsia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Gestante ≥20 semanas ou puérpera com PA ≥140/90: pesquisar sinais de gravidade. Chamar o obstetra.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Gestante ≥20 semanas ou puérpera com PA ≥140/90: pesquisar sinais de gravidade. Chamar o obstetra.</div></div>
       <div className="rotulo">Sinais de gravidade presentes · {marcados.size}</div>
       <Checklist itens={GRAVIDADE_PE} marcados={marcados} alternar={alternar} />
       <div className={`resultado ${grave ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
@@ -428,7 +428,7 @@ function Anafilaxia() {
   return (
     <>
       <h2 className="titulo-secao">Anafilaxia</h2>
-      <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div><b>Adrenalina IM primeiro, sem esperar.</b> Anti-histamínico e corticoide não substituem a adrenalina.</div></div>
+      <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div><b>Adrenalina IM primeiro, sem esperar.</b> Anti-histamínico e corticoide não substituem a adrenalina.</div></div>
       <div className="abas" role="radiogroup" aria-label="Faixa etária">
         <button role="radio" aria-checked={!crianca} onClick={() => setCrianca(false)}>Adolescente ou adulto</button>
         <button role="radio" aria-checked={crianca} onClick={() => setCrianca(true)}>Criança</button>
@@ -469,7 +469,7 @@ function Hipercalemia() {
   return (
     <>
       <h2 className="titulo-secao">Hipercalemia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Faça um ECG já. Paciente sem sintomas, com ECG normal e sem causa: repetir a coleta sem garrote (pseudo-hipercalemia).</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Faça um ECG já. Paciente sem sintomas, com ECG normal e sem causa: repetir a coleta sem garrote (pseudo-hipercalemia).</div></div>
       <Campo rotulo="Potássio" valor={k} onChange={setK} unidade="mEq/L" />
       <div className="rotulo">ECG</div>
       <Checklist itens={['ECG alterado (T apiculada, QRS largo, arritmia) ou sintomas']} marcados={ecg} alternar={alternarEcg} />
@@ -511,7 +511,7 @@ function Hiponatremia() {
   return (
     <>
       <h2 className="titulo-secao">Hiponatremia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Confirme a osmolalidade (afaste hiperglicemia) e a volemia. Corrigir rápido demais causa desmielinização osmótica.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Confirme a osmolalidade (afaste hiperglicemia) e a volemia. Corrigir rápido demais causa desmielinização osmótica.</div></div>
       <div className="grade-2">
         <Campo rotulo="Sódio" valor={na} onChange={setNa} unidade="mEq/L" />
         <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
@@ -563,7 +563,7 @@ function Ait() {
   return (
     <>
       <h2 className="titulo-secao">AIT: escore ABCD2</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Déficit ainda presente é AVC até prova em contrário: siga o protocolo de AVC agudo. AIT pede investigação no mesmo dia, qualquer que seja o escore.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Déficit ainda presente é AVC até prova em contrário: siga o protocolo de AVC agudo. AIT pede investigação no mesmo dia, qualquer que seja o escore.</div></div>
       <Checklist itens={['Idade ≥60 anos', 'PA ≥140/90 mmHg na primeira medida', 'Diabetes']} marcados={marc} alternar={alternar} />
       <Opcoes titulo="Clínica" opcoes={['Fraqueza unilateral (2)', 'Alteração da fala sem fraqueza (1)', 'Outros sintomas (0)']} valor={clinica} onChange={setClinica} />
       <Opcoes titulo="Duração" opcoes={['60 minutos ou mais (2)', '10 a 59 minutos (1)', 'Menos de 10 minutos (0)']} valor={duracao} onChange={setDuracao} />
@@ -604,7 +604,7 @@ function Abstinencia() {
   return (
     <>
       <h2 className="titulo-secao">Abstinência alcoólica: CIWA-Ar</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Convulsão, delirium, febre ou rebaixamento: tratar como grave, independentemente da soma. Tiamina antes de glicose.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Convulsão, delirium, febre ou rebaixamento: tratar como grave, independentemente da soma. Tiamina antes de glicose.</div></div>
       <div className="grade-2">
         {ITENS_CIWA.map((it, i) => (
           <label key={it.nome} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
@@ -649,7 +649,7 @@ function Arritmias() {
   return (
     <>
       <h2 className="titulo-secao">Arritmias: taquicardia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Instável (hipotensão, rebaixamento do nível de consciência, dor torácica ou dispneia de origem cardíaca): cardioversão elétrica sincronizada imediata. Não esperar medicamento.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Instável (hipotensão, rebaixamento do nível de consciência, dor torácica ou dispneia de origem cardíaca): cardioversão elétrica sincronizada imediata. Não esperar medicamento.</div></div>
       <div className="rotulo">Cardioversão sincronizada (com sedação, sem atrasar)</div>
       <ul>
         <li>QRS estreito e regular: 50 a 100 J. QRS largo e regular: 100 J.</li>
@@ -686,7 +686,7 @@ function Bradicardia() {
   return (
     <>
       <h2 className="titulo-secao">Bradicardia com pulso</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Tratar quando há sinais de instabilidade causados pela bradicardia: rebaixamento da consciência, congestão pulmonar, choque ou dor torácica. Em geral aparecem com FC ≤ 50 bpm.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Tratar quando há sinais de instabilidade causados pela bradicardia: rebaixamento da consciência, congestão pulmonar, choque ou dor torácica. Em geral aparecem com FC ≤ 50 bpm.</div></div>
       <div className="rotulo">1. Atropina</div>
       <ul>
         <li>{fmt(a.doseMg)} mg IV em bolus a cada {a.intervaloMin} minutos, até {a.maxMg} mg ({dosesAtropinaAteMaximo()} doses). Doses menores que 0,5 mg podem piorar a bradicardia.</li>
@@ -725,7 +725,7 @@ function EdemaPulmao() {
   return (
     <>
       <h2 className="titulo-secao">Edema agudo de pulmão</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sentar o paciente, oxigênio, monitorização e acesso venoso. Procurar a causa: crise hipertensiva, síndrome coronariana aguda, arritmia, valvopatia.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Sentar o paciente, oxigênio, monitorização e acesso venoso. Procurar a causa: crise hipertensiva, síndrome coronariana aguda, arritmia, valvopatia.</div></div>
       <div className="rotulo">Ventilação não invasiva (VNI)</div>
       <ul>
         <li>CPAP de 5 a 10 cmH₂O, ou BiPAP com EPAP de 5 a 10 e IPAP até 15.</li>
@@ -762,7 +762,7 @@ function CriseAdrenal() {
   return (
     <>
       <h2 className="titulo-secao">Crise adrenal</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Suspeita (hipotensão ou choque que não melhora com volume, dor abdominal, náuseas e vômitos, síncope, hiponatremia, hipercalemia, insuficiência adrenal conhecida): tratar na hora, sem esperar exame.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Suspeita (hipotensão ou choque que não melhora com volume, dor abdominal, náuseas e vômitos, síncope, hiponatremia, hipercalemia, insuficiência adrenal conhecida): tratar na hora, sem esperar exame.</div></div>
       <div className="rotulo">1. Hidrocortisona</div>
       <ul>
         <li>{c.hidrocortisonaBolusMg} mg IV em bolus, imediatamente.</li>
@@ -798,7 +798,7 @@ function Meningite() {
   return (
     <>
       <h2 className="titulo-secao">Meningite bacteriana</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não atrasar o antibiótico esperando a TC. Colher sangue e líquor para cultura. Notificação compulsória em até 24 horas.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Não atrasar o antibiótico esperando a TC. Colher sangue e líquor para cultura. Notificação compulsória em até 24 horas.</div></div>
       <div className="rotulo">TC de crânio antes da punção se</div>
       <ul>
         <li>Mais de 60 anos, imunossupressão ou doença do sistema nervoso central.</li>
@@ -858,7 +858,7 @@ function IamSupra() {
   return (
     <>
       <h2 className="titulo-secao">IAM com supra de ST: fibrinólise</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Angioplastia primária é a escolha se a hemodinâmica estiver a até 120 minutos. Fibrinolítico: sintomas há até 12 horas e transferência acima de 120 minutos. Dar o kit em até 10 minutos após o ECG.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Angioplastia primária é a escolha se a hemodinâmica estiver a até 120 minutos. Fibrinolítico: sintomas há até 12 horas e transferência acima de 120 minutos. Dar o kit em até 10 minutos após o ECG.</div></div>
       <div className="rotulo">ECG</div>
       <ul>
         <li>Supra de ST (ponto J) ≥ 1 mm em 2 derivações contíguas.</li>
@@ -898,7 +898,7 @@ function IamSupra() {
         <li>Gestação, ou parto ou aborto há menos de 7 dias; anticoagulante oral; endocardite.</li>
         <li>Maior risco de sangramento: 75 anos ou mais, baixo peso, sexo feminino.</li>
       </ul>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Os prazos variam. A diretriz do Espírito Santo (2025) conta como absolutas: trauma de crânio ou face e AVC isquêmico há menos de 3 meses, cirurgia grande há menos de 3 semanas, sangramento interno há 2 a 4 semanas e RCP acima de 10 minutos. Na dúvida, valha-se do prazo mais longo e discuta com a hemodinâmica.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Os prazos variam. A diretriz do Espírito Santo (2025) conta como absolutas: trauma de crânio ou face e AVC isquêmico há menos de 3 meses, cirurgia grande há menos de 3 semanas, sangramento interno há 2 a 4 semanas e RCP acima de 10 minutos. Na dúvida, valha-se do prazo mais longo e discuta com a hemodinâmica.</div></div>
       <div className="rotulo">Depois do fibrinolítico</div>
       <ul>
         <li>Queda do supra ≥ 50% em 60 a 90 minutos: cateterismo entre 2 e 24 horas. Sem essa queda: cateterismo de resgate, urgente.</li>
@@ -917,7 +917,7 @@ function DisseccaoAorta() {
   return (
     <>
       <h2 className="titulo-secao">Dissecção aguda de aorta</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>A suspeita contraindica fibrinolítico, mesmo com supra de ST (o flap pode ocluir o óstio coronário). Não usar D-dímero para descartar.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>A suspeita contraindica fibrinolítico, mesmo com supra de ST (o flap pode ocluir o óstio coronário). Não usar D-dímero para descartar.</div></div>
       <div className="rotulo">Metas</div>
       <ul>
         <li>Frequência cardíaca abaixo de 60 bpm e PAS entre 90 e 120 mmHg, em 20 minutos.</li>
@@ -953,7 +953,7 @@ function Hipocalemia() {
   return (
     <>
       <h2 className="titulo-secao">Hipocalemia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>K abaixo de 3,5 mEq/L; grave abaixo de 3,0. Via oral é a preferencial. EV se grave ou com sintomas, com ECG contínuo e potássio a cada 2 a 4 horas. Corrigir também o magnésio baixo.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>K abaixo de 3,5 mEq/L; grave abaixo de 3,0. Via oral é a preferencial. EV se grave ou com sintomas, com ECG contínuo e potássio a cada 2 a 4 horas. Corrigir também o magnésio baixo.</div></div>
       <div className="rotulo">Via oral</div>
       <ul>
         <li>Xarope de KCl 6% (15 mL = 12 mEq): 10 a 20 mL, 3 vezes ao dia.</li>
@@ -990,7 +990,7 @@ function Hipernatremia() {
   return (
     <>
       <h2 className="titulo-secao">Hipernatremia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Choque ou hipovolemia: primeiro soro fisiológico ou Ringer lactato para restaurar o volume. Só depois corrigir a água livre.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Choque ou hipovolemia: primeiro soro fisiológico ou Ringer lactato para restaurar o volume. Só depois corrigir a água livre.</div></div>
       <div className="grade-2">
         <Campo rotulo="Sódio" valor={na} onChange={setNa} unidade="mEq/L" />
         <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
@@ -1032,7 +1032,7 @@ function HdaVaricosa() {
   return (
     <>
       <h2 className="titulo-secao">HDA varicosa</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Na suspeita (cirrose ou sinais de hipertensão portal), começar o vasoativo e o antibiótico antes da endoscopia.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Na suspeita (cirrose ou sinais de hipertensão portal), começar o vasoativo e o antibiótico antes da endoscopia.</div></div>
       <div className="rotulo">Primeiras medidas</div>
       <ul>
         <li>Dois acessos venosos calibrosos; intubar se o sangramento for volumoso ou a consciência estiver rebaixada.</li>
@@ -1128,7 +1128,7 @@ function NeutropeniaFebril() {
   return (
     <>
       <h2 className="titulo-secao">Neutropenia febril</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Antibiótico em até 1 hora da chegada, sem esperar exames. Colher hemoculturas e urocultura e pedir raio X de tórax sem atrasar a dose.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Antibiótico em até 1 hora da chegada, sem esperar exames. Colher hemoculturas e urocultura e pedir raio X de tórax sem atrasar a dose.</div></div>
       <ul>
         <li>Febre ≥ 37,8 °C com neutrófilos abaixo de 500/mm³, ou abaixo de 1.000/mm³ com queda prevista para menos de 500 em 48 horas.</li>
       </ul>
@@ -1170,7 +1170,7 @@ function DengueGrave() {
   return (
     <>
       <h2 className="titulo-secao">Dengue grupos C e D</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Mesmos volumes para adultos e crianças. Soro fisiológico 0,9%. Não usar AAS, anti-inflamatório nem corticoide.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Mesmos volumes para adultos e crianças. Soro fisiológico 0,9%. Não usar AAS, anti-inflamatório nem corticoide.</div></div>
       <div className="rotulo">Grupo C: sinais de alarme</div>
       <ul>
         <li>Dor abdominal intensa e contínua; vômitos persistentes; ascite, derrame pleural ou pericárdico; hipotensão postural ou lipotímia.</li>
@@ -1230,7 +1230,7 @@ function HemorragiaCerebral() {
   return (
     <>
       <h2 className="titulo-secao">Hemorragia intraparenquimatosa</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>A maior parte da expansão do hematoma acontece nas primeiras horas: baixar a pressão e reverter o anticoagulante logo.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>A maior parte da expansão do hematoma acontece nas primeiras horas: baixar a pressão e reverter o anticoagulante logo.</div></div>
       <div className="rotulo">Pressão arterial</div>
       <ul>
         <li>Meta de PAS por volta de 140 mmHg (130 a 150), alcançada em até 60 minutos e mantida sem oscilações. Baixar abaixo de 130 pode fazer mal.</li>
@@ -1297,7 +1297,7 @@ function Hsa() {
   return (
     <>
       <h2 className="titulo-secao">Hemorragia subaracnoide</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Cefaleia súbita que chega ao máximo em segundos, com ou sem perda de consciência: TC sem contraste já.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Cefaleia súbita que chega ao máximo em segundos, com ou sem perda de consciência: TC sem contraste já.</div></div>
       <div className="rotulo">Diagnóstico</div>
       <ul>
         <li>TC sem contraste nas primeiras 6 horas tem sensibilidade muito alta.</li>
@@ -1352,7 +1352,7 @@ function IamSemSupra() {
   return (
     <>
       <h2 className="titulo-secao">IAM sem supra de ST</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>ECG em até 10 minutos. Troponina ultrassensível na chegada e de novo em 1 a 2 horas. Para estratificar a dor torácica, use o escore HEART na aba Dor torácica.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>ECG em até 10 minutos. Troponina ultrassensível na chegada e de novo em 1 a 2 horas. Para estratificar a dor torácica, use o escore HEART na aba Dor torácica.</div></div>
       <div className="rotulo">Quando fazer o cateterismo</div>
       <div className="rotulo">Muito alto risco</div>
       <Checklist itens={MUITO_ALTO_SCA} marcados={ma} alternar={alternarMa} />
@@ -1413,7 +1413,7 @@ function FibrilacaoAtrial() {
   return (
     <>
       <h2 className="titulo-secao">Fibrilação atrial e flutter</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Instável: cardioversão elétrica sincronizada imediata, 200 J bifásico.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Instável: cardioversão elétrica sincronizada imediata, 200 J bifásico.</div></div>
       <div className="rotulo">Controle da frequência (meta abaixo de 80 bpm em repouso; até 110 é aceitável sem sintomas)</div>
       <ul>
         <li>Metoprolol 2,5 a 5 mg IV em bolus, até 4 doses.</li>
@@ -1501,7 +1501,7 @@ function IsquemiaMesenterica() {
   return (
     <>
       <h2 className="titulo-secao">Isquemia mesentérica aguda</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Dor abdominal súbita e intensa com abdome ainda flácido (dor desproporcional ao exame). A necrose pode começar em 6 horas.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Dor abdominal súbita e intensa com abdome ainda flácido (dor desproporcional ao exame). A necrose pode começar em 6 horas.</div></div>
       <div className="rotulo">Quem tem mais risco</div>
       <ul>
         <li>Embolia: fibrilação atrial, cardiopatia. Trombose arterial: aterosclerose. Não oclusiva: baixo débito, hipovolemia, vasopressor. Venosa: estado de hipercoagulabilidade.</li>
@@ -1531,7 +1531,7 @@ function FraturaExposta() {
   return (
     <>
       <h2 className="titulo-secao">Fratura exposta</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antibiótico o mais cedo possível, de preferência na 1ª hora, e profilaxia do tétano. Na dúvida se é exposta, começar o antibiótico.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Antibiótico o mais cedo possível, de preferência na 1ª hora, e profilaxia do tétano. Na dúvida se é exposta, começar o antibiótico.</div></div>
       <div className="rotulo">Na emergência</div>
       <ul>
         <li>Primeiro o <Link to="/plantao/trauma">xABCDE</Link>. Alinhar e imobilizar, sem reduzir. Curativo estéril.</li>
@@ -1578,7 +1578,7 @@ function Snm() {
   return (
     <>
       <h2 className="titulo-secao">Síndrome neuroléptica maligna</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antagonista dopaminérgico nas últimas 72 horas (antipsicótico típico ou atípico, metoclopramida, prometazina, domperidona) ou suspensão de levodopa ou agonista dopaminérgico. Instala-se em dias.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Antagonista dopaminérgico nas últimas 72 horas (antipsicótico típico ou atípico, metoclopramida, prometazina, domperidona) ou suspensão de levodopa ou agonista dopaminérgico. Instala-se em dias.</div></div>
       <div className="rotulo">Quadro</div>
       <ul>
         <li>Febre, rigidez muscular intensa, alteração do nível de consciência e instabilidade autonômica.</li>
@@ -1617,7 +1617,7 @@ function Serotoninergica() {
   return (
     <>
       <h2 className="titulo-secao">Síndrome serotoninérgica</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Começa em horas (em geral até 6 horas) após iniciar ou aumentar um serotoninérgico. Combinação clássica: ISRS com tramadol; a mais perigosa envolve IMAO.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Começa em horas (em geral até 6 horas) após iniciar ou aumentar um serotoninérgico. Combinação clássica: ISRS com tramadol; a mais perigosa envolve IMAO.</div></div>
       <div className="rotulo">Critérios de Hunter (paciente com serotoninérgico)</div>
       <Checklist itens={[...ACHADOS_HUNTER]} marcados={marc} alternar={alternar} />
       <div className={`resultado ${h ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
@@ -1646,7 +1646,7 @@ function TorcaoTesticular() {
   return (
     <>
       <h2 className="titulo-secao">Torção testicular</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Emergência: o testículo é salvo em mais de 90% dos casos tratados nas primeiras 6 horas, e quase nunca depois de 12 a 24 horas. Suspeita forte não espera exame.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Emergência: o testículo é salvo em mais de 90% dos casos tratados nas primeiras 6 horas, e quase nunca depois de 12 a 24 horas. Suspeita forte não espera exame.</div></div>
       <div className="rotulo">Escore TWIST</div>
       <Checklist itens={TWIST_ITENS.map((i) => `${i.texto} (${i.pontos})`)} marcados={marc} alternar={alternar} />
       <div className={`resultado ${t.risco === 'alto' ? 'r-alto' : t.risco === 'intermediario' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
@@ -1696,7 +1696,7 @@ function Raiva() {
   return (
     <>
       <h2 className="titulo-secao">Raiva: profilaxia pós-exposição</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Lavar o ferimento com bastante água e sabão logo após o acidente, em qualquer caso. Avaliar também o tétano.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Lavar o ferimento com bastante água e sabão logo após o acidente, em qualquer caso. Avaliar também o tétano.</div></div>
       <Opcoes titulo="Animal" opcoes={ANIMAIS_RAIVA.map((a) => a.nome)} valor={animal} onChange={setAnimal} />
       <Opcoes titulo="Exposição" opcoes={EXPOSICOES_RAIVA.map((e) => e.nome)} valor={exposicao} onChange={setExposicao} />
       {c ? (
@@ -1850,7 +1850,7 @@ function Ofidismo() {
   return (
     <>
       <h2 className="titulo-secao">Acidente ofídico: soro antiveneno</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não garrotear, não cortar, não sugar e não pôr nada no local. Não precisa capturar a serpente. Evitar injeção IM e anti-inflamatório.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Não garrotear, não cortar, não sugar e não pôr nada no local. Não precisa capturar a serpente. Evitar injeção IM e anti-inflamatório.</div></div>
       <Opcoes titulo="Tipo de acidente" opcoes={TIPOS_OFIDICO.map((x) => x.nome)} valor={tipo} onChange={(i) => { setTipo(i); setGrav(null) }} />
       {t ? <Opcoes titulo="Gravidade" opcoes={gravidades.map((x) => t.criterios[x]!)} valor={grav} onChange={setGrav} /> : null}
       {t && g && n !== null ? (
@@ -1885,7 +1885,7 @@ function Escorpionismo() {
   return (
     <>
       <h2 className="titulo-secao">Escorpionismo</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Crianças têm mais risco de quadro sistêmico grave. Vômitos repetidos são sinal de alerta.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Crianças têm mais risco de quadro sistêmico grave. Vômitos repetidos são sinal de alerta.</div></div>
       <Opcoes
         titulo="Gravidade"
         opcoes={[
@@ -1929,7 +1929,7 @@ function Paracetamol() {
   return (
     <>
       <h2 className="titulo-secao">Intoxicação por paracetamol</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Nas primeiras 24 horas pode não haver sintoma nenhum. A acetilcisteína funciona melhor até 8 horas após a ingestão.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Nas primeiras 24 horas pode não haver sintoma nenhum. A acetilcisteína funciona melhor até 8 horas após a ingestão.</div></div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       <Campo rotulo="Paracetamol ingerido" valor={gramas} onChange={setGramas} unidade="g" />
       {d ? (
@@ -1941,7 +1941,7 @@ function Paracetamol() {
       <div className="rotulo">Nível sérico (ingestão aguda, hora conhecida)</div>
       <Campo rotulo="Horas desde a ingestão" valor={horas} onChange={setHoras} unidade="h" />
       <Campo rotulo="Paracetamol sérico" valor={nivel} onChange={setNivel} unidade="mcg/mL" />
-      {h !== undefined && h < 4 ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antes de 4 horas o nível não serve: colher a partir de 4 horas.</div></div> : null}
+      {h !== undefined && h < 4 ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Antes de 4 horas o nível não serve: colher a partir de 4 horas.</div></div> : null}
       {linha !== null ? (
         <div className={`resultado ${nv === undefined ? 'r-intermediario' : nv >= linha ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">Linha de tratamento em {fmt(h!)} h: {fmt(linha)} mcg/mL</div>
@@ -1987,7 +1987,7 @@ function Organofosforados() {
   return (
     <>
       <h2 className="titulo-secao">Organofosforados e carbamatos</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Usar EPI. Tirar a roupa contaminada e lavar a pele. Glifosato não inibe a colinesterase: nele, atropina e pralidoxima são contraindicadas.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Usar EPI. Tirar a roupa contaminada e lavar a pele. Glifosato não inibe a colinesterase: nele, atropina e pralidoxima são contraindicadas.</div></div>
       <div className="rotulo">Quadro</div>
       <ul>
         <li>Muscarínico: bradicardia, hipotensão, miose, salivação, lacrimejamento, broncorreia, broncoespasmo, vômito, diarreia, incontinência urinária.</li>
@@ -2052,7 +2052,7 @@ function Opioides() {
   return (
     <>
       <h2 className="titulo-secao">Intoxicação por opioides: naloxona</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Rebaixamento com depressão respiratória e miose: ventilar com bolsa-válvula-máscara primeiro, depois naloxona.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Rebaixamento com depressão respiratória e miose: ventilar com bolsa-válvula-máscara primeiro, depois naloxona.</div></div>
       <div className="rotulo">Adulto</div>
       <ul>
         <li>{fmt(NALOXONA.adultoMinMg)} a {fmt(NALOXONA.adultoMaxMg)} mg IV. Sem resposta, repetir a cada 2 a 3 minutos. Sem veia: IM ou SC.</li>
@@ -2095,7 +2095,7 @@ function Benzodiazepinicos() {
   return (
     <>
       <h2 className="titulo-secao">Intoxicação por benzodiazepínicos: flumazenil</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>O tratamento é o suporte: via aérea e ventilação. O flumazenil pode precipitar convulsão; pensar duas vezes antes de usar.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>O tratamento é o suporte: via aérea e ventilação. O flumazenil pode precipitar convulsão; pensar duas vezes antes de usar.</div></div>
       <div className="rotulo">Não usar ou ter muito cuidado</div>
       <ul>
         <li>Contraindicado em quem usa benzodiazepínico para controlar condição grave (hipertensão intracraniana, estado de mal epiléptico).</li>
@@ -2129,7 +2129,7 @@ function Cocaina() {
   return (
     <>
       <h2 className="titulo-secao">Intoxicação por cocaína</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não usar betabloqueador: deixa a estimulação alfa sem oposição.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Não usar betabloqueador: deixa a estimulação alfa sem oposição.</div></div>
       <div className="rotulo">Quadro</div>
       <ul>
         <li>Agitação, taquicardia, hipertensão, midríase, sudorese e hipertermia.</li>
@@ -2212,7 +2212,7 @@ function CriseHipertensiva() {
   return (
     <>
       <h2 className="titulo-secao">Crise hipertensiva</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>O que separa os quadros é a lesão aguda de órgão-alvo, não o número da PA. Nifedipino de liberação rápida é proscrito.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>O que separa os quadros é a lesão aguda de órgão-alvo, não o número da PA. Nifedipino de liberação rápida é proscrito.</div></div>
       <div className="rotulo">PA muito alta sem lesão aguda de órgão-alvo</div>
       <ul>
         <li>A diretriz de 2025 trocou o termo urgência hipertensiva por elevação importante da PA sem lesão aguda de órgão-alvo.</li>
@@ -2319,7 +2319,7 @@ function CriseAsma() {
   return (
     <>
       <h2 className="titulo-secao">Crise de asma</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Sinais de gravidade: alteração da consciência, sinais vitais alterados, uso de musculatura acessória, saturação abaixo de 90%. Tratar como grave e acionar suporte avançado.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Sinais de gravidade: alteração da consciência, sinais vitais alterados, uso de musculatura acessória, saturação abaixo de 90%. Tratar como grave e acionar suporte avançado.</div></div>
       <div className="rotulo">Adulto e adolescente</div>
       <ul>
         <li>Salbutamol spray (100 mcg) com espaçador: 4 a 10 jatos a cada 20 minutos na 1ª hora; depois 4 a 10 jatos a cada 3 a 4 horas ou 6 a 10 a cada 1 a 2 horas, conforme a resposta.</li>
@@ -2357,7 +2357,7 @@ function DpocExacerbada() {
   return (
     <>
       <h2 className="titulo-secao">Exacerbação de DPOC</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Oxigênio no mínimo necessário: saturação de 88 a 92%. Excesso de O2 piora a hipercapnia.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Oxigênio no mínimo necessário: saturação de 88 a 92%. Excesso de O2 piora a hipercapnia.</div></div>
       <div className="rotulo">Broncodilatador e corticoide</div>
       <ul>
         <li>Salbutamol spray 200 a 400 mcg (2 a 4 jatos) a cada 4 a 6 horas, ou nebulização com 2,5 mg, repetível a cada 20 minutos nas primeiras horas.</li>
@@ -2391,7 +2391,7 @@ function AgitacaoPsicomotora() {
   return (
     <>
       <h2 className="titulo-secao">Agitação psicomotora</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Primeiro: ambiente seguro, abordagem verbal e procurar causa clínica (hipoglicemia, hipóxia, intoxicação, abstinência, delirium). Remédio só se isso falhar. Evitar a via IV.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Primeiro: ambiente seguro, abordagem verbal e procurar causa clínica (hipoglicemia, hipóxia, intoxicação, abstinência, delirium). Remédio só se isso falhar. Evitar a via IV.</div></div>
       <div className="rotulo">Coopera e aceita via oral</div>
       <ul>
         <li>Risperidona 2 a 3 mg, repetir a cada 1 hora (máximo 8 mg/24 h).</li>
@@ -2548,7 +2548,7 @@ function IntoxicacaoAlcoolica() {
   return (
     <>
       <h2 className="titulo-secao">Intoxicação alcoólica aguda</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antes de atribuir tudo ao álcool: glicemia, sinais de traumatismo craniano, sangramento e crise hipertensiva.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Antes de atribuir tudo ao álcool: glicemia, sinais de traumatismo craniano, sangramento e crise hipertensiva.</div></div>
       <div className="rotulo">Conduta</div>
       <ul>
         <li>Suspender o álcool e deitar de lado para não aspirar.</li>
@@ -2591,7 +2591,7 @@ function InsulinaHospitalar() {
   return (
     <>
       <h2 className="titulo-secao">Insulina no paciente internado</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Meta: glicemia de 100 a 180 mg/dL. Só escala de correção (sliding scale) não serve para quem fica acima de 180 duas vezes ou mais em 24 horas.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Meta: glicemia de 100 a 180 mg/dL. Só escala de correção (sliding scale) não serve para quem fica acima de 180 duas vezes ou mais em 24 horas.</div></div>
       <div className="rotulo">Qual esquema</div>
       <ul>
         <li>140 a 180 ocasional: só monitorar e corrigir.</li>
@@ -2602,7 +2602,7 @@ function InsulinaHospitalar() {
       <div className="rotulo">Basal-bolus</div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       <Campo rotulo="Dose total (0,2 a 0,6)" valor={uKg} onChange={setUKg} unidade="U/kg/dia" />
-      {u !== undefined && (u < 0.2 || u > 0.6) ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A diretriz usa de 0,2 a 0,6 U/kg/dia.</div></div> : null}
+      {u !== undefined && (u < 0.2 || u > 0.6) ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>A diretriz usa de 0,2 a 0,6 U/kg/dia.</div></div> : null}
       {bb ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">Total {bb.total} U/dia: basal {bb.basal} U</div>
@@ -2770,7 +2770,7 @@ function PbeAscite() {
   return (
     <>
       <h2 className="titulo-secao">Ascite e peritonite bacteriana espontânea</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Paracentese diagnóstica em todo cirrótico com ascite que interna ou piora (febre, dor, encefalopatia, piora renal).</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Paracentese diagnóstica em todo cirrótico com ascite que interna ou piora (febre, dor, encefalopatia, piora renal).</div></div>
       <Campo rotulo="Polimorfonucleares no líquido ascítico" valor={pmn} onChange={setPmn} unidade="/mm³" />
       {n !== undefined ? (
         <div className={`resultado ${n > 250 ? 'r-alto' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
@@ -2823,7 +2823,7 @@ function Hdb() {
   return (
     <>
       <h2 className="titulo-secao">Hemorragia digestiva baixa</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Instável, úlcera, hipertensão portal ou uso de antiagregante ou anticoagulante: pensar em fonte alta e fazer endoscopia digestiva alta antes da colonoscopia.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Instável, úlcera, hipertensão portal ou uso de antiagregante ou anticoagulante: pensar em fonte alta e fazer endoscopia digestiva alta antes da colonoscopia.</div></div>
       <ul>
         <li>Estabilizar: monitorizar, acesso venoso e cristaloide. Transfundir para manter hemoglobina de 7 ou mais (8 ou mais se cardiopata).</li>
       </ul>
@@ -2879,7 +2879,7 @@ function ColicaNefretica() {
   return (
     <>
       <h2 className="titulo-secao">Cólica nefrética</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Urgência urológica: infecção com obstrução, anúria, piora da função renal, dor ou vômito que não cedem, obstrução em rim único ou transplantado.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Urgência urológica: infecção com obstrução, anúria, piora da função renal, dor ou vômito que não cedem, obstrução em rim único ou transplantado.</div></div>
       <div className="rotulo">Analgesia</div>
       <ul>
         <li>Primeiro dipirona 1 g IV ou anti-inflamatório (cetoprofeno 100 mg IV de 12/12h), exceto renal crônico, úlcera e gestante.</li>
@@ -2910,7 +2910,7 @@ function Leptospirose() {
   return (
     <>
       <h2 className="titulo-secao">Leptospirose</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Suspeita: febre, cefaleia e mialgia (sobretudo nas panturrilhas, dolorosas à palpação) com exposição a enchente, lama, esgoto ou área de risco nos 30 dias anteriores. Tratar já, sem esperar exame.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Suspeita: febre, cefaleia e mialgia (sobretudo nas panturrilhas, dolorosas à palpação) com exposição a enchente, lama, esgoto ou área de risco nos 30 dias anteriores. Tratar já, sem esperar exame.</div></div>
       <div className="rotulo">Sinais de alerta (um basta para encaminhar ao hospital)</div>
       <ul>
         <li>Dispneia, tosse ou taquipneia; alteração urinária (em geral oligúria); sangramento, inclusive escarro com sangue; hipotensão; alteração da consciência; vômitos frequentes; arritmia; icterícia.</li>
@@ -2989,7 +2989,7 @@ function Fasciite() {
   return (
     <>
       <h2 className="titulo-secao">Fasciíte necrosante</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Dor desproporcional ao exame é o sinal precoce (pode faltar no pé neuropático). Bolhas, equimose, crepitação ou toxicidade sistêmica: cirurgia imediata. Não esperar imagem.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Dor desproporcional ao exame é o sinal precoce (pode faltar no pé neuropático). Bolhas, equimose, crepitação ou toxicidade sistêmica: cirurgia imediata. Não esperar imagem.</div></div>
       <ul>
         <li>Quadro: pele quente, vermelha e edemaciada que evolui com bolhas, crepitação e gangrena; febre alta, taquicardia, confusão e hipotensão; pode haver síndrome do choque tóxico.</li>
         <li>Apoio diagnóstico: leucocitose, PCR alta, gás em partes moles na radiografia, hemocultura positiva. Tomografia e ressonância ajudam, mas não podem atrasar o tratamento.</li>
@@ -3066,7 +3066,7 @@ function Pneumotorax() {
   return (
     <>
       <h2 className="titulo-secao">Pneumotórax</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Hipertensivo (suspeitar em hipotensão súbita no paciente em ventilação mecânica): descompressão imediata com cateter 14 ou 16 G no 2º espaço intercostal, linha hemiclavicular, sem esperar radiografia; depois drenagem.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Hipertensivo (suspeitar em hipotensão súbita no paciente em ventilação mecânica): descompressão imediata com cateter 14 ou 16 G no 2º espaço intercostal, linha hemiclavicular, sem esperar radiografia; depois drenagem.</div></div>
       <div className="rotulo">Tamanho na radiografia</div>
       <Campo rotulo="Largura do pulmão" valor={pulmao} onChange={setPulmao} unidade="cm" />
       <Campo rotulo="Largura do hemitórax" valor={hemi} onChange={setHemi} unidade="cm" />
@@ -3093,7 +3093,7 @@ function Epistaxe() {
   return (
     <>
       <h2 className="titulo-secao">Epistaxe</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sinais de alerta: hipovolemia ou choque, uso de anticoagulante, sinais de distúrbio de coagulação, sangramento que não cede à compressão nem ao vasoconstritor, recorrências sem causa aparente.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Sinais de alerta: hipovolemia ou choque, uso de anticoagulante, sinais de distúrbio de coagulação, sangramento que não cede à compressão nem ao vasoconstritor, recorrências sem causa aparente.</div></div>
       <div className="rotulo">Anterior (a maioria, área de Kiesselbach)</div>
       <ul>
         <li>Paciente sentado, se possível; comprimir as asas do nariz por 10 minutos sem soltar. Se falhar, clipe nasal.</li>
@@ -3229,7 +3229,7 @@ function Orquiepididimite() {
   return (
     <>
       <h2 className="titulo-secao">Orquiepididimite</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Antes de tudo, afastar torção testicular: dor súbita, testículo contralateral horizontalizado (sinal de Angel), reflexo cremastérico ausente. Se a dor não estiver claramente restrita ao epidídimo, sobretudo abaixo de 30 anos, Doppler imediato. <Link className="botao-link" to="/plantao/torcao-testicular">Abrir torção testicular</Link></div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Antes de tudo, afastar torção testicular: dor súbita, testículo contralateral horizontalizado (sinal de Angel), reflexo cremastérico ausente. Se a dor não estiver claramente restrita ao epidídimo, sobretudo abaixo de 30 anos, Doppler imediato. <Link className="botao-link" to="/plantao/torcao-testicular">Abrir torção testicular</Link></div></div>
       <ul>
         <li>Orquiepididimite: dor de início gradual, sintomas urinários, sinal de Prehn positivo (alívio ao elevar o testículo) e reflexo cremastérico presente.</li>
         <li>Abaixo de 35 anos predominam gonococo e clamídia; acima de 35, bacilos gram-negativos, em geral com alteração urológica, sonda ou procedimento recente.</li>
@@ -3321,7 +3321,7 @@ function EnxaquecaPs() {
       <div className="rotulo">Sinais de cefaleia secundária (SNOOP)</div>
       <Checklist itens={SNOOP_ITENS} marcados={alertas} alternar={alternar} />
       {alertas.size > 0 ? (
-        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Sinal de alerta presente: investigar cefaleia secundária antes de tratar como enxaqueca.</div></div>
+        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Sinal de alerta presente: investigar cefaleia secundária antes de tratar como enxaqueca.</div></div>
       ) : null}
       <div className="rotulo">Crise com menos de 72 horas</div>
       <ul>
@@ -3331,7 +3331,7 @@ function EnxaquecaPs() {
         <li>Opioide não é indicado na crise de enxaqueca.</li>
         <li>Alternativa (Einstein): dipirona 1 g + metoclopramida 10 mg (ou ondansetrona 8 mg) + dexametasona 10 mg; refratário em 1 hora, droperidol 2,5 mg IV ou clorpromazina 25 mg IM. Hidratar antes das drogas que baixam a pressão. O HCor reserva a dexametasona para dor há mais de 48 horas.</li>
       </ul>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sumatriptano é contraindicado em doença coronariana, angina, IAM prévio, AVC ou AIT, doença vascular periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, uso de ergotamina ou IMAO e insuficiência hepática grave.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Sumatriptano é contraindicado em doença coronariana, angina, IAM prévio, AVC ou AIT, doença vascular periférica, hipertensão não controlada, enxaqueca hemiplégica ou basilar, uso de ergotamina ou IMAO e insuficiência hepática grave.</div></div>
       <div className="rotulo">Estado migranoso (mais de 72 horas)</div>
       <ul>
         <li>SF 0,9% 500 mL aberto, o esquema acima e dexametasona 10 mg IV lenta.</li>
@@ -3404,7 +3404,7 @@ function CrisePanico() {
   return (
     <>
       <h2 className="titulo-secao">Crise de pânico</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Pânico é diagnóstico de exclusão. Instabilidade (hipotensão, hipóxia, déficit focal, febre alta, dor torácica típica): tratar como emergência clínica.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Pânico é diagnóstico de exclusão. Instabilidade (hipotensão, hipóxia, déficit focal, febre alta, dor torácica típica): tratar como emergência clínica.</div></div>
       <ul>
         <li>Afastar: síndrome coronariana aguda, arritmia, hipertireoidismo, asma ou DPOC, epilepsia, vertigem, AVC ou AIT, intoxicação por estimulantes (cocaína, anfetamina, cafeína) e abstinência de álcool ou benzodiazepínico.</li>
         <li>Juízo preservado e sem delírio, embora o paciente possa sentir que vai morrer.</li>
@@ -3443,7 +3443,7 @@ function Acatisia() {
         <li>Sem resposta: benzodiazepínico, como clonazepam 0,5 a 2,5 mg/dia ou lorazepam 2 mg, sozinho ou associado.</li>
         <li>Anticolinérgicos (biperideno) funcionam menos na acatisia.</li>
       </ul>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Outros sintomas extrapiramidais (protocolo de Curitiba): biperideno injetável 3 a 5 mg, até de 6/6h.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Outros sintomas extrapiramidais (protocolo de Curitiba): biperideno injetável 3 a 5 mg, até de 6/6h.</div></div>
       <Fonte id="rbp-acatisia-2001" />
       <Fonte id="msd-efeitos-antipsicoticos" />
       <Fonte id="curitiba-emergencias-psiquiatricas-2022" />
@@ -3463,7 +3463,7 @@ function CadPediatrica() {
   return (
     <>
       <h2 className="titulo-secao">CAD na criança</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Diagnóstico: glicemia acima de 200, pH abaixo de 7,3 e/ou bicarbonato abaixo de 18, com cetonemia e cetonúria. Vigiar edema cerebral: cefaleia, queda da FC, alteração de consciência, PA subindo, vômitos, convulsão.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Diagnóstico: glicemia acima de 200, pH abaixo de 7,3 e/ou bicarbonato abaixo de 18, com cetonemia e cetonúria. Vigiar edema cerebral: cefaleia, queda da FC, alteração de consciência, PA subindo, vômitos, convulsão.</div></div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       <Campo rotulo="pH" valor={ph} onChange={setPh} unidade="" />
       <Campo rotulo="Bicarbonato" valor={hco3} onChange={setHco3} unidade="mEq/L" />
@@ -3498,7 +3498,7 @@ function CadPediatrica() {
         <li>Saída: pH acima de 7,30, bicarbonato acima de 18, anion gap 10 a 14 e aceitando dieta. Insulina regular SC 0,1 U/kg 1 hora antes de desligar a bomba.</li>
       </ul>
       {pl ? (
-        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Edema cerebral: manitol 20% {fmt(pl.manitolMlMin)} a {fmt(pl.manitolMlMax)} mL ({fmt(pl.manitolGMin)} a {fmt(pl.manitolGMax)} g, 0,5 a 1 g/kg) em 10 a 15 minutos, repetível após 30 minutos; ou salina 3% {fmt(pl.salina3MlMin)} a {fmt(pl.salina3MlMax)} mL em 30 minutos. Reduzir o soro em 1/3, cabeceira elevada, evitar hiperventilação agressiva.</div></div>
+        <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Edema cerebral: manitol 20% {fmt(pl.manitolMlMin)} a {fmt(pl.manitolMlMax)} mL ({fmt(pl.manitolGMin)} a {fmt(pl.manitolGMax)} g, 0,5 a 1 g/kg) em 10 a 15 minutos, repetível após 30 minutos; ou salina 3% {fmt(pl.salina3MlMin)} a {fmt(pl.salina3MlMax)} mL em 30 minutos. Reduzir o soro em 1/3, cabeceira elevada, evitar hiperventilação agressiva.</div></div>
       ) : null}
       <Fonte id="hc-uftm-cad-pediatrica-2024" />
     </>
@@ -3512,7 +3512,7 @@ function Tep() {
   return (
     <>
       <h2 className="titulo-secao">TEP: escore de Wells</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Hipotensão ou choque: não esperar escore. Ecocardiograma à beira do leito, heparina não fracionada e avaliar trombólise.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Hipotensão ou choque: não esperar escore. Ecocardiograma à beira do leito, heparina não fracionada e avaliar trombólise.</div></div>
       <Checklist itens={WELLS_TEP.map((w) => `${w.texto} (${fmt(w.pontos)})`)} marcados={marc} alternar={alternar} />
       <Campo rotulo="Idade" valor={idade} onChange={setIdade} unidade="anos" />
       <div className={`resultado ${r.probabilidade === 'alta' ? 'r-alto' : r.probabilidade === 'intermediária' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
@@ -3554,7 +3554,7 @@ function HemorragiaPosParto() {
   return (
     <>
       <h2 className="titulo-secao">Hemorragia pós-parto</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Chame ajuda e marque a hora. Meta: controlar o sangramento em até 1 hora (hora de ouro). As medidas são feitas juntas, não uma depois da outra.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Chame ajuda e marque a hora. Meta: controlar o sangramento em até 1 hora (hora de ouro). As medidas são feitas juntas, não uma depois da outra.</div></div>
       <div className="grade-2">
         <Campo rotulo="Perda medida" valor={perda} onChange={setPerda} unidade="mL" />
         <Campo rotulo="Pulso" valor={fc} onChange={setFc} unidade="bpm" />
@@ -3635,9 +3635,9 @@ function DesenhoDesaceleracao({ tipo }: { tipo: 'precoce' | 'tardia' | 'variavel
   }[tipo]
   return (
     <svg viewBox="0 0 144 96" width="100%" style={{ maxWidth: 220 }} role="img" aria-label={`Desaceleração ${tipo === 'variavel' ? 'variável' : tipo}: relação com a contração`}>
-      <path d="M72 8 V90" stroke="#8A5A00" strokeWidth="1" strokeDasharray="3 3" />
-      <path d={fcf} fill="none" stroke="#A3141B" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M4 88 H40 C54 88 60 66 72 66 C84 66 90 88 104 88 H140" fill="none" stroke="#1F4D3A" strokeWidth="2.5" />
+      <path d="M72 8 V90" stroke="var(--alerta-icone)" strokeWidth="1" strokeDasharray="3 3" />
+      <path d={fcf} fill="none" stroke="var(--vermelho-escuro)" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M4 88 H40 C54 88 60 66 72 66 C84 66 90 88 104 88 H140" fill="none" stroke="var(--verde)" strokeWidth="2.5" />
     </svg>
   )
 }
@@ -3651,7 +3651,7 @@ function Cardiotocografia() {
   return (
     <>
       <h2 className="titulo-secao">Cardiotocografia</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Leia sempre na mesma ordem: linha de base, variabilidade, acelerações, desacelerações e contrações. Confira se é o coração do bebê, e não o da mãe.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Leia sempre na mesma ordem: linha de base, variabilidade, acelerações, desacelerações e contrações. Confira se é o coração do bebê, e não o da mãe.</div></div>
       <Opcoes titulo="Momento" opcoes={['Antes do parto (anteparto)', 'Durante o trabalho de parto (intraparto)']} valor={fase} onChange={setFase} />
       {fase === 0 ? (
         <>
@@ -3724,7 +3724,7 @@ function ReacaoTransfusional() {
   return (
     <>
       <h2 className="titulo-secao">Reação transfusional</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div><b>Pare a transfusão.</b> Mantenha a veia com soro fisiológico em equipo novo, veja os sinais vitais, confira a identificação do paciente e da bolsa e ligue para a agência transfusional. Não jogue a bolsa fora.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div><b>Pare a transfusão.</b> Mantenha a veia com soro fisiológico em equipo novo, veja os sinais vitais, confira a identificação do paciente e da bolsa e ligue para a agência transfusional. Não jogue a bolsa fora.</div></div>
       <Opcoes titulo="Quadro que mais parece" opcoes={REACOES.map((x) => x.quadro)} valor={q} onChange={setQ} />
       {r ? (
         <div className={`resultado ${r.grave ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
@@ -3770,7 +3770,7 @@ function TransfusaoMacica() {
   return (
     <>
       <h2 className="titulo-secao">Transfusão maciça</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Ative cedo, no sangramento grave com choque, sem esperar exame. Controlar a fonte do sangramento é o tratamento; o sangue ganha tempo.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Ative cedo, no sangramento grave com choque, sem esperar exame. Controlar a fonte do sangramento é o tratamento; o sangue ganha tempo.</div></div>
       <Opcoes titulo="Paciente" opcoes={['Adulto', 'Puérpera (hemorragia pós-parto)', 'Criança']} valor={paciente} onChange={setPaciente} />
       <div className="grade-2">
         <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
@@ -3833,19 +3833,19 @@ function DesenhoPartograma({ inicial, horas, atual }: { inicial: number; horas?:
   return (
     <svg viewBox="0 0 310 182" width="100%" role="img" aria-label="Partograma com linha de alerta, linha de ação e o ponto atual">
       {[4, 5, 6, 7, 8, 9, 10].map((cm) => (
-        <g key={cm}><path d={`M34 ${y(cm)} H298`} stroke="#DCD3C2" /><text x="28" y={y(cm) + 4} fontSize="11" textAnchor="end" fill="#5C564B">{cm}</text></g>
+        <g key={cm}><path d={`M34 ${y(cm)} H298`} stroke="var(--borda-forte)" /><text x="28" y={y(cm) + 4} fontSize="11" textAnchor="end" fill="#5C564B">{cm}</text></g>
       ))}
       {[0, 2, 4, 6, 8, 10, 12].map((h) => (
-        <g key={h}><path d={`M${x(h)} 14 V146`} stroke="#DCD3C2" /><text x={x(h)} y="160" fontSize="11" textAnchor="middle" fill="#5C564B">{h}</text></g>
+        <g key={h}><path d={`M${x(h)} 14 V146`} stroke="var(--borda-forte)" /><text x={x(h)} y="160" fontSize="11" textAnchor="middle" fill="#5C564B">{h}</text></g>
       ))}
       <text x="166" y="176" fontSize="11" textAnchor="middle" fill="#5C564B">horas desde a abertura</text>
       <path d={linha(1)} stroke="#B57400" strokeWidth="2.5" fill="none" />
-      <path d={linha(5)} stroke="#A3141B" strokeWidth="2.5" fill="none" />
-      <path d={`M${x(0)} ${y(inicial) - 6} l6 10 h-12 z`} fill="#1F4D3A" />
+      <path d={linha(5)} stroke="var(--vermelho-escuro)" strokeWidth="2.5" fill="none" />
+      <path d={`M${x(0)} ${y(inicial) - 6} l6 10 h-12 z`} fill="var(--verde)" />
       {horas !== undefined && atual !== undefined && horas <= 12 ? (
         <>
-          <path d={`M${x(0)} ${y(inicial)} L${x(horas)} ${y(atual)}`} stroke="#1F4D3A" strokeWidth="2" strokeDasharray="4 3" fill="none" />
-          <path d={`M${x(horas)} ${y(atual) - 7} l7 12 h-14 z`} fill="#1F4D3A" />
+          <path d={`M${x(0)} ${y(inicial)} L${x(horas)} ${y(atual)}`} stroke="var(--verde)" strokeWidth="2" strokeDasharray="4 3" fill="none" />
+          <path d={`M${x(horas)} ${y(atual) - 7} l7 12 h-14 z`} fill="var(--verde)" />
         </>
       ) : null}
     </svg>
@@ -3876,7 +3876,7 @@ function Partograma() {
   return (
     <>
       <h2 className="titulo-secao">Partograma</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Abrir só na fase ativa: contrações regulares e 5 cm ou mais. Abrir antes, na fase latente, leva a ocitocina e cesárea sem necessidade.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Abrir só na fase ativa: contrações regulares e 5 cm ou mais. Abrir antes, na fase latente, leva a ocitocina e cesárea sem necessidade.</div></div>
       <div className="grade-2">
         <Campo rotulo="Dilatação na abertura" valor={ini} onChange={setIni} unidade="cm" />
         <Campo rotulo="Tempo desde a abertura" valor={h} onChange={setH} unidade="horas" />
@@ -3884,7 +3884,7 @@ function Partograma() {
       </div>
       <section className="cartao" style={{ gap: 6 }}>
         <DesenhoPartograma inicial={iniOk} horas={r ? num(h) : undefined} atual={r ? num(at) : undefined} />
-        <span style={{ fontSize: 14 }}><b style={{ color: '#8A5A00' }}>Amarela:</b> alerta. <b style={{ color: '#A3141B' }}>Vermelha:</b> ação, 4 horas depois. <b style={{ color: '#1F4D3A' }}>Triângulo:</b> dilatação.</span>
+        <span style={{ fontSize: 14 }}><b style={{ color: 'var(--alerta-icone)' }}>Amarela:</b> alerta. <b style={{ color: 'var(--vermelho-escuro)' }}>Vermelha:</b> ação, 4 horas depois. <b style={{ color: 'var(--verde)' }}>Triângulo:</b> dilatação.</span>
       </section>
       {r ? (
         <div className={`resultado ${r.zona === 'acao' ? 'r-alto' : r.zona === 'entre' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
@@ -3943,7 +3943,7 @@ function Partograma() {
   )
 }
 
-const COR_IND = { sim: '#1F4D3A', individualizar: '#8A5A00', nao: '#5C564B' } as const
+const COR_IND = { sim: 'var(--verde)', individualizar: 'var(--alerta-icone)', nao: '#5C564B' } as const
 const TXT_IND = { sim: 'Fazer', individualizar: 'Decidir caso a caso', nao: 'Não fazer agora' } as const
 
 function PartoPrematuro() {
@@ -3963,14 +3963,14 @@ function PartoPrematuro() {
   return (
     <>
       <h2 className="titulo-secao">Trabalho de parto prematuro</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Só tratar se o colo muda: contrações regulares com colo apagado mais de 80% ou dilatação de 2 cm ou mais. Contração sem mudança do colo é falso trabalho de parto.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Só tratar se o colo muda: contrações regulares com colo apagado mais de 80% ou dilatação de 2 cm ou mais. Contração sem mudança do colo é falso trabalho de parto.</div></div>
       <div className="grade-2">
         <Campo rotulo="Idade gestacional" valor={sem} onChange={setSem} unidade="semanas" />
         <Campo rotulo="Mais" valor={dia} onChange={setDia} unidade="dias" />
       </div>
       <Checklist itens={['Parto nas próximas horas (dilatação de 4 cm ou mais e progredindo)', 'Infecção dentro do útero (corioamnionite)', 'Bebê morto ou em sofrimento, ou sangramento intenso', 'Cultura para estreptococo B negativa há menos de 5 semanas', 'Já recebeu ciclo de corticoide']} marcados={m} alternar={alternar} />
-      {s !== undefined && !r ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale de 22 semanas a 36 semanas e 6 dias, com 0 a 6 dias.</div></div> : null}
-      {m.has(1) || m.has(2) ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não segurar o parto. {m.has(1) ? 'Infecção: antibiótico de amplo espectro e resolver a gestação.' : 'Estabilizar e chamar o obstetra. O corticoide não pode atrasar o parto.'}</div></div> : null}
+      {s !== undefined && !r ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Vale de 22 semanas a 36 semanas e 6 dias, com 0 a 6 dias.</div></div> : null}
+      {m.has(1) || m.has(2) ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Não segurar o parto. {m.has(1) ? 'Infecção: antibiótico de amplo espectro e resolver a gestação.' : 'Estabilizar e chamar o obstetra. O corticoide não pode atrasar o parto.'}</div></div> : null}
       {r ? (
         <div aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {linhas.map(([nome, ind, texto]) => (
@@ -4021,7 +4021,7 @@ function SangramentoGestacao() {
   return (
     <>
       <h2 className="titulo-secao">Sangramento no início da gestação</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Antes de tudo: pulso e pressão. Gravidez com útero vazio no ultrassom é ectópica até prova em contrário. Pedir sempre tipo sanguíneo e Rh.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Antes de tudo: pulso e pressão. Gravidez com útero vazio no ultrassom é ectópica até prova em contrário. Pedir sempre tipo sanguíneo e Rh.</div></div>
       <Opcoes titulo="O que encontrou" opcoes={FORMAS_SANGRAMENTO.map((x) => x.quadro)} valor={f} onChange={setF} />
       {r ? (
         <div className={`resultado ${r.grave ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
@@ -4132,7 +4132,7 @@ function BolsaRota() {
   return (
     <>
       <h2 className="titulo-secao">Bolsa rota antes do parto</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Abaixo de 37 semanas, não fazer toque vaginal. Confirmar com exame especular.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Abaixo de 37 semanas, não fazer toque vaginal. Confirmar com exame especular.</div></div>
       <div className="grade-2">
         <Campo rotulo="Idade gestacional" valor={sem} onChange={setSem} unidade="semanas" />
         <Campo rotulo="Mais" valor={dia} onChange={setDia} unidade="dias" />
@@ -4141,7 +4141,7 @@ function BolsaRota() {
       <Checklist itens={CORIO_ITENS} marcados={c} alternar={altC} />
       <div className="rotulo">E também</div>
       <Checklist itens={['Bebê em sofrimento ou descolamento de placenta', 'Em trabalho de parto, nascendo nas próximas horas', 'Já recebeu ciclo de corticoide']} marcados={m} alternar={alternar} />
-      {s !== undefined && !r ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale de 16 a 42 semanas, com 0 a 6 dias.</div></div> : null}
+      {s !== undefined && !r ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Vale de 16 a 42 semanas, com 0 a 6 dias.</div></div> : null}
       {infeccao ? (
         <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">Corioamnionite: tratar e resolver</div>
@@ -4230,7 +4230,7 @@ function Bronquiolite() {
             {r.taquipneia ? <span>• Respiração rápida para a idade (limite de {limiteTaquipneia(num(idade)!)} por minuto).</span> : null}
           </div>
         </div>
-      ) : idade !== '' && sat !== '' ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale para menores de 24 meses. Conferir idade, saturação e respiração.</div></div> : null}
+      ) : idade !== '' && sat !== '' ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Vale para menores de 24 meses. Conferir idade, saturação e respiração.</div></div> : null}
       {af ? (
         <section className="cartao" style={{ gap: 4 }}>
           <b>Alto fluxo: começar com {af.inicial} L/min</b>
@@ -4266,10 +4266,10 @@ function Crupe() {
   return (
     <>
       <h2 className="titulo-secao">Crupe (laringite viral)</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Baba, toxemia ou dor forte para engolir: pensar em epiglotite. Não forçar o exame da garganta nem deitar a criança. <Link to="/plantao/garganta-grave" style={{ color: 'inherit' }}>Ver garganta grave</Link>.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Baba, toxemia ou dor forte para engolir: pensar em epiglotite. Não forçar o exame da garganta nem deitar a criança. <Link to="/plantao/garganta-grave" style={{ color: 'inherit' }}>Ver garganta grave</Link>.</div></div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       <Opcoes titulo="Como está" opcoes={CRUPE_NIVEIS.map((x) => x.quadro)} valor={n} onChange={setN} />
-      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale de 3 a 60 kg.</div></div> : null}
+      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Vale de 3 a 60 kg.</div></div> : null}
       {c ? (
         <div className={`resultado ${COR_RES[c.nivel]}`} aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">{c.nome}</div>
@@ -4371,9 +4371,9 @@ function ConvulsaoFebril() {
   return (
     <>
       <h2 className="titulo-secao">Convulsão na criança com febre</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>De lado, nada na boca, oxigênio, glicemia e relógio. Até 5 minutos, quase todas param sozinhas. Chegou convulsionando: já passou de 5.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>De lado, nada na boca, oxigênio, glicemia e relógio. Até 5 minutos, quase todas param sozinhas. Chegou convulsionando: já passou de 5.</div></div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
-      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale de 3 a 60 kg.</div></div> : null}
+      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Vale de 3 a 60 kg.</div></div> : null}
       <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
         <div className="resultado-rotulo">Passou de 5 minutos: um destes</div>
         <div style={ESTILO_LINHAS}>
@@ -4493,7 +4493,7 @@ function PneumoniaCrianca() {
             {r.conduta === 'sem-criterio' ? <span>Limite para a idade: {r.limite} por minuto. Pensar em resfriado ou bronquite. Reavaliar se piorar.</span> : null}
           </div>
         </div>
-      ) : idade !== '' && fr !== '' ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale para menores de 5 anos. Conferir idade, respiração e saturação.</div></div> : null}
+      ) : idade !== '' && fr !== '' ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Vale para menores de 5 anos. Conferir idade, respiração e saturação.</div></div> : null}
       <ul>
         <li>Chiado em menor de 2 anos com coriza: pensar em bronquiolite antes.</li>
         <li>Contar a respiração por 1 minuto inteiro, sem choro e sem febre.</li>
@@ -4525,7 +4525,7 @@ function Ictericia() {
         <Campo rotulo="Bilirrubina total" valor={bt} onChange={setBt} unidade="mg/dL" />
       </div>
       <Checklist itens={['Doença hemolítica, G-6-PD, asfixia, letargia, temperatura instável, sepse, acidose ou albumina abaixo de 3', 'Sinal de lesão no cérebro: letargia, choro agudo, corpo arqueado, não mama', 'Bilirrubina direta acima de 1, xixi escuro ou cocô branco']} marcados={m} alternar={alternar} />
-      {direta ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Colestase é sempre doença. Ultrassom e gastro pediátrico com urgência: atresia de vias biliares se opera antes de 6 semanas de vida.</div></div> : null}
+      {direta ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Colestase é sempre doença. Ultrassom e gastro pediátrico com urgência: atresia de vias biliares se opera antes de 6 semanas de vida.</div></div> : null}
       {r || enc ? (
         <div className={`resultado ${nivel}`} aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">{enc || r?.conduta === 'exsanguineo-ja' ? 'Exsanguineotransfusão imediata' : r?.conduta === 'exsanguineo' ? 'Nível de exsanguineotransfusão' : r?.conduta === 'fototerapia' ? 'Indicar fototerapia' : 'Abaixo do limite de fototerapia'}</div>
@@ -4538,7 +4538,7 @@ function Ictericia() {
             {r?.conduta === 'observar' && !enc ? <span>• Ver de novo em 24 a 48 horas, com peso e mamada.</span> : null}
           </div>
         </div>
-      ) : horas !== '' && bt !== '' && ig !== null ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A tabela vai até 7 dias (168 horas). Usar horas de vida, não dias.</div></div> : null}
+      ) : horas !== '' && bt !== '' && ig !== null ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>A tabela vai até 7 dias (168 horas). Usar horas de vida, não dias.</div></div> : null}
       <div className="rotulo">Fototerapia</div>
       <ul>
         <li>Olhos cobertos, fralda pequena, aparelho a até 30 cm. Temperatura a cada 3 horas e peso todo dia. Parar para mamar.</li>
@@ -4591,7 +4591,7 @@ function ReanimacaoNeonatal() {
         </div>
       ) : null}
       <Campo rotulo="Peso estimado" valor={peso} onChange={setPeso} unidade="kg" />
-      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Peso em kg, de 1,5 a 6. Exemplo: 3,2.</div></div> : null}
+      {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Peso em kg, de 1,5 a 6. Exemplo: 3,2.</div></div> : null}
       {d ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
           <div className="resultado-rotulo">Deixar pronto</div>
@@ -4818,7 +4818,7 @@ function Trauma() {
   return (
     <>
       <h2 className="titulo-secao">Trauma: atendimento inicial (xABCDE)</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Achou um problema que mata, trate antes de passar para a letra seguinte. Piorou: volte para o x.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Achou um problema que mata, trate antes de passar para a letra seguinte. Piorou: volte para o x.</div></div>
       <div className="grade-2">
         <Campo rotulo="Pulso" valor={fc} onChange={setFc} unidade="bpm" />
         <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
@@ -4991,7 +4991,7 @@ function Queimadura() {
   return (
     <>
       <h2 className="titulo-secao">Queimadura</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Rouquidão, fuligem, rosto queimado ou fogo em lugar fechado: oxigênio a 100% e intubar cedo, antes de inchar.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Rouquidão, fuligem, rosto queimado ou fogo em lugar fechado: oxigênio a 100% e intubar cedo, antes de inchar.</div></div>
       <Opcoes titulo="Paciente" opcoes={['Adulto até 50 anos', 'Mais de 50 anos', 'Criança']} valor={quem} onChange={setQuem} />
       <div className="grade-2">
         <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
@@ -5059,7 +5059,7 @@ function Sutura() {
   return (
     <>
       <h2 className="titulo-secao">Sutura</h2>
-      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Testar sensibilidade, tendão e pulso antes de anestesiar. Aspirar antes de injetar.</div></div>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Testar sensibilidade, tendão e pulso antes de anestesiar. Aspirar antes de injetar.</div></div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       {d ? (
         <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
@@ -5345,8 +5345,8 @@ function Luxacao() {
         </>
       ) : onde === 1 ? (
         <>
-          <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>De 1 a 4 anos, puxada pela mão, braço parado e virado para dentro, sem inchaço. Pode reduzir sem raio-X e sem anestesia.</div></div>
-          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Inchado, roxo, torto, caiu ou ninguém viu: raio-X antes. Febre: pensar em infecção.</div></div>
+          <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div>De 1 a 4 anos, puxada pela mão, braço parado e virado para dentro, sem inchaço. Pode reduzir sem raio-X e sem anestesia.</div></div>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Inchado, roxo, torto, caiu ou ninguém viu: raio-X antes. Febre: pensar em infecção.</div></div>
           <div className="rotulo">Hiperpronação (funciona mais na 1ª vez)</div>
           <ul>
             <li>Criança no colo. Segurar o cotovelo dobrado a 90 graus, com o polegar na cabeça do rádio (lado de fora).</li>
@@ -5512,7 +5512,7 @@ function Engasgo() {
       <Opcoes titulo="O que aconteceu" opcoes={['Engasgou agora', 'Engoliu um objeto', 'Objeto no ouvido', 'Objeto no nariz', 'Engasgou, melhorou, mas tosse ou chia']} valor={q} onChange={setQ} />
       {q === 0 ? (
         <>
-          <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>Tosse forte, chora ou fala: não mexer. Mandar tossir e ficar junto.</div></div>
+          <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div>Tosse forte, chora ou fala: não mexer. Mandar tossir e ficar junto.</div></div>
           <Opcoes titulo="Não tosse, não fala ou está ficando roxo. Quem é" opcoes={['Menos de 1 ano', '1 ano ou mais, e adulto', 'Fim da gravidez, ou não dá para abraçar a barriga']} valor={idade} onChange={setIdade} />
           {idade !== null ? (
             <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
@@ -5548,7 +5548,7 @@ function Engasgo() {
         </>
       ) : q === 1 ? (
         <>
-          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Raio-X de frente e de lado, do pescoço ao abdome. Não provocar vômito.</div></div>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Raio-X de frente e de lado, do pescoço ao abdome. Não provocar vômito.</div></div>
           <Opcoes titulo="O quê" opcoes={['Bateria (pilha botão)', 'Moeda ou objeto liso', 'Ímã', 'Pontudo ou cortante', 'Carne ou comida presa']} valor={obj} onChange={setObj} />
           {obj !== null ? (
             <div className={`resultado ${obj === 1 ? 'r-intermediario' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
@@ -5703,7 +5703,7 @@ function GargantaGrave() {
               )}
             </div>
           </div>
-          {peso !== '' && !c ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Conferir o peso: vale de 3 a 250 kg.</div></div> : null}
+          {peso !== '' && !c ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Conferir o peso: vale de 3 a 250 kg.</div></div> : null}
         </>
       ) : null}
       {q === 0 ? (
@@ -5802,7 +5802,7 @@ function VertigemAguda() {
       <Opcoes titulo="Como é a vertigem" opcoes={['Não para há horas ou dias, piora ao mexer a cabeça', 'Dura segundos, só ao virar na cama ou olhar para cima', 'Vem em crises de minutos a horas, sem gatilho']} valor={tipo} onChange={setTipo} />
       {tipo === 0 ? (
         <>
-          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>HINTS: só com vertigem que não parou e nistagmo. Precisa de treino.</div></div>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>HINTS: só com vertigem que não parou e nistagmo. Precisa de treino.</div></div>
           <Opcoes titulo="1. Impulso da cabeça: olhar seu nariz e girar rápido e pouco" opcoes={HINTS_IMPULSO} valor={i} onChange={setI} />
           <Opcoes titulo="2. Nistagmo ao olhar para os lados" opcoes={HINTS_NISTAGMO} valor={n} onChange={setN} />
           <Opcoes titulo="3. Tampar um olho e depois o outro" opcoes={HINTS_DESVIO} valor={d} onChange={setD} />
@@ -5981,7 +5981,7 @@ function ReacaoGraveRemedio() {
       {t === 'ssj' ? (
         <>
           <Campo rotulo="Pele descolada ou que descola (palma da mão = 1%)" valor={pct} onChange={setPct} unidade="%" />
-          {pct !== '' && !cls ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>De 1 a 100%. Não contar a pele só vermelha.</div></div> : null}
+          {pct !== '' && !cls ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>De 1 a 100%. Não contar a pele só vermelha.</div></div> : null}
           <div className="rotulo">SCORTEN (primeiras 24 horas e no 3º dia)</div>
           <Checklist itens={SCORTEN} marcados={s} alternar={altS} />
           {cls ? (
@@ -6004,7 +6004,7 @@ export function Plantao() {
   return (
     <>
       <header className="hero hero-plantao">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="hero-titulo">
           <Link to="/" className="voltar" aria-label="Voltar" style={{ background: 'rgba(255,255,255,0.18)', border: 0 }}>
             <IconeVoltar cor="#fff" />
           </Link>

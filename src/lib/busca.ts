@@ -1,4 +1,5 @@
 import { medicamentos } from '../data/medicamentos'
+import { marcasDe } from '../data/marcas'
 import { modelos } from '../data/documentos'
 import { flashcards } from '../data/flashcards'
 import { folhetos } from '../data/folhetos'
@@ -130,6 +131,10 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Drogas em bomba: noradrenalina, dobutamina, sedação', tipo: 'Plantão · Emergência', rota: '/plantao/drogas-bomba', termos: 'noradrenalina norepinefrina adrenalina vasopressina dobutamina dopamina milrinona nitroglicerina tridil nitroprussiato nipride fentanil midazolam propofol precedex dexmedetomidina droga vasoativa dva diluicao bomba ml/h choque' },
   { titulo: 'Colar exames e receber padronizado', tipo: 'Ferramenta', rota: '/exames', termos: 'exames laboratorio laudo colar padronizar hemograma evolucao organizar resultado copiar' },
   { titulo: 'Ajuste de dose pelo rim na receita', tipo: 'Ferramenta', rota: '/prescricao', termos: 'rim renal clearance creatinina insuficiencia renal dose ajuste cockcroft drc receita' },
+  { titulo: 'Receita por doença: remédios, orientações e sinais de alarme', tipo: 'Ferramenta', rota: '/prescricao', termos: 'receita pronta alta doenca cid montar prescricao orientacoes sinais de alarme retorno' },
+  { titulo: 'Interações, alergia e ajuste pelo fígado na receita', tipo: 'Ferramenta', rota: '/prescricao', termos: 'interacao medicamentosa interacoes alergia penicilina dipirona aine sulfa figado hepatico child pugh cirrose dose' },
+  { titulo: 'Escrever prontuário: texto livre em termos médicos', tipo: 'Ferramenta', rota: '/texto', termos: 'texto livre prontuario evolucao anamnese exame fisico conduta sinais vitais ditar ditado transcrever siglas termos medicos soap' },
+  { titulo: 'Gasometria interpretada', tipo: 'Calculadora', rota: '/calculadoras/gasometria', termos: 'gasometria arterial ph pco2 bicarbonato acidose alcalose winter anion gap hiato anionico delta compensacao acido base' },
   { titulo: 'Medidas não farmacológicas para a receita', tipo: 'Prescrição', rota: '/prescricao', termos: 'medidas nao farmacologicas orientacoes estilo de vida dieta dash sal exercicio repouso compressa banho de assento pressao alta diabetes' },
   { titulo: 'Pergunte à IA', tipo: 'Ferramenta', rota: '/perguntar', termos: 'inteligencia artificial ia chat perguntar pergunta duvida assistente busca' },
   { titulo: 'Anamnese guiada', tipo: 'Ferramenta', rota: '/anamnese', termos: 'anamnese historia clinica hda queixa principal roteiro perguntas prontuario semiologia' },
@@ -170,7 +175,7 @@ export const INDICE: ResultadoBusca[] = [
   ...condicoes.map((c) => ({ titulo: c.nome, tipo: 'Doença · resumo de manejo', rota: `/doencas/${c.id}`, termos: `${c.resumo} ${c.secoes.map((x) => x.titulo).join(' ')} ${(CID_CONDICOES[c.id]?.cid10 ?? []).join(' ')} ${(CID_CONDICOES[c.id]?.cid11 ?? []).map((x) => x.codigo).join(' ')}` })),
   { titulo: 'Busca de CID-10 e CID-11', tipo: 'Consulta', rota: '/cid', termos: 'cid cid10 cid-10 cid11 cid-11 codigo doenca classificacao internacional datasus diagnostico' },
   ...referencias.filter((r) => r.area).map((r) => ({ titulo: r.titulo, tipo: `Diretriz · ${r.area}`, rota: '/diretrizes', termos: `${r.orgao} ${r.ano} diretriz` })),
-  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe}` })),
+  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe} ${marcasDe(m.id).join(' ')}` })),
   ...textos.map((t) => ({ titulo: t.nome, tipo: `Modelo · ${t.area}`, rota: `/documentos/texto/${t.id}`, termos: `${t.descricao} modelo evolucao anamnese texto prontuario` })),
   ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: d.descricao })),
   ...folhetos.map((f) => ({ titulo: f.titulo, tipo: 'Paciente', rota: `/paciente/${f.id}`, termos: f.subtitulo + ' orientacao paciente folheto' })),
@@ -193,4 +198,17 @@ export function buscar(consulta: string, limite = 12): ResultadoBusca[] {
     .sort((a, b) => b.pontos - a.pontos)
     .slice(0, limite)
     .map((x) => x.r)
+}
+
+const VAZIAS = new Set('a o as os um uma de da do das dos na no nas nos em e ou que qual quais quando como quanto quanta por pra para com sem se eu ele ela meu minha seu sua tem ter tenho posso pode devo deve fazer faco faz usar uso dar dou ser esta estou foi sao mais menos muito melhor tratar tratamento remedio remedios dose doses paciente pacientes caso sobre ao aos'.split(' '))
+/** Pergunta escrita como se fala: basta parte das palavras. Mostra o que o app tem, com ou sem IA. */
+export function buscarPergunta(pergunta: string, limite = 6): ResultadoBusca[] {
+  const palavras = [...new Set(normalizar(pergunta).replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((p) => p.length > 2 && !VAZIAS.has(p)))]
+  if (!palavras.length) return []
+  return INDICE.filter((r) => !r.tipo.startsWith('Diretriz') && !r.tipo.startsWith('Cartão')).map((r) => {
+    const titulo = normalizar(r.titulo), alvo = ` ${titulo} ${normalizar(r.termos)}`
+    // Raiz da palavra: "internar" acha "internação".
+    const pontos = palavras.reduce((s, p) => { const raiz = p.length > 7 ? p.slice(0, 7) : p; return s + (titulo.includes(raiz) ? 3 : alvo.includes(raiz) ? 1 : 0) }, 0)
+    return { r, pontos }
+  }).filter((x) => x.pontos >= Math.min(3, palavras.length)).sort((a, b) => b.pontos - a.pontos).slice(0, limite).map((x) => x.r)
 }

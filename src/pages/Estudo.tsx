@@ -57,7 +57,7 @@ function Revisao() {
   return (
     <>
       <div className="grade-3">
-        <div className="cartao" style={{ background: '#1F4D3A', color: '#FAF6EE', padding: 12, gap: 2 }}>
+        <div className="cartao" style={{ background: 'var(--verde)', color: 'var(--papel)', padding: 12, gap: 2 }}>
           <div className="numero">{fila.length}</div><div style={{ fontSize: 'var(--fs-xs)' }}>para hoje</div>
         </div>
         <div className="cartao" style={{ padding: 12, gap: 2 }}>
@@ -70,7 +70,7 @@ function Revisao() {
 
       {card ? (
         <article className="flash">
-          <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: '#D7262E', letterSpacing: 1, textTransform: 'uppercase' }}>{card.tema}{card.proprio ? ' · meu cartão' : ''}</div>
+          <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: 'var(--vermelho-escuro)', letterSpacing: 1, textTransform: 'uppercase' }}>{card.tema}{card.proprio ? ' · meu cartão' : ''}</div>
           <h2>{card.pergunta}</h2>
           {virada ? (
             <>
@@ -80,7 +80,7 @@ function Revisao() {
               </div>
               <div className="grade-2" style={{ gap: 8 }}>
                 {ROTULOS_RESPOSTA.map((r, i) => (
-                  <button key={r} className="botao" onClick={() => avaliar(i as Resposta)} style={i === 0 ? { border: '1px solid #D7262E', background: '#fff', color: '#A3141B' } : i === 2 ? { border: 0, background: '#1F4D3A', color: '#FAF6EE' } : { border: '1px solid #DCD3C2', background: '#fff', color: '#1A1A17' }}>{r}</button>
+                  <button key={r} className="botao" onClick={() => avaliar(i as Resposta)} style={i === 0 ? { border: '1px solid var(--vermelho)', background: 'var(--branco)', color: 'var(--vermelho-escuro)' } : i === 2 ? { border: 0, background: 'var(--verde)', color: 'var(--papel)' } : { border: '1px solid var(--borda-forte)', background: '#fff', color: '#1A1A17' }}>{r}</button>
                 ))}
               </div>
             </>
@@ -89,7 +89,7 @@ function Revisao() {
           )}
         </article>
       ) : (
-        <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div><b>Revisão do dia concluída.</b> Os próximos cartões aparecem nos dias certos para fixar a memória.</div></div>
+        <div className="aviso aviso-verde"><IconeCheck cor="var(--verde)" /><div><b>Revisão do dia concluída.</b> Os próximos cartões aparecem nos dias certos para fixar a memória.</div></div>
       )}
 
       <details className="cartao" style={{ display: 'block' }}>
@@ -138,7 +138,7 @@ function Logbook() {
   return (
     <>
       <div className="grade-3">
-        <div className="cartao" style={{ background: '#1F4D3A', color: '#FAF6EE', padding: 12, gap: 2 }}><div className="numero">{casos}</div><div style={{ fontSize: 'var(--fs-xs)' }}>casos</div></div>
+        <div className="cartao" style={{ background: 'var(--verde)', color: 'var(--papel)', padding: 12, gap: 2 }}><div className="numero">{casos}</div><div style={{ fontSize: 'var(--fs-xs)' }}>casos</div></div>
         <div className="cartao" style={{ padding: 12, gap: 2 }}><div className="numero">{registros.length - casos}</div><div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>procedimentos</div></div>
         <div className="cartao" style={{ padding: 12, gap: 2 }}><div className="numero">{new Set(registros.map((r) => r.dados.rodizio)).size}</div><div style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>rodízios</div></div>
       </div>
@@ -147,7 +147,7 @@ function Logbook() {
         <button className="botao botao-primario" onClick={() => setAberto(true)}>+ Registrar caso ou procedimento</button>
       ) : (
         <section className="cartao" style={{ gap: 10 }}>
-          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Nunca registre nome, iniciais, data de nascimento, prontuário, leito, CPF ou telefone. Descreva o caso pelo que ele ensinou.</div></div>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Nunca registre nome, iniciais, data de nascimento, prontuário, leito, CPF ou telefone. Descreva o caso pelo que ele ensinou.</div></div>
           <div className="abas" role="tablist" aria-label="Tipo">
             {(['Caso', 'Procedimento'] as const).map((t) => <button key={t} role="tab" aria-selected={f.tipo === t} onClick={() => setF({ ...f, tipo: t })}>{t}</button>)}
           </div>
@@ -166,7 +166,7 @@ function Logbook() {
           <input className="campo" placeholder="Pergunta" value={cartao.pergunta} onChange={(e) => setCartao({ ...cartao, pergunta: e.target.value })} />
           <input className="campo" placeholder="Resposta" value={cartao.resposta} onChange={(e) => setCartao({ ...cartao, resposta: e.target.value })} />
           {achados.length ? (
-            <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="#A3141B" /><div><b>Pode identificar o paciente:</b> {achados.map((a) => `${a.tipo} ("${a.trecho}")`).join('; ')}. Remova antes de salvar.</div></div>
+            <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div><b>Pode identificar o paciente:</b> {achados.map((a) => `${a.tipo} ("${a.trecho}")`).join('; ')}. Remova antes de salvar.</div></div>
           ) : null}
           <label style={{ display: 'flex', gap: 10, alignItems: 'center', minHeight: 44, fontSize: 14 }}><input type="checkbox" style={{ width: 22, height: 22 }} checked={confirmado} onChange={(e) => setConfirmado(e.target.checked)} /> Revisei: este registro não identifica o paciente.</label>
           <div style={{ display: 'flex', gap: 10 }}>
@@ -185,10 +185,10 @@ function Logbook() {
             <div key={r.id} className="lista-linha" style={{ flexDirection: 'column', gap: 4 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <b style={{ fontSize: 14.5 }}>{r.dados.titulo}</b>
-                <button className="botao-link" style={{ color: '#A3141B', fontSize: 'var(--fs-sm)' }} onClick={() => apagar('logbook', r.id)}>Apagar</button>
+                <button className="botao-link" style={{ color: 'var(--vermelho-escuro)', fontSize: 'var(--fs-sm)' }} onClick={() => apagar('logbook', r.id)}>Apagar</button>
               </div>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>{r.dados.tipo} · {r.dados.rodizio} · {r.dados.data.split('-').reverse().join('/')}{r.dados.tipo === 'Procedimento' ? (r.dados.supervisionado ? ' · supervisionado' : ' · sem supervisão') : ''}</span>
-              {r.dados.aprendizado ? <span style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>{r.dados.aprendizado}</span> : null}
+              {r.dados.aprendizado ? <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-corpo)' }}>{r.dados.aprendizado}</span> : null}
             </div>
           ))}
         </div>
@@ -223,7 +223,7 @@ function Questoes() {
         {['Todos', ...TEMAS].map((t) => <button key={t} className="chip" aria-pressed={tema === t} onClick={() => { setTema(t); setI(0); setEscolha(null) }}>{t}</button>)}
       </div>
       <article className="flash">
-        <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: '#D7262E', letterSpacing: 1, textTransform: 'uppercase' }}>{q.tema} · {(i % pool.length) + 1}/{pool.length}</div>
+        <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: 'var(--vermelho-escuro)', letterSpacing: 1, textTransform: 'uppercase' }}>{q.tema} · {(i % pool.length) + 1}/{pool.length}</div>
         <h2 style={{ fontSize: 18 }}>{q.enunciado}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {q.alternativas.map((a, idx) => {
@@ -231,7 +231,7 @@ function Questoes() {
             const errado = escolha === idx && idx !== q.correta
             return (
               <button key={a} className="criterio" onClick={() => responderQ(idx)} aria-pressed={escolha === idx}
-                style={certo ? { background: '#1F4D3A', color: '#FAF6EE', borderColor: '#1F4D3A' } : errado ? { background: '#FBE3E4', color: '#7A0F14', borderColor: '#D7262E' } : undefined}>
+                style={certo ? { background: 'var(--verde)', color: 'var(--papel)', borderColor: 'var(--verde)' } : errado ? { background: 'var(--erro-fundo)', color: 'var(--erro)', borderColor: '#D7262E' } : undefined}>
                 <span className="letra">{'ABCD'[idx]}</span>
                 <span style={{ flex: 1, fontSize: 14 }}>{a}</span>
               </button>
@@ -241,7 +241,7 @@ function Questoes() {
         {escolha !== null ? (
           <>
             <div className={`aviso ${escolha === q.correta ? 'aviso-verde' : 'aviso-vermelho'}`}>
-              {escolha === q.correta ? <IconeCheck cor="#1F4D3A" /> : <IconeAlerta cor="#A3141B" />}
+              {escolha === q.correta ? <IconeCheck cor="var(--verde)" /> : <IconeAlerta cor="var(--vermelho-escuro)" />}
               <div><b>{escolha === q.correta ? 'Correto.' : `Resposta: ${'ABCD'[q.correta]}.`}</b> {q.comentario}</div>
             </div>
             <Fonte id={q.referencia} />
@@ -257,7 +257,7 @@ function Questoes() {
             return (
               <div key={d.tema} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}><span>{d.tema}</span><b>{pct}% ({d.acertos}/{d.total})</b></div>
-                <div style={{ height: 8, borderRadius: 4, background: '#EFE8DA' }}><div style={{ height: 8, borderRadius: 4, width: `${pct}%`, background: pct >= 70 ? '#1F4D3A' : pct >= 50 ? '#F2B21B' : '#D7262E' }} /></div>
+                <div style={{ height: 8, borderRadius: 4, background: 'var(--divisor)' }}><div style={{ height: 8, borderRadius: 4, width: `${pct}%`, background: pct >= 70 ? 'var(--verde)' : pct >= 50 ? '#F2B21B' : '#D7262E' }} /></div>
               </div>
             )
           })}
