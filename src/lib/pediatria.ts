@@ -109,3 +109,121 @@ export function dosesCrupe(pesoKg: number | undefined) {
     prednisolonaMg: [r1(Math.min(pesoKg, 60)), r1(Math.min(2 * pesoKg, 60))] as const,
   }
 }
+
+const arred = (n: number) => Math.round(n * 10) / 10
+
+// ---------- Diarreia: planos A, B e C (Ministério da Saúde, 2023: "ms-diarreia-2023") ----------
+export const DESIDRATACAO_GRAVES = ['Letárgico, mole ou inconsciente', 'Não consegue beber', 'Pulso fraco ou ausente']
+export const DESIDRATACAO_SINAIS = ['Irritado, inquieto', 'Olhos fundos', 'Com sede, bebe com avidez', 'Chora sem lágrimas', 'Boca seca', 'Prega da barriga volta devagar']
+
+/** Dois sinais ou mais: B. Dois ou mais, com um dos graves: C. Um grave sozinho: C por segurança (na dúvida, o pior cenário). */
+export function planoHidratacao(graves: number, sinais: number): { plano: 'A' | 'B' | 'C'; duvida: boolean } {
+  const total = graves + sinais
+  if (graves > 0) return { plano: 'C', duvida: total < 2 }
+  return { plano: total >= 2 ? 'B' : 'A', duvida: false }
+}
+
+export function volumesHidratacao(pesoKg: number | undefined, idadeMeses: number | undefined, cautela: boolean) {
+  if (pesoKg === undefined || idadeMeses === undefined || !(pesoKg >= 2 && pesoKg <= 120) || !(idadeMeses >= 0 && idadeMeses <= 1200)) return null
+  const manutencao = Math.min(pesoKg <= 10 ? pesoKg * 100 : pesoKg <= 20 ? 1000 + (pesoKg - 10) * 50 : 1500 + (pesoKg - 20) * 20, 2000)
+  const r = Math.round
+  return {
+    planoA: idadeMeses < 12 ? '50 a 100 mL' : idadeMeses <= 120 ? '100 a 200 mL' : 'quanto aceitar',
+    zincoMg: idadeMeses <= 6 ? 10 : idadeMeses < 60 ? 20 : null,
+    planoB: [r(pesoKg * 50), r(pesoKg * 100)] as const,
+    ondansetronaMg: idadeMeses < 6 ? null : idadeMeses <= 24 ? 2 : idadeMeses <= 120 && pesoKg <= 30 ? 4 : 8,
+    planoC: cautela
+      ? [{ ml: r(pesoKg * 10), tempo: 'e reavaliar antes de repetir' }]
+      : idadeMeses < 12
+        ? [{ ml: r(pesoKg * 30), tempo: 'em 1 hora' }, { ml: r(pesoKg * 70), tempo: 'em 5 horas' }]
+        : [{ ml: r(pesoKg * 30), tempo: 'em 30 minutos' }, { ml: r(pesoKg * 70), tempo: 'em 2 horas e 30 minutos' }],
+    manutencaoMl: r(manutencao),
+    reposicaoMl: r(pesoKg * 50),
+    kclMl: arred(manutencao / 50),
+  }
+}
+
+// ---------- Convulsão na criança (Einstein: "einstein-crise-epileptica-pediatria") ----------
+export function dosesConvulsao(pesoKg: number | undefined) {
+  if (pesoKg === undefined || !(pesoKg >= 3 && pesoKg <= 60)) return null
+  const mgMl = (mg: number) => ({ mg: arred(mg), ml: Math.round(mg * 20) / 100 }) // midazolam e diazepam a 5 mg/mL
+  return {
+    midazolamIvIm: mgMl(Math.min(0.2 * pesoKg, 10)),
+    midazolamNasal: mgMl(Math.min(0.3 * pesoKg, 10)),
+    diazepamIv: mgMl(Math.min(0.2 * pesoKg, 10)),
+    diazepamRetal: [mgMl(Math.min(0.3 * pesoKg, 20)), mgMl(Math.min(0.5 * pesoKg, 20))] as const,
+    fenitoinaMg: Math.round(Math.min(20 * pesoKg, 1500)),
+    fenobarbitalMg: Math.round(20 * pesoKg),
+  }
+}
+
+// ---------- Icterícia neonatal, 35 semanas ou mais (SBP, 2021, Tabela 9: "sbp-hiperbilirrubinemia-2021") ----------
+/** [horas de vida, fototerapia 35-37 sem, fototerapia >=38, exsanguineo 35-37, exsanguineo >=38], em mg/dL. */
+export const LIMITES_BILIRRUBINA = [
+  [24, 8, 10, 15, 18],
+  [36, 9.5, 11.5, 16, 20],
+  [48, 11, 13, 17, 21],
+  [72, 13, 15, 18, 22],
+  [96, 14, 16, 20, 23],
+  [120, 15, 17, 21, 24],
+] as const
+
+/** Entre duas idades da tabela, usa a linha anterior (limite mais baixo, mais seguro). */
+export function avaliarIctericia(horas: number | undefined, bt: number | undefined, termo: boolean, risco: boolean) {
+  if (horas === undefined || bt === undefined || !(horas >= 0 && horas <= 168) || !(bt >= 0 && bt <= 60)) return null
+  const linha = [...LIMITES_BILIRRUBINA].reverse().find((l) => l[0] <= horas) ?? LIMITES_BILIRRUBINA[0]
+  const foto = linha[termo ? 2 : 1] - (risco ? 2 : 0)
+  const exsanguineo = linha[termo ? 4 : 3]
+  const conduta = bt >= exsanguineo + 5 ? ('exsanguineo-ja' as const) : bt >= exsanguineo ? ('exsanguineo' as const) : bt >= foto ? ('fototerapia' as const) : ('observar' as const)
+  return { foto, exsanguineo, conduta, precoce: horas < 24, investigar: horas < 36 || bt >= 12, redosar: bt > 25 ? '2 a 3' : bt >= 20 ? '3 a 4' : bt >= 17 ? '4 a 6' : null }
+}
+
+// ---------- Pneumonia de 0 a 5 anos (SBP, 2022: "sbp-pneumonia-2022") ----------
+export const PNEUMONIA_PERIGO = [
+  'Tiragem embaixo das costelas',
+  'Gemência, batimento de asa do nariz ou apneia',
+  'Não bebe, vomita tudo ou está desidratado',
+  'Sonolento ou com cara de doente',
+  'Derrame, abscesso ou falha do tratamento em casa',
+  'Doença de base: coração, pulmão, neurológica, desnutrição grave, imunodeficiência',
+]
+export function avaliarPneumonia(idadeMeses: number | undefined, fr: number | undefined, sat: number | undefined, perigos: number) {
+  if (idadeMeses === undefined || fr === undefined || !(idadeMeses >= 0 && idadeMeses < 60) || !(fr >= 10 && fr <= 150)) return null
+  if (sat !== undefined && !(sat >= 50 && sat <= 100)) return null
+  const limite = limiteTaquipneia(idadeMeses)
+  const rapida = fr >= limite
+  const internar = perigos > 0 || (sat !== undefined && sat < 92) || fr > (idadeMeses < 12 ? 70 : 50) || (idadeMeses < 2 && rapida)
+  return { limite, rapida, conduta: internar ? ('internar' as const) : rapida ? ('casa' as const) : ('sem-criterio' as const) }
+}
+
+export function dosesPneumonia(pesoKg: number | undefined) {
+  if (pesoKg === undefined || !(pesoKg >= 2 && pesoKg <= 40)) return null
+  const dia = Math.min(50 * pesoKg, 4000)
+  return {
+    amoxicilinaDia: Math.round(dia),
+    amoxicilina8h: Math.round(dia / 3),
+    amoxicilina12h: Math.round(dia / 2),
+    ampicilinaDose: Math.round(Math.min(50 * pesoKg, 2000)),
+    penicilinaDoseUi: Math.round((150000 * pesoKg) / 4 / 1000) * 1000,
+    gentamicinaDose: arred((7.5 * pesoKg) / 2),
+  }
+}
+
+// ---------- Febre sem foco (Einstein, 2022: "einstein-fssl-2022") ----------
+export const FEBRE_FAIXAS = ['Até 28 dias', '1 a 3 meses', '3 meses a 3 anos, vacina em dia', '3 meses a 3 anos, vacina atrasada ou sem cartão']
+export function febreSemFoco(faixa: number, doente: boolean, alterado: boolean) {
+  const exames = [
+    ['Hemograma, hemocultura, proteína C reativa e procalcitonina', 'Urina e urocultura por sonda', 'Líquor sempre', 'Raio-X de tórax e vírus respiratórios'],
+    ['Hemograma, hemocultura, proteína C reativa e procalcitonina', 'Urina e urocultura por sonda', 'Líquor: pesar, sobretudo abaixo de 2 meses', 'Vírus respiratórios; raio-X se tem sintoma respiratório'],
+    ['Urina e urocultura por sonda', 'Vírus respiratórios, se houver'],
+    ['Urina e urocultura por sonda', 'Hemograma e hemocultura', 'Vírus respiratórios, se houver'],
+  ][faixa]
+  if (!exames) return null
+  const conduta = doente ? ('sepse' as const) : faixa === 0 ? ('internar' as const) : alterado ? (faixa === 1 ? ('internar' as const) : ('oral' as const)) : ('observar' as const)
+  return { exames, conduta }
+}
+export function dosesFebre(pesoKg: number | undefined) {
+  if (pesoKg === undefined || !(pesoKg >= 2 && pesoKg <= 25)) return null
+  const r = Math.round
+  return { ceftriaxona: [r(50 * pesoKg), r(100 * pesoKg)] as const, cefotaxima: r(150 * pesoKg), ampicilina: r(200 * pesoKg), aciclovirDose: r(10 * pesoKg), cefuroxima: r(30 * pesoKg), amoxiClav: r(50 * pesoKg) }
+}

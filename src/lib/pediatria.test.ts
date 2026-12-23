@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { altoFluxo, ANTITERMICOS, avaliarBronquiolite, BVA_MODERADA, BVA_OUTROS, calcularAntitermico, dosesCrupe, limiteTaquipneia } from './pediatria'
+import { avaliarIctericia, avaliarPneumonia, dosesConvulsao, dosesFebre, dosesPneumonia, febreSemFoco, LIMITES_BILIRRUBINA, planoHidratacao, volumesHidratacao, altoFluxo, ANTITERMICOS, avaliarBronquiolite, BVA_MODERADA, BVA_OUTROS, calcularAntitermico, dosesCrupe, limiteTaquipneia } from './pediatria'
 import { classificarGad7 } from './rodizios'
 
 const a = (id: string) => ANTITERMICOS.find((x) => x.id === id)!
@@ -72,5 +72,86 @@ describe('crupe', () => {
     expect(dosesCrupe(8)).toMatchObject({ dexaMg: 4.8, dexaMl: 1.2, adrenalinaMl: 4 })
     expect(dosesCrupe(40)?.prednisolonaMg).toEqual([40, 60])
     expect(dosesCrupe(2)).toBeNull()
+  })
+})
+
+describe('diarreia: planos A, B e C', () => {
+  it('conta os sinais como no cartaz do Ministério', () => {
+    expect(planoHidratacao(0, 0)).toEqual({ plano: 'A', duvida: false })
+    expect(planoHidratacao(0, 1).plano).toBe('A')
+    expect(planoHidratacao(0, 2).plano).toBe('B')
+    expect(planoHidratacao(1, 1)).toEqual({ plano: 'C', duvida: false })
+    expect(planoHidratacao(1, 0)).toEqual({ plano: 'C', duvida: true })
+  })
+  it('volumes: 8 kg com 8 meses e 12 kg com 2 anos', () => {
+    const a = volumesHidratacao(8, 8, false)!
+    expect(a.planoB).toEqual([400, 800])
+    expect(a.planoC).toEqual([{ ml: 240, tempo: 'em 1 hora' }, { ml: 560, tempo: 'em 5 horas' }])
+    expect([a.manutencaoMl, a.reposicaoMl, a.kclMl, a.ondansetronaMg, a.zincoMg]).toEqual([800, 400, 16, 2, 20])
+    const b = volumesHidratacao(12, 30, false)!
+    expect(b.planoC).toEqual([{ ml: 360, tempo: 'em 30 minutos' }, { ml: 840, tempo: 'em 2 horas e 30 minutos' }])
+    expect([b.manutencaoMl, b.ondansetronaMg]).toEqual([1100, 4])
+    expect(volumesHidratacao(12, 12, false)!.planoC[0].tempo).toBe('em 30 minutos')
+  })
+  it('cardiopata ou recém-nascido: 10 mL/kg; manutenção no máximo 2.000 mL', () => {
+    expect(volumesHidratacao(3, 0, true)!.planoC).toEqual([{ ml: 30, tempo: 'e reavaliar antes de repetir' }])
+    expect(volumesHidratacao(3, 0, true)!.ondansetronaMg).toBeNull()
+    expect(volumesHidratacao(60, 240, false)!.manutencaoMl).toBe(2000)
+    expect(volumesHidratacao(1, 0, false)).toBeNull()
+  })
+})
+
+describe('convulsão', () => {
+  it('10 kg e tetos', () => {
+    expect(dosesConvulsao(10)).toEqual({ midazolamIvIm: { mg: 2, ml: 0.4 }, midazolamNasal: { mg: 3, ml: 0.6 }, diazepamIv: { mg: 2, ml: 0.4 }, diazepamRetal: [{ mg: 3, ml: 0.6 }, { mg: 5, ml: 1 }], fenitoinaMg: 200, fenobarbitalMg: 200 })
+    expect(dosesConvulsao(60)).toMatchObject({ midazolamIvIm: { mg: 10, ml: 2 }, midazolamNasal: { mg: 10, ml: 2 }, diazepamRetal: [{ mg: 18, ml: 3.6 }, { mg: 20, ml: 4 }], fenitoinaMg: 1200 })
+    expect(dosesConvulsao(3)?.midazolamIvIm).toEqual({ mg: 0.6, ml: 0.12 })
+    expect(dosesConvulsao(2)).toBeNull()
+  })
+})
+
+describe('icterícia neonatal (SBP, Tabela 9)', () => {
+  it('limites da tabela e idade intermediária usa a linha anterior', () => {
+    expect(LIMITES_BILIRRUBINA.map((l) => l[2])).toEqual([10, 11.5, 13, 15, 16, 17])
+    expect(avaliarIctericia(48, 13, true, false)).toMatchObject({ foto: 13, exsanguineo: 21, conduta: 'fototerapia' })
+    expect(avaliarIctericia(48, 12.9, true, false)?.conduta).toBe('observar')
+    expect(avaliarIctericia(60, 13, true, false)?.foto).toBe(13)
+    expect(avaliarIctericia(72, 13, false, false)).toMatchObject({ foto: 13, exsanguineo: 18, conduta: 'fototerapia' })
+  })
+  it('fator de risco baixa 2; exsanguíneo e imediata', () => {
+    expect(avaliarIctericia(48, 11, true, true)).toMatchObject({ foto: 11, conduta: 'fototerapia' })
+    expect(avaliarIctericia(48, 21, true, false)).toMatchObject({ conduta: 'exsanguineo', redosar: '3 a 4' })
+    expect(avaliarIctericia(48, 26, true, false)).toMatchObject({ conduta: 'exsanguineo-ja', redosar: '2 a 3' })
+    expect(avaliarIctericia(12, 7, true, false)).toMatchObject({ precoce: true, investigar: true, conduta: 'observar' })
+    expect(avaliarIctericia(200, 10, true, false)).toBeNull()
+  })
+})
+
+describe('pneumonia na criança', () => {
+  it('respiração rápida por idade e internação', () => {
+    expect(avaliarPneumonia(6, 50, 97, 0)).toMatchObject({ rapida: true, conduta: 'casa' })
+    expect(avaliarPneumonia(6, 49, 97, 0)?.conduta).toBe('sem-criterio')
+    expect(avaliarPneumonia(6, 55, 91, 0)?.conduta).toBe('internar')
+    expect(avaliarPneumonia(6, 71, 97, 0)?.conduta).toBe('internar')
+    expect(avaliarPneumonia(24, 51, 97, 0)?.conduta).toBe('internar')
+    expect(avaliarPneumonia(24, 45, undefined, 0)?.conduta).toBe('casa')
+    expect(avaliarPneumonia(1, 60, 98, 0)?.conduta).toBe('internar')
+    expect(avaliarPneumonia(24, 30, 98, 1)?.conduta).toBe('internar')
+    expect(avaliarPneumonia(60, 45, 98, 0)).toBeNull()
+  })
+  it('doses de 10 kg', () => {
+    expect(dosesPneumonia(10)).toEqual({ amoxicilinaDia: 500, amoxicilina8h: 167, amoxicilina12h: 250, ampicilinaDose: 500, penicilinaDoseUi: 375000, gentamicinaDose: 37.5 })
+  })
+})
+
+describe('febre sem foco', () => {
+  it('conduta por idade', () => {
+    expect(febreSemFoco(0, false, false)?.conduta).toBe('internar')
+    expect(febreSemFoco(1, false, false)?.conduta).toBe('observar')
+    expect(febreSemFoco(1, false, true)?.conduta).toBe('internar')
+    expect(febreSemFoco(2, false, true)?.conduta).toBe('oral')
+    expect(febreSemFoco(3, true, false)?.conduta).toBe('sepse')
+    expect(febreSemFoco(2, false, false)?.exames).toHaveLength(2)
+    expect(dosesFebre(5)).toMatchObject({ ceftriaxona: [250, 500], cefotaxima: 750, ampicilina: 1000, aciclovirDose: 50 })
   })
 })

@@ -289,6 +289,14 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'dermatite-seborreica': { cid10: ['L21.9', 'L21.0', 'L21.1'], cid11: [{ codigo: 'EA81', titulo: 'Dermatite seborreica e condições relacionadas' }] },
   'dermatite-contato': { cid10: ['L25.9', 'L23.9', 'L24.9', 'L30.1'], cid11: [{ codigo: 'EK00', titulo: 'Dermatite alérgica de contato' }, { codigo: 'EK02', titulo: 'Dermatites de contato por irritantes' }] },
   'picada-inseto': { cid10: ['L28.2', 'W57.0'], cid11: [{ codigo: 'EK50.0', titulo: 'Reações cutâneas de picadas de insetos' }] },
+  'febre-sem-foco': { cid10: ['R50.9'], cid11: [{ codigo: 'MG26', titulo: 'Febre de origem desconhecida ou de outra origem' }] },
+  'convulsao-febril': { cid10: ['R56.0'], cid11: [{ codigo: '8A63.0', titulo: 'Crise epiléptica febril' }] },
+  'pneumonia-crianca': { cid10: ['J18.9', 'J15.9'], cid11: [{ codigo: 'CA40', titulo: 'Pneumonia' }] },
+  'ictericia-neonatal': { cid10: ['P59.9', 'P59.0', 'P55.0'], cid11: [{ codigo: 'KA87', titulo: 'Hiperbilirrubinemia neonatal' }] },
+  'corrimento-gestacao': { cid10: ['O23.5', 'N76.0', 'B37.3'], cid11: [{ codigo: 'JA62.4', titulo: 'Infecções do trato genital na gravidez' }] },
+  'mastite': { cid10: ['O91.2', 'O91.1'], cid11: [{ codigo: 'JB45', titulo: 'Infecções mamárias associadas ao parto' }] },
+  'climaterio': { cid10: ['N95.1', 'N95.2'], cid11: [{ codigo: 'GA30.00', titulo: 'Estados da menopausa ou climatério feminino' }] },
+  'sop': { cid10: ['E28.2'], cid11: [{ codigo: '5A80.1', titulo: 'Síndrome dos ovários policísticos' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

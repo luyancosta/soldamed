@@ -947,6 +947,14 @@ export const condicoes: Condicao[] = [
     resumo: 'Avaliar o grau de desidratação e escolher o plano A, B ou C. Soro de reidratação oral e zinco são a base; antibiótico só na disenteria com comprometimento do estado geral.',
     secoes: [
       {
+        titulo: 'Qual plano',
+        itens: [
+          'Contar os sinais: irritado, olhos fundos, sede com avidez, sem lágrimas, boca seca, prega que volta devagar. Dois ou mais: plano B.',
+          'Dois ou mais, com pelo menos um destes: letárgico ou inconsciente, não consegue beber, pulso fraco. É plano C.',
+          'Na dúvida, usar o plano mais grave. Volumes pelo peso: tela do Plantão.',
+        ],
+      },
+      {
         titulo: 'Plano A (sem desidratação, em casa)',
         itens: [
           'Manter a alimentação e o aleitamento. SRO após cada evacuação: <1 ano 50–100 mL; 1–10 anos 100–200 mL; >10 anos o quanto aceitar.',
@@ -980,7 +988,7 @@ export const condicoes: Condicao[] = [
       },
     ],
     referencias: ['ms-diarreia-2023', 'sbp-diarreia-2023'],
-    ferramenta: { rota: '/calculadoras/hidratacao', nome: 'Calcular hidratação pediátrica' },
+    ferramenta: { rota: '/plantao/desidratacao', nome: 'Escolher o plano e calcular' },
   },
   {
     id: 'pre-eclampsia',
@@ -4636,6 +4644,345 @@ export const condicoes: Condicao[] = [
       },
     ],
     referencias: ['sbp-prurigo-2022', 'sbp-repelentes-2025'],
+  },
+  {
+    id: 'febre-sem-foco',
+    nome: 'Febre sem foco na criança (até 3 anos)',
+    sistema: 'pediatria',
+    resumo: 'Febre há menos de 7 dias, exame normal. Quem decide é a idade: recém-nascido interna sempre; de 1 a 3 meses, exames; de 3 meses a 3 anos com 39 °C ou mais, urina. Com cara de doente, em qualquer idade, é sepse.',
+    secoes: [
+      {
+        titulo: 'Antes de chamar de sem foco',
+        itens: [
+          'Tirar toda a roupa. Ver ouvido, garganta, pele, pescoço, moleira, juntas e barriga.',
+          'Cartão de vacina na mão: pneumococo, meningococo e Haemophilus.',
+          'Conferir se está bem: olha, mama, chora forte, perfusão boa.',
+        ],
+      },
+      {
+        titulo: 'Por idade',
+        itens: [
+          'Até 28 dias: internar, exames com líquor e antibiótico na veia.',
+          '1 a 3 meses: hemograma, hemocultura, proteína C reativa, procalcitonina, urina e urocultura. Alterado: internar. Líquor: pesar, sobretudo abaixo de 2 meses.',
+          '3 a 36 meses com 39 °C ou mais: urina e urocultura por sonda. Vacina incompleta: somar hemograma e hemocultura.',
+          'Doses por peso: tela do Plantão.',
+        ],
+      },
+      {
+        titulo: 'Em casa',
+        itens: [
+          'Só se está bem, com exames bons e família que volta. Reavaliar todo dia até sair a cultura.',
+          'Antitérmico é para conforto, não para zerar a febre.',
+        ],
+      },
+      {
+        titulo: 'Voltar na hora',
+        itens: [
+          'Moleza, gemência, não mama, manchas roxas, falta de ar, convulsão, vômito sem parar ou febre por mais de 3 dias.',
+        ],
+      },
+    ],
+    referencias: ['einstein-fssl-2022', 'sbp-febre-2025'],
+    ferramenta: { rota: '/plantao/febre-sem-foco', nome: 'Conduta e doses' },
+  },
+  {
+    id: 'convulsao-febril',
+    nome: 'Convulsão febril',
+    sistema: 'pediatria',
+    resumo: 'De 6 meses a 5 anos, com febre e sem infecção no cérebro. Quase sempre para sozinha em menos de 5 minutos. Passou de 5: benzodiazepínico. Crise simples não precisa de exame nem de remédio contínuo.',
+    secoes: [
+      {
+        titulo: 'Classificar',
+        itens: [
+          'Simples: corpo todo, menos de 15 minutos, uma vez em 24 horas.',
+          'Complexa: um lado só, 15 minutos ou mais, ou repetiu em 24 horas.',
+          'Antes de 6 meses ou depois de 5 anos: não é convulsão febril até provar.',
+        ],
+      },
+      {
+        titulo: 'Na crise',
+        itens: [
+          'Deitar de lado, nada na boca, oxigênio, glicemia e marcar o tempo.',
+          'Mais de 5 minutos: midazolam ou diazepam. Doses por peso no Plantão.',
+        ],
+      },
+      {
+        titulo: 'Depois',
+        itens: [
+          'Simples e já acordou bem: procurar a causa da febre, só isso. Sem eletroencefalograma nem tomografia.',
+          'Punção lombar: moleira tensa, nuca dura, sonolento, manchas, convulsão depois de vários dias de febre, vacina incompleta ou já tomando antibiótico.',
+          'Sonolência por mais de 1 hora ou sinal de um lado só: investigar.',
+        ],
+      },
+      {
+        titulo: 'Contar para a família',
+        itens: [
+          'Assusta, mas não deixa sequela. Volta em 2 a 3 de cada 10 crianças, mais se a primeira foi antes de 1 ano.',
+          'Risco de epilepsia: 2 a 6%, pouco acima das outras crianças.',
+          'Antitérmico alivia, mas não evita outra crise.',
+          'Remédio todo dia não é indicado na crise simples.',
+        ],
+      },
+    ],
+    referencias: ['msd-crise-febril', 'einstein-crise-epileptica-pediatria'],
+    ferramenta: { rota: '/plantao/convulsao-febril', nome: 'Doses por peso' },
+  },
+  {
+    id: 'pneumonia-crianca',
+    nome: 'Pneumonia na criança',
+    sistema: 'pediatria',
+    resumo: 'Tosse com respiração rápida para a idade. Sem tiragem e bebendo: amoxicilina em casa e ver de novo em 48 a 72 horas. Tiragem, saturação abaixo de 92% ou menor de 2 meses: internar.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Respiração rápida: 60 ou mais abaixo de 2 meses; 50 ou mais até 1 ano; 40 ou mais de 1 a 5 anos. Contar em 1 minuto, com a criança calma e sem febre.',
+          'Raio-X não é de rotina para tratar em casa. Pedir se interna, se há dúvida, se não melhora ou se suspeita de derrame.',
+        ],
+      },
+      {
+        titulo: 'Internar',
+        itens: [
+          'Menos de 2 meses, tiragem embaixo das costelas, saturação abaixo de 92%, gemência, não bebe, vomita tudo, sonolento, doença de base, derrame ou abscesso.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Em casa: amoxicilina 50 mg/kg por dia, dividida de 8 em 8 ou de 12 em 12 horas, por 7 dias. O Einstein usa 90 mg/kg por dia.',
+          'Internado: ampicilina ou penicilina cristalina. Doses no Plantão.',
+          'Azitromicina só se o quadro for atípico: maior de 5 anos, tosse seca que se arrasta, estado geral bom.',
+        ],
+      },
+      {
+        titulo: 'Não melhorou em 48 a 72 horas',
+        itens: [
+          'Raio-X ou ultrassom: derrame, empiema, abscesso.',
+          'Conferir se tomou certo. Pensar em vírus, germe atípico, tuberculose, corpo estranho e asma.',
+        ],
+      },
+    ],
+    referencias: ['sbp-pneumonia-2022', 'einstein-pneumonia-crianca'],
+    ferramenta: { rota: '/plantao/pneumonia-crianca', nome: 'Classificar e calcular' },
+  },
+  {
+    id: 'ictericia-neonatal',
+    nome: 'Icterícia do recém-nascido',
+    sistema: 'pediatria',
+    resumo: 'Amarelo nas primeiras 24 horas é sempre doença. Depois, a conduta depende da bilirrubina, da idade em horas e da idade gestacional. Mais de 14 dias, xixi escuro ou cocô branco: colestase, investigar já.',
+    secoes: [
+      {
+        titulo: 'Quem preocupa',
+        itens: [
+          'Icterícia antes de 24 a 36 horas, mãe O ou Rh negativo, 35 a 37 semanas, irmão que fez fototerapia, cefalo-hematoma, perdeu mais de 7% do peso, mama mal.',
+          'Olhar não basta: a cor engana. Amarelo abaixo do mamilo, dosar.',
+        ],
+      },
+      {
+        titulo: 'Exames',
+        itens: [
+          'Bilirrubina total e frações, hemograma com reticulócitos, tipo sanguíneo da mãe e do bebê, Coombs direto. Dirigir o resto: G-6-PD, pezinho (hipotireoidismo).',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Fototerapia e exsanguineotransfusão pela tabela da SBP: tela do Plantão calcula.',
+          'Olhos cobertos, fralda pequena, temperatura a cada 3 horas, mamar à vontade. Aparelho a no máximo 30 cm.',
+          'Letargia, choro agudo, corpo arqueado, não mama: encefalopatia. Exsanguineotransfusão na hora.',
+        ],
+      },
+      {
+        titulo: 'Colestase',
+        itens: [
+          'Bilirrubina direta acima de 1 mg/dL é sempre doença. Cocô claro ou xixi escuro com 2 semanas ou mais: encaminhar com urgência. Atresia de vias biliares se opera antes de 6 semanas de vida.',
+        ],
+      },
+      {
+        titulo: 'Alta',
+        itens: [
+          'Depois de 48 horas de vida, com retorno em 48 a 72 horas. Primeira consulta até o 5º dia.',
+          'Banho de sol não trata icterícia.',
+        ],
+      },
+    ],
+    referencias: ['sbp-hiperbilirrubinemia-2021', 'jundiai-ictericia-2023'],
+    ferramenta: { rota: '/plantao/ictericia', nome: 'Calcular pela tabela' },
+  },
+  {
+    id: 'corrimento-gestacao',
+    nome: 'Corrimento na gestação',
+    sistema: 'gestacao',
+    catalogo: 'Corrimento na gestação',
+    resumo: 'Corrimento claro e sem cheiro é normal na gravidez. Coceira com grumo branco: candidíase, só creme. Cheiro de peixe: vaginose, metronidazol por 7 dias. Líquido que escorre: pensar em bolsa rota.',
+    secoes: [
+      {
+        titulo: 'Reconhecer',
+        itens: [
+          'Candidíase: coceira forte, vermelhidão, grumo branco. pH abaixo de 4,5.',
+          'Vaginose: cinza, cheiro de peixe, pior depois da relação, quase sem coceira. pH acima de 4,5.',
+          'Tricomoníase: amarelo-esverdeado, com bolhas, ardor.',
+          'Líquido claro e aguado que molha a roupa: bolsa rota. Sangue: ver o Plantão.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Candidíase: miconazol creme vaginal 2% por 7 noites, ou nistatina 100.000 UI por 14 noites. Fluconazol por boca: não.',
+          'Vaginose com sintoma: metronidazol 500 mg de 12 em 12 horas por 7 dias. A Febrasgo prefere por boca. Pode em qualquer trimestre.',
+          'Tricomoníase: metronidazol 500 mg de 12 em 12 horas por 7 dias, ou 2 g de uma vez. Tratar a parceria.',
+          'Probiótico não está liberado na gestação. Ducha, nunca.',
+        ],
+      },
+      {
+        titulo: 'Lembrar',
+        itens: [
+          'Vaginose aumenta o risco de parto prematuro e bolsa rota.',
+          'Oferecer testes de HIV, sífilis e hepatites.',
+          'Candidíase que não para: pedir glicemia.',
+        ],
+      },
+    ],
+    referencias: ['ms-ist-corrimento-ress-2021', 'febrasgo-vulvovaginites-gestacao-2024', 'pcdt-ist-2022'],
+  },
+  {
+    id: 'mastite',
+    nome: 'Mastite e mama empedrada',
+    sistema: 'gestacao',
+    catalogo: 'Mastite',
+    resumo: 'Mama quente, vermelha e dura de um lado, com febre e corpo mole: mastite. Continuar amamentando e esvaziar é o principal. Cefalexina por 10 dias. Caroço que flutua: abscesso, ultrassom e punção.',
+    secoes: [
+      {
+        titulo: 'Diferenciar',
+        itens: [
+          'Mama empedrada: as duas cheias, duras, sem febre alta, na 1ª semana. Massagem leve, ordenha e mamar mais.',
+          'Ducto entupido: caroço dolorido, sem febre.',
+          'Mastite: um lado, vermelho, quente, febre, dor no corpo.',
+          'Vermelhidão que não melhora com antibiótico, pele de casca de laranja: câncer inflamatório. Encaminhar.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Continuar amamentando, inclusive nesse peito. Se doer muito, ordenhar. O leite não faz mal ao bebê.',
+          'Cefalexina 500 mg de 6 em 6 horas por 10 dias. O HC-UFTM (2025) usa 1 g por dose. Alternativa: amoxicilina com clavulanato 500/125 mg de 8 em 8 horas.',
+          'Ibuprofeno ou paracetamol, repouso e líquidos. Corrigir a pega.',
+          'Compressa: as fontes divergem. Fria é aceita por alguns serviços; quente, não.',
+        ],
+      },
+      {
+        titulo: 'Internar',
+        itens: [
+          'Sepse, abscesso grande, repetição, sem melhora em 48 horas ou sem condição de tratar em casa: oxacilina 2 g IV de 4 em 4 horas, ou clindamicina 600 mg IV de 6 em 6.',
+        ],
+      },
+      {
+        titulo: 'Abscesso',
+        itens: [
+          'Punção com agulha guiada por ultrassom. Cirurgia se passar de 5 cm, pele necrosada ou não resolver.',
+          'Pode continuar amamentando no outro peito e, se o corte for longe do mamilo, no mesmo.',
+        ],
+      },
+    ],
+    referencias: ['hcuftm-mastite-2025', 'huab-mastite-2023'],
+  },
+  {
+    id: 'climaterio',
+    nome: 'Climatério e menopausa',
+    sistema: 'gestacao',
+    catalogo: 'Climatério e menopausa',
+    resumo: '12 meses sem menstruar, em média aos 51 anos. Diagnóstico clínico: acima de 40 anos não precisa dosar hormônio. Fogacho que atrapalha, menos de 60 anos e sem contraindicação: estradiol, com progestagênio se tem útero.',
+    secoes: [
+      {
+        titulo: 'Avaliar',
+        itens: [
+          'Fogacho, suor à noite, sono, humor, secura, dor na relação, perda de urina.',
+          'Sangrou depois de 12 meses sem menstruar: ultrassom transvaginal e investigar câncer de endométrio.',
+          'Pressão, glicemia, colesterol, mamografia e preventivo em dia. Fratura de risco: densitometria.',
+          'Ainda pode engravidar até completar 12 meses sem menstruar.',
+        ],
+      },
+      {
+        titulo: 'Terapia hormonal: quando',
+        itens: [
+          'Fogacho moderado a intenso ou sintoma vaginal que persiste, com menos de 60 anos ou até 10 anos da menopausa.',
+          'Não usar para prevenir infarto ou demência.',
+        ],
+      },
+      {
+        titulo: 'Terapia hormonal: não',
+        itens: [
+          'Câncer de mama ou de endométrio, sangramento sem causa, trombose, infarto, AVC, doença grave do fígado.',
+          'Com cuidado: enxaqueca com aura, lúpus, mioma grande, pedra na vesícula.',
+        ],
+      },
+      {
+        titulo: 'Terapia hormonal: como',
+        itens: [
+          'Sem útero: valerato de estradiol 1 mg por dia.',
+          'Com útero: somar sempre progestagênio (noretisterona 0,35 mg por dia, progesterona micronizada 100 a 200 mg à noite, ou DIU hormonal). Estrogênio sozinho dá câncer de endométrio.',
+          'Obesa ou com triglicerídeo alto: preferir adesivo ou gel.',
+          'Menor dose que funciona. Rever a cada 6 a 12 meses.',
+        ],
+      },
+      {
+        titulo: 'Sem hormônio',
+        itens: [
+          'Só secura: estriol creme vaginal, hidratante e lubrificante. Não precisa de progestagênio.',
+          'Fluoxetina 20 mg por dia. Usa tamoxifeno: evitar paroxetina e fluoxetina, que cortam o efeito; preferir venlafaxina.',
+          'Exercício, ambiente fresco, menos álcool e café, parar de fumar.',
+        ],
+      },
+    ],
+    referencias: ['ms-nt-72-2026-menopausa', 'smssp-terapia-hormonal-2025'],
+  },
+  {
+    id: 'sop',
+    nome: 'Síndrome dos ovários policísticos (SOP)',
+    sistema: 'gestacao',
+    catalogo: 'Ovário policístico',
+    resumo: 'Dois de três: menstruação falha (9 ou menos por ano), sinal de hormônio masculino, ovário policístico no ultrassom. Adolescente precisa dos três. Perder 5 a 10% do peso e anticoncepcional são a base.',
+    secoes: [
+      {
+        titulo: 'Critérios',
+        itens: [
+          '1. Nove menstruações ou menos em um ano.',
+          '2. Acne, pelos ou queda de cabelo de padrão masculino, ou testosterona, androstenediona ou SDHEA altos.',
+          '3. Mais de 12 folículos em um ovário, ou volume de 10 cm³ ou mais.',
+          'Adulta: 2 dos 3. Adolescente (de 2 anos após a primeira menstruação até 19 anos): os 3.',
+        ],
+      },
+      {
+        titulo: 'Afastar antes',
+        itens: [
+          'Gravidez, TSH, prolactina, 17-hidroxiprogesterona e FSH.',
+          'Pelo que surgiu rápido, voz grossa ou testosterona muito alta: tumor. Endocrinologista.',
+        ],
+      },
+      {
+        titulo: 'Risco metabólico',
+        itens: [
+          'Pressão, cintura, glicemia de jejum (curva de 75 g se obesa ou com família diabética), colesterol e triglicerídeos. Repetir todo ano.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Todas: exercício, alimentação e perder 5 a 10% do peso, que já melhora a ovulação.',
+          'Não quer engravidar: etinilestradiol 0,03 mg + levonorgestrel 0,15 mg por 21 dias, se puder estrogênio.',
+          'Não pode ou não quer: medroxiprogesterona 10 mg por dia por 10 a 12 dias do mês, para proteger o útero.',
+          'Metabólico: metformina 500 mg no jantar, subindo até 2.550 mg por dia.',
+          'Pelo moderado a grave: ciproterona 50 mg por dia por 21 dias, sempre com anticoncepção. Pelo leva 6 a 12 meses para melhorar.',
+        ],
+      },
+      {
+        titulo: 'Quer engravidar',
+        itens: [
+          'Suspender o anticoncepcional e o antiandrogênio, perder peso, ácido fólico. Encaminhar para induzir a ovulação.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-sop-2019'],
   },
 ]
 

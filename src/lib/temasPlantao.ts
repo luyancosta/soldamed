@@ -11,7 +11,7 @@ export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Intoxicações e animais peçonhentos', ['paracetamol', 'organofosforados', 'opioides', 'benzodiazepinicos', 'cocaina', 'intoxicacao-alcoolica', 'abstinencia', 'snm', 'serotoninergica', 'ofidismo', 'escorpionismo', 'araneismo']],
   ['Psiquiatria', ['agitacao', 'crise-panico', 'acatisia']],
   ['Ginecologia e obstetrícia', ['partograma', 'cardiotocografia', 'parto-prematuro', 'bolsa-rota', 'hemorragia-pos-parto', 'pre-eclampsia', 'sangramento-gestacao', 'contracepcao']],
-  ['Pediatria', ['bronquiolite', 'crupe', 'cad-pediatrica', 'otite-media']],
+  ['Pediatria', ['febre-sem-foco', 'convulsao-febril', 'desidratacao', 'pneumonia-crianca', 'bronquiolite', 'crupe', 'ictericia', 'cad-pediatrica', 'otite-media']],
   ['Consultório e trauma', ['lombalgia', 'epistaxe', 'fratura-exposta', 'calazio-hordeolo', 'queimadura-solar']],
 ]
 
