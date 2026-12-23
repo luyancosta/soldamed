@@ -4984,6 +4984,350 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['pcdt-sop-2019'],
   },
+  {
+    id: 'itu-crianca',
+    nome: 'Infecção urinária na criança',
+    sistema: 'pediatria',
+    resumo: 'Febre sem foco em menor de 2 a 3 anos: pensar em urina. Colher por sonda ou jato médio, não por saco. Menor de 3 meses: internar. Com febre: cefuroxima ou amoxicilina com clavulanato por 7 a 10 dias. Sem febre: cefalexina.',
+    secoes: [
+      {
+        titulo: 'Suspeitar',
+        itens: [
+          'Bebê: febre, vômito, não ganha peso, choro ao urinar. Criança maior: ardor, urgência, dor na barriga, volta a molhar a roupa.',
+        ],
+      },
+      {
+        titulo: 'Colher certo',
+        itens: [
+          'Sem controle do xixi: sonda ou aparar o jato (clean catch). Com controle: jato médio.',
+          'Saco coletor só em último caso: positivo não confirma, negativo ajuda a descartar.',
+          'Vale como positivo: acima de 100.000 no jato médio, 50.000 na sonda e qualquer crescimento acima de 1.000 na punção.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Colher a cultura antes, começar sem esperar o resultado. Doses pelo peso no Plantão.',
+          'Com febre: 7 a 10 dias. Sem febre: 5 a 7 dias.',
+          'Internar: menor de 3 meses, vomita tudo, toxemia, imunodeprimido, falha do tratamento em casa.',
+        ],
+      },
+      {
+        titulo: 'Depois',
+        itens: [
+          'Ultrassom de rins e vias urinárias depois do 1º episódio com febre em menor de 2 anos, ou na hora se não melhora em 48 horas.',
+          'Uretrocistografia: ultrassom alterado, germe diferente ou repetição.',
+          'Tratar prisão de ventre e ensinar a urinar a cada 3 horas, sem pressa. É a melhor prevenção.',
+        ],
+      },
+    ],
+    referencias: ['einstein-itu-crianca', 'sbp-itu-2021'],
+    ferramenta: { rota: '/plantao/itu-crianca', nome: 'Decidir e calcular' },
+  },
+  {
+    id: 'asma-crianca',
+    nome: 'Crise de asma na criança',
+    sistema: 'pediatria',
+    resumo: 'Salbutamol com espaçador, 3 vezes na primeira hora. Corticoide por boca já no começo. Grave: somar ipratrópio, oxigênio e, se não cede, magnésio na veia. Sem melhora em 3 a 4 horas: internar.',
+    secoes: [
+      {
+        titulo: 'É grave se',
+        itens: [
+          'Saturação abaixo de 92%, fala palavra por palavra ou não mama, tiragem importante, agitado ou sonolento. Peito que não chia mais: parada à vista.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Doses pelo peso e pela idade na tela do Plantão.',
+          'Bombinha com espaçador funciona igual ou melhor que nebulização. Menor de 4 anos: com máscara.',
+          'Corticoide por boca age como na veia. 3 a 5 dias, sem desmame.',
+          'Raio-X, antibiótico e aminofilina: não de rotina.',
+        ],
+      },
+      {
+        titulo: 'Alta',
+        itens: [
+          'Bem por 1 hora depois do último salbutamol, saturação boa em ar ambiente.',
+          'Sair com corticoide inalatório ou budesonida-formoterol, técnica conferida, plano por escrito e retorno em 1 a 2 dias.',
+        ],
+      },
+      {
+        titulo: 'Menor de 2 anos que chia',
+        itens: [
+          '1º episódio com coriza: bronquiolite. Não é asma e não responde a salbutamol.',
+        ],
+      },
+    ],
+    referencias: ['sorocaba-asma-pediatria-2024', 'pcdt-asma-2026', 'ms-linha-asma'],
+    ferramenta: { rota: '/plantao/asma-crianca', nome: 'Calcular as doses' },
+  },
+  {
+    id: 'alimentacao-bebe',
+    nome: 'Introdução alimentar e comida do bebê (até 2 anos)',
+    sistema: 'pediatria',
+    resumo: 'Só peito até 6 meses, sem água nem chá. Aos 6 meses, comida de verdade amassada com garfo, com carne ou ovo e feijão. Sem açúcar e sem ultraprocessado até 2 anos.',
+    secoes: [
+      {
+        titulo: 'Até 6 meses',
+        itens: [
+          'Só leite materno, quando o bebê quiser. Sem peito: fórmula infantil. Leite de vaca puro antes de 1 ano dá anemia.',
+        ],
+      },
+      {
+        titulo: 'Aos 6 meses',
+        itens: [
+          'Peito, 2 frutas e 1 refeição (almoço), 2 a 3 colheres de sopa. Água nos intervalos, em copo.',
+          'Amassar com garfo. Não bater no liquidificador nem peneirar.',
+          'No prato: arroz ou raiz, feijão, legume ou verdura, e carne, frango, peixe ou ovo inteiro bem cozido.',
+        ],
+      },
+      {
+        titulo: 'De 7 meses a 1 ano',
+        itens: [
+          'Peito, 2 frutas, almoço e jantar. De 3 a 4 colheres aos 7 e 8 meses; 4 a 5 dos 9 aos 11, em pedaços pequenos.',
+        ],
+      },
+      {
+        titulo: 'De 1 a 2 anos',
+        itens: [
+          'Comida da família, com pouco sal. Café, lanche, almoço, lanche e jantar, e peito.',
+          'Peixe, ovo e amendoim em pasta não precisam ser atrasados: isso não previne alergia.',
+        ],
+      },
+      {
+        titulo: 'Não dar',
+        itens: [
+          'Mel antes de 1 ano: botulismo. Açúcar, suco de caixa, biscoito, iogurte com sabor e embutido antes de 2 anos.',
+          'Uva inteira, pipoca, amendoim inteiro, salsicha em rodela: engasgo.',
+        ],
+      },
+      {
+        titulo: 'Suplementos',
+        itens: [
+          'Ferro dos 6 aos 24 meses, pelo programa do Ministério: 10 a 12,5 mg por dia, em 2 ciclos de 3 meses (aos 6 e aos 12 meses). Prematuro ou baixo peso: mais cedo, com o pediatra.',
+          'Vitamina D: 400 UI por dia no 1º ano e 600 no 2º (SBP).',
+        ],
+      },
+    ],
+    referencias: ['ms-guia-alimentar-2anos', 'sesmg-alimentacao-bebe-2023'],
+  },
+  {
+    id: 'furunculo-abscesso',
+    nome: 'Furúnculo e abscesso de pele',
+    sistema: 'pele',
+    catalogo: 'Furúnculo e abscesso',
+    resumo: 'Tem pus: drenar. Isso cura a maioria. Pequeno e duro: compressa morna até amolecer. Antibiótico se há vermelhidão em volta, febre, é grande, no rosto, ou a pessoa é diabética ou imunodeprimida.',
+    secoes: [
+      {
+        titulo: 'Diferenciar',
+        itens: [
+          'Furúnculo: caroço dolorido em volta de um pelo, com ponta de pus. Antraz: vários juntos, comum na nuca do diabético.',
+          'Abscesso: coleção que flutua. Na dúvida, ultrassom.',
+          'Caroços que voltam na axila e na virilha, com túneis: hidradenite.',
+          'Perto do ânus: cirurgião, no mesmo dia.',
+        ],
+      },
+      {
+        titulo: 'Drenar',
+        itens: [
+          'Anestesiar em volta, cortar no ponto que flutua, no sentido das linhas da pele, esvaziar e desfazer as lojas. Curativo todo dia.',
+          'Pus para cultura se for grande, repetido ou sem melhora.',
+          'Rosto entre o nariz e o lábio, mama, mão, pescoço e virilha: com especialista. Nunca espremer.',
+        ],
+      },
+      {
+        titulo: 'Antibiótico',
+        itens: [
+          'Cefalexina 1 g de 6 em 6 horas por 5 a 7 dias.',
+          'Falhou, repete ou cultura com estafilococo resistente: sulfametoxazol com trimetoprima 800/160 mg de 12 em 12 horas.',
+          'Febre alta, dor desproporcional, pele roxa ou piora rápida: emergência, pensar em infecção necrosante.',
+        ],
+      },
+      {
+        titulo: 'Sempre voltando',
+        itens: [
+          'Glicemia e HIV. Toalha e lençol próprios, lavados com água quente; não dividir lâmina.',
+          'Limpar o estafilococo do nariz: mupirocina 2 vezes ao dia por 5 dias, com banho de clorexidina. Tratar a casa junto, se mais gente tem.',
+        ],
+      },
+    ],
+    referencias: ['msd-furunculo', 'hcfmusp-antimicrobianos-aps-2024'],
+  },
+  {
+    id: 'doenca-falciforme',
+    nome: 'Doença falciforme',
+    sistema: 'hemato',
+    catalogo: 'Anemia falciforme',
+    resumo: 'Dor, febre, falta de ar e palidez súbita são emergência. Dor: analgesia forte logo na chegada. Febre: ceftriaxona sem esperar exame. Todos: vacinas, penicilina até 5 anos, ácido fólico e hidroxiureia.',
+    secoes: [
+      {
+        titulo: 'Emergências',
+        itens: [
+          'Dor, febre, síndrome torácica, sequestro do baço, crise aplástica, AVC e priapismo: conduta e doses no Plantão.',
+          'Hemoglobina de 6 a 9 é o normal de quem tem SS. Não transfundir pelo número, comparar com o de sempre.',
+        ],
+      },
+      {
+        titulo: 'Base do tratamento',
+        itens: [
+          'Hidroxiureia: SS e S-beta zero a partir de 9 meses, mesmo sem sintoma; outros tipos, a partir de 2 anos. Começar com 15 mg/kg por dia e subir 5 mg/kg a cada 4 semanas, até 35. Hemograma a cada 2 semanas até acertar a dose.',
+          'Suspender por um tempo: neutrófilos abaixo de 1.500, plaquetas abaixo de 80.000. Parar 3 meses antes de engravidar.',
+          'Ácido fólico 5 mg, 3 vezes por semana.',
+        ],
+      },
+      {
+        titulo: 'Prevenir infecção',
+        itens: [
+          'Penicilina V de 12 em 12 horas: 125 mg até 3 anos ou 15 kg; 250 mg acima disso. Ou benzatina IM a cada 4 semanas: 300.000 UI até 10 kg, 600.000 de 10 a 20, 1.200.000 acima. Até os 5 anos.',
+          'Vacinas: pneumococo, meningococo, Haemophilus, influenza todo ano.',
+        ],
+      },
+      {
+        titulo: 'Vigiar',
+        itens: [
+          'Doppler transcraniano todo ano, dos 2 aos 16 anos: previne AVC.',
+          'Olhos todo ano a partir dos 10 anos. Rim, coração, quadril e úlcera de perna.',
+          'Notificar: é de notificação compulsória desde 2023.',
+          'Ensinar a palpar o baço e a ir ao hospital com febre.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-falciforme-2024', 'rbps-falciforme-emergencia'],
+    ferramenta: { rota: '/plantao/falciforme', nome: 'Crise: conduta e doses' },
+  },
+  {
+    id: 'artrose',
+    nome: 'Artrose (osteoartrite)',
+    sistema: 'reumato',
+    catalogo: 'Artrose',
+    resumo: 'Dor que piora com o uso e melhora com repouso, rigidez de menos de 30 minutos, depois dos 45 anos. Exercício e perder peso são o tratamento. Paracetamol ou dipirona; anti-inflamatório por pouco tempo.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Clínico. Raio-X em pé, de frente e perfil, ajuda. Ressonância e exame de sangue, não.',
+          'Junta quente e muito inchada: puncionar. Pensar em infecção ou gota.',
+          'Rigidez por mais de 1 hora, punhos e dedos: artrite reumatoide.',
+        ],
+      },
+      {
+        titulo: 'Tratamento que funciona',
+        itens: [
+          'Exercício de força e aeróbico, em casa ou com fisioterapeuta. A dor no começo não quer dizer lesão.',
+          'Perder 5% do peso ou mais, se estiver acima.',
+          'Bengala na mão do lado oposto ao da dor. Órtese e TENS podem ajudar.',
+        ],
+      },
+      {
+        titulo: 'Remédio',
+        itens: [
+          'Paracetamol 500 a 1.000 mg de 6 em 6 ou 8 em 8 horas, ou dipirona.',
+          'Não bastou: ibuprofeno 400 mg de 8 em 8 horas ou naproxeno 250 a 500 mg 2 vezes ao dia, na menor dose e pelo menor tempo. Mais de 5 dias ou risco: omeprazol junto.',
+          'Idoso, rim ruim, coração, úlcera, anticoagulante: evitar anti-inflamatório por boca.',
+        ],
+      },
+      {
+        titulo: 'O Ministério não recomenda',
+        itens: [
+          'Glicosamina, condroitina, infiltração de ácido hialurônico e artroscopia para limpar a junta.',
+          'Infiltração de corticoide também não. Outras sociedades aceitam para alívio curto, na crise.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Dor forte ou limitação que persiste apesar do tratamento: prótese. Não esperar perder a marcha.',
+        ],
+      },
+    ],
+    referencias: ['ms-osteoartrite-joelho-2018'],
+  },
+  {
+    id: 'fibromialgia',
+    nome: 'Fibromialgia',
+    sistema: 'reumato',
+    catalogo: 'Fibromialgia',
+    resumo: 'Dor no corpo todo há mais de 3 meses, sono que não descansa, cansaço e memória ruim, com exame normal. Exercício é o tratamento mais forte. Amitriptilina, duloxetina ou ciclobenzaprina à noite ajudam.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Clínico: dor espalhada por 3 meses ou mais, com fadiga, sono ruim e queixas de memória. Os pontos dolorosos não são mais exigidos.',
+          'Exames só para afastar outra causa: hemograma, PCR, TSH, CPK, vitamina D se há risco.',
+          'Junta inchada, febre, perda de peso ou fraqueza de verdade: não é só fibromialgia.',
+        ],
+      },
+      {
+        titulo: 'Primeiro',
+        itens: [
+          'Explicar: a dor é real, o sistema de dor está sensível demais. Não deforma nem paralisa.',
+          'Exercício aeróbico leve, começando com 5 a 10 minutos e subindo. Força e alongamento também.',
+          'Sono, terapia cognitivo-comportamental e tratar ansiedade e depressão.',
+        ],
+      },
+      {
+        titulo: 'Remédio (Sociedade de Reumatologia, 2025)',
+        itens: [
+          'Amitriptilina 25 a 50 mg à noite.',
+          'Duloxetina 30 mg por dia por 1 semana, depois 60. Boa se tem depressão ou ansiedade.',
+          'Ciclobenzaprina 5 a 10 mg à noite, para o sono.',
+          'Pregabalina: subir até 300 a 450 mg por dia. Duloxetina e pregabalina não estão no SUS para isso.',
+          'Um de cada vez, por 4 a 6 semanas na dose certa.',
+        ],
+      },
+      {
+        titulo: 'Não usar',
+        itens: [
+          'Opioide forte: piora. Corticoide e anti-inflamatório: não funcionam para a fibromialgia.',
+          'Tramadol, canabidiol, clonazepam e zolpidem: sem prova suficiente e com risco.',
+        ],
+      },
+    ],
+    referencias: ['sbr-fibromialgia-2025', 'msd-fibromialgia'],
+  },
+  {
+    id: 'intestino-irritavel',
+    nome: 'Síndrome do intestino irritável',
+    sistema: 'gastro',
+    catalogo: 'Intestino irritável',
+    resumo: 'Dor de barriga ligada à evacuação, com diarreia, prisão de ventre ou os dois, há mais de 6 meses e sem sinal de alarme. Diagnóstico pela história. Fibra solúvel, exercício e antiespasmódico.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Dor pelo menos 1 vez por semana nos últimos 3 meses, que muda com a evacuação, a frequência ou a forma das fezes.',
+          'Pedir: hemograma, PCR e sorologia para doença celíaca. Diarreia: calprotectina fecal.',
+          'Exames normais e sem alarme: parar aí e explicar.',
+        ],
+      },
+      {
+        titulo: 'Sinais de alarme: colonoscopia',
+        itens: [
+          'Sangue nas fezes, anemia, emagrecimento, acorda à noite para evacuar, começou depois dos 45 a 50 anos, câncer de intestino ou doença de Crohn na família, massa na barriga.',
+          'Mulher com barriga inchada que não passa: ultrassom e pensar em ovário.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Psyllium 3 a 4 g por dia, subindo devagar, com água. Farelo de trigo piora.',
+          'Dor: butilbrometo de escopolamina ou outro antiespasmódico, antes das refeições.',
+          'Preso: macrogol. Solto: loperamida, só quando precisar.',
+          'Dor que continua: amitriptilina 10 mg à noite, até 30 a 50. Melhor no tipo com diarreia.',
+          'Dieta com poucos FODMAPs: por 4 a 6 semanas, com nutricionista, e depois voltar os alimentos um a um.',
+        ],
+      },
+      {
+        titulo: 'Não fazer',
+        itens: [
+          'Cortar glúten sem doença celíaca, exame de intolerância por IgG, opioide.',
+          'Reavaliar em 3 meses e trocar o que não funcionou.',
+        ],
+      },
+    ],
+    referencias: ['intramed-sii'],
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

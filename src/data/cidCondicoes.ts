@@ -297,6 +297,14 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'mastite': { cid10: ['O91.2', 'O91.1'], cid11: [{ codigo: 'JB45', titulo: 'Infecções mamárias associadas ao parto' }] },
   'climaterio': { cid10: ['N95.1', 'N95.2'], cid11: [{ codigo: 'GA30.00', titulo: 'Estados da menopausa ou climatério feminino' }] },
   'sop': { cid10: ['E28.2'], cid11: [{ codigo: '5A80.1', titulo: 'Síndrome dos ovários policísticos' }] },
+  'itu-crianca': { cid10: ['N39.0'], cid11: [{ codigo: 'GC08', titulo: 'Infecção do trato urinário, localização não especificada' }] },
+  'asma-crianca': { cid10: ['J45.9', 'J46'], cid11: [{ codigo: 'CA23.30', titulo: 'Asma não especificada com exacerbação' }] },
+  'alimentacao-bebe': { cid10: ['Z00.1', 'Z71.3'], cid11: [{ codigo: 'QA00.1', titulo: 'Exame de rotina de saúde da criança' }, { codigo: 'QA10', titulo: 'Contato com os serviços de saúde para aconselhamento ou supervisão dietéticos' }] },
+  'furunculo-abscesso': { cid10: ['L02.9', 'L02.0'], cid11: [{ codigo: '1B75.0', titulo: 'Furúnculo' }, { codigo: '1B75.2', titulo: 'Furunculose' }] },
+  'doenca-falciforme': { cid10: ['D57.0', 'D57.1'], cid11: [{ codigo: '3A51.2', titulo: 'Doença falciforme com crise' }, { codigo: '3A51.1', titulo: 'Doença falciforme sem crise' }] },
+  'artrose': { cid10: ['M17.9', 'M16.9', 'M19.9'], cid11: [{ codigo: 'FA01', titulo: 'Osteoartrite do joelho' }, { codigo: 'FA00', titulo: 'Osteoartrite do quadril' }] },
+  'fibromialgia': { cid10: ['M79.7'], cid11: [{ codigo: 'MG30.01', titulo: 'Dor difusa crônica' }] },
+  'intestino-irritavel': { cid10: ['K58.9', 'K58.0'], cid11: [{ codigo: 'DD91.0', titulo: 'Síndrome do intestino irritável' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

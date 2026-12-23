@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { avaliarIctericia, avaliarPneumonia, dosesConvulsao, dosesFebre, dosesPneumonia, febreSemFoco, LIMITES_BILIRRUBINA, planoHidratacao, volumesHidratacao, altoFluxo, ANTITERMICOS, avaliarBronquiolite, BVA_MODERADA, BVA_OUTROS, calcularAntitermico, dosesCrupe, limiteTaquipneia } from './pediatria'
+import { alvoSaturacaoRn, condutaItuCrianca, dosesAsmaCrianca, dosesFalciforme, dosesItuCrianca, reanimacaoRn, avaliarIctericia, avaliarPneumonia, dosesConvulsao, dosesFebre, dosesPneumonia, febreSemFoco, LIMITES_BILIRRUBINA, planoHidratacao, volumesHidratacao, altoFluxo, ANTITERMICOS, avaliarBronquiolite, BVA_MODERADA, BVA_OUTROS, calcularAntitermico, dosesCrupe, limiteTaquipneia } from './pediatria'
 import { classificarGad7 } from './rodizios'
 
 const a = (id: string) => ANTITERMICOS.find((x) => x.id === id)!
@@ -153,5 +153,56 @@ describe('febre sem foco', () => {
     expect(febreSemFoco(3, true, false)?.conduta).toBe('sepse')
     expect(febreSemFoco(2, false, false)?.exames).toHaveLength(2)
     expect(dosesFebre(5)).toMatchObject({ ceftriaxona: [250, 500], cefotaxima: 750, ampicilina: 1000, aciclovirDose: 50 })
+  })
+})
+
+describe('reanimação neonatal (SBP, 2026)', () => {
+  it('doses do Quadro 8: 2, 3 e 4 kg', () => {
+    expect([2, 3, 4].map((p) => reanimacaoRn(p)!.adrenalinaIvMl)).toEqual([0.4, 0.6, 0.8])
+    expect([2, 3, 4].map((p) => reanimacaoRn(p)!.adrenalinaTraquealMl)).toEqual([2, 3, 4])
+    expect(reanimacaoRn(3)).toMatchObject({ soroMl: 30, canula: '3,5', profundidadeCm: '8,5', mascaraLaringea: true })
+    expect(reanimacaoRn(1.8)).toMatchObject({ canula: '3,0', profundidadeCm: '7,5', mascaraLaringea: false })
+    expect(reanimacaoRn(3200)).toBeNull()
+  })
+  it('saturação alvo por minuto', () => {
+    expect(alvoSaturacaoRn(60)).toMatch(/sem alvo/)
+    expect(alvoSaturacaoRn(120)).toBe('65 a 70%')
+    expect(alvoSaturacaoRn(310)).toBe('80 a 85%')
+    expect(alvoSaturacaoRn(620)).toBe('85 a 95%')
+  })
+})
+
+describe('asma na criança', () => {
+  it('tetos da prednisolona por idade', () => {
+    expect(dosesAsmaCrianca(12, 1)?.prednisolonaMg).toEqual([12, 20])
+    expect(dosesAsmaCrianca(18, 4)?.prednisolonaMg).toEqual([18, 30])
+    expect(dosesAsmaCrianca(30, 9)?.prednisolonaMg).toEqual([30, 40])
+    expect(dosesAsmaCrianca(18, 4)?.prednisolonaMl).toEqual([6, 10])
+  })
+  it('ipratrópio, magnésio e jatos', () => {
+    expect(dosesAsmaCrianca(19.9, 5)?.ipratropioMcg).toBe(250)
+    expect(dosesAsmaCrianca(20, 6)).toMatchObject({ ipratropioMcg: 500, magnesioMg: [500, 1500], magnesioMl: [1, 3], salbutamol: '4 a 10 jatos' })
+    expect(dosesAsmaCrianca(50, 13)?.magnesioMg).toEqual([1250, 2000])
+    expect(dosesAsmaCrianca(70, 20)).toBeNull()
+  })
+})
+
+describe('infecção urinária na criança', () => {
+  it('via e duração', () => {
+    expect(condutaItuCrianca(2, false, 0)).toMatchObject({ via: 'venoso', dias: '7 a 10 dias' })
+    expect(condutaItuCrianca(10, true, 0)).toEqual({ via: 'oral-febril', dias: '7 a 10 dias', ultrassom: true })
+    expect(condutaItuCrianca(60, false, 0)).toEqual({ via: 'oral-afebril', dias: '5 a 7 dias', ultrassom: false })
+    expect(condutaItuCrianca(60, true, 1)?.via).toBe('venoso')
+  })
+  it('doses de 10 kg e tetos', () => {
+    expect(dosesItuCrianca(10)).toEqual({ cefuroxima12h: 150, amoxiClav8h: 167, cefalexina6h: [125, 250], trimetoprima12h: [40, 60], ceftriaxonaDia: 500, cefotaxima8h: 500 })
+    expect(dosesItuCrianca(60)).toMatchObject({ cefuroxima12h: 500, amoxiClav8h: 500, cefalexina6h: [500, 500], trimetoprima12h: [160, 160], ceftriaxonaDia: 2000 })
+  })
+})
+
+describe('doença falciforme', () => {
+  it('doses de 20 kg e tetos de 80 kg', () => {
+    expect(dosesFalciforme(20)).toEqual({ dipirona: [300, 500], ibuprofeno: 200, morfina: [1, 2], ceftriaxonaDia: [1000, 1500], expansor: [200, 300], hemacias: 200 })
+    expect(dosesFalciforme(80)).toMatchObject({ dipirona: [1000, 2000], ibuprofeno: 400, morfina: [4, 8], ceftriaxonaDia: [4000, 4000] })
   })
 })

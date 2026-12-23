@@ -227,3 +227,84 @@ export function dosesFebre(pesoKg: number | undefined) {
   const r = Math.round
   return { ceftriaxona: [r(50 * pesoKg), r(100 * pesoKg)] as const, cefotaxima: r(150 * pesoKg), ampicilina: r(200 * pesoKg), aciclovirDose: r(10 * pesoKg), cefuroxima: r(30 * pesoKg), amoxiClav: r(50 * pesoKg) }
 }
+
+// ---------- Reanimação neonatal, 34 semanas ou mais (SBP, 2026: "sbp-reanimacao-2026") ----------
+/** Saturação pré-ductal alvo por minuto de vida (Quadro 2). */
+export const ALVO_SATURACAO_RN = [
+  [2, '65 a 70%'],
+  [3, '70 a 75%'],
+  [4, '75 a 80%'],
+  [5, '80 a 85%'],
+  [10, '85 a 95%'],
+] as const
+export function alvoSaturacaoRn(segundos: number): string {
+  const min = segundos / 60
+  if (min < 2) return 'ainda sem alvo: olhar a respiração e a frequência cardíaca'
+  return [...ALVO_SATURACAO_RN].reverse().find((a) => a[0] <= min)![1]
+}
+
+export function reanimacaoRn(pesoKg: number | undefined) {
+  if (pesoKg === undefined || !(pesoKg >= 1.5 && pesoKg <= 6)) return null
+  return {
+    adrenalinaIvMl: Math.round(pesoKg * 20) / 100, // 0,2 mL/kg da solução a 0,1 mg/mL (0,02 mg/kg)
+    adrenalinaTraquealMl: arred(pesoKg), // 1 mL/kg (0,1 mg/kg), dose única
+    soroMl: Math.round(pesoKg * 10),
+    canula: pesoKg < 2 ? '3,0' : pesoKg <= 3 ? '3,5' : '3,5 ou 4,0',
+    profundidadeCm: pesoKg < 1.9 ? '7,5' : pesoKg < 2.5 ? '8,0' : pesoKg < 3.2 ? '8,5' : '9,0',
+    mascaraLaringea: pesoKg >= 2,
+  }
+}
+
+// ---------- Crise de asma na criança (Sorocaba, 2024; PCDT, 2026) ----------
+export function dosesAsmaCrianca(pesoKg: number | undefined, idadeAnos: number | undefined) {
+  if (pesoKg === undefined || idadeAnos === undefined || !(pesoKg >= 5 && pesoKg <= 80) || !(idadeAnos >= 0 && idadeAnos < 18)) return null
+  const teto = idadeAnos < 2 ? 20 : idadeAnos < 6 ? 30 : idadeAnos < 12 ? 40 : 60
+  const pred = [Math.min(pesoKg, teto), Math.min(2 * pesoKg, teto)].map(arred) as [number, number]
+  const mag = [Math.min(25 * pesoKg, 2000), Math.min(75 * pesoKg, 2000)].map(Math.round) as [number, number]
+  return {
+    salbutamol: idadeAnos < 6 ? '2 jatos' : '4 a 10 jatos',
+    salbutamolGrave: idadeAnos < 6 ? '6 a 10 jatos' : '10 jatos',
+    ipratropioMcg: pesoKg < 20 ? 250 : 500,
+    prednisolonaMg: pred,
+    /** Solução de 3 mg/mL. */
+    prednisolonaMl: pred.map((m) => arred(m / 3)) as [number, number],
+    magnesioMg: mag,
+    /** Sulfato de magnésio 50% (500 mg/mL). */
+    magnesioMl: mag.map((m) => arred(m / 500)) as [number, number],
+    hidrocortisonaMg: [Math.round(Math.min(2 * pesoKg, 250)), Math.round(Math.min(4 * pesoKg, 250))] as const,
+  }
+}
+
+// ---------- Infecção urinária na criança (Einstein: "einstein-itu-crianca") ----------
+export const ITU_VENOSO = ['Vomita tudo', 'Toxemia ou sepse', 'Imunodeprimido ou lesão renal aguda', 'Falhou o tratamento em casa ou germe resistente']
+export function condutaItuCrianca(idadeMeses: number | undefined, febre: boolean, graves: number) {
+  if (idadeMeses === undefined || !(idadeMeses >= 0 && idadeMeses < 216)) return null
+  const via = idadeMeses < 3 || graves > 0 ? ('venoso' as const) : febre ? ('oral-febril' as const) : ('oral-afebril' as const)
+  return { via, dias: febre || idadeMeses < 3 ? '7 a 10 dias' : '5 a 7 dias', ultrassom: febre && idadeMeses < 24 }
+}
+export function dosesItuCrianca(pesoKg: number | undefined) {
+  if (pesoKg === undefined || !(pesoKg >= 2 && pesoKg <= 80)) return null
+  const r = Math.round
+  return {
+    cefuroxima12h: r(Math.min(30 * pesoKg, 1000) / 2),
+    amoxiClav8h: r(Math.min(50 * pesoKg, 1500) / 3),
+    cefalexina6h: [r(Math.min((50 * pesoKg) / 4, 500)), r(Math.min((100 * pesoKg) / 4, 500))] as const,
+    trimetoprima12h: [r(Math.min(4 * pesoKg, 160)), r(Math.min(6 * pesoKg, 160))] as const,
+    ceftriaxonaDia: r(Math.min(50 * pesoKg, 2000)),
+    cefotaxima8h: r(Math.min(50 * pesoKg, 2000)),
+  }
+}
+
+// ---------- Doença falciforme na emergência (PCDT, 2024; RBPS) ----------
+export function dosesFalciforme(pesoKg: number | undefined) {
+  if (pesoKg === undefined || !(pesoKg >= 4 && pesoKg <= 120)) return null
+  const r = Math.round
+  return {
+    dipirona: [r(Math.min(15 * pesoKg, 1000)), r(Math.min(25 * pesoKg, 2000))] as const,
+    ibuprofeno: r(Math.min(10 * pesoKg, 400)),
+    morfina: [arred(Math.min(0.05 * pesoKg, 10)), arred(Math.min(0.1 * pesoKg, 10))] as const,
+    ceftriaxonaDia: [r(Math.min(50 * pesoKg, 4000)), r(Math.min(75 * pesoKg, 4000))] as const,
+    expansor: [r(10 * pesoKg), r(15 * pesoKg)] as const,
+    hemacias: r(10 * pesoKg),
+  }
+}
