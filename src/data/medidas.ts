@@ -1403,6 +1403,23 @@ export const medidas: Medida[] = [
     alerta: 'Vá ao pronto-socorro se tiver visão dupla, fala enrolada, fraqueza, dor de cabeça forte, surdez de repente ou se não conseguir andar.',
     referencias: ['ms-cab28-queixas-2013', 'sanarmed-neurite-vestibular-2026'],
   },
+  {
+    id: 'parada-leigo',
+    nome: 'Se alguém cair e não respirar',
+    categorias: [],
+    doencas: ['parada-cardiaca'],
+    itens: [
+      'Chame e sacuda os ombros. Não responde e não respira direito: ligue 192 e deixe no viva-voz.',
+      'Mande alguém buscar o desfibrilador (DEA), se houver no lugar.',
+      'Ponha as mãos no meio do peito e empurre com força, uns 5 cm, 2 vezes por segundo.',
+      'Não pare até a ajuda chegar. Troque com outra pessoa a cada 2 minutos.',
+      'Ligou o DEA: faça o que ele falar.',
+      'Criança ou afogado: se souber, sopre 2 vezes a cada 30 compressões.',
+      'Peça um curso de primeiros socorros no trabalho ou na escola.',
+    ],
+    alerta: 'Dor no peito, falta de ar ou desmaio agora: ligue 192. Não espere passar.',
+    referencias: ['aha-destaques-2025'],
+  },
 ]
 
 /** Texto que entra nas orientações da receita. */

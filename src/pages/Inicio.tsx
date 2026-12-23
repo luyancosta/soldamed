@@ -137,10 +137,15 @@ export function Inicio() {
           <IconePulso cor="#fff" tamanho={26} />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
             <div className="faixa-titulo">Modo plantão</div>
-            <div style={{ fontSize: 'var(--fs-sm)' }}>Sepse · CAD · Dor torácica · AVC · CURB-65</div>
+            <div style={{ fontSize: 'var(--fs-sm)' }}>117 protocolos: sepse, AVC, dor torácica, trauma</div>
           </div>
           <IconeSeta cor="#fff" />
         </Link>
+        <nav className="grade-3" aria-label="Emergência agora">
+          <Link to="/plantao/parada" className="atalho-emergencia">Parada cardíaca</Link>
+          <Link to="/plantao/intubacao" className="atalho-emergencia">Intubação</Link>
+          <Link to="/plantao/drogas-bomba" className="atalho-emergencia">Drogas em bomba</Link>
+        </nav>
 
         <div className="grade-2">
           <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>

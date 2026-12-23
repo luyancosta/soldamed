@@ -333,6 +333,8 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'queda-cabelo': { cid10: ['L65.0', 'L64.9', 'L63.9'], cid11: [{ codigo: 'ED70.3', titulo: 'Eflúvio telógeno' }, { codigo: 'ED70.0', titulo: 'Alopecia de padrão masculino' }, { codigo: 'ED70.1', titulo: 'Alopecia de padrão feminino' }, { codigo: 'ED70.2', titulo: 'Alopecia areata' }] },
   'verruga-molusco': { cid10: ['B07', 'B08.1'], cid11: [{ codigo: '1E80', titulo: 'Verruga comum' }, { codigo: '1E76', titulo: 'Molusco contagioso' }] },
   'reacao-remedio-pele': { cid10: ['L27.0', 'L51.1', 'L51.2'], cid11: [{ codigo: 'EH60', titulo: 'Erupção exantemática por droga' }, { codigo: 'EH63', titulo: 'Síndrome de Stevens-Johnson ou necrólise epidérmica tóxica devida a droga' }, { codigo: 'EH65', titulo: 'Síndrome DRESS' }] },
+  'parada-cardiaca': { cid10: ['I46.9', 'I46.0', 'I49.0'], cid11: [{ codigo: 'MC82.Z', titulo: 'Parada cardíaca, não especificada' }, { codigo: 'MC82.0', titulo: 'Parada cardíaca com taquicardia e fibrilação ventricular' }, { codigo: 'MC82.2', titulo: 'Parada cardíaca em assistolia' }] },
+  'choque': { cid10: ['R57.9', 'R57.0', 'R57.1'], cid11: [{ codigo: 'MG40.Z', titulo: 'Choque, não especificado' }, { codigo: 'MG40.0', titulo: 'Choque cardiogênico' }, { codigo: 'MG40.1', titulo: 'Choque hipovolêmico' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

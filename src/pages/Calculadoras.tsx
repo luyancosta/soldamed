@@ -141,7 +141,7 @@ function Diluicao() {
       <h2 className="titulo-secao">Infusão contínua (mcg/kg/min → mL/h)</h2>
       <div className="aviso aviso-pequi">
         <IconeAlerta cor="#8A5A00" />
-        <div>Use a diluição padrão e a faixa de dose do protocolo do seu serviço. A calculadora só faz a conta, não sugere valores.</div>
+        <div>Use a diluição padrão e a faixa de dose do protocolo do seu serviço. A calculadora só faz a conta, não sugere valores. Com preparo pronto: <Link to="/plantao/drogas-bomba">drogas em bomba</Link>.</div>
       </div>
       <div className="grade-2">
         <Campo rotulo="Fármaco na solução" valor={mg} onChange={setMg} unidade="mg" />

@@ -6662,6 +6662,104 @@ export const condicoes: Condicao[] = [
     referencias: ['intramed-farmacodermias-2023', 'msd-ssj-net'],
     ferramenta: { rota: '/plantao/reacao-grave-remedio', nome: 'É grave? Conferir no plantão' },
   },
+  {
+    id: 'parada-cardiaca',
+    nome: 'Parada cardíaca',
+    sistema: 'urgencia',
+    resumo: 'Comprimir forte e rápido, chocar cedo e achar a causa. Assistolia e AESP: adrenalina logo. FV e TV sem pulso: choque primeiro, adrenalina depois do 2º.',
+    secoes: [
+      {
+        titulo: 'Reconhecer',
+        itens: [
+          'Não responde e não respira, ou só dá suspiros. Pulso por no máximo 10 segundos.',
+          'Na dúvida, comprimir.',
+        ],
+      },
+      {
+        titulo: 'Compressão boa',
+        itens: [
+          '100 a 120 por minuto, 5 a 6 cm, soltando todo o peito.',
+          'Pausa de menos de 10 segundos. Trocar quem comprime a cada 2 minutos.',
+          '30 para 2. Com tubo: sem pausa, ventilar a cada 6 segundos.',
+        ],
+      },
+      {
+        titulo: 'Remédio',
+        itens: [
+          'Adrenalina 1 mg a cada 3 a 5 minutos.',
+          'FV ou TV que não sai depois do 3º choque: amiodarona 300 mg, depois 150 mg. Ou lidocaína.',
+          'Cálcio, bicarbonato e magnésio: só com motivo.',
+        ],
+      },
+      {
+        titulo: 'Causas',
+        itens: [
+          'Falta de volume, de oxigênio, acidose, potássio, frio.',
+          'Pneumotórax, tamponamento, toxina, embolia pulmonar, infarto.',
+        ],
+      },
+      {
+        titulo: 'Voltou o pulso',
+        itens: [
+          'Pressão média de 65 ou mais, saturação de 90 a 98%, PaCO2 de 35 a 45.',
+          'Eletrocardiograma na hora. Supra: cateterismo.',
+          'Não acorda: 32 a 37,5 °C por 36 horas ou mais, sem febre. Prognóstico só depois de 72 horas.',
+        ],
+      },
+      {
+        titulo: 'Família',
+        itens: [
+          'Falar logo, em lugar reservado, com a palavra certa: morreu, parou. Deixar perguntar.',
+        ],
+      },
+    ],
+    referencias: ['aha-destaques-2025', 'afya-acls-2025', 'aha-pals-algoritmo-2025'],
+    ferramenta: { rota: '/plantao/parada', nome: 'Parada guiada, com cronômetro' },
+  },
+  {
+    id: 'choque',
+    nome: 'Choque',
+    sistema: 'urgencia',
+    resumo: 'Falta sangue nos órgãos. A pressão pode ainda estar normal: olhar a perfusão, o lactato e a urina. Achar o tipo, porque o tratamento muda.',
+    secoes: [
+      {
+        titulo: 'Reconhecer cedo',
+        itens: [
+          'Pele fria e manchada, enchimento capilar acima de 3 segundos, confusão, urina abaixo de 0,5 mL/kg por hora.',
+          'Lactato acima de 2. Frequência maior que a sistólica: grave.',
+          'Jovem e gestante mantêm a pressão até o fim.',
+        ],
+      },
+      {
+        titulo: 'Qual tipo',
+        itens: [
+          'Frio, jugular vazia: falta de volume ou sangramento.',
+          'Frio, jugular cheia, pulmão molhado: coração.',
+          'Frio, jugular cheia, pulmão limpo: embolia, tamponamento, pneumotórax.',
+          'Quente: sepse, anafilaxia, lesão da medula, insuficiência adrenal.',
+          'Ultrassom ajuda: coração, veia cava, pulmão, barriga.',
+        ],
+      },
+      {
+        titulo: 'Começar',
+        itens: [
+          'Oxigênio, 2 acessos, exames com lactato e eletrocardiograma.',
+          'Soro em porções de 250 a 500 mL, reexaminando depois de cada uma. Coração fraco: menos.',
+          'Noradrenalina cedo, mesmo em veia do braço, se a pressão média está abaixo de 65.',
+          'Tratar a causa ao mesmo tempo: antibiótico, sangue, dreno, cateterismo.',
+        ],
+      },
+      {
+        titulo: 'Acompanhar',
+        itens: [
+          'Enchimento capilar, lactato a cada 2 horas, urina, consciência.',
+          'Não melhora: rever o tipo de choque, sangramento escondido, potássio, cálcio e adrenal.',
+        ],
+      },
+    ],
+    referencias: ['incor-preparo-2021', 'incor-noradrenalina-2023'],
+    ferramenta: { rota: '/plantao/drogas-bomba', nome: 'Drogas em bomba e tipos de choque' },
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

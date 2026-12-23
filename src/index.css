@@ -157,6 +157,8 @@ a.cartao:hover { border-color: var(--borda-forte); box-shadow: var(--sombra-2); 
 .faixa { display: flex; align-items: center; gap: 14px; border-radius: var(--r-lg); padding: var(--e-4) 18px; }
 .faixa-vermelha { background: var(--vermelho); color: #fff; }
 .faixa-vermelha:hover { background: var(--vermelho-escuro); }
+.atalho-emergencia { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 6px 8px; border-radius: var(--r-md); border: 1px solid var(--vermelho); background: var(--branco); color: var(--vermelho-escuro); font-size: 14px; font-weight: 700; line-height: 1.2; }
+.atalho-emergencia:hover { background: var(--vermelho-claro); }
 .faixa-pequi { background: var(--pequi); color: var(--tinta); }
 .faixa-titulo { font-family: var(--display); font-weight: 800; font-size: 19px; }
 
