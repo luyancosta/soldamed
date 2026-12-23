@@ -1,10 +1,10 @@
 // Agrupa os protocolos do Modo plantão por área, para o menu recolhível.
 export const GRUPOS_PLANTAO: [string, string[]][] = [
-  ['Emergências gerais', ['sepse', 'anafilaxia', 'crise-adrenal', 'falciforme']],
+  ['Emergências gerais', ['engasgo', 'sepse', 'anafilaxia', 'reacao-grave-remedio', 'crise-adrenal', 'falciforme']],
   ['Trauma e ortopedia', ['trauma', 'trauma-cranio', 'queimadura', 'sutura', 'fraturas', 'fratura-exposta', 'luxacao', 'entorse']],
   ['Hemotransfusão', ['hemocomponentes', 'reacao-transfusional', 'transfusao-macica']],
   ['Cardiovascular', ['dor-toracica', 'iam-supra', 'iam-sem-supra', 'arritmias', 'bradicardia', 'fibrilacao-atrial', 'eap', 'pericardite', 'disseccao-aorta', 'crise-hipertensiva', 'tep']],
-  ['Neurologia', ['avc', 'ait', 'hemorragia-cerebral', 'hsa', 'enxaqueca']],
+  ['Neurologia', ['avc', 'ait', 'hemorragia-cerebral', 'hsa', 'paralisia-facial', 'enxaqueca']],
   ['Infecções', ['curb65', 'meningite', 'neutropenia-febril', 'dengue-grave', 'leptospirose', 'pe-diabetico', 'fasciite', 'raiva', 'tetano']],
   ['Endócrino e eletrólitos', ['cad', 'ehh', 'hipoglicemia', 'insulina-hospitalar', 'hipercalemia', 'hipocalemia', 'hiponatremia', 'hipernatremia', 'hipocalcemia', 'hipercalcemia', 'magnesio']],
   ['Respiratório', ['asma', 'dpoc', 'pneumotorax']],
@@ -14,7 +14,8 @@ export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Ginecologia e obstetrícia', ['partograma', 'cardiotocografia', 'parto-prematuro', 'bolsa-rota', 'hemorragia-pos-parto', 'pre-eclampsia', 'sangramento-gestacao', 'contracepcao']],
   ['Pediatria', ['reanimacao-neonatal', 'asma-crianca', 'itu-crianca', 'febre-sem-foco', 'convulsao-febril', 'desidratacao', 'pneumonia-crianca', 'bronquiolite', 'crupe', 'ictericia', 'cad-pediatrica', 'otite-media']],
   ['Olhos', ['olho-vermelho', 'olho-trauma', 'calazio-hordeolo']],
-  ['Consultório', ['lombalgia', 'epistaxe', 'queimadura-solar']],
+  ['Ouvido, nariz e garganta', ['vertigem-aguda', 'surdez-subita', 'garganta-grave', 'epistaxe']],
+  ['Consultório', ['lombalgia', 'queimadura-solar']],
 ]
 
 /** Itens do menu na ordem dos grupos; protocolo sem grupo vai para "Outros", no fim. */

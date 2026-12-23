@@ -323,6 +323,16 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'fratura-quadril': { cid10: ['S72.0', 'S72.1'], cid11: [{ codigo: 'NC72.2Z', titulo: 'Fratura do colo do fêmur não especificada' }, { codigo: 'NC72.31', titulo: 'Fratura pertrocantérica do fêmur' }] },
   'olho-vermelho-grave': { cid10: ['H40.2', 'H20.0', 'H16.9', 'H11.3'], cid11: [{ codigo: '9C61.14', titulo: 'Fechamento angular agudo com bloqueio pupilar' }, { codigo: '9A96.Z', titulo: 'Uveíte anterior, não especificada' }, { codigo: '9A71', titulo: 'Ceratite infecciosa' }] },
   'olho-arranhado': { cid10: ['S05.0', 'T15.0', 'T15.1', 'T26.6'], cid11: [{ codigo: 'NA06.4', titulo: 'Lesão da conjuntiva ou abrasão da córnea sem menção de corpo estranho' }, { codigo: 'ND70.0', titulo: 'Corpo estranho na córnea' }, { codigo: 'NE00', titulo: 'Queimadura de olho ou anexos oculares' }] },
+  'paralisia-facial': { cid10: ['G51.0', 'B02.2'], cid11: [{ codigo: '8B88.0', titulo: 'Paralisia de Bell' }] },
+  'surdez-subita': { cid10: ['H91.2'], cid11: [{ codigo: 'AB55', titulo: 'Perda de audição súbita idiopática' }] },
+  'abscesso-amigdala': { cid10: ['J36'], cid11: [{ codigo: 'CA0K.1', titulo: 'Abscesso periamigdaliano' }] },
+  'corpo-estranho': { cid10: ['T16', 'T17.1', 'T18.1', 'T17.9'], cid11: [{ codigo: 'ND71', titulo: 'Corpo estranho na orelha' }, { codigo: 'ND72.1', titulo: 'Corpo estranho na narina' }, { codigo: 'ND73.1', titulo: 'Corpo estranho no esôfago' }] },
+  'psoriase': { cid10: ['L40.0', 'L40.4', 'L40.9'], cid11: [{ codigo: 'EA90.0', titulo: 'Psoríase em placas' }, { codigo: 'EA90.1', titulo: 'Psoríase gutata' }] },
+  'vitiligo': { cid10: ['L80'], cid11: [{ codigo: 'ED63.0', titulo: 'Vitiligo' }] },
+  'cancer-pele': { cid10: ['C43.9', 'C44.9', 'L57.0'], cid11: [{ codigo: '2C30', titulo: 'Melanoma cutâneo' }, { codigo: '2C32', titulo: 'Carcinoma basocelular de pele' }, { codigo: '2C31', titulo: 'Carcinoma de células escamosas da pele' }] },
+  'queda-cabelo': { cid10: ['L65.0', 'L64.9', 'L63.9'], cid11: [{ codigo: 'ED70.3', titulo: 'Eflúvio telógeno' }, { codigo: 'ED70.0', titulo: 'Alopecia de padrão masculino' }, { codigo: 'ED70.1', titulo: 'Alopecia de padrão feminino' }, { codigo: 'ED70.2', titulo: 'Alopecia areata' }] },
+  'verruga-molusco': { cid10: ['B07', 'B08.1'], cid11: [{ codigo: '1E80', titulo: 'Verruga comum' }, { codigo: '1E76', titulo: 'Molusco contagioso' }] },
+  'reacao-remedio-pele': { cid10: ['L27.0', 'L51.1', 'L51.2'], cid11: [{ codigo: 'EH60', titulo: 'Erupção exantemática por droga' }, { codigo: 'EH63', titulo: 'Síndrome de Stevens-Johnson ou necrólise epidérmica tóxica devida a droga' }, { codigo: 'EH65', titulo: 'Síndrome DRESS' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

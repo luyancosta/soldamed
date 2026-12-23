@@ -3194,7 +3194,8 @@ export const condicoes: Condicao[] = [
         ],
       },
     ],
-    referencias: ['ms-cab28-queixas-2013'],
+    referencias: ['ms-cab28-queixas-2013', 'sanarmed-neurite-vestibular-2026'],
+    ferramenta: { rota: '/plantao/vertigem-aguda', nome: 'É AVC? Exame HINTS' },
   },
   {
     id: 'afta',
@@ -6181,6 +6182,485 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['msd-abrasao-corneana', 'msd-queimadura-ocular'],
     ferramenta: { rota: '/plantao/olho-trauma', nome: 'Trauma no olho no plantão' },
+  },
+  {
+    id: 'paralisia-facial',
+    nome: 'Paralisia facial (Bell)',
+    sistema: 'neuro',
+    catalogo: 'Paralisia facial',
+    resumo: 'Não franze a testa e não fecha o olho do mesmo lado: é periférica. Prednisona nos 3 primeiros dias e cuidado com o olho. Se a testa mexe normal, é central: pensar em AVC.',
+    secoes: [
+      {
+        titulo: 'Central ou periférica',
+        itens: [
+          'Periférica: metade inteira do rosto parada, com a testa.',
+          'Central: só a boca torta, com a testa e o olho funcionando. Seguir como AVC.',
+          'Fraqueza no braço ou na perna, fala enrolada ou visão dupla nunca é Bell.',
+        ],
+      },
+      {
+        titulo: 'Procurar a causa',
+        itens: [
+          'Bolhas no ouvido ou na boca, com dor: zóster (Ramsay Hunt).',
+          'Otite com pus, dor atrás da orelha, trauma de crânio ou caroço na parótida: otorrino.',
+          'Os 2 lados, ou piora devagar por semanas: não é Bell. Pedir ressonância.',
+          'Diabetes, HIV e sífilis: testar. Lyme e sarcoidose, se a história combinar.',
+          'Mancha na pele sem sensibilidade: hanseníase.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Prednisona 60 mg de manhã por 5 dias, diminuindo 10 mg por dia até completar 10 dias. Começar em até 72 horas.',
+          'Olho: lágrima artificial de dia, pomada e fita para fechar à noite. Dor ou olho vermelho: oftalmologista no mesmo dia.',
+          'Antiviral junto: só no Ramsay Hunt ou se a paralisia for completa. Nos outros, não muda o resultado.',
+          'Criança: quase todas melhoram sozinhas. O corticoide é decisão caso a caso, 1 mg/kg por dia.',
+        ],
+      },
+      {
+        titulo: 'Evolução',
+        itens: [
+          'Piora até 3 dias e começa a voltar em 3 semanas. Cerca de 7 em cada 10 ficam bons.',
+          'Nenhuma melhora em 3 semanas, ou incompleta em 3 meses: neurologista ou otorrino e ressonância.',
+          'Fisioterapia com mímica no espelho. Não usar choque elétrico no rosto.',
+        ],
+      },
+    ],
+    referencias: ['msd-paralisia-facial', 'afya-paralisia-facial-2026'],
+    ferramenta: { rota: '/plantao/paralisia-facial', nome: 'Paralisia facial no plantão' },
+  },
+  {
+    id: 'surdez-subita',
+    nome: 'Surdez súbita',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Surdez súbita',
+    resumo: 'Perdeu a audição de um ouvido em até 3 dias, com zumbido, e a otoscopia é normal: urgência. Começar prednisona no mesmo dia e audiometria o quanto antes.',
+    secoes: [
+      {
+        titulo: 'Não confundir',
+        itens: [
+          'Otoscopia primeiro: rolha de cera e otite são a causa mais comum de ouvido tampado.',
+          'Diapasão na testa (Weber): na surdez súbita o som vai para o ouvido bom. Na cera e na otite, vai para o ouvido ruim.',
+          'A audiometria confirma: perda de 30 dB ou mais em 3 frequências seguidas.',
+        ],
+      },
+      {
+        titulo: 'Alerta',
+        itens: [
+          'Vertigem forte, visão dupla, fraqueza ou rosto torto junto: AVC. Emergência.',
+          'Depois de mergulho, esforço ou trauma: fístula. Repouso e otorrino.',
+          'Os 2 ouvidos: remédio que faz mal ao ouvido, meningite, doença autoimune ou sífilis.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Prednisona 1 mg/kg por dia, até 60 mg, por 7 a 14 dias, e reduzir em 5 dias.',
+          'Funciona melhor nas 2 primeiras semanas. Não esperar a audiometria nem o otorrino.',
+          'Diabetes ou pressão difíceis de controlar: corticoide aplicado dentro do ouvido, pelo otorrino.',
+          'Antiviral não ajuda.',
+        ],
+      },
+      {
+        titulo: 'Seguir',
+        itens: [
+          'Otorrino em poucos dias. Audiometria no começo, em 1 semana e em 6 meses.',
+          'Ressonância com contraste para todos os casos de um lado só: procurar tumor do nervo.',
+          'Cerca de metade volta ao normal. Quem não volta: aparelho auditivo.',
+        ],
+      },
+    ],
+    referencias: ['hcufmg-surdez-subita-2020', 'msd-surdez-subita'],
+    ferramenta: { rota: '/plantao/surdez-subita', nome: 'Dose por peso' },
+  },
+  {
+    id: 'abscesso-amigdala',
+    nome: 'Abscesso da amígdala (periamigdaliano)',
+    sistema: 'olho-ouvido-boca',
+    catalogo: 'Abscesso da amígdala',
+    resumo: 'Dor de garganta de um lado só, boca que não abre, voz abafada e úvula empurrada. Drenar, dar antibiótico que cubra anaeróbio e uma dose de corticoide.',
+    secoes: [
+      {
+        titulo: 'Reconhecer',
+        itens: [
+          'Amigdalite que piora de um lado, dor que vai para o ouvido, baba e mau hálito.',
+          'Céu da boca abaulado, amígdala empurrada para o meio. A úvula pode não desviar.',
+          'Só inchaço, sem pus (celulite): não abaúla tanto. Na dúvida, puncionar ou ultrassom.',
+        ],
+      },
+      {
+        titulo: 'Tomografia do pescoço com contraste',
+        itens: [
+          'Boca não abre para examinar, punção sem pus, pescoço duro ou inchado, ou sem melhora.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Punção com agulha ou corte, por quem tem treino. Confirma e trata.',
+          'Amoxicilina com clavulanato 875 mg de 12 em 12 horas por 10 a 14 dias. Alergia: clindamicina 300 mg de 6 em 6 horas.',
+          'Dexametasona 10 mg, dose única: menos dor e volta a engolir antes.',
+          'Soro se não bebe. Dipirona ou anti-inflamatório.',
+        ],
+      },
+      {
+        titulo: 'Internar',
+        itens: [
+          'Falta de ar, desidratado, não engole o remédio, sepse, diabético descompensado, imunossuprimido ou infecção se espalhando.',
+        ],
+      },
+      {
+        titulo: 'Depois',
+        itens: [
+          'Rever em 24 a 48 horas.',
+          'Repetiu, ou tem amigdalite de repetição: otorrino para tirar as amígdalas.',
+          'Adulto fumante com amígdala que continua grande: investigar câncer.',
+        ],
+      },
+    ],
+    referencias: ['sanarmed-abscesso-periamigdaliano-2026', 'wikem-abscesso-periamigdaliano'],
+    ferramenta: { rota: '/plantao/garganta-grave', nome: 'Garganta grave no plantão' },
+  },
+  {
+    id: 'corpo-estranho',
+    nome: 'Corpo estranho: ouvido, nariz e engolido',
+    sistema: 'urgencia',
+    resumo: 'Bateria é emergência em qualquer lugar: ouvido, nariz ou esôfago. Grão não se lava, inseto se mata antes. Secreção fedida de um lado só do nariz na criança é objeto até prova em contrário.',
+    secoes: [
+      {
+        titulo: 'Ouvido',
+        itens: [
+          'Inseto vivo: óleo mineral ou lidocaína a 2%, se o tímpano não está furado. Depois tirar.',
+          'Grão ou semente: não lavar, incha. Bateria: não lavar, queima.',
+          'Bolinha lisa: gancho por trás, não pinça (empurra). Não deu em 1 ou 2 tentativas: otorrino.',
+        ],
+      },
+      {
+        titulo: 'Nariz',
+        itens: [
+          'Beijo da mãe: tampar a narina livre e soprar firme na boca da criança.',
+          'Gancho por trás do objeto, com a criança bem segura. Nunca empurrar para trás.',
+          'Bateria, ou ímã nas 2 narinas: tirar na hora, fura o septo.',
+        ],
+      },
+      {
+        titulo: 'Engolido',
+        itens: [
+          'Raio-X de frente e de lado, do pescoço ao abdome. Bateria tem duplo contorno; moeda, não.',
+          'Bateria no esôfago: endoscopia em menos de 2 horas.',
+          'Moeda no esôfago: retirar já se baba ou tem dor; sem sintoma, pode esperar até 24 horas.',
+          'Moeda no estômago: quase sempre sai sozinha.',
+          '2 ou mais ímãs: retirar mesmo sem sintoma, grudam e furam o intestino.',
+        ],
+      },
+      {
+        titulo: 'Aspirado',
+        itens: [
+          'Engasgo e depois tosse ou chiado de um lado só. Raio-X normal não afasta. Broncoscopia.',
+        ],
+      },
+      {
+        titulo: 'Sempre',
+        itens: [
+          'Olhar a outra narina e os dois ouvidos: costuma ter mais de um.',
+        ],
+      },
+    ],
+    referencias: ['afya-baterias-2026', 'wikem-corpo-estranho-crianca', 'msd-corpo-estranho-ouvido', 'wikem-corpo-estranho-nariz'],
+    ferramenta: { rota: '/plantao/engasgo', nome: 'Engasgo e corpo estranho' },
+  },
+  {
+    id: 'psoriase',
+    nome: 'Psoríase',
+    sistema: 'pele',
+    catalogo: 'Psoríase',
+    resumo: 'Placa vermelha com escama grossa e branca em cotovelo, joelho, lombar e couro cabeludo. Leve trata no posto, com pomada e hidratante. Nunca dar corticoide por boca: ao parar, piora muito.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'É pelo exame. Biópsia só na dúvida.',
+          'Unha com furinhos ou descolada. Em gotas: jovem, depois de dor de garganta.',
+          'Perguntar sempre por dor nas juntas e rigidez de manhã: até 3 em cada 10 têm artrite.',
+        ],
+      },
+      {
+        titulo: 'Leve ou grave',
+        itens: [
+          'Leve: até 10% do corpo (a palma da mão com os dedos vale 1%), PASI até 10 e DLQI até 10.',
+          'Moderada a grave: passa disso, ou pega 2 unhas ou mais, ou mão, pé e genital que não melhoram em 3 meses de pomada.',
+        ],
+      },
+      {
+        titulo: 'Tratar a leve',
+        itens: [
+          'Hidratante com ureia 5 a 20%, todo dia, para sempre.',
+          'Corpo: clobetasol 0,05% por menos de 30 dias, até 50 g por semana. Depois, 2 vezes por semana.',
+          'Calcipotriol 2 vezes ao dia, até 100 g por semana. Junto com o corticoide funciona melhor que sozinho.',
+          'Rosto e dobras: dexametasona 0,1%, por pouco tempo.',
+          'Escama grossa: ácido salicílico 5%, 1 vez ao dia. Não passar junto com o calcipotriol.',
+          'Couro cabeludo: clobetasol em solução.',
+        ],
+      },
+      {
+        titulo: 'O que piora',
+        itens: [
+          'Betabloqueador, lítio, antimalárico, IECA, anti-inflamatório e corticoide por boca.',
+          'Cigarro, álcool, peso, estresse e machucar a pele.',
+        ],
+      },
+      {
+        titulo: 'Dermatologista',
+        itens: [
+          'Moderada a grave, ou sem resposta: fototerapia, depois metotrexato, acitretina ou ciclosporina, e biológico.',
+          'Gestante com forma grave: fototerapia UVB. Metotrexato e acitretina são proibidos.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Corpo quase todo vermelho e descamando, ou bolinhas de pus com febre.',
+        ],
+      },
+      {
+        titulo: 'Não esquecer',
+        itens: [
+          'Pressão, glicose, colesterol, peso e humor: o risco do coração é maior.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-psoriase-2021'],
+  },
+  {
+    id: 'vitiligo',
+    nome: 'Vitiligo',
+    sistema: 'pele',
+    catalogo: 'Vitiligo',
+    resumo: 'Mancha branca como leite, de borda nítida, sem escama e com sensibilidade normal. Não pega. Quanto antes tratar, melhor: rosto responde bem, mão e pé respondem pouco.',
+    secoes: [
+      {
+        titulo: 'Antes de tudo',
+        itens: [
+          'Testar a sensibilidade da mancha. Não sente calor, dor ou tato: é hanseníase.',
+          'Com escama fina: pano branco. Criança, mancha mal definida no rosto: pitiríase alba.',
+        ],
+      },
+      {
+        titulo: 'Avaliar',
+        itens: [
+          'Está crescendo? Mancha nova onde machucou ou em confete: ativo.',
+          'TSH: doença da tireoide é comum junto.',
+          'Perguntar como a pessoa está se sentindo: pesa muito no humor e no convívio.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          'Poucas manchas, no corpo: clobetasol 0,05% por até 8 semanas, depois trocar por outro. Sem cor nova em 3 meses: parar.',
+          'Rosto, pescoço, dobras e criança: tacrolimo 2 vezes ao dia (0,03% de 2 a 15 anos; 0,1% depois). Não afina a pele. Uso fora da bula.',
+          'Muitas manchas: fototerapia UVB, pelo menos 6 meses.',
+          'Avançando rápido: dermatologista, para corticoide por boca só 2 dias por semana.',
+          'Parado há 1 ano e sem resposta: enxerto.',
+          'Ruxolitinibe creme foi aprovado nos Estados Unidos e na Europa a partir de 12 anos. Conferir o registro no Brasil.',
+        ],
+      },
+      {
+        titulo: 'Cuidar',
+        itens: [
+          'Protetor solar: a mancha queima fácil. Maquiagem corretiva se a pessoa quiser.',
+          'Evitar machucar a pele.',
+        ],
+      },
+    ],
+    referencias: ['sbd-vitiligo-2020'],
+  },
+  {
+    id: 'cancer-pele',
+    nome: 'Câncer de pele e pinta suspeita',
+    sistema: 'pele',
+    resumo: 'Pinta que muda, ou ferida que não fecha em 4 semanas: suspeitar. Não queimar, não raspar e não congelar. Encaminhar com prioridade ou tirar inteira para biópsia.',
+    secoes: [
+      {
+        titulo: 'Pinta: ABCDE',
+        itens: [
+          'A: metades diferentes. B: borda irregular. C: mais de uma cor. D: maior que 5 a 6 mm. E: está mudando.',
+          'Patinho feio: a pinta diferente de todas as outras.',
+          'Mudou, coça ou sangra vale mais que o tamanho.',
+          'Olhar a sola do pé, a palma e as unhas: na pele negra o melanoma aparece mais aí. Faixa escura nova na unha, que pega a cutícula.',
+        ],
+      },
+      {
+        titulo: 'Outros tipos',
+        itens: [
+          'Basocelular: bolinha brilhante com vasinhos, ferida no meio, no rosto. O mais comum, quase não espalha.',
+          'Espinocelular: caroço ou ferida com casca, dói ou sangra, em pele de sol, lábio, orelha, ou em cicatriz de queimadura e úlcera antiga. Pode espalhar.',
+          'Queratose actínica: aspereza em pele de sol. É o estágio antes do câncer: tratar.',
+        ],
+      },
+      {
+        titulo: 'Biópsia da pinta suspeita',
+        itens: [
+          'Tirar a lesão inteira, com 1 a 2 mm de pele em volta e gordura embaixo.',
+          'Raspar e curetar são proibidos: perde a medida da espessura, que define o tratamento.',
+          'Grande, no rosto, na palma ou na unha: deixar para o dermatologista.',
+          'Tudo que tirar da pele vai para o patologista, com a hipótese escrita.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Todo suspeito, com prioridade e foto. Não esperar a biópsia se não dá para fazer aí.',
+          'Palpar os gânglios da região.',
+        ],
+      },
+      {
+        titulo: 'Quem tem mais risco',
+        itens: [
+          'Pele clara, queimadura de sol na infância, mais de 50 pintas, caso na família, transplantado e quem trabalha no sol.',
+        ],
+      },
+    ],
+    referencias: ['ms-ddt-melanoma-resumido-2023', 'jundiai-dermatologia-2024'],
+  },
+  {
+    id: 'queda-cabelo',
+    nome: 'Queda de cabelo',
+    sistema: 'pele',
+    catalogo: 'Queda de cabelo',
+    resumo: 'Caindo muito e de repente: eflúvio, procurar o que houve 2 a 3 meses antes. Afinando devagar no topo: calvície. Falha redonda e lisa: alopecia areata.',
+    secoes: [
+      {
+        titulo: 'Olhar o couro cabeludo',
+        itens: [
+          'Escama, pus, dor ou pelo quebrado em criança: micose. Precisa de antifúngico por boca.',
+          'Pele lisa, sem os furinhos dos fios: cicatricial. Encaminhar logo, não volta.',
+          'Falha na testa e nas laterais de quem prende muito: tração. Soltar o cabelo.',
+          'Sobrancelha caindo: hanseníase, sífilis, tireoide.',
+        ],
+      },
+      {
+        titulo: 'Teste da tração',
+        itens: [
+          'Puxar de leve uns 50 fios, sem lavar desde a véspera. Saíram 6 ou mais: eflúvio.',
+        ],
+      },
+      {
+        titulo: 'Eflúvio',
+        itens: [
+          'Causas: parto, febre, COVID, cirurgia, emagrecimento, estresse, tireoide, falta de ferro, remédio (anticoagulante, propranolol, lítio, isotretinoína, captopril).',
+          'Exames: hemograma, ferritina, TSH, B12 e VDRL.',
+          'Tratar a causa e acalmar: não fica careca. Volta em cerca de 6 meses. Ferritina: buscar mais de 60.',
+        ],
+      },
+      {
+        titulo: 'Calvície',
+        itens: [
+          'Minoxidil no couro cabeludo, para sempre: parou, volta a cair. Resultado em 8 a 12 meses. Pode cair mais no começo.',
+          'Homem: finasterida 1 mg por dia. Avisar sobre libido, ereção e humor.',
+          'Mulher: menstruação irregular, pelo no rosto ou acne forte: pedir testosterona, SDHEA, 17-hidroxiprogesterona e prolactina.',
+          'Finasterida é proibida para gestante.',
+        ],
+      },
+      {
+        titulo: 'Alopecia areata',
+        itens: [
+          'Dexametasona creme 2 vezes ao dia por 60 a 90 dias. Boa parte volta sozinha em até 1 ano.',
+          'Mais da metade da cabeça, ou sem resposta em 90 dias: dermatologista.',
+        ],
+      },
+    ],
+    referencias: ['telessauders-queda-cabelo', 'jundiai-dermatologia-2024', 'msd-alopecia'],
+  },
+  {
+    id: 'verruga-molusco',
+    nome: 'Verruga e molusco contagioso',
+    sistema: 'pele',
+    catalogo: 'Verruga e molusco',
+    resumo: 'As duas são vírus e somem sozinhas, em meses ou anos. Tratar se dói, incomoda ou está espalhando. Na criança, não machucar por algo que passa.',
+    secoes: [
+      {
+        titulo: 'Diferença',
+        itens: [
+          'Verruga: áspera, com pontinhos pretos quando raspa. Mão, dedo, joelho e sola.',
+          'Molusco: bolinha lisa e brilhante com furinho no meio. Tronco, axila e dobras. Mais em quem tem pele seca.',
+          'Calo não tem pontinhos pretos e dói ao apertar de frente. Verruga da sola dói ao apertar dos lados.',
+        ],
+      },
+      {
+        titulo: 'Verruga',
+        itens: [
+          'Ácido salicílico com ácido láctico: 1 vez ao dia, por 1 a 3 meses. Amolecer em água morna e lixar antes.',
+          'Não usar no rosto, no genital nem em pinta. Diabético com pé sem sensibilidade: não usar no pé.',
+          'Não melhorou: congelar com nitrogênio líquido. Evitar em criança pequena, dói.',
+        ],
+      },
+      {
+        titulo: 'Molusco',
+        itens: [
+          'Esperar é a primeira opção. Costuma sumir em meses, às vezes até 2 anos.',
+          'Se quer tratar: hidróxido de potássio 5% com cotonete, 1 vez ao dia até formar casquinha.',
+          'Tirar com cureta só em casos escolhidos.',
+          'Perto do olho: oftalmologista ou dermatologista.',
+          'Criança pode ir à escola e à piscina. Cobrir as lesões.',
+        ],
+      },
+      {
+        titulo: 'Pensar em outra coisa',
+        itens: [
+          'Muitas ou gigantes em adulto: testar HIV.',
+          'No genital do adulto: é IST, investigar as outras. Em criança: avaliar com cuidado, pensar em violência.',
+          'Verruga de adulto que sangra, fere ou cresce rápido: biópsia.',
+        ],
+      },
+      {
+        titulo: 'Dermatologista',
+        itens: [
+          'Molusco sem melhora em 6 meses. Verruga que resiste a 3 meses de tratamento.',
+        ],
+      },
+    ],
+    referencias: ['jundiai-dermatologia-2024', 'msd-verrugas', 'msd-molusco'],
+  },
+  {
+    id: 'reacao-remedio-pele',
+    nome: 'Reação a remédio na pele',
+    sistema: 'pele',
+    catalogo: 'Alergia a remédio (pele)',
+    resumo: 'Manchinhas que coçam 1 a 2 semanas depois do remédio: parar e tratar a coceira. Pele que dói, bolha, ferida na boca, rosto inchado ou febre: grave, internar.',
+    secoes: [
+      {
+        titulo: 'Reação simples',
+        itens: [
+          'Manchas vermelhas que coçam, no tronco primeiro, sem ferida na boca. Também urticária, em horas.',
+          'Parar o remédio. Anti-histamínico e corticoide creme. Passa em 1 a 2 semanas.',
+          'Avisar o que é sinal de piora e rever em 2 dias.',
+        ],
+      },
+      {
+        titulo: 'As graves',
+        itens: [
+          'Stevens-Johnson e NET: 1 a 3 semanas depois. Febre, pele que dói, alvo escuro, bolha, ferida em boca, olho e genital.',
+          'DRESS: 2 a 6 semanas depois. Febre, mancha em mais da metade do corpo, rosto inchado, gânglios, eosinófilos altos e hepatite.',
+          'Pustulose: em até 48 horas. Pele vermelha com bolinhas de pus e febre.',
+        ],
+      },
+      {
+        titulo: 'Remédios que mais causam',
+        itens: [
+          'Alopurinol, sulfa, carbamazepina, fenitoína, fenobarbital, lamotrigina, amoxicilina, nevirapina e anti-inflamatório (piroxicam, meloxicam).',
+        ],
+      },
+      {
+        titulo: 'Depois da grave',
+        itens: [
+          'Nunca mais usar o remédio nem os parecidos. Escrever na caderneta e no prontuário.',
+          'Reação a carbamazepina, fenitoína, fenobarbital ou lamotrigina: não trocar uma pela outra.',
+          'Notificar no VigiMed, da Anvisa.',
+        ],
+      },
+    ],
+    referencias: ['intramed-farmacodermias-2023', 'msd-ssj-net'],
+    ferramenta: { rota: '/plantao/reacao-grave-remedio', nome: 'É grave? Conferir no plantão' },
   },
 ]
 

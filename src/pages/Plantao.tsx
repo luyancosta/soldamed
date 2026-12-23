@@ -10,6 +10,7 @@ import { Campo, Checklist, Opcoes, fmt, num, numMilhar, useConjunto } from '../c
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
+import { amoxClavCrianca, ceftriaxonaEpiglotite, classificarSsj, GARGANTA_ALERTA, HINTS_DESVIO, HINTS_IMPULSO, HINTS_NISTAGMO, lerHints, mortalidadeScorten, pontosScorten, prednisonaDia, REACAO_SINAIS, SCORTEN, tipoReacao, VERTIGEM_ALERTA } from '../lib/otorrino'
 import { COMPARTIMENTAL, lidocainaOmbro, manitolGlaucoma, OLHO_ALERTA, OTTAWA, OTTAWA_EXCECOES, raioXOttawa } from '../lib/ortopedia'
 import { anestesicoLocal, choqueTrauma, dosesHerniacao, FIOS, hidratacaoQueimado, OBSTRUCAO_GRAVE, QUEIMADO_CENTRO, REGRA_NOVE, TCE_1H, TCE_8H, TCE_CRIANCA, TCE_CRIANCA_SEMPRE, tomografiaAdulto, tomografiaCrianca, type Queimado } from '../lib/trauma'
 import { ALVO_SATURACAO_RN, altoFluxo, alvoSaturacaoRn, avaliarBronquiolite, avaliarIctericia, avaliarPneumonia, BVA_GRAVE, BVA_MODERADA, BVA_OUTROS, condutaItuCrianca, CRUPE_NIVEIS, DESIDRATACAO_GRAVES, DESIDRATACAO_SINAIS, dosesAsmaCrianca, dosesConvulsao, dosesCrupe, dosesFalciforme, dosesFebre, dosesItuCrianca, dosesPneumonia, FEBRE_FAIXAS, febreSemFoco, ITU_VENOSO, limiteTaquipneia, planoHidratacao, PNEUMONIA_PERIGO, reanimacaoRn, volumesHidratacao } from '../lib/pediatria'
@@ -125,6 +126,12 @@ const ABAS = [
   { id: 'luxacao', nome: 'Luxação de ombro e cotovelo' },
   { id: 'olho-vermelho', nome: 'Olho vermelho' },
   { id: 'olho-trauma', nome: 'Trauma no olho' },
+  { id: 'engasgo', nome: 'Engasgo e corpo estranho' },
+  { id: 'garganta-grave', nome: 'Garganta grave' },
+  { id: 'paralisia-facial', nome: 'Paralisia facial' },
+  { id: 'vertigem-aguda', nome: 'Vertigem aguda (HINTS)' },
+  { id: 'surdez-subita', nome: 'Surdez súbita' },
+  { id: 'reacao-grave-remedio', nome: 'Reação grave a remédio' },
 ]
 const ITENS_MENU = itensAgrupados(ABAS)
 
@@ -4255,7 +4262,7 @@ function Crupe() {
   return (
     <>
       <h2 className="titulo-secao">Crupe (laringite viral)</h2>
-      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Baba, toxemia ou dor forte para engolir: pensar em epiglotite. Não forçar o exame da garganta nem deitar a criança.</div></div>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Baba, toxemia ou dor forte para engolir: pensar em epiglotite. Não forçar o exame da garganta nem deitar a criança. <Link to="/plantao/garganta-grave" style={{ color: 'inherit' }}>Ver garganta grave</Link>.</div></div>
       <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
       <Opcoes titulo="Como está" opcoes={CRUPE_NIVEIS.map((x) => x.quadro)} valor={n} onChange={setN} />
       {peso !== '' && !d ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale de 3 a 60 kg.</div></div> : null}
@@ -5491,6 +5498,503 @@ function OlhoTrauma() {
   )
 }
 
+function Engasgo() {
+  const [q, setQ] = useState<number | null>(0)
+  const [idade, setIdade] = useState<number | null>(null)
+  const [obj, setObj] = useState<number | null>(null)
+  return (
+    <>
+      <h2 className="titulo-secao">Engasgo e corpo estranho</h2>
+      <Opcoes titulo="O que aconteceu" opcoes={['Engasgou agora', 'Engoliu um objeto', 'Objeto no ouvido', 'Objeto no nariz', 'Engasgou, melhorou, mas tosse ou chia']} valor={q} onChange={setQ} />
+      {q === 0 ? (
+        <>
+          <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>Tosse forte, chora ou fala: não mexer. Mandar tossir e ficar junto.</div></div>
+          <Opcoes titulo="Não tosse, não fala ou está ficando roxo. Quem é" opcoes={['Menos de 1 ano', '1 ano ou mais, e adulto', 'Fim da gravidez, ou não dá para abraçar a barriga']} valor={idade} onChange={setIdade} />
+          {idade !== null ? (
+            <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">{['5 nas costas, 5 no peito', '5 nas costas, 5 na barriga', '5 nas costas, 5 no peito'][idade]}</div>
+              <div style={ESTILO_LINHAS}>
+                {idade === 0 ? (
+                  <>
+                    <span>• De bruços no antebraço, cabeça mais baixa que o corpo, segurando o queixo. 5 golpes entre as escápulas com a base da mão.</span>
+                    <span>• Virar de barriga para cima. 5 compressões no meio do peito, na metade de baixo do esterno, com a base de uma mão.</span>
+                    <span>• Nunca apertar a barriga.</span>
+                  </>
+                ) : idade === 1 ? (
+                  <>
+                    <span>• Inclinar para a frente. 5 golpes fortes entre as escápulas com a base da mão.</span>
+                    <span>• Por trás, punho fechado entre o umbigo e o peito: 5 trancos para dentro e para cima.</span>
+                    <span>• Criança: ajoelhar para ficar da altura dela.</span>
+                  </>
+                ) : (
+                  <>
+                    <span>• Inclinar para a frente. 5 golpes entre as escápulas.</span>
+                    <span>• 5 compressões no meio do peito, na metade de baixo do esterno, em vez da barriga.</span>
+                  </>
+                )}
+                <span>• Alternar sem parar, até sair ou desmaiar. Alguém liga 192.</span>
+                <span>• Desmaiou: começar a RCP pelas compressões. Olhar a boca antes de ventilar e só tirar o que estiver à vista. Não passar o dedo às cegas.</span>
+                <span>• No hospital: laringoscópio e pinça de Magill. Não saiu e não ventila: cricotireoidostomia (por agulha na criança pequena).</span>
+              </div>
+            </div>
+          ) : null}
+          <ul><li>Levou trancos na barriga: examinar depois, mesmo bem. Pode lesar baço, fígado ou estômago.</li></ul>
+          <Fonte id="aha-engasgo-2025" />
+          <Fonte id="sbp-engasgo-2025" />
+        </>
+      ) : q === 1 ? (
+        <>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Raio-X de frente e de lado, do pescoço ao abdome. Não provocar vômito.</div></div>
+          <Opcoes titulo="O quê" opcoes={['Bateria (pilha botão)', 'Moeda ou objeto liso', 'Ímã', 'Pontudo ou cortante', 'Carne ou comida presa']} valor={obj} onChange={setObj} />
+          {obj !== null ? (
+            <div className={`resultado ${obj === 1 ? 'r-intermediario' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">{['Bateria: endoscopia em menos de 2 horas', 'Moeda: depende de onde parou', 'Ímã: retirar', 'Pontudo: endoscopia de urgência', 'Comida presa no esôfago'][obj]}</div>
+              <div style={ESTILO_LINHAS}>
+                {obj === 0 ? (
+                  <>
+                    <span>• No raio-X: duplo contorno de frente e degrau de lado. A moeda não tem.</span>
+                    <span>• Mais de 1 ano, engolindo bem e menos de 12 horas: mel 10 mL a cada 10 minutos, até 6 doses, ou sucralfato 10 mL a cada 10 minutos, até 3 doses. Mel nunca em menores de 1 ano.</span>
+                    <span>• O mel não atrasa a endoscopia. Não esperar jejum.</span>
+                    <span>• Mais de 12 horas, ou vomitou sangue: tomografia antes de tirar, pelo risco de fístula com a aorta.</span>
+                    <span>• Já no estômago: discutir com a endoscopia. Com sintoma, menor de 5 anos ou bateria de 20 mm ou mais, tirar em 24 a 48 horas.</span>
+                    <span>• Pilha usada queima do mesmo jeito. Seguir por 4 semanas depois de tirar: sangue pela boca é emergência.</span>
+                  </>
+                ) : obj === 1 ? (
+                  <>
+                    <span>• No esôfago, com baba, dor ou falta de ar: tirar já.</span>
+                    <span>• No esôfago, sem sintoma: observar por 12 a 24 horas e repetir o raio-X. Não desceu: endoscopia.</span>
+                    <span>• No estômago: casa, dieta normal e olhar as fezes. Repetir o raio-X em 1 a 2 semanas. Não saiu em 4 semanas: endoscopia.</span>
+                  </>
+                ) : obj === 2 ? (
+                  <>
+                    <span>• 2 ou mais, ou 1 ímã com outro metal: tirar com urgência, mesmo sem sintoma. Grudam com o intestino no meio e furam.</span>
+                    <span>• Um só, confirmado em 2 posições: acompanhar com raio-X e afastar de metal.</span>
+                  </>
+                ) : obj === 3 ? (
+                  <>
+                    <span>• Agulha, prego, osso, palito, lâmina: endoscopia mesmo no estômago. Espinha e palito podem não aparecer no raio-X: tomografia.</span>
+                    <span>• Dor na barriga, febre ou barriga dura: cirurgião.</span>
+                  </>
+                ) : (
+                  <>
+                    <span>• Não engole nem a saliva: endoscopia na hora. Engole a saliva: em até 24 horas.</span>
+                    <span>• Procurar a causa depois: estreitamento, esofagite eosinofílica, câncer.</span>
+                  </>
+                )}
+              </div>
+            </div>
+          ) : null}
+          <Fonte id="afya-baterias-2026" />
+          <Fonte id="wikem-corpo-estranho-crianca" />
+        </>
+      ) : q === 2 ? (
+        <>
+          <div className="resultado r-intermediario" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Ouvido</div>
+            <div style={ESTILO_LINHAS}>
+              <span>• Inseto vivo: pingar óleo mineral ou lidocaína a 2% até parar de mexer, e só então tirar. Não pingar se o tímpano está furado.</span>
+              <span>• Bateria: tirar na hora. Não lavar.</span>
+              <span>• Grão, semente ou papel: não lavar, incha. Usar pinça ou gancho.</span>
+              <span>• Bolinha lisa: gancho por trás. Pinça empurra para o fundo.</span>
+              <span>• Areia ou pedrinha com tímpano inteiro: pode lavar com água morna.</span>
+            </div>
+          </div>
+          <ul>
+            <li>Uma ou duas tentativas boas, com luz e a criança bem segura. Depois, otorrino.</li>
+            <li>Otorrino direto: vidro ou pontudo, encostado no tímpano, sangramento, criança que não deixa.</li>
+            <li>Depois de tirar: olhar o tímpano, o outro ouvido e o nariz. Machucou o canal: gotas com antibiótico.</li>
+          </ul>
+          <Fonte id="msd-corpo-estranho-ouvido" />
+        </>
+      ) : q === 3 ? (
+        <>
+          <div className="resultado r-intermediario" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Nariz</div>
+            <div style={ESTILO_LINHAS}>
+              <span>• Beijo da mãe: tampar a narina livre com o dedo, boca bem encaixada na boca da criança e um sopro firme. Pode repetir.</span>
+              <span>• Criança maior: tampar a narina livre e assoar.</span>
+              <span>• Não saiu: gancho por trás do objeto e puxar. Pinça só se der para agarrar.</span>
+              <span>• Bateria, ou um ímã em cada narina: tirar na hora. Fura o septo em poucas horas.</span>
+            </div>
+          </div>
+          <ul>
+            <li>Nunca empurrar para trás: pode ir para o pulmão.</li>
+            <li>Secreção fedida ou com sangue de um lado só: procurar objeto, mesmo sem história.</li>
+            <li>Não dá para ver o que é: raio-X, para afastar bateria e ímã.</li>
+            <li>Olhar a outra narina e os dois ouvidos.</li>
+          </ul>
+          <Fonte id="wikem-corpo-estranho-nariz" />
+        </>
+      ) : q === 4 ? (
+        <>
+          <div className="resultado r-alto" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Pode estar no pulmão</div>
+            <div style={ESTILO_LINHAS}>
+              <span>• Tosse, chiado ou menos ar de um lado só, depois de um engasgo. Mais comum até os 3 anos: amendoim, milho, feijão, peça de plástico.</span>
+              <span>• Raio-X normal não afasta. Pode mostrar um pulmão mais cheio de ar ou murcho.</span>
+              <span>• História boa já indica broncoscopia rígida. Jejum e transferir.</span>
+              <span>• Não fazer manobra nem fisioterapia: o objeto pode mudar de lugar e fechar tudo.</span>
+            </div>
+          </div>
+          <ul><li>Asma ou pneumonia que não melhora, sempre do mesmo lado: lembrar de corpo estranho.</li></ul>
+          <Fonte id="wikem-corpo-estranho-crianca" />
+        </>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/corpo-estranho" className="botao-link">Resumo e orientação para a família →</Link></div>
+    </>
+  )
+}
+
+function GargantaGrave() {
+  const [a, altA] = useConjunto()
+  const [q, setQ] = useState<number | null>(null)
+  const [peso, setPeso] = useState('')
+  const c = ceftriaxonaEpiglotite(num(peso))
+  const ac = amoxClavCrianca(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Garganta grave</h2>
+      <div className="rotulo">A via aérea está em risco?</div>
+      <Checklist itens={GARGANTA_ALERTA} marcados={a} alternar={altA} />
+      {a.size ? (
+        <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Via aérea primeiro</div>
+          <div style={ESTILO_LINHAS}>
+            <span>• Deixar sentado, na posição que escolheu. Oxigênio, sala vermelha.</span>
+            <span>• Chamar anestesista e otorrino ou cirurgião agora. Intubar no centro cirúrgico, com material de cricotireoidostomia aberto.</span>
+            <span>• Criança: não abrir a boca com abaixador, não deitar, não puncionar veia e não mandar ao raio-X antes disso.</span>
+          </div>
+        </div>
+      ) : null}
+      <Opcoes titulo="Qual parece mais" opcoes={['Um lado só, boca não abre, voz abafada (abscesso da amígdala)', 'Muita dor e baba, com garganta quase normal (epiglotite)', 'Pescoço duro ou inchado, ou assoalho da boca duro (espaço profundo)']} valor={q} onChange={setQ} />
+      {q !== null ? (
+        <>
+          <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+          <div className={`resultado ${q === 0 && !a.size ? 'r-intermediario' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+            <div className="resultado-rotulo">{['Abscesso periamigdaliano: drenar', 'Epiglotite: não examinar à força', 'Infecção profunda do pescoço: tomografia e cirurgião'][q]}</div>
+            <div style={ESTILO_LINHAS}>
+              {q === 0 ? (
+                <>
+                  <span>• Dexametasona 10 mg na veia ou no músculo, dose única (adulto).</span>
+                  <span>• Internado: ampicilina com sulbactam 3 g na veia de 6 em 6 horas, ou clindamicina 600 mg de 8 em 8 horas.</span>
+                  <span>• Casa, depois de drenar: amoxicilina com clavulanato 875 mg de 12 em 12 horas, ou clindamicina 300 mg de 6 em 6 horas, por 10 a 14 dias.</span>
+                  {ac ? <span>• Criança: amoxicilina com clavulanato, 45 mg/kg por dia. Suspensão de 400 mg/5 mL: {fmt(ac.ml)} mL de 12 em 12 horas.</span> : null}
+                </>
+              ) : q === 1 ? (
+                <>
+                  <span>• Ceftriaxona 50 a 75 mg/kg na veia, 1 vez ao dia, até 2 g{c ? `: ${fmt(c[0], 0)}${c[0] !== c[1] ? ` a ${fmt(c[1], 0)}` : ''} mg` : ''}. Só depois da via aérea segura, se for criança.</span>
+                  <span>• Criança: em geral intubar logo, no centro cirúrgico, por quem tem prática. Costuma sair do tubo em 1 a 3 dias.</span>
+                  <span>• Adulto: evolui mais devagar. UTI, com nasofibroscopia e material de via aérea ao lado.</span>
+                  <span>• Hib: ver a vacina da criança. Contatos em casa podem precisar de rifampicina: avisar a vigilância.</span>
+                </>
+              ) : (
+                <>
+                  <span>• Tomografia do pescoço com contraste, até o tórax, se a via aérea deixa.</span>
+                  <span>• Ampicilina com sulbactam 3 g na veia de 6 em 6 horas, ou ceftriaxona com clindamicina ou metronidazol.</span>
+                  <span>• Drenar no centro cirúrgico. Vem de dente, amígdala ou espinha de peixe.</span>
+                  <span>• Angina de Ludwig: assoalho da boca duro dos 2 lados, língua empurrada. A via aérea fecha rápido.</span>
+                  <span>• Dor e cordão duro no pescoço, com febre e nódulos no pulmão: Lemierre (trombose da jugular).</span>
+                  <span>• Dor no peito: mediastinite.</span>
+                </>
+              )}
+            </div>
+          </div>
+          {peso !== '' && !c ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Conferir o peso: vale de 3 a 250 kg.</div></div> : null}
+        </>
+      ) : null}
+      {q === 0 ? (
+        <details className="cartao">
+          <summary>Como puncionar</summary>
+          <ul>
+            <li>Sentado, cabeça apoiada, aspirador ligado, boa luz. Spray de lidocaína e uma gota de lidocaína com adrenalina na mucosa.</li>
+            <li>Cortar a ponta da capa da agulha e recolocar: só 1 cm de agulha fica para fora.</li>
+            <li>Furar onde mais abaúla, em geral em cima da amígdala. Agulha reta para trás, nunca para o lado: a carótida está atrás e para fora.</li>
+            <li>Aspirar enquanto avança. Sem pus: tentar um pouco mais abaixo, 1 ou 2 vezes. Depois, ultrassom ou tomografia.</li>
+            <li>Observar por 1 a 2 horas, com teste de líquido. Rever em 24 a 48 horas.</li>
+          </ul>
+        </details>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/abscesso-amigdala" className="botao-link">Abscesso da amígdala: receita e orientações →</Link></div>
+      <Fonte id="sanarmed-abscesso-periamigdaliano-2026" />
+      <Fonte id="wikem-abscesso-periamigdaliano" />
+      <Fonte id="msd-epiglotite" />
+    </>
+  )
+}
+
+function ParalisiaFacial() {
+  const [testa, setTesta] = useState<number | null>(null)
+  const [m, alt] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const [tempo, setTempo] = useState<number | null>(null)
+  const p = prednisonaDia(num(peso))
+  const outro = m.has(0)
+  const central = testa === 0 || outro
+  const ramsay = m.has(1)
+  const investigar = m.has(2) || m.has(3) || m.has(4)
+  return (
+    <>
+      <h2 className="titulo-secao">Paralisia facial</h2>
+      <Opcoes titulo="Pedir para levantar as sobrancelhas" opcoes={['A testa enruga dos dois lados: só a boca está torta', 'A testa não enruga do lado parado e o olho não fecha bem']} valor={testa} onChange={setTesta} />
+      <div className="rotulo">Tem mais alguma coisa?</div>
+      <Checklist itens={['Fraqueza no braço ou na perna, fala enrolada, visão dupla ou desequilíbrio', 'Bolhas ou dor forte no ouvido', 'Piorando devagar, há mais de 3 semanas', 'Otite com pus, trauma de crânio ou caroço na frente da orelha', 'Os dois lados do rosto']} marcados={m} alternar={alt} />
+      {testa !== null || outro ? (
+        <div className={`resultado ${central ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{central ? 'Pensar em AVC' : ramsay ? 'Zóster do ouvido (Ramsay Hunt)' : investigar ? 'Periférica, mas não parece Bell: investigar' : 'Periférica: paralisia de Bell'}</div>
+          <div style={ESTILO_LINHAS}>
+            {central ? (
+              <span>• Hora em que estava bem, glicemia e tomografia agora: <Link to="/plantao/avc" style={{ color: 'inherit' }}>AVC</Link>.</span>
+            ) : (
+              <>
+                {investigar ? <span>• {m.has(3) ? 'Otite, trauma ou parótida: otorrino e tomografia. ' : ''}{m.has(2) ? 'Piora lenta: ressonância, procurar tumor. ' : ''}{m.has(4) ? 'Dois lados: pensar em Guillain-Barré (ver reflexos e respiração), HIV, sífilis, sarcoidose.' : ''}</span> : null}
+                {ramsay ? <span>• Aciclovir 800 mg, 5 vezes ao dia, por 7 dias, junto com a prednisona. Ajustar no rim doente. Tontura ou surdez junto: otorrino.</span> : null}
+                <span>• Exame: ouvido, boca, parótida, força, reflexos e marcha. Sem isso não é Bell.</span>
+                {investigar ? null : <span>• Não precisa de tomografia nem ressonância no caso típico. Pedir glicemia; HIV e sífilis.</span>}
+              </>
+            )}
+          </div>
+        </div>
+      ) : null}
+      {testa === 1 && !outro ? (
+        <>
+          <Opcoes titulo="Começou há" opcoes={['Até 3 dias', '4 a 7 dias', 'Mais de 7 dias']} valor={tempo} onChange={setTempo} />
+          <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+          <div className="resultado r-baixo" aria-live="polite" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Tratar</div>
+            <div style={ESTILO_LINHAS}>
+              {investigar && !ramsay ? <span>• Corticoide: só depois de saber a causa.</span> : tempo === 2 ? <span>• Passou de 7 dias: o corticoide quase não ajuda. Cuidar do olho e acompanhar.</span> : (
+                <span>• Prednisona 1 mg/kg, até 60 mg{p ? `: ${fmt(p, 0)} mg` : ''}, de manhã, por 5 dias. Depois baixar 10 mg por dia até parar{tempo === 1 ? '. Entre 4 e 7 dias o ganho é menor: decidir com a pessoa' : ''}.</span>
+              )}
+              {investigar && !ramsay ? null : <span>• Diabético: medir a glicemia em casa e ajustar o remédio enquanto toma. Não é proibido.</span>}
+              <span>• Olho: lágrima artificial de 2 em 2 horas, pomada e fita à noite.</span>
+              {investigar || ramsay ? null : <><span>• Paralisia completa, nada se mexe: antiviral junto pode ajudar um pouco. Nos outros, não.</span><span>• Criança: costuma voltar sozinha. Corticoide é opção, não obrigação.</span></>}
+            </div>
+          </div>
+          <ul>
+            <li>Rever em 1 semana e em 1 mês. Nada de melhora em 3 semanas, ou incompleta em 3 meses: ressonância e especialista.</li>
+            <li>Gestante: pode ser Bell, mais comum no 3º trimestre. Medir a pressão.</li>
+          </ul>
+        </>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/paralisia-facial" className="botao-link">Receita, olho e exercícios →</Link></div>
+      <Fonte id="msd-paralisia-facial" />
+      <Fonte id="afya-paralisia-facial-2026" />
+    </>
+  )
+}
+
+function VertigemAguda() {
+  const [tipo, setTipo] = useState<number | null>(null)
+  const [a, altA] = useConjunto()
+  const [i, setI] = useState<number | null>(null)
+  const [n, setN] = useState<number | null>(null)
+  const [d, setD] = useState<number | null>(null)
+  const r = lerHints(i, n, d, a.size)
+  return (
+    <>
+      <h2 className="titulo-secao">Vertigem aguda: é AVC?</h2>
+      <div className="rotulo">Tem algum sinal central?</div>
+      <Checklist itens={VERTIGEM_ALERTA} marcados={a} alternar={altA} />
+      <Opcoes titulo="Como é a vertigem" opcoes={['Não para há horas ou dias, piora ao mexer a cabeça', 'Dura segundos, só ao virar na cama ou olhar para cima', 'Vem em crises de minutos a horas, sem gatilho']} valor={tipo} onChange={setTipo} />
+      {tipo === 0 ? (
+        <>
+          <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>HINTS: só com vertigem que não parou e nistagmo. Precisa de treino.</div></div>
+          <Opcoes titulo="1. Impulso da cabeça: olhar seu nariz e girar rápido e pouco" opcoes={HINTS_IMPULSO} valor={i} onChange={setI} />
+          <Opcoes titulo="2. Nistagmo ao olhar para os lados" opcoes={HINTS_NISTAGMO} valor={n} onChange={setN} />
+          <Opcoes titulo="3. Tampar um olho e depois o outro" opcoes={HINTS_DESVIO} valor={d} onChange={setD} />
+        </>
+      ) : null}
+      {tipo === 0 && r ? (
+        <div className={`resultado ${r === 'central' ? 'r-alto' : r === 'periferico' ? 'r-baixo' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{r === 'central' ? 'Padrão central: tratar como AVC' : r === 'periferico' ? 'Padrão periférico: neurite vestibular' : r === 'duvida' ? 'Exame incompleto: não afasta AVC' : 'Sem nistagmo, o HINTS não vale'}</div>
+          <div style={ESTILO_LINHAS}>
+            {r === 'periferico' ? (
+              <>
+                <span>• Tem que andar sem apoio e ouvir igual dos dois lados.</span>
+                <span>• Dimenidrinato 50 mg de 6 em 6 horas por no máximo 3 dias. Depois disso atrasa a recuperação.</span>
+                <span>• Levantar e se mexer cedo. Exercícios de reabilitação.</span>
+                <span>• Corticoide nos 3 primeiros dias: o benefício é duvidoso. Decidir com a pessoa.</span>
+                <span>• Pressão alta, diabetes, fibrilação ou mais de 60 anos: se ficar qualquer dúvida, ressonância.</span>
+              </>
+            ) : (
+              <>
+                {r === 'nao-serve' ? <span>• Ver a marcha: não anda sem apoio, tratar como AVC. Procurar também remédio, pressão baixa, glicemia e coração.</span> : null}
+                <span>• Ressonância com difusão e angio. Tomografia normal não afasta AVC de cerebelo.</span>
+                <span>• Nas primeiras 48 horas a ressonância também pode falhar: suspeita forte, internar e repetir.</span>
+                {r === 'central' ? <span>• Está na janela: <Link to="/plantao/avc" style={{ color: 'inherit' }}>protocolo de AVC</Link>. Sonolência, vômito que não para ou dor de cabeça: cerebelo inchando, neurocirurgião.</span> : null}
+              </>
+            )}
+          </div>
+        </div>
+      ) : null}
+      {tipo !== null && tipo !== 0 && a.size ? (
+        <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}><div className="resultado-rotulo">Tem sinal central: investigar AVC ou AIT</div></div>
+      ) : null}
+      {tipo === 1 ? (
+        <>
+          <div className="resultado r-baixo" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Vertigem posicional (VPPB)</div>
+            <div style={ESTILO_LINHAS}>
+              <span>• Confirmar com Dix-Hallpike: sentado, cabeça virada 45 graus, deitar rápido com a cabeça um pouco pendurada. Positivo: nistagmo para cima e de torção, que começa depois de segundos e passa em menos de 1 minuto. O ouvido ruim é o de baixo.</span>
+              <span>• Tratar com manobra, não com remédio. Sem exame de imagem.</span>
+            </div>
+          </div>
+          <div className="rotulo">Manobra de Epley</div>
+          <ol>
+            <li>Sentado, cabeça virada 45 graus para o lado ruim.</li>
+            <li>Deitar rápido, cabeça pendurada uns 20 graus. Esperar 30 a 60 segundos.</li>
+            <li>Girar a cabeça 90 graus para o lado bom. Esperar o mesmo tempo.</li>
+            <li>Virar o corpo para o lado bom, nariz apontando para o chão. Esperar.</li>
+            <li>Sentar devagar, com o queixo baixo. Repetir até o teste dar negativo.</li>
+          </ol>
+          <ul><li>Pescoço operado ou instável, ou doença da carótida: não fazer. Nistagmo que bate para baixo ou não cansa: pensar em causa central.</li></ul>
+        </>
+      ) : null}
+      {tipo === 2 ? (
+        <div className="resultado r-intermediario" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Crises sem gatilho</div>
+          <div style={ESTILO_LINHAS}>
+            <span>• Minutos, em quem tem risco de coração: AIT. <Link to="/plantao/ait" style={{ color: 'inherit' }}>Calcular o risco</Link>.</span>
+            <span>• Com zumbido, ouvido cheio e perda de audição, de 20 minutos a 12 horas: Ménière.</span>
+            <span>• Com história de enxaqueca, luz e barulho incomodando: enxaqueca vestibular.</span>
+          </div>
+        </div>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/doencas/vertigem" className="botao-link">Vertigem: tratamento →</Link>
+        <Link to="/plantao/surdez-subita" className="botao-link">Perdeu a audição de repente →</Link>
+      </div>
+      <Fonte id="sanarmed-neurite-vestibular-2026" />
+      <Fonte id="ms-cab28-queixas-2013" />
+    </>
+  )
+}
+
+function SurdezSubita() {
+  const [o, setO] = useState<number | null>(null)
+  const [a, altA] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const p = prednisonaDia(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Surdez súbita</h2>
+      <Opcoes titulo="Otoscopia" opcoes={['Cera, secreção ou tímpano vermelho', 'Normal']} valor={o} onChange={setO} />
+      <Checklist itens={['Vertigem forte, visão dupla, fraqueza ou rosto torto', 'Começou com mergulho, esforço ou trauma', 'Perdeu dos dois lados']} marcados={a} alternar={altA} />
+      {a.size ? (
+        <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Não é o caso típico</div>
+          <div style={ESTILO_LINHAS}>
+            {a.has(0) ? <span>• Pode ser AVC: ressonância e <Link to="/plantao/avc" style={{ color: 'inherit' }}>protocolo</Link>.</span> : null}
+            {a.has(1) ? <span>• Pode ser fístula ou fratura: repouso com cabeceira alta, não assoar, otorrino hoje. Trauma: tomografia.</span> : null}
+            {a.has(2) ? <span>• Rever remédio (aminoglicosídeo, furosemida, quimioterapia), meningite, sífilis, HIV e doença autoimune.</span> : null}
+          </div>
+        </div>
+      ) : null}
+      {o === 0 ? <div className="resultado r-baixo" aria-live="polite" style={ESTILO_RES}><div className="resultado-rotulo">Tratar a causa e testar de novo</div><div style={ESTILO_LINHAS}><span>• Tirou a cera e continua sem ouvir: seguir como otoscopia normal.</span></div></div> : null}
+      {o === 1 ? (
+        <>
+          <div className="rotulo">Diapasão de 512 Hz no meio da testa</div>
+          <ul>
+            <li>Som vai para o ouvido <b>bom</b>: perda do nervo. É a surdez súbita.</li>
+            <li>Som vai para o ouvido <b>ruim</b>: problema de condução (cera, líquido, otite). Olhar de novo.</li>
+            <li>Sem diapasão: pedir para cantarolar de boca fechada. Vale a mesma regra.</li>
+          </ul>
+          <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+          <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+            <div className="resultado-rotulo">Começar hoje</div>
+            <div style={ESTILO_LINHAS}>
+              <span>• Prednisona 1 mg/kg por dia, até 60 mg{p ? `: ${fmt(p, 0)} mg` : ''}, de manhã, por 7 a 14 dias. Depois reduzir em 5 dias.</span>
+              <span>• Ajuda mais nas 2 primeiras semanas. Não esperar a audiometria.</span>
+              <span>• Diabetes ou pressão difíceis: corticoide dentro do ouvido, com o otorrino, ou internar para controlar.</span>
+              <span>• Sem antiviral. Vasodilatador e vitamina não têm prova de que ajudem.</span>
+            </div>
+          </div>
+          <ul>
+            <li>Otorrino em poucos dias. Audiometria no começo, em 1 semana e em 6 meses.</li>
+            <li>Ressonância com contraste, mesmo se melhorar.</li>
+            <li>Glicemia, hemograma, TSH, colesterol, sífilis e HIV.</li>
+            <li>Avisar: cerca de metade volta ao normal.</li>
+          </ul>
+        </>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/surdez-subita" className="botao-link">Receita e orientações →</Link></div>
+      <Fonte id="hcufmg-surdez-subita-2020" />
+      <Fonte id="msd-surdez-subita" />
+    </>
+  )
+}
+
+function ReacaoGraveRemedio() {
+  const [m, alt] = useConjunto()
+  const [pct, setPct] = useState('')
+  const [s, altS] = useConjunto()
+  const t = tipoReacao(m)
+  const area = num(pct)
+  const cls = classificarSsj(area)
+  const pts = pontosScorten(s.size, area)
+  return (
+    <>
+      <h2 className="titulo-secao">Reação a remédio: é grave?</h2>
+      <Checklist itens={REACAO_SINAIS} marcados={m} alternar={alt} />
+      <div className={`resultado ${t === 'leve' ? 'r-baixo' : t === 'pega' ? 'r-intermediario' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{{ anafilaxia: 'Anafilaxia: adrenalina no músculo agora', ssj: 'Suspeita de Stevens-Johnson ou NET: internar', dress: 'Suspeita de DRESS: internar ou exames hoje', pega: 'Pustulose aguda (PEGA)', leve: 'Sem sinal grave marcado: exantema simples' }[t]}</div>
+        <div style={ESTILO_LINHAS}>
+          {t === 'anafilaxia' ? (
+            <span>• Dose por peso em <Link to="/plantao/anafilaxia" style={{ color: 'inherit' }}>anafilaxia</Link>.</span>
+          ) : t === 'ssj' ? (
+            <>
+              <span>• Parar hoje todo remédio novo das últimas 8 semanas que não seja vital. Cada dia conta.</span>
+              <span>• UTI ou centro de queimados. Oftalmologista no 1º dia.</span>
+              <span>• Tratar como queimado: ambiente quente, soro pela diurese (0,5 a 1 mL/kg por hora; precisa de menos que o queimado), sonda para comer, analgesia forte.</span>
+              <span>• Curativo que não gruda. Não arrancar a pele. Não usar sulfadiazina de prata (é sulfa).</span>
+              <span>• Sem antibiótico preventivo: colher culturas e tratar só infecção.</span>
+              <span>• Corticoide, ciclosporina e imunoglobulina: sem consenso. Decisão do especialista.</span>
+            </>
+          ) : t === 'dress' ? (
+            <>
+              <span>• Remédio começou há 2 a 6 semanas? Parar: anticonvulsivante, alopurinol, sulfa, dapsona, minociclina, vancomicina, remédio da tuberculose.</span>
+              <span>• Hemograma (eosinófilos, linfócitos atípicos), TGO, TGP, bilirrubina, INR, creatinina, urina, ECG e troponina.</span>
+              <span>• TGO e TGP até 3 vezes o normal e sem outro órgão: corticoide creme e exames 2 vezes por semana.</span>
+              <span>• Fígado, rim, pulmão ou coração: corticoide por boca ou na veia, reduzindo em semanas a meses. Volta se baixar rápido.</span>
+              <span>• Evitar começar antibiótico ou anti-inflamatório sem necessidade. Não trocar por outro anticonvulsivante parecido.</span>
+              <span>• Só febre com mancha: pode ser virose, dengue, sarampo ou sífilis. Pensar também nelas.</span>
+            </>
+          ) : t === 'pega' ? (
+            <>
+              <span>• Aparece em até 48 horas, em geral por antibiótico, antifúngico, hidroxicloroquina ou diltiazem.</span>
+              <span>• Parar o remédio. Corticoide creme. Passa em 1 a 2 semanas, descamando.</span>
+              <span>• Diferenciar de psoríase pustulosa e de infecção.</span>
+            </>
+          ) : (
+            <>
+              <span>• Manchas que coçam 1 a 2 semanas depois do remédio, sem ferida na boca. Parar o remédio.</span>
+              <span>• Loratadina 10 mg por dia e dexametasona creme. Rever em 2 dias.</span>
+              <span>• Ensinar os sinais de volta: pele que dói, bolha, boca ferida, rosto inchado, febre.</span>
+            </>
+          )}
+        </div>
+      </div>
+      {t === 'ssj' ? (
+        <>
+          <Campo rotulo="Pele descolada ou que descola (palma da mão = 1%)" valor={pct} onChange={setPct} unidade="%" />
+          {pct !== '' && !cls ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>De 1 a 100%. Não contar a pele só vermelha.</div></div> : null}
+          <div className="rotulo">SCORTEN (primeiras 24 horas e no 3º dia)</div>
+          <Checklist itens={SCORTEN} marcados={s} alternar={altS} />
+          {cls ? (
+            <div className="resultado r-alto" aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">{cls}</div>
+              <div style={ESTILO_LINHAS}><span>• SCORTEN {pts} de 7: risco de morte perto de {pts >= 5 ? '90% ou mais' : `${mortalidadeScorten(pts)}%`}.</span></div>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/reacao-remedio-pele" className="botao-link">Remédios que mais causam e o que fazer depois →</Link></div>
+      <Fonte id="msd-ssj-net" />
+      <Fonte id="intramed-farmacodermias-2023" />
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -5505,7 +6009,7 @@ export function Plantao() {
         <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'bolsa-rota' ? <BolsaRota /> : aba === 'bronquiolite' ? <Bronquiolite /> : aba === 'crupe' ? <Crupe /> : aba === 'reanimacao-neonatal' ? <ReanimacaoNeonatal /> : aba === 'asma-crianca' ? <AsmaCrianca /> : aba === 'itu-crianca' ? <ItuCrianca /> : aba === 'falciforme' ? <Falciforme /> : aba === 'trauma' ? <Trauma /> : aba === 'trauma-cranio' ? <TraumaCranio /> : aba === 'queimadura' ? <Queimadura /> : aba === 'sutura' ? <Sutura /> : aba === 'obstrucao-intestinal' ? <ObstrucaoIntestinal /> : aba === 'entorse' ? <Entorse /> : aba === 'fraturas' ? <Fraturas /> : aba === 'luxacao' ? <Luxacao /> : aba === 'olho-vermelho' ? <OlhoVermelho /> : aba === 'olho-trauma' ? <OlhoTrauma /> : aba === 'febre-sem-foco' ? <FebreSemFoco /> : aba === 'convulsao-febril' ? <ConvulsaoFebril /> : aba === 'desidratacao' ? <Desidratacao /> : aba === 'pneumonia-crianca' ? <PneumoniaCrianca /> : aba === 'ictericia' ? <Ictericia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'bolsa-rota' ? <BolsaRota /> : aba === 'bronquiolite' ? <Bronquiolite /> : aba === 'crupe' ? <Crupe /> : aba === 'reanimacao-neonatal' ? <ReanimacaoNeonatal /> : aba === 'asma-crianca' ? <AsmaCrianca /> : aba === 'itu-crianca' ? <ItuCrianca /> : aba === 'falciforme' ? <Falciforme /> : aba === 'trauma' ? <Trauma /> : aba === 'trauma-cranio' ? <TraumaCranio /> : aba === 'queimadura' ? <Queimadura /> : aba === 'sutura' ? <Sutura /> : aba === 'obstrucao-intestinal' ? <ObstrucaoIntestinal /> : aba === 'entorse' ? <Entorse /> : aba === 'fraturas' ? <Fraturas /> : aba === 'luxacao' ? <Luxacao /> : aba === 'olho-vermelho' ? <OlhoVermelho /> : aba === 'olho-trauma' ? <OlhoTrauma /> : aba === 'engasgo' ? <Engasgo /> : aba === 'garganta-grave' ? <GargantaGrave /> : aba === 'paralisia-facial' ? <ParalisiaFacial /> : aba === 'vertigem-aguda' ? <VertigemAguda /> : aba === 'surdez-subita' ? <SurdezSubita /> : aba === 'reacao-grave-remedio' ? <ReacaoGraveRemedio /> : aba === 'febre-sem-foco' ? <FebreSemFoco /> : aba === 'convulsao-febril' ? <ConvulsaoFebril /> : aba === 'desidratacao' ? <Desidratacao /> : aba === 'pneumonia-crianca' ? <PneumoniaCrianca /> : aba === 'ictericia' ? <Ictericia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )
