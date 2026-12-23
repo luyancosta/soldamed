@@ -55,7 +55,7 @@ const ATALHOS: Record<string, { nome: string; rota: string }[]> = {
 
 function lerRodizio() {
   try {
-    const r = localStorage.getItem('soldamed.rodizio')
+    const r = localStorage.getItem('plantaofacil.rodizio')
     return r && RODIZIOS.includes(r) ? r : 'Clínica'
   } catch {
     return 'Clínica'
@@ -68,7 +68,7 @@ export function Inicio() {
   const setRodizio = (r: string) => {
     setRodizioEstado(r)
     try {
-      localStorage.setItem('soldamed.rodizio', r)
+      localStorage.setItem('plantaofacil.rodizio', r)
     } catch {
       /* sem armazenamento: segue em memória */
     }
@@ -149,6 +149,7 @@ export function Inicio() {
 
         <div className="grade-2">
           <Link to="/prescricao" className="atalho"><IconeReceita cor="#1F4D3A" tamanho={26} /><b>Prescrição</b><small>Receita ilustrada e de enfermaria</small></Link>
+          <Link to="/exames" className="atalho"><IconeTexto cor="#1F4D3A" tamanho={26} /><b>Colar exames</b><small>Cole o laudo e receba padronizado</small></Link>
           <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="#1F4D3A" /><b>Calculadoras</b><small>Função renal, Glasgow, infusão em mL/h</small></Link>
           <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="#1F4D3A" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
           <Link to="/documentos" className="atalho"><IconeTexto cor="#1F4D3A" tamanho={26} /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>

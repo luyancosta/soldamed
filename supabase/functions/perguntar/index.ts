@@ -1,4 +1,4 @@
-// Busca com IA do Soldamed (Supabase Edge Function).
+// Busca com IA do Plantão + Fácil (Supabase Edge Function).
 // A chave da IA fica só no servidor, no segredo ANTHROPIC_API_KEY. O app nunca a vê.
 // A resposta usa apenas trechos do próprio conteúdo do app (base-ia.json, publicado junto com o site),
 // achados por palavras da pergunta. Nada da pergunta é gravado: o banco só conta quantas perguntas cada pessoa fez no dia.
@@ -20,15 +20,20 @@ const raiz = (p: string) => (p.length > 5 ? p.slice(0, p.length - 2) : p)
 const palavras = (s: string) => [...new Set(normalizar(s).split(/[^a-z0-9]+/).filter((p) => p.length >= 3 && !PARADAS.has(p)).map(raiz))]
 
 type DocN = Doc & { nt: string; nx: string }
-const URL_BASE = Deno.env.get('BASE_IA_URL') ?? 'https://luyancosta.github.io/soldamed/base-ia.json'
+// Dois endereços: o atual e o que passa a valer se o repositório for renomeado. Usa o primeiro que responder.
+const URLS_BASE = [Deno.env.get('BASE_IA_URL'), 'https://luyancosta.github.io/soldamed/base-ia.json', 'https://luyancosta.github.io/plantao-facil/base-ia.json'].filter((u): u is string => Boolean(u))
 let base: { docs: DocN[]; df: Map<string, number>; em: number } | null = null
 
 /** Lê a base do site e guarda por 1 hora; se o site falhar, segue com a última cópia. */
 async function carregarBase() {
   if (base && Date.now() - base.em < 3_600_000) return base
   try {
-    const r = await fetch(URL_BASE, { signal: AbortSignal.timeout(10000) })
-    if (!r.ok) throw new Error(`base ${r.status}`)
+    let r: Response | null = null
+    for (const url of URLS_BASE) {
+      r = await fetch(url, { signal: AbortSignal.timeout(8000) }).catch(() => null)
+      if (r?.ok) break
+    }
+    if (!r?.ok) throw new Error(`base ${r?.status ?? 'sem resposta'}`)
     const docs = ((await r.json()) as Doc[]).map((d) => ({ ...d, nt: normalizar(d.t), nx: normalizar(d.x) }))
     base = { docs, df: new Map(), em: Date.now() }
   } catch (e) {
@@ -68,7 +73,7 @@ function buscar(b: { docs: DocN[]; df: Map<string, number> }, pergunta: string, 
     .map((r) => r.d)
 }
 
-const SISTEMA = `Você é a busca com IA do Soldamed, app de estudo e apoio para estudantes de medicina e médicos no Brasil.
+const SISTEMA = `Você é a busca com IA do Plantão + Fácil, app de estudo e apoio para estudantes de medicina e médicos no Brasil.
 Regras:
 - Responda em português do Brasil, curto e direto, em texto simples (sem markdown, sem negrito, sem títulos). Use parágrafos curtos ou linhas começando com "- ".
 - Use SOMENTE as informações dos trechos numerados enviados, que são o conteúdo do app conferido em diretrizes brasileiras. Indique de onde veio cada informação com o número entre colchetes, como [2].

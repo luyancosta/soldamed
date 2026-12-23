@@ -1,4 +1,4 @@
-# Soldamed — roteiro por fases
+# Plantão + Fácil — roteiro por fases
 
 Cada fase segue o mesmo ciclo:
 1. **Pesquisa de fontes:** diretriz brasileira mais recente de cada conteúdo (sociedade de especialidade, Ministério da Saúde/PCDT, CFM). Fonte internacional só quando não houver brasileira, e isso fica escrito.
@@ -7,7 +7,7 @@ Cada fase segue o mesmo ciclo:
 4. **Entrega:** código sincronizado na pasta do projeto e prévia publicada.
 
 ## ✅ Fase 1 — Base (v0.1)
-Marca Soldamed, prescrição ilustrada com pictogramas e "por quê", verificador da receita, CURB-65, flashcards,
+Marca Plantão + Fácil, prescrição ilustrada com pictogramas e "por quê", verificador da receita, CURB-65, flashcards,
 sistema de referências com prazo de revisão (180 dias) e teste que falha quando uma fonte vence.
 
 ## ✅ Fase 2 — Plantão I + Documentos (v0.2)

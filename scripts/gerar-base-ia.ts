@@ -44,6 +44,12 @@ for (const [arq, base, padrao] of [['src/pages/Plantao.tsx', '/plantao', 'curb65
 for (const c of condicoes)
   for (const id of c.referencias) onde.set(id, [...(onde.get(id) ?? []), { n: c.nome, r: `/doencas/${c.id}` }])
 
+// Fontes do ajuste pelo rim (receita) e das faixas dos exames colados: ficam em src/lib, fora das páginas lidas acima.
+const mais = (id: string, o: Onde) => onde.set(id, [...(onde.get(id) ?? []), o])
+for (const m of readFileSync('src/lib/rim.ts', 'utf8').matchAll(/refs: \[([^\]]+)\]/g))
+  for (const r of m[1].matchAll(/'([^']+)'/g)) if (!onde.get(r[1])?.some((o) => o.r === '/prescricao')) mais(r[1], { n: 'Ajuste de dose pelo rim', r: '/prescricao' })
+for (const id of ['pns-hemograma-2023', 'hu-ufjf-referencia-2022', 'gasometria-valores']) mais(id, { n: 'Colar exames', r: '/exames' })
+
 const docs: Doc[] = []
 for (const c of condicoes) {
   const secoes = c.secoes.map((s) => `${s.titulo}: ${s.itens.join(' ')}`).join('\n')

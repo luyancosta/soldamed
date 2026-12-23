@@ -1,4 +1,4 @@
-# Soldamed
+# Plantão + Fácil
 
 Aplicativo web instalável (PWA) para internos e médicos: prescrição ilustrada, modo plantão e estudo.
 Funciona offline depois do primeiro acesso.
@@ -122,5 +122,5 @@ Ver `ROADMAP.md` (Fase 6: revisão médica de todo o conteúdo, piloto com inter
 - Responsável e contato ficam em `src/data/legal.ts` (usado na Política de privacidade, nos Termos de uso e no rodapé). O CPF do responsável não é exibido no app.
 - Páginas: `/privacidade` e `/termos`.
 - Exclusão de conta: função `public.apagar_minha_conta()` no Supabase (em `supabase/schema.sql`). Apaga os registros e o usuário de login de quem chamou. O aviso do linter do Supabase sobre `SECURITY DEFINER` executável por `authenticated` é esperado.
-- Sem rastreamento e sem cookies. As fontes (Inter e Bricolage Grotesque, licença OFL) vêm do próprio app via `@fontsource-variable`; abrir o app não faz requisição a terceiros.
+- Sem rastreamento e sem cookies. As fontes (Inter e Open Sans, licença OFL) vêm do próprio app via `@fontsource-variable`; abrir o app não faz requisição a terceiros.
 - O banco está nos EUA (us-east-2): a Política informa a transferência internacional (LGPD, art. 33).

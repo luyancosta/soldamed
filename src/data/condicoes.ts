@@ -1,4 +1,4 @@
-// Resumos de manejo por doença. Texto escrito para o Soldamed; números e condutas vêm
+// Resumos de manejo por doença. Texto escrito para o Plantão + Fácil; números e condutas vêm
 // das diretrizes brasileiras citadas. O Harrison serve só de roteiro (o que não pode faltar).
 // Todo resumo precisa de revisão médica antes de uso clínico real.
 

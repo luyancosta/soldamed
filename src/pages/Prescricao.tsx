@@ -8,6 +8,10 @@ import { IconeAlerta, IconeBusca, IconeCheck, IconeReceita, IconeVoltar } from '
 import { useModo } from '../lib/modo'
 import { ordenarMedidas, textoMedida, type Medida } from '../data/medidas'
 import { verificarPrescricao } from '../lib/verificador'
+import { ajusteRim, calcularRim, type ItemRim, type Rim } from '../lib/rim'
+import { pegarRim } from '../lib/pacienteRim'
+import { categoriaTfg } from '../lib/escores'
+import { num } from '../lib/numero'
 import { foiEditado, grupoDe, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, moverNoGrupo, restaurar, salvarRascunho, separarPorReceita, textoReceita, validadeRetencao, type Grupo, type ItemReceita } from '../lib/receita'
 
 /** Catálogo navegável: Sistema → condição → medicamentos (como no Cuidado Para Todos). */
@@ -223,7 +227,70 @@ const GRUPOS: { chave: Grupo; titulo: string }[] = [
   { chave: 'notificacao-b', titulo: 'Notificação de Receita B (azul)' },
 ]
 
-function CartaoItem({ it, n, total, grupo, onMudar, onRemover, onMover }: { it: ItemReceita; n: number; total: number; grupo?: string; onMudar: (x: ItemReceita) => void; onRemover: () => void; onMover: (d: -1 | 1) => void }) {
+const ESTILO_RIM: Record<ItemRim['nivel'], string> = { grave: 'aviso-vermelho', atencao: 'aviso-pequi', ok: 'aviso-verde', 'falta-peso': 'aviso-pequi', 'sem-dado': 'aviso-pequi' }
+
+/** O que muda neste remédio para o rim do paciente. */
+function AvisoRim({ x }: { x: ItemRim }) {
+  if (x.nivel === 'ok' || x.nivel === 'sem-dado') return null // entram no resumo, embaixo
+  return (
+    <div className={`aviso ${ESTILO_RIM[x.nivel]} nao-imprimir`} role={x.nivel === 'grave' ? 'alert' : undefined}>
+      <IconeAlerta cor={x.nivel === 'grave' ? '#A3141B' : '#8A5A00'} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <span><b>Rim{x.conta ? ` (${x.conta})` : ''}:</b> {x.texto}</span>
+        {x.nivel !== 'falta-peso' ? x.refs.map((r) => <Fonte key={r} id={r} />) : null}
+      </div>
+    </div>
+  )
+}
+
+const nomeCurto = (m: Medicamento) => m.nome.replace(/\s*\(.*$/, '')
+
+/** Creatinina, peso, idade e sexo: abre o ajuste de dose. Só em memória; não vai para o rascunho. */
+function PainelRim({ creatinina, peso, idade, sexo, rim, itens, origem, onMudar }: { creatinina: string; peso: string; idade: string; sexo: string; rim: Rim | null; itens: ItemRim[]; origem: string; onMudar: (p: { creatinina?: string; peso?: string; idade?: string; sexo?: string }) => void }) {
+  const [aberto, setAberto] = useState(Boolean(origem))
+  const grupo = (n: ItemRim['nivel']) => [...new Set(itens.filter((x) => x.nivel === n).map((x) => nomeCurto(x.med)))]
+  const mudam = itens.filter((x) => x.nivel === 'grave' || x.nivel === 'atencao').length
+  const fmt1 = (v: number) => v.toFixed(v < 100 ? 1 : 0).replace('.', ',')
+  const menor = /m[eê]s|mes|dia/i.test(idade) || (num(idade.replace(/[^\d.,]/g, '')) ?? 99) < 18
+  return (
+    <details className="cartao nao-imprimir" style={{ display: 'block' }} open={aberto} onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
+      <summary style={{ fontWeight: 700 }}>Rim do paciente: ajustar as doses{rim ? ` · ${rim.clcr !== undefined ? `ClCr ${fmt1(rim.clcr)}` : `TFG ${fmt1(rim.tfg)}`}${itens.length ? ` · ${mudam ? `${mudam} para mudar` : 'nada para mudar'}` : ''}` : ''}</summary>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 10 }}>
+        <div className="grade-2">
+          <label>Creatinina (mg/dL)<input className="campo" style={{ marginTop: 4 }} inputMode="decimal" autoComplete="off" value={creatinina} onChange={(e) => onMudar({ creatinina: e.target.value })} /></label>
+          <label>Peso (kg)<input className="campo" style={{ marginTop: 4 }} inputMode="decimal" autoComplete="off" value={peso} onChange={(e) => onMudar({ peso: e.target.value })} /></label>
+          <label>Idade (anos)<input className="campo" style={{ marginTop: 4 }} inputMode="numeric" autoComplete="off" aria-label="Idade para a função renal" value={idade} onChange={(e) => onMudar({ idade: e.target.value })} /></label>
+          <label>Sexo
+            <select className="campo" style={{ marginTop: 4 }} aria-label="Sexo para a função renal" value={sexo} onChange={(e) => onMudar({ sexo: e.target.value })}>
+              <option value="">—</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Masculino">Masculino</option>
+            </select>
+          </label>
+        </div>
+        {origem ? <small className="texto-2">Creatinina trazida de "Colar exames" ({origem}).</small> : null}
+        {idade.trim() && menor ? <div className="aviso aviso-pequi">Só para adulto. Em criança a conta é outra.</div> : null}
+        {rim ? (
+          <span style={{ fontSize: 'var(--fs-sm)' }} aria-live="polite">
+            {rim.clcr !== undefined ? <>Clearance <b>{fmt1(rim.clcr)} mL/min</b> (Cockcroft-Gault). </> : <>Falta o peso para o clearance, que a maioria das bulas usa. </>}
+            TFG <b>{fmt1(rim.tfg)}</b> (CKD-EPI 2021), {categoriaTfg(rim.tfg)}.
+          </span>
+        ) : null}
+        {rim && itens.length ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-sm)' }}>
+            {mudam ? <span><b>Mudar:</b> {[...new Set([...grupo('grave'), ...grupo('atencao')])].join('; ')}. A orientação está em cada remédio, abaixo.</span> : null}
+            {grupo('ok').length ? <span><b>Mesma dose:</b> {itens.filter((x, i) => x.nivel === 'ok' && itens.findIndex((y) => y.med.id === x.med.id) === i).map((x) => `${nomeCurto(x.med)}${x.texto !== 'Mesma dose.' ? ` (${x.texto.replace(/^Mesma dose\. /, '').replace(/\.$/, '')})` : ''}`).join('; ')}.</span> : null}
+            {grupo('sem-dado').length ? <span className="exames-alerta"><b>Não tenho o ajuste destes, confira a bula:</b> {grupo('sem-dado').join('; ')}.</span> : null}
+          </div>
+        ) : null}
+        <small className="texto-2">O app avisa, mas não muda a receita: reescreva a dose no item. Vale para creatinina estável; na lesão renal aguda, a conta mostra um rim melhor do que ele está. Em pessoa muito magra, obesa ou amputada, o erro também aumenta. Itens escritos à mão não são conferidos.</small>
+        <Fonte id="sbn-tfg-2024" />
+      </div>
+    </details>
+  )
+}
+
+function CartaoItem({ it, n, total, grupo, rim, onMudar, onRemover, onMover }: { it: ItemReceita; n: number; total: number; grupo?: string; rim?: ItemRim; onMudar: (x: ItemReceita) => void; onRemover: () => void; onMover: (d: -1 | 1) => void }) {
   const rot = `Item ${n}${grupo ? ` (${grupo})` : ''}`
   const { modo } = useModo()
   const [abrir, setAbrir] = useState<boolean | null>(null)
@@ -237,6 +304,7 @@ function CartaoItem({ it, n, total, grupo, onMudar, onRemover, onMover }: { it: 
         <input className="campo receita-titulo" value={it.titulo} placeholder="Remédio e dose ------ quantidade" aria-label={`${rot}: nome, dose e quantidade`} onChange={(e) => onMudar({ ...it, titulo: e.target.value })} />
       </div>
       <TextoAuto valor={it.corpo} rotulo={`${rot}: como usar`} placeholder="Como usar: quantas vezes, por quantos dias…" onChange={(v) => onMudar({ ...it, corpo: v })} />
+      {rim ? <AvisoRim x={rim} /> : null}
       {it.med && it.pictos ? <Pictogramas med={it.med} /> : null}
       {it.med && it.receita ? <div className="nao-imprimir"><SeloReceita tipo={it.receita} /></div> : null}
       {!it.med ? (
@@ -368,11 +436,19 @@ export function Prescricao() {
   useEffect(() => salvarRascunho(itens, orientacoes), [itens, orientacoes])
   const [busca, setBusca] = useState('')
   // Cabeçalho e dados do paciente ficam só na memória desta tela (não vão para o rascunho nem para a nuvem).
-  const [cab, setCab] = useState<Cabecalho>({ estabelecimento: '', endereco: '', nome: '', crm: '', uf: '', telefone: '', paciente: '', documento: '', idade: '', sexo: '' })
+  const [trazido] = useState(pegarRim)
+  const [cab, setCab] = useState<Cabecalho>({ estabelecimento: '', endereco: '', nome: '', crm: '', uf: '', telefone: '', paciente: '', documento: '', idade: trazido?.idade ?? '', sexo: trazido?.sexo === 'F' ? 'Feminino' : trazido?.sexo === 'M' ? 'Masculino' : '' })
+  const [creatinina, setCreatinina] = useState(trazido?.creatinina ?? '')
+  const [peso, setPeso] = useState('')
   const [copiado, setCopiado] = useState(false)
 
   const meds = useMemo(() => medsDaReceita(itens), [itens])
   const alertas = useMemo(() => verificarPrescricao(meds), [meds])
+  const rim = useMemo(() => {
+    if (/m[eê]s|dia/i.test(cab.idade)) return null // bebê: a conta não vale
+    return calcularRim({ creatinina: num(creatinina), peso: num(peso), idade: num(cab.idade.replace(/[^\d.,]/g, '')), sexo: cab.sexo === 'Feminino' ? 'F' : cab.sexo === 'Masculino' ? 'M' : undefined })
+  }, [creatinina, peso, cab.idade, cab.sexo])
+  const itensRim = useMemo(() => (rim ? meds.map((m) => ajusteRim(m, rim)) : []), [rim, meds])
   const adicionar = (m: Medicamento) => setItens((v) => [...v, itemDoCatalogo(m)])
   const mudar = (x: ItemReceita) => setItens((v) => v.map((y) => (y.uid === x.uid ? x : y)))
   const texto = textoReceita(itens, orientacoes)
@@ -480,6 +556,15 @@ export function Prescricao() {
               </div>
             ) : null}
 
+            <PainelRim
+              creatinina={creatinina} peso={peso} idade={cab.idade} sexo={cab.sexo} rim={rim} itens={itensRim} origem={trazido?.dataExame ?? ''}
+              onMudar={(p) => {
+                if (p.creatinina !== undefined) setCreatinina(p.creatinina)
+                if (p.peso !== undefined) setPeso(p.peso)
+                if (p.idade !== undefined || p.sexo !== undefined) setCab((c) => ({ ...c, ...(p.idade !== undefined ? { idade: p.idade } : {}), ...(p.sexo !== undefined ? { sexo: p.sexo } : {}) }))
+              }}
+            />
+
             {GRUPOS.map((g) => {
               const lista = itens.filter((x) => grupoDe(x) === g.chave)
               if (!lista.length) return null
@@ -511,7 +596,7 @@ export function Prescricao() {
                     </div>
                   ) : null}
                   {lista.map((it, i) => (
-                    <CartaoItem key={it.uid} it={it} n={i + 1} total={lista.length} grupo={temEspeciais ? g.titulo : undefined} onMudar={mudar} onMover={(d) => setItens((v) => moverNoGrupo(v, it.uid, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
+                    <CartaoItem key={it.uid} it={it} n={i + 1} total={lista.length} grupo={temEspeciais ? g.titulo : undefined} rim={it.med && rim ? ajusteRim(it.med, rim) : undefined} onMudar={mudar} onMover={(d) => setItens((v) => moverNoGrupo(v, it.uid, d))} onRemover={() => setItens((v) => v.filter((y) => y.uid !== it.uid))} />
                   ))}
                 </div>
               )
@@ -519,7 +604,7 @@ export function Prescricao() {
 
             <div className="nao-imprimir" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => setItens((v) => [...v, itemLivre()])}>+ Escrever item</button>
-              {itens.length ? <button className="botao botao-discreto" onClick={() => { if (window.confirm('Apagar todos os itens e orientações da receita?')) { setItens([]); setOrientacoes('') } }}>Limpar receita</button> : null}
+              {itens.length ? <button className="botao botao-discreto" onClick={() => { if (window.confirm('Apagar todos os itens e orientações da receita?')) { setItens([]); setOrientacoes(''); setCreatinina(''); setPeso('') } }}>Limpar receita</button> : null}
             </div>
 
             <MedidasNaoFarmacologicas categorias={categoriasDaReceita} orientacoes={orientacoes} onMudar={setOrientacoes} />

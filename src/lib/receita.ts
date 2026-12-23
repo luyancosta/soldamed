@@ -111,7 +111,7 @@ export function mover(itens: ItemReceita[], i: number, delta: -1 | 1): ItemRecei
 }
 
 // Rascunho só na aba aberta (sessionStorage): some ao fechar o navegador.
-const CHAVE = 'soldamed.receita.v1'
+const CHAVE = 'plantaofacil.receita.v1'
 type Rascunho = { itens: { id: string | null; titulo: string; corpo: string; pictos: boolean; receita?: TipoReceita }[]; orientacoes: string }
 
 export function salvarRascunho(itens: ItemReceita[], orientacoes: string) {

@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Soldamed',
-        short_name: 'Soldamed',
+        name: 'Plantão + Fácil',
+        short_name: 'Plantão+Fácil',
         description: 'Prescrição ilustrada, modo plantão e estudo para internos e médicos.',
         lang: 'pt-BR',
         theme_color: '#1F4D3A',
@@ -26,7 +26,7 @@ export default defineConfig({
         icons: [
           { src: 'icone-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icone-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icone-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

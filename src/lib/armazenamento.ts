@@ -11,7 +11,7 @@ export type Registro<T = unknown> = {
   apagado?: boolean
 }
 
-const CHAVE = 'soldamed.dados.v1'
+const CHAVE = 'plantaofacil.dados.v1'
 type Banco = Record<string, Registro> // chave: `${colecao}:${id}`
 
 let memoria: Banco | null = null
@@ -98,7 +98,7 @@ export function mesclar(remotos: Registro[]): number {
 }
 
 export function exportarJSON(): string {
-  return JSON.stringify({ app: 'Soldamed', exportadoEm: new Date().toISOString(), registros: todos().filter((r) => !r.apagado) }, null, 2)
+  return JSON.stringify({ app: 'Plantão + Fácil', exportadoEm: new Date().toISOString(), registros: todos().filter((r) => !r.apagado) }, null, 2)
 }
 
 export function apagarTudoLocal() {

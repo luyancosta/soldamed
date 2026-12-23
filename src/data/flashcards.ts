@@ -729,4 +729,13 @@ export const flashcards: Flashcard[] = [
   { id: 'iot-asma', tema: 'Intubação', pergunta: 'Melhor sedativo para intubar na asma grave?', resposta: 'Cetamina: abre o brônquio e segura a pressão.', referencia: 'ufgd-sri-pediatria-2024' },
   { id: 'nora-preparo', tema: 'Drogas em bomba', pergunta: 'Preparo simples da noradrenalina?', resposta: '4 ampolas (16 mg) em 234 mL de soro glicosado 5%: 64 mcg/mL.', referencia: 'incor-noradrenalina-2023' },
   { id: 'vaso-dose', tema: 'Drogas em bomba', pergunta: 'Vasopressina no choque séptico: dose?', resposta: '0,03 UI/min, fixa. No preparo de 20 UI em 100 mL, 9 mL/h.', referencia: 'incor-preparo-2021' },
+  { id: 'rim-metformina', tema: 'Dose no rim doente', pergunta: 'Metformina: quando suspender pela função renal?', resposta: 'Com TFG abaixo de 30. De 30 a 45, no máximo 1.000 mg por dia.', referencia: 'sbd-dm2-sus' },
+  { id: 'rim-nitrofurantoina', tema: 'Dose no rim doente', pergunta: 'Nitrofurantoína: até que clearance a bula permite?', resposta: '60 mL/min ou mais. Abaixo disso, contraindicada.', referencia: 'rim-nitrofurantoina' },
+  { id: 'rim-smx', tema: 'Dose no rim doente', pergunta: 'Sulfametoxazol + trimetoprima com clearance de 15 a 30?', resposta: 'Metade da dose. Abaixo de 15, não usar.', referencia: 'rim-sulfametoxazol-trimetoprima' },
+  { id: 'rim-apixabana', tema: 'Dose no rim doente', pergunta: 'Apixabana na fibrilação atrial: quando reduzir para 2,5 mg?', resposta: 'Com 2 de 3: 80 anos ou mais, 60 kg ou menos, creatinina de 1,5 ou mais.', referencia: 'rim-apixabana' },
+  { id: 'rim-rivaroxabana', tema: 'Dose no rim doente', pergunta: 'Rivaroxabana na fibrilação atrial com clearance de 15 a 49?', resposta: '15 mg, 1 vez ao dia. Abaixo de 15, não usar.', referencia: 'rim-rivaroxabana' },
+  { id: 'rim-oseltamivir', tema: 'Dose no rim doente', pergunta: 'Oseltamivir com clearance acima de 30 e até 60?', resposta: '30 mg de 12 em 12 horas, por 5 dias. De 10 a 30: 30 mg 1 vez ao dia.', referencia: 'rim-fosfato-de-oseltamivir' },
+  { id: 'rim-gabapentina', tema: 'Dose no rim doente', pergunta: 'Gabapentina com clearance de 30 a 49: dose diária?', resposta: 'De 300 a 900 mg por dia, em 3 tomadas.', referencia: 'rim-gabapentina' },
+  { id: 'rim-alendronato', tema: 'Dose no rim doente', pergunta: 'Alendronato: abaixo de que clearance não usar?', resposta: '35 mL/min.', referencia: 'rim-alendronato-de-sodio' },
+  { id: 'exame-hb', tema: 'Exames', pergunta: 'Hemoglobina do adulto brasileiro (Pesquisa Nacional de Saúde)?', resposta: 'Mulher: 12,0 a 15,1. Homem: 13,2 a 16,7 g/dL.', referencia: 'pns-hemograma-2023' },
 ]

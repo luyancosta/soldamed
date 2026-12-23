@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 
 export type MeuModelo = { id: string; nome: string; texto: string; atualizadoEm: string }
 
-const CHAVE = 'soldamed.meusModelos.v1'
+const CHAVE = 'plantaofacil.meusModelos.v1'
 const ouvintes = new Set<() => void>()
 let cache: MeuModelo[] | null = null
 

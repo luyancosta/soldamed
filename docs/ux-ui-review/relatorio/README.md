@@ -1,4 +1,4 @@
-# Redesign de UX/UI do Soldamed
+# Redesign de UX/UI do Plantão + Fácil
 
 Data: 14/12/2026. Versão do app: 0.7 (área clínica 1 + redesign).
 
@@ -25,11 +25,11 @@ O app não tem dashboards, tabelas paginadas, modais, notificações nem área d
 
 Os tokens ficam no topo do arquivo e os componentes usam só eles.
 
-- **Cores da marca:** Verde Chapada `#1F4D3A` (primária), Vermelho Soldadinho `#C41F27` (escurecido para dar contraste AA com texto branco; o tom original `#D7262E` ficou para uso decorativo) e Amarelo Pequi `#F2B21B` (destaque).
+- **Cores da marca:** Verde Chapada `#1F4D3A` (primária), Vermelho `#C41F27` (escurecido para dar contraste AA com texto branco; o tom original `#D7262E` ficou para uso decorativo) e Amarelo Pequi `#F2B21B` (destaque).
 - **Superfícies:** papel `#FAF6EE` (fundo), `#F3EEE3` (fundo secundário), branco (cartões) e bordas `#E6DDCC` / `#D6CCB8`.
 - **Texto:** principal `#1A1A17`, secundário `#575146` e auxiliar `#6B6458`. Todos passam de 4,5:1 no papel.
 - **Estados:** sucesso, alerta, erro e informação, cada um com sua cor de fundo.
-- **Tipografia:** Bricolage Grotesque nos títulos e Inter no texto.
+- **Tipografia:** Open Sans nos títulos e Inter no texto.
   - Escala: 12,5 / 13,5 / 15 (corpo) / 17 / 20 / 26 / 32 px.
   - Nada abaixo de 12,5 px, exceto o selo "rever", que tem 12 px em negrito.
 - **Espaço e forma:**

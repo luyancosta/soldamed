@@ -9,7 +9,7 @@ const ModoCtx = createContext<{ modo: Modo; setModo: (m: Modo) => void }>({
 
 function lerModo(): Modo {
   try {
-    return localStorage.getItem('soldamed.modo') === 'rapido' ? 'rapido' : 'didatico'
+    return localStorage.getItem('plantaofacil.modo') === 'rapido' ? 'rapido' : 'didatico'
   } catch {
     return 'didatico'
   }
@@ -19,7 +19,7 @@ export function ModoProvider({ children }: { children: ReactNode }) {
   const [modo, setModo] = useState<Modo>(lerModo)
   useEffect(() => {
     try {
-      localStorage.setItem('soldamed.modo', modo)
+      localStorage.setItem('plantaofacil.modo', modo)
     } catch {
       /* armazenamento indisponível: segue só em memória */
     }

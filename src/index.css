@@ -1,7 +1,7 @@
 /* Fontes servidas pelo próprio app (@fontsource-variable, licença OFL): funcionam offline e não enviam o IP a terceiros. */
 
 /* =====================================================================
-   SOLDAMED — DESIGN SYSTEM
+   PLANTÃO + FÁCIL — DESIGN SYSTEM
    Tokens primeiro; componentes usam só tokens. Breakpoints:
    - até 359 px: celular estreito (ajustes finos)
    - 360–767: celular (layout base)
@@ -14,7 +14,7 @@
   --verde-escuro: #163a2c;
   --verde-claro: #e3ede6;
   --verde-suave: #f2f7f3;
-  --vermelho: #c41f27;         /* Vermelho Soldadinho, escurecido p/ AA com branco */
+  --vermelho: #c41f27;         /* Vermelho, escurecido p/ AA com branco */
   --vermelho-marca: #d7262e;   /* uso decorativo (logo, ícone ativo) */
   --vermelho-escuro: #a3141b;
   --vermelho-claro: #fbe3e4;
@@ -42,7 +42,7 @@
   --info: #24507a;     --info-fundo: #e6eef6;
 
   /* Tipografia */
-  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --display: 'Open Sans Variable', 'Open Sans', system-ui, sans-serif;
   --texto: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs: 12.5px;   /* mínimo para texto auxiliar */
   --fs-sm: 13.5px;
@@ -114,8 +114,14 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 .hero { background: var(--verde); color: var(--papel); padding: var(--e-5) var(--e-5); border-radius: 0 0 28px 28px; display: flex; flex-direction: column; gap: var(--e-3); }
 .hero h1 { overflow-wrap: anywhere; }
 .hero-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); flex-wrap: wrap; }
-.marca { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.5px; }
-.marca span { color: var(--pequi); }
+.marca { display: flex; align-items: center; }
+.marca svg { display: block; flex: none; }
+.marca-nome { height: 34px; width: 179px; }
+.marca-emblema { display: none !important; }
+/* No topo verde do celular a marca vai sobre branco, para o vermelho aparecer. */
+.hero .marca { background: var(--branco); border-radius: var(--r-full); padding: 4px 12px; }
+.hero .marca-nome { height: 28px; width: 147px; }
+@media (max-width: 379px) { .hero .marca { padding: 4px 8px; } .hero .marca-nome { height: 23px; width: 121px; } }
 .hero-plantao { background: var(--vermelho); color: #fff; }
 
 .alternador { display: flex; background: var(--verde-escuro); border-radius: var(--r-full); padding: 4px; }
@@ -327,15 +333,16 @@ details > summary { cursor: pointer; min-height: var(--alvo); display: flex; ali
     background: var(--branco); border-right: 1px solid var(--borda); padding: var(--e-5) var(--e-3);
     overflow-y: auto;
   }
-  .lateral .marca { color: var(--tinta); padding: 0 var(--e-2); }
+  .lateral .marca { padding: 0 var(--e-2); }
+  .lateral.recolhida .marca-emblema { display: block !important; }
   .lateral-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-1); }
-  .lateral-marca { min-width: 0; overflow: hidden; }
+  .lateral-marca { min-width: 0; overflow: hidden; padding-block: 3px; }
   .lateral-recolher { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-sm); border: 0; background: transparent; color: var(--texto-2); cursor: pointer; }
   .lateral-recolher:hover { background: var(--papel); color: var(--tinta); }
   .lateral { transition: width var(--transicao); }
   .lateral.recolhida { width: 76px; padding-left: var(--e-2); padding-right: var(--e-2); }
   .lateral.recolhida .lateral-topo { flex-direction: column; gap: var(--e-2); }
-  .lateral.recolhida .marca > div, .lateral.recolhida .item-nome, .lateral.recolhida .lateral-grupo .rotulo, .lateral.recolhida .lateral-rodape .rotulo, .lateral.recolhida .lateral-rodape a { display: none; }
+  .lateral.recolhida .marca-nome, .lateral.recolhida .item-nome, .lateral.recolhida .lateral-grupo .rotulo, .lateral.recolhida .lateral-rodape .rotulo, .lateral.recolhida .lateral-rodape a { display: none; }
   .lateral.recolhida .lateral-grupo { border-top: 1px solid var(--divisor); padding-top: var(--e-2); }
   .lateral.recolhida a.item { justify-content: center; padding: 0; min-height: 44px; }
   .lateral.recolhida .alternador { flex-direction: column; }
@@ -400,7 +407,6 @@ details > summary { cursor: pointer; min-height: var(--alvo); display: flex; ali
 }
 
 /* Utilitários de visibilidade e ajustes de marca */
-.lateral .marca span { color: var(--vermelho-marca); }
 @media (min-width: 1024px) { .so-celular { display: none !important; } }
 @media (max-width: 1023px) { .so-computador { display: none !important; } }
 
@@ -437,7 +443,7 @@ textarea.campo.editor-texto { min-height: 60vh; height: auto; font-family: ui-mo
 .lista-diretrizes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); }
 .diretriz { display: flex; flex-direction: column; gap: 6px; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--r-lg); padding: var(--e-4); }
 .diretriz-cabeca { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e-2); }
-.diretriz-titulo { margin: 0; font-size: var(--fs-md); font-weight: 700; line-height: 1.35; color: var(--tinta); }
+.diretriz-titulo { min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: var(--fs-md); font-weight: 700; line-height: 1.35; color: var(--tinta); }
 .diretriz-meta { font-size: var(--fs-xs); color: var(--texto-2); line-height: 1.45; }
 .selo { font-size: 12px; font-weight: 700; border-radius: var(--r-full); padding: 2px 10px; white-space: nowrap; flex-shrink: 0; }
 .selo-ok { background: var(--verde-claro); color: var(--verde); }
@@ -491,3 +497,13 @@ textarea.campo.editor-texto { min-height: 60vh; height: auto; font-family: ui-mo
 .ia-resposta ul { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .ia-fontes { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-sm); }
 .ia-onde { display: block; color: var(--texto-2); font-size: var(--fs-xs); margin-top: 2px; }
+
+/* Colar exames */
+textarea.campo.exames-texto { width: 100%; min-height: 240px; padding: 12px; line-height: 1.45; resize: vertical; font-family: ui-monospace, Consolas, Menlo, monospace; font-size: 14px; }
+.exames-linha p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; user-select: text; }
+.exames-linha .junto { white-space: nowrap; }
+.exames-tabela { border-collapse: collapse; font-size: var(--fs-sm); min-width: 100%; }
+.exames-tabela th, .exames-tabela td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--divisor); }
+.exames-tabela th:first-child { text-align: left; position: sticky; left: 0; background: var(--branco); }
+.exames-tabela .ex-alto, .exames-tabela .ex-baixo { color: var(--vermelho); font-weight: 700; }
+.exames-alerta { color: var(--alerta); }

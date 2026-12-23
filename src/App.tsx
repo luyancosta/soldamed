@@ -18,6 +18,7 @@ import { Doencas } from './pages/Doencas'
 import { Diretrizes } from './pages/Diretrizes'
 import { Termos } from './pages/Termos'
 import { Anamnese } from './pages/Anamnese'
+import { Exames } from './pages/Exames'
 import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
 import { IconeCalculadora, IconeCartoes, IconeCasa, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeTexto } from './components/Icones'
@@ -34,6 +35,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/calculadoras', nome: 'Calculadoras', icone: <IconeCalculadora tamanho={20} /> },
+      { rota: '/exames', nome: 'Colar exames', icone: <IconeTexto tamanho={20} /> },
       { rota: '/anamnese', nome: 'Anamnese guiada', icone: <IconeTexto tamanho={20} /> },
       { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeTexto tamanho={20} /> },
     ],
@@ -132,7 +134,7 @@ function Gaveta({ fechar }: { fechar: () => void }) {
   )
 }
 
-const CHAVE_RECOLHIDO = 'soldamed.menuRecolhido'
+const CHAVE_RECOLHIDO = 'plantaofacil.menuRecolhido'
 
 /** Menu lateral: só aparece em telas a partir de 1024 px (ver index.css). Pode ser recolhido para só ícones. */
 function Lateral() {
@@ -147,7 +149,7 @@ function Lateral() {
   return (
     <aside className={`lateral${recolhido ? ' recolhida' : ''}`} aria-label="Menu">
       <div className="lateral-topo">
-        <NavLink to="/" aria-label="Soldamed, início" className="lateral-marca"><Marca /></NavLink>
+        <NavLink to="/" aria-label="Plantão + Fácil, início" className="lateral-marca"><Marca /></NavLink>
         <button type="button" className="lateral-recolher" onClick={() => setRecolhido(!recolhido)} aria-pressed={recolhido} aria-label={recolhido ? 'Expandir menu' : 'Recolher menu'} title={recolhido ? 'Expandir menu' : 'Recolher menu'}><IconeRecolher /></button>
       </div>
       {GRUPOS.map((g) => (
@@ -205,6 +207,7 @@ export default function App() {
             <Route path="/paciente" element={<Paciente />} />
             <Route path="/guias" element={<Guias />} />
             <Route path="/anamnese" element={<Anamnese />} />
+            <Route path="/exames" element={<Exames />} />
             <Route path="/perguntar" element={<Perguntar />} />
             <Route path="/guias/:aba" element={<Guias />} />
             <Route path="/paciente/:id" element={<Paciente />} />

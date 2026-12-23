@@ -9,20 +9,20 @@ const SECOES: SecaoLegal[] = [
   {
     titulo: 'Aceitação',
     itens: [
-      <>Estes termos regem o uso do Soldamed, mantido por {LEGAL.responsavel} ({LEGAL.cidade}). Ao usar o app você concorda com eles e com a <Link to="/privacidade" style={{ textDecoration: 'underline' }}>Política de privacidade</Link>. Se não concordar, não use o app.</>,
+      <>Estes termos regem o uso do Plantão + Fácil, mantido por {LEGAL.responsavel} ({LEGAL.cidade}). Ao usar o app você concorda com eles e com a <Link to="/privacidade" style={{ textDecoration: 'underline' }}>Política de privacidade</Link>. Se não concordar, não use o app.</>,
     ],
   },
   {
     titulo: 'Para quem é',
     itens: [
-      'O Soldamed é de uso exclusivo de estudantes de medicina e médicos, maiores de 18 anos. Não é destinado a pacientes nem ao público em geral.',
+      'O Plantão + Fácil é de uso exclusivo de estudantes de medicina e médicos, maiores de 18 anos. Não é destinado a pacientes nem ao público em geral.',
     ],
   },
   {
     titulo: 'O que o app é, e o que não é',
     itens: [
       'É uma ferramenta de estudo e de apoio, com conteúdo baseado nas diretrizes brasileiras citadas em cada tela, com a data da última conferência.',
-      <><b>Nada no app substitui a avaliação, o julgamento e a conduta de um médico.</b> O Soldamed não é dispositivo médico, não faz diagnóstico e não decide tratamento. Diretrizes mudam e o conteúdo pode conter erros ou estar desatualizado: confira sempre a bula, o protocolo do seu serviço e a fonte original antes de qualquer decisão.</>,
+      <><b>Nada no app substitui a avaliação, o julgamento e a conduta de um médico.</b> O Plantão + Fácil não é dispositivo médico, não faz diagnóstico e não decide tratamento. Diretrizes mudam e o conteúdo pode conter erros ou estar desatualizado: confira sempre a bula, o protocolo do seu serviço e a fonte original antes de qualquer decisão.</>,
       'Calculadoras, escores e doses são auxílios. A responsabilidade pela indicação, pela dose e pela prescrição é sempre de quem atende o paciente.',
       'A busca com IA monta respostas automáticas a partir do conteúdo do app e pode errar, omitir ou misturar informações. Use-a só para localizar e estudar o conteúdo, e confira sempre na tela e na fonte citadas.',
     ],
@@ -51,15 +51,15 @@ const SECOES: SecaoLegal[] = [
   {
     titulo: 'Gratuidade',
     itens: [
-      'O Soldamed é gratuito e não vende produtos nem serviços. Por isso não há cobrança, reembolso ou cancelamento de compra. Se algum dia houver recurso pago, as condições serão informadas antes, com as regras do Código de Defesa do Consumidor.',
+      'O Plantão + Fácil é gratuito e não vende produtos nem serviços. Por isso não há cobrança, reembolso ou cancelamento de compra. Se algum dia houver recurso pago, as condições serão informadas antes, com as regras do Código de Defesa do Consumidor.',
     ],
   },
   {
     titulo: 'Propriedade intelectual',
     itens: [
-      'Os textos, ilustrações, pictogramas, a marca e o logotipo do Soldamed pertencem ao responsável pelo app.',
+      'Os textos, ilustrações, pictogramas, a marca e o logotipo do Plantão + Fácil pertencem ao responsável pelo app.',
       'As diretrizes e protocolos citados pertencem às respectivas entidades (sociedades médicas, Ministério da Saúde e outras). O app resume as recomendações com suas próprias palavras e indica o link do documento oficial; não reproduz os documentos.',
-      'As fontes de letra Bricolage Grotesque e Inter são usadas sob a licença SIL Open Font License 1.1.',
+      'As fontes de letra Open Sans, Inter e Hind (na logo) são usadas sob a licença SIL Open Font License 1.1.',
     ],
   },
   {

@@ -9,14 +9,14 @@ const SECOES: SecaoLegal[] = [
   {
     titulo: 'Quem é o responsável',
     itens: [
-      <>O Soldamed é mantido por <b>{LEGAL.responsavel}</b>, {LEGAL.tipo}, de {LEGAL.cidade}, que é o controlador dos dados pessoais tratados no app (Lei 13.709/2018, a LGPD).</>,
+      <>O Plantão + Fácil é mantido por <b>{LEGAL.responsavel}</b>, {LEGAL.tipo}, de {LEGAL.cidade}, que é o controlador dos dados pessoais tratados no app (Lei 13.709/2018, a LGPD).</>,
       <>Contato e encarregado pelo tratamento de dados (DPO): {email}.</>,
     ],
   },
   {
     titulo: 'Para quem é o app',
     itens: [
-      'O Soldamed é de uso exclusivo de estudantes de medicina e médicos, maiores de 18 anos, como ferramenta de estudo e de apoio. Nada nele substitui a avaliação e a conduta de um médico.',
+      'O Plantão + Fácil é de uso exclusivo de estudantes de medicina e médicos, maiores de 18 anos, como ferramenta de estudo e de apoio. Nada nele substitui a avaliação e a conduta de um médico.',
     ],
   },
   {
@@ -33,7 +33,7 @@ const SECOES: SecaoLegal[] = [
     titulo: 'Dados de pacientes',
     itens: [
       'Dados de saúde são dados pessoais sensíveis (LGPD, art. 5º, II). Por isso é proibido registrar no app qualquer dado que identifique um paciente: nome, iniciais, data de nascimento, prontuário, leito, CPF, telefone ou endereço.',
-      'O app procura esses padrões antes de salvar o logbook e antes de enviar uma pergunta à IA, e bloqueia quando encontra. Receitas, documentos e a anamnese guiada são montados só na tela: não são salvos nem enviados.',
+      'O app procura esses padrões antes de salvar o logbook e antes de enviar uma pergunta à IA, e bloqueia quando encontra. Receitas, documentos e a anamnese guiada são montados só na tela: não são salvos nem enviados. Os exames colados em "Colar exames" são lidos no próprio aparelho, também sem salvar nem enviar, e somem ao sair da tela.',
     ],
   },
   {
@@ -48,7 +48,7 @@ const SECOES: SecaoLegal[] = [
   {
     titulo: 'O que fica guardado no seu aparelho',
     itens: [
-      'O app não usa cookies. Usa o armazenamento local do navegador para: seus registros (soldamed.dados.v1), o modo de uso didático ou rápido (soldamed.modo), os atalhos do rodízio (soldamed.rodizio) e, se você entrar, a sessão de login do Supabase.',
+      'O app não usa cookies. Usa o armazenamento local do navegador para: seus registros (plantaofacil.dados.v1), o modo de uso didático ou rápido (plantaofacil.modo), os atalhos do rodízio (plantaofacil.rodizio) e, se você entrar, a sessão de login do Supabase.',
       'Para funcionar sem internet, o app também guarda uma cópia das próprias telas (cache do aplicativo). Tudo isso é necessário para o funcionamento e some quando você apaga os dados ou limpa os dados do site no navegador.',
     ],
   },
@@ -58,7 +58,7 @@ const SECOES: SecaoLegal[] = [
       <>Quando você cria conta, os dados ficam no {LEGAL.operadorBanco}, que atua como operador. Os servidores ficam nos <b>{LEGAL.regiaoBanco}</b>. Isso é transferência internacional de dados, feita nos termos do art. 33 da LGPD, com as garantias contratuais de proteção de dados oferecidas pelo provedor.</>,
       'O e-mail com o link de acesso é enviado pelo próprio serviço de login do Supabase.',
       <>Na busca com IA, o texto da pergunta e trechos do conteúdo do próprio app são enviados pelo servidor do app à {LEGAL.operadorIa}, nos {LEGAL.regiaoIa}, só para gerar a resposta. Isso também é transferência internacional (art. 33 da LGPD). A empresa trata esses dados conforme a política dela para uso por API. Seu e-mail não é enviado.</>,
-      'As fontes de letra e as ilustrações vêm do próprio app: abrir o Soldamed não envia seus dados a terceiros. Os links para diretrizes abrem os sites oficiais das entidades, que têm políticas próprias.',
+      'As fontes de letra e as ilustrações vêm do próprio app: abrir o Plantão + Fácil não envia seus dados a terceiros. Os links para diretrizes abrem os sites oficiais das entidades, que têm políticas próprias.',
     ],
   },
   {

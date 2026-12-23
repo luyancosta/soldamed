@@ -1,4 +1,4 @@
--- Soldamed — banco da conta opcional (Supabase / Postgres).
+-- Plantão + Fácil — banco da conta opcional (Supabase / Postgres).
 -- Já aplicado no projeto "soldamed" (migrações "criar_registros" e "permissoes_registros"). Para outro projeto, rode no SQL Editor.
 -- Uma tabela genérica guarda logbook, cartões, revisões e respostas de cada usuário.
 -- Nunca guarde dados que identifiquem pacientes: o app avisa e bloqueia padrões comuns.
