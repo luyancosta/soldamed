@@ -44,7 +44,7 @@ const SECOES: SecaoLegal[] = [
   {
     titulo: 'Conta',
     itens: [
-      'A conta é opcional e serve para sincronizar seus registros entre aparelhos. O acesso é por link enviado ao seu e-mail; mantenha o e-mail protegido.',
+      'A conta é opcional e serve para sincronizar seus registros entre aparelhos. O acesso é por código enviado ao seu e-mail; mantenha o e-mail protegido e não passe o código para ninguém. A conta é pessoal.',
       'Você pode excluir a conta a qualquer momento em Conta e dados. A conta pode ser suspensa em caso de violação destes termos.',
     ],
   },

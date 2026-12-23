@@ -97,8 +97,8 @@ export function mesclar(remotos: Registro[]): number {
   return mudou
 }
 
-export function exportarJSON(): string {
-  return JSON.stringify({ app: 'Plantão + Fácil', exportadoEm: new Date().toISOString(), registros: todos().filter((r) => !r.apagado) }, null, 2)
+export function exportarJSON(cadastro?: Record<string, unknown>): string {
+  return JSON.stringify({ app: 'Plantão + Fácil', exportadoEm: new Date().toISOString(), ...(cadastro ? { cadastro } : {}), registros: todos().filter((r) => !r.apagado) }, null, 2)
 }
 
 export function apagarTudoLocal() {

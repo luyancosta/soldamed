@@ -7,7 +7,7 @@ export const LEGAL = {
   tipo: 'pessoa física',
   cidade: 'Juazeiro do Norte/CE',
   email: 'luyancosta.2015@gmail.com',
-  vigencia: '21/12/2026',
+  vigencia: '23/12/2026',
   operadorBanco: 'Supabase Inc. (banco de dados e login)',
   regiaoBanco: 'Estados Unidos (região us-east-2)',
   operadorIa: 'Anthropic PBC (IA Claude)',

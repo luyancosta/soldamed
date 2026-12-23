@@ -107,3 +107,45 @@ revoke all on function public.consumir_pergunta_ia() from public;
 revoke all on function public.consumir_pergunta_ia() from anon;
 grant execute on function public.consumir_pergunta_ia() to authenticated;
 -- apagar_minha_conta também passou a apagar public.ia_uso do usuário.
+
+-- Cadastro de quem entra (migration "criar_perfis"): nome, o que a pessoa é e o aceite dos termos.
+create table if not exists public.perfis (
+  user_id           uuid        primary key references auth.users (id) on delete cascade,
+  nome              text        not null check (char_length(btrim(nome)) between 2 and 80),
+  papel             text        not null check (papel in ('estudante', 'interno', 'residente', 'medico')),
+  maior_de_18       boolean     not null check (maior_de_18),
+  termos_versao     date        not null,
+  termos_aceitos_em timestamptz not null default now(),
+  criado_em         timestamptz not null default now(),
+  atualizado_em     timestamptz not null default now()
+);
+alter table public.perfis enable row level security;
+create policy "ler o proprio perfil" on public.perfis
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "criar o proprio perfil" on public.perfis
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "mudar o proprio perfil" on public.perfis
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+-- Cada pessoa só escreve nestas colunas: as datas quem põe é o servidor.
+revoke all on table public.perfis from anon;
+revoke all on table public.perfis from authenticated;
+grant select on table public.perfis to authenticated;
+grant insert (user_id, nome, papel, maior_de_18, termos_versao) on table public.perfis to authenticated;
+grant update (nome, papel, termos_versao) on table public.perfis to authenticated;
+
+create or replace function public.perfis_ao_mudar()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.atualizado_em := now();
+  if new.termos_versao is distinct from old.termos_versao then
+    new.termos_aceitos_em := now();
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.perfis_ao_mudar() from public, anon, authenticated;
+create trigger perfis_ao_mudar before update on public.perfis
+  for each row execute function public.perfis_ao_mudar();

@@ -44,7 +44,7 @@ export function Perguntar() {
           <div className="cartao" style={{ gap: 10 }}>
             <b>Entre na sua conta para usar</b>
             <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)' }}>A conta é grátis e serve para limitar o uso a 20 perguntas por dia por pessoa.</span>
-            <Link to="/conta" className="botao botao-primario" style={{ alignSelf: 'flex-start' }}>Entrar ou criar conta</Link>
+            <Link to="/entrar?voltar=/perguntar" className="botao botao-primario" style={{ alignSelf: 'flex-start' }}>Entrar ou criar conta</Link>
           </div>
         ) : (
           <form className="cartao" style={{ gap: 10 }} onSubmit={enviar}>

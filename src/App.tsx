@@ -23,6 +23,8 @@ import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
 import { IconeCalculadora, IconeCartoes, IconeCasa, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeTexto } from './components/Icones'
 import { Marca } from './components/Logo'
+import { Portao } from './components/Portao'
+import { Entrar } from './pages/Entrar'
 import { useModo } from './lib/modo'
 import type { ReactNode } from 'react'
 
@@ -181,6 +183,7 @@ export default function App() {
   return (
     <ModoProvider>
       <HashRouter>
+        <Portao>
         <div className="app">
           <a href="#conteudo-principal" className="pular" onClick={(e) => { e.preventDefault(); document.getElementById('conteudo-principal')?.focus() }}>Pular para o conteúdo</a>
           <Lateral />
@@ -193,6 +196,7 @@ export default function App() {
             <Route path="/estudo" element={<Estudo />} />
             <Route path="/estudo/:aba" element={<Estudo />} />
             <Route path="/conta" element={<Conta />} />
+            <Route path="/entrar" element={<Entrar />} />
             <Route path="/privacidade" element={<Privacidade />} />
             <Route path="/referencias" element={<Referencias />} />
             <Route path="/doencas" element={<Doencas />} />
@@ -226,6 +230,7 @@ export default function App() {
           </div>
           <Navegacao />
         </div>
+        </Portao>
       </HashRouter>
     </ModoProvider>
   )

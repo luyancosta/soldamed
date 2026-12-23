@@ -1,8 +1,9 @@
-// Conta opcional e sincronização com o Supabase.
+// Conta (entrada por código no e-mail), cadastro e sincronização com o Supabase.
 // Sem VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no .env, o app funciona só no aparelho.
 
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { assinar, mesclar, todos, type Registro } from './armazenamento'
+import { cadastroCompleto, limparCodigo, limparEmail, mensagemLogin, TERMOS_VERSAO, type EstadoPerfil, type Papel, type Perfil } from './acesso'
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const CHAVE = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
@@ -20,8 +21,17 @@ function sb(): Promise<SupabaseClient> | null {
   return cliente
 }
 
-export type EstadoSync = { sessao: Session | null; sincronizando: boolean; ultimaSync?: string; erro?: string }
-let estado: EstadoSync = { sessao: null, sincronizando: false }
+export type EstadoSync = {
+  sessao: Session | null
+  /** Já conferiu se há sessão guardada neste aparelho? */
+  leu: boolean
+  perfil: Perfil | null
+  estadoPerfil: EstadoPerfil
+  sincronizando: boolean
+  ultimaSync?: string
+  erro?: string
+}
+let estado: EstadoSync = { sessao: null, leu: !contaDisponivel, perfil: null, estadoPerfil: 'carregando', sincronizando: false }
 const ouvintes = new Set<() => void>()
 const definir = (p: Partial<EstadoSync>) => {
   estado = { ...estado, ...p }
@@ -77,18 +87,59 @@ export async function sincronizar() {
   }
 }
 
+// Última vez que alguém entrou neste aparelho: libera o uso sem internet por um prazo (ver acesso.ts).
+const CHAVE_ENTROU = 'plantaofacil.entrou'
+export function entrouEm(): string | null {
+  try { return localStorage.getItem(CHAVE_ENTROU) } catch { return null }
+}
+function marcarEntrou(sim: boolean) {
+  try {
+    if (sim) localStorage.setItem(CHAVE_ENTROU, new Date().toISOString())
+    else localStorage.removeItem(CHAVE_ENTROU)
+  } catch { /* sem armazenamento */ }
+}
+
+/** Lê o cadastro de quem entrou. */
+export async function carregarPerfil() {
+  const c = await sb()
+  const id = estado.sessao?.user.id
+  if (!c || !id) return
+  const { data, error } = await c.from('perfis').select('nome,papel,termos_versao,termos_aceitos_em,criado_em').eq('user_id', id).maybeSingle()
+  if (estado.sessao?.user.id !== id) return // saiu ou trocou de conta no meio do caminho
+  if (error) return definir({ estadoPerfil: estado.perfil ? estado.estadoPerfil : 'erro' })
+  const perfil = (data as Perfil | null) ?? null
+  const completo = cadastroCompleto(perfil)
+  if (completo) marcarEntrou(true)
+  definir({ perfil, estadoPerfil: completo ? 'completo' : 'falta' })
+}
+
+/** Grava o cadastro com o aceite da versão atual dos termos. A data do aceite é posta pelo servidor. */
+export async function salvarPerfil(p: { nome: string; papel: Papel }): Promise<string | null> {
+  const c = await sb()
+  const id = estado.sessao?.user.id
+  if (!c || !id) return 'Entre na sua conta primeiro.'
+  const linha = { nome: p.nome.trim().replace(/\s+/g, ' ').slice(0, 80), papel: p.papel, termos_versao: TERMOS_VERSAO }
+  const { error } = estado.perfil
+    ? await c.from('perfis').update(linha).eq('user_id', id)
+    : await c.from('perfis').insert({ ...linha, user_id: id, maior_de_18: true })
+  if (error) return error.code === '23505' ? (await carregarPerfil(), null) : 'Não foi possível salvar o cadastro. Tente de novo em instantes.'
+  await carregarPerfil()
+  return null
+}
+
+/** Reage à sessão que chegou (ou que acabou). */
+function receberSessao(sessao: Session | null) {
+  const mudou = sessao?.user.id !== estado.sessao?.user.id
+  definir({ sessao, leu: true, ...(mudou ? { perfil: null, estadoPerfil: 'carregando' as const } : {}) })
+  if (sessao && mudou) setTimeout(() => { void carregarPerfil(); void sincronizar() }, 0)
+}
+
 let timer: ReturnType<typeof setTimeout> | undefined
 export async function iniciarSync() {
   const c = await sb()
   if (!c) return
-  c.auth.getSession().then(({ data }) => {
-    definir({ sessao: data.session })
-    if (data.session) void sincronizar()
-  })
-  c.auth.onAuthStateChange((_evento, sessao) => {
-    definir({ sessao })
-    if (sessao) setTimeout(() => void sincronizar(), 0)
-  })
+  c.auth.getSession().then(({ data }) => receberSessao(data.session)).catch(() => definir({ leu: true }))
+  c.auth.onAuthStateChange((_evento, sessao) => receberSessao(sessao))
   assinar(() => {
     if (!estado.sessao) return
     clearTimeout(timer)
@@ -96,18 +147,48 @@ export async function iniciarSync() {
   })
 }
 
-export async function entrarComEmail(email: string): Promise<string | null> {
+/** Manda o código para o e-mail (a conta nasce na primeira vez). Devolve a mensagem de erro, ou null se foi. */
+export async function enviarCodigo(email: string): Promise<string | null> {
   const c = await sb()
-  if (!c) return 'Conta não configurada neste servidor.'
-  const { error } = await c.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: window.location.origin + window.location.pathname },
-  })
-  return error ? error.message : null
+  if (!c) return 'A conta ainda não está ligada nesta versão do app.'
+  try {
+    const { error } = await c.auth.signInWithOtp({
+      email: limparEmail(email),
+      // Se o e-mail ainda trouxer um link em vez do código, ele volta para o app.
+      options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + window.location.pathname },
+    })
+    return mensagemLogin(error)
+  } catch (e) {
+    return mensagemLogin(e as Error)
+  }
 }
 
+/** Troca o código pela sessão. */
+export async function confirmarCodigo(email: string, codigo: string): Promise<string | null> {
+  const c = await sb()
+  if (!c) return 'A conta ainda não está ligada nesta versão do app.'
+  try {
+    const { data, error } = await c.auth.verifyOtp({ email: limparEmail(email), token: limparCodigo(codigo), type: 'email' })
+    if (error) return mensagemLogin(error)
+    if (!data.session) return mensagemLogin({ message: 'sem sessão' })
+    receberSessao(data.session)
+    return null
+  } catch (e) {
+    return mensagemLogin(e as Error)
+  }
+}
+
+/** Sai só deste aparelho. */
 export async function sair() {
-  await (await sb())?.auth.signOut()
+  marcarEntrou(false)
+  await (await sb())?.auth.signOut({ scope: 'local' })
+}
+
+/** Sai de todos os aparelhos (perdeu o celular, entrou num computador do hospital). */
+export async function sairDeTodos(): Promise<string | null> {
+  marcarEntrou(false)
+  const { error } = (await (await sb())?.auth.signOut({ scope: 'global' })) ?? {}
+  return error ? mensagemLogin(error) : null
 }
 
 /** Apaga a conta inteira (registros + usuário de login) pela função apagar_minha_conta do banco. */
@@ -116,8 +197,9 @@ export async function apagarConta(): Promise<string | null> {
   if (!c || !estado.sessao) return null
   const { error } = await c.rpc('apagar_minha_conta')
   if (error) return error.message
-  await c.auth.signOut()
-  definir({ sessao: null, ultimaSync: undefined })
+  marcarEntrou(false)
+  await c.auth.signOut({ scope: 'local' })
+  definir({ sessao: null, perfil: null, estadoPerfil: 'carregando', ultimaSync: undefined })
   return null
 }
 

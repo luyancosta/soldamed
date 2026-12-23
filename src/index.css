@@ -507,3 +507,20 @@ textarea.campo.exames-texto { width: 100%; min-height: 240px; padding: 12px; lin
 .exames-tabela th:first-child { text-align: left; position: sticky; left: 0; background: var(--branco); }
 .exames-tabela .ex-alto, .exames-tabela .ex-baixo { color: var(--vermelho); font-weight: 700; }
 .exames-alerta { color: var(--alerta); }
+
+/* Entrar e cadastro */
+.entrar { min-height: 100dvh; display: grid; place-items: center; padding: var(--e-5) var(--e-4); background: var(--papel); }
+.principal .entrar { min-height: 70dvh; }
+.entrar-cartao { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--e-4); background: var(--branco); border: 1px solid var(--borda); border-radius: var(--r-xl); padding: var(--e-6) var(--e-5); box-shadow: var(--sombra-1); }
+.entrar-cartao h1 { margin: 0; font-family: var(--display); font-size: var(--fs-2xl); line-height: 1.2; }
+.entrar-cartao p { margin: 0; line-height: 1.5; color: var(--texto-2); overflow-wrap: anywhere; }
+.entrar-cartao small { color: var(--texto-2); }
+.entrar-cartao small a, .entrar-aceite a { text-decoration: underline; }
+.entrar-form { display: flex; flex-direction: column; gap: var(--e-4); }
+.entrar-form > label:not(.entrar-aceite) { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+input.campo.entrar-codigo { font-size: 26px; font-weight: 700; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; min-height: 56px; }
+.entrar-papeis { border: 0; margin: 0; padding: 0; }
+.entrar-papeis legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.entrar-aceite { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); line-height: 1.45; }
+.entrar-aceite input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--verde); }
+.entrar-opcoes { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }

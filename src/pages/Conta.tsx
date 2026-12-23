@@ -2,26 +2,25 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { apagarTudoLocal, exportarJSON, todos } from '../lib/armazenamento'
-import { apagarConta, apagarDadosNaNuvem, contaDisponivel, entrarComEmail, sair, sincronizar } from '../lib/sync'
+import { apagarConta, apagarDadosNaNuvem, contaDisponivel, sair, sairDeTodos, sincronizar } from '../lib/sync'
+import { PAPEIS } from '../lib/acesso'
+import { Cadastro } from '../components/Cadastro'
 import { useSync } from '../lib/useDados'
 
 export function Conta() {
   const sync = useSync()
-  const [email, setEmail] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
   const [confirmarApagar, setConfirmarApagar] = useState(false)
   const [confirmarConta, setConfirmarConta] = useState(false)
   const [copiado, setCopiado] = useState(false)
+  const [editando, setEditando] = useState(false)
   const qtd = todos().filter((r) => !r.apagado).length
 
-  async function entrar() {
-    if (!email.includes('@')) return setMsg('Digite um e-mail válido.')
-    const erro = await entrarComEmail(email.trim())
-    setMsg(erro ?? 'Enviamos um link de acesso para o seu e-mail. Abra-o neste aparelho.')
-  }
+  /** Tudo o que o app guarda da pessoa, inclusive o cadastro (LGPD, art. 18). */
+  const meusDados = () => exportarJSON(sync.sessao ? { email: sync.sessao.user.email, ...sync.perfil } : undefined)
 
   function baixar() {
-    const blob = new Blob([exportarJSON()], { type: 'application/json' })
+    const blob = new Blob([meusDados()], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `plantao-facil-meus-dados-${new Date().toISOString().slice(0, 10)}.json`
@@ -31,7 +30,7 @@ export function Conta() {
 
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(exportarJSON())
+      await navigator.clipboard.writeText(meusDados())
       setCopiado(true)
       setTimeout(() => setCopiado(false), 2000)
     } catch {
@@ -72,19 +71,24 @@ export function Conta() {
             <>
               <div className="aviso aviso-verde"><IconeCheck cor="#1F4D3A" /><div>{sync.sincronizando ? 'Sincronizando…' : sync.ultimaSync ? `Última sincronização: ${new Date(sync.ultimaSync).toLocaleString('pt-BR')}` : 'Pronto para sincronizar.'}</div></div>
               {sync.erro ? <div className="aviso aviso-vermelho"><IconeAlerta cor="#A3141B" /><div>{sync.erro}</div></div> : null}
-              <div style={{ display: 'flex', gap: 10 }}>
+              {editando || sync.estadoPerfil === 'falta' ? (
+                <Cadastro botao="Salvar" aoSalvar={() => { setEditando(false); setMsg('Cadastro salvo.') }} />
+              ) : sync.perfil ? (
+                <div className="lista-linha" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span>{sync.perfil.nome} · {PAPEIS.find((p) => p.id === sync.perfil?.papel)?.nome}</span>
+                  <button className="botao-link" onClick={() => setEditando(true)}>Mudar</button>
+                </div>
+              ) : null}
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => void sincronizar()}>Sincronizar agora</button>
                 <button className="botao botao-secundario" style={{ flex: 1 }} onClick={() => void sair()}>Sair</button>
               </div>
+              <button className="botao-link" style={{ alignSelf: 'flex-start' }} onClick={() => void sairDeTodos().then((e) => setMsg(e ?? 'Você saiu de todos os aparelhos.'))}>Sair de todos os aparelhos</button>
             </>
           ) : contaDisponivel ? (
             <>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontWeight: 600, fontSize: 14 }}>
-                E-mail
-                <input type="email" className="campo" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-              </label>
-              <button className="botao botao-primario" onClick={() => void entrar()}>Receber link de acesso</button>
-              <small style={{ color: 'var(--texto-2)' }}>Sem senha: você recebe um link no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta. Ao criar a conta você concorda com os <Link to="/termos" style={{ textDecoration: 'underline' }}>Termos de uso</Link> e a <Link to="/privacidade" style={{ textDecoration: 'underline' }}>Política de privacidade</Link>.</small>
+              <Link to="/entrar?voltar=/conta" className="botao botao-primario">Entrar ou criar conta</Link>
+              <small style={{ color: 'var(--texto-2)' }}>Sem senha: você recebe um código no e-mail. Ao entrar, os dados deste aparelho vão para a sua conta.</small>
             </>
           ) : (
             <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>A conta ainda não foi ativada nesta versão do app. Seus dados continuam salvos neste aparelho.</div></div>
