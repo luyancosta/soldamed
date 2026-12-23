@@ -99,7 +99,7 @@ export const questoes: Questao[] = [
     enunciado: 'Sobre o CID no atestado médico, segundo as resoluções do CFM vigentes:',
     alternativas: ['É obrigatório em todo atestado', 'Só pode constar com autorização do paciente ou representante legal', 'Nunca pode constar', 'É obrigatório quando o afastamento passa de 3 dias'],
     correta: 1,
-    comentario: 'O CID só aparece com autorização do paciente (Res. CFM 2.381/2024 e 2.382/2024, que substituíram a 1.658/2002).',
+    comentario: 'O CID só aparece com autorização do paciente (Res. CFM 2.381/2024, que substituiu a 1.658/2002).',
     referencia: 'cfm-2381-2024',
   },
   {

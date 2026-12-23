@@ -13,11 +13,15 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         // Conteúdo, bibliotecas e telas em arquivos separados: cada um cabe no cache offline (2 MiB)
-        // e só baixa de novo o que mudou. Todos carregam na abertura, então nada falta sem internet.
+        // e só baixa de novo o que mudou. Estes três carregam na abertura, então nada falta sem internet.
         codeSplitting: {
           groups: [
+            // Leitores de PDF e de foto: grandes, só baixam quando a pessoa escolhe um arquivo.
+            { name: 'leitor-pdf', test: /node_modules[\\/]pdfjs-dist/, priority: 5 },
+            { name: 'leitor-foto', test: /node_modules[\\/](tesseract|wasm-feature-detect|@tesseract)/, priority: 5 },
             { name: 'bibliotecas', test: /node_modules/, priority: 3 },
             { name: 'referencias', test: /src[\\/]data[\\/]referencias\.json/, priority: 2 },
+            { name: 'atendimento', test: /src[\\/]data[\\/](fluxos|procedimentos|pedidos|documentos|consentimentos|textos|anamnese|folhetos|guias)\.ts/, priority: 2 },
             { name: 'conteudo', test: /src[\\/]data[\\/]/, priority: 1 },
           ],
         },
@@ -47,6 +51,15 @@ export default defineConfig({
       workbox: {
         // Fontes vêm do próprio app (woff2), então entram no cache offline junto com o resto.
         globPatterns: ['**/*.{js,css,html,svg,png}', '**/*latin*.woff2'],
+        // O leitor de exames por PDF e foto fica fora da instalação e é guardado no primeiro uso.
+        globIgnores: ['**/leitor-*', '**/tesseract-core*', '**/worker.min-*', '**/pdf.worker*'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/(leitor-|tesseract-core|worker\.min-|pdf\.worker|por\.traineddata)/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'leitor-de-exames', expiration: { maxEntries: 12 }, cacheableResponse: { statuses: [200] } },
+          },
+        ],
       },
     }),
   ],

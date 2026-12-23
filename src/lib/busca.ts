@@ -5,6 +5,9 @@ import { flashcards } from '../data/flashcards'
 import { folhetos } from '../data/folhetos'
 import { condicoes } from '../data/condicoes'
 import { textos } from '../data/textos'
+import { fluxos } from '../data/fluxos'
+import { pedidos } from '../data/pedidos'
+import { procedimentos } from '../data/procedimentos'
 import { CID_CONDICOES } from '../data/cidCondicoes'
 import { referencias } from './referencias'
 
@@ -129,7 +132,10 @@ const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Parada cardíaca guiada, com cronômetro (PCR)', tipo: 'Plantão · Emergência', rota: '/plantao/parada', termos: 'parada cardiaca pcr rcp ressuscitacao acls pals fv tv assistolia aesp adrenalina amiodarona choque desfibrilador massagem' },
   { titulo: 'Intubação: dose por peso (sequência rápida)', tipo: 'Plantão · Emergência', rota: '/plantao/intubacao', termos: 'intubacao intubar iot sequencia rapida sri tubo etomidato cetamina rocuronio succinilcolina propofol midazolam fentanil cricotireoidostomia via aerea ventilador volume corrente' },
   { titulo: 'Drogas em bomba: noradrenalina, dobutamina, sedação', tipo: 'Plantão · Emergência', rota: '/plantao/drogas-bomba', termos: 'noradrenalina norepinefrina adrenalina vasopressina dobutamina dopamina milrinona nitroglicerina tridil nitroprussiato nipride fentanil midazolam propofol precedex dexmedetomidina droga vasoativa dva diluicao bomba ml/h choque' },
-  { titulo: 'Colar exames e receber padronizado', tipo: 'Ferramenta', rota: '/exames', termos: 'exames laboratorio laudo colar padronizar hemograma evolucao organizar resultado copiar' },
+  { titulo: 'Ler exames: PDF, foto ou texto', tipo: 'Ferramenta', rota: '/exames', termos: 'exames laboratorio laudo pdf foto camera colar padronizar hemograma evolucao organizar resultado copiar' },
+  { titulo: 'Pedidos de exame', tipo: 'Ferramenta', rota: '/pedidos', termos: 'pedir exames solicitacao guia requisicao laboratorio sigtap imprimir' },
+  { titulo: 'Fluxogramas', tipo: 'Ferramenta', rota: '/fluxos', termos: 'fluxo algoritmo decisao passo a passo conduta' },
+  { titulo: 'Procedimentos passo a passo', tipo: 'Ferramenta', rota: '/procedimentos', termos: 'como fazer tecnica puncao sonda dreno sutura' },
   { titulo: 'Ajuste de dose pelo rim na receita', tipo: 'Ferramenta', rota: '/prescricao', termos: 'rim renal clearance creatinina insuficiencia renal dose ajuste cockcroft drc receita' },
   { titulo: 'Receita por doença: remédios, orientações e sinais de alarme', tipo: 'Ferramenta', rota: '/prescricao', termos: 'receita pronta alta doenca cid montar prescricao orientacoes sinais de alarme retorno' },
   { titulo: 'Interações, alergia e ajuste pelo fígado na receita', tipo: 'Ferramenta', rota: '/prescricao', termos: 'interacao medicamentosa interacoes alergia penicilina dipirona aine sulfa figado hepatico child pugh cirrose dose' },
@@ -177,7 +183,10 @@ export const INDICE: ResultadoBusca[] = [
   ...referencias.filter((r) => r.area).map((r) => ({ titulo: r.titulo, tipo: `Diretriz · ${r.area}`, rota: '/diretrizes', termos: `${r.orgao} ${r.ano} diretriz` })),
   ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe} ${marcasDe(m.id).join(' ')}` })),
   ...textos.map((t) => ({ titulo: t.nome, tipo: `Modelo · ${t.area}`, rota: `/documentos/texto/${t.id}`, termos: `${t.descricao} modelo evolucao anamnese texto prontuario` })),
-  ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: d.descricao })),
+  ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: `${d.descricao} ${d.apelidos ?? ''}` })),
+  ...fluxos.map((f) => ({ titulo: f.nome, tipo: 'Fluxograma', rota: `/fluxos/${f.id}`, termos: `${f.apelidos} fluxograma fluxo decisao` })),
+  ...procedimentos.map((p) => ({ titulo: p.nome, tipo: 'Procedimento', rota: `/procedimentos/${p.id}`, termos: `${p.apelidos} procedimento como fazer passo a passo` })),
+  ...pedidos.map((p) => ({ titulo: `Pedido de exames: ${p.nome}`, tipo: 'Pedido de exame', rota: `/pedidos/${p.id}`, termos: `${p.apelidos} exames pedir solicitacao` })),
   ...folhetos.map((f) => ({ titulo: f.titulo, tipo: 'Paciente', rota: `/paciente/${f.id}`, termos: f.subtitulo + ' orientacao paciente folheto' })),
   ...flashcards.map((f) => ({ titulo: f.pergunta, tipo: `Cartão · ${f.tema}`, rota: '/estudo', termos: f.tema })),
 ]

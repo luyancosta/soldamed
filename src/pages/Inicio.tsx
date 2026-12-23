@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Marca } from '../components/Logo'
-import { IconeBusca, IconeCalculadora, IconeCartoes, IconeEstetoscopio, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeta, IconeTexto } from '../components/Icones'
+import { IconeBusca, IconeCalculadora, IconeCartoes, IconeCheck, IconeDocumento, IconeEstetoscopio, IconeFluxo, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeta, IconeTexto } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { buscar } from '../lib/busca'
 import { buscarKits } from '../lib/receitaDoenca'
@@ -159,18 +159,30 @@ export function Inicio() {
           </div>
         </section>
 
-        <div className="grade-2">
-          <Link to="/prescricao" className="atalho"><IconeReceita cor="var(--verde)" tamanho={26} /><b>Prescrição</b><small>Por doença, remédio ou marca, e de enfermaria</small></Link>
-          <Link to="/exames" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Colar exames</b><small>Cole o laudo e receba padronizado</small></Link>
-          <Link to="/texto" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Escrever prontuário</b><small>Escreva solto e receba em termos médicos</small></Link>
-          <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="var(--verde)" /><b>Calculadoras</b><small>Função renal, gasometria, infusão em mL/h</small></Link>
-          <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
-          <Link to="/documentos" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Modelos</b><small>Anamnese, evolução, GO, pediatria, alta</small></Link>
-          <Link to="/paciente" className="atalho"><IconePessoa cor="var(--verde)" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
-          <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
-          <Link to="/cid" className="atalho"><IconeBusca cor="var(--verde)" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
-          <Link to="/diretrizes" className="atalho"><IconeMarcador cor="var(--verde)" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
-        </div>
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <h2 className="rotulo">Atender</h2>
+          <div className="grade-2">
+            <Link to="/prescricao" className="atalho"><IconeReceita cor="var(--verde)" tamanho={26} /><b>Prescrição</b><small>Por doença, remédio ou marca, e de enfermaria</small></Link>
+            <Link to="/pedidos" className="atalho"><IconeDocumento cor="var(--verde)" /><b>Pedidos de exame</b><small>Prontos por situação, para imprimir</small></Link>
+            <Link to="/exames" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Ler exames</b><small>PDF, foto ou texto, já padronizado</small></Link>
+            <Link to="/documentos" className="atalho"><IconeDocumento cor="var(--verde)" /><b>Modelos e documentos</b><small>Atestado, relatório, termo, evolução</small></Link>
+            <Link to="/texto" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Escrever prontuário</b><small>Escreva solto e receba em termos médicos</small></Link>
+            <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
+          </div>
+        </section>
+
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <h2 className="rotulo">Decidir e consultar</h2>
+          <div className="grade-2">
+            <Link to="/fluxos" className="atalho"><IconeFluxo cor="var(--verde)" tamanho={26} /><b>Fluxogramas</b><small>Uma pergunta por vez, até a conduta</small></Link>
+            <Link to="/procedimentos" className="atalho"><IconeCheck cor="var(--verde)" tamanho={26} /><b>Procedimentos</b><small>Material, passos e cuidados</small></Link>
+            <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="var(--verde)" /><b>Calculadoras</b><small>Função renal, gasometria, infusão em mL/h</small></Link>
+            <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
+            <Link to="/cid" className="atalho"><IconeBusca cor="var(--verde)" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
+            <Link to="/diretrizes" className="atalho"><IconeMarcador cor="var(--verde)" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
+            <Link to="/paciente" className="atalho"><IconePessoa cor="var(--verde)" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
+          </div>
+        </section>
 
         <Link to="/guias" className="faixa" style={{ background: 'var(--verde-claro)', color: 'var(--verde)', padding: '14px 16px', borderRadius: 18 }}>
           <IconeRaio cor="var(--verde)" tamanho={24} />

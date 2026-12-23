@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeVoltar } from '../components/Icones'
@@ -6,6 +6,8 @@ import { num } from '../lib/numero'
 import { ckdEpi2021, categoriaTfg } from '../lib/escores'
 import { contas, evolucao, FONTES_FAIXAS, lerExames, linhaDaColeta, maisRecente, marca, rotuloColeta, siglaDe, textoPadronizado, type Sexo } from '../lib/exames'
 import { levarRim } from '../lib/pacienteRim'
+import { conferirFoto, limparOcr, separarIlegiveis } from '../lib/conferenciaFoto'
+import { ErroLeitura, lerArquivos, type Lido } from '../lib/lerArquivo'
 
 const EXEMPLO = `Data da coleta: 22/12/2026 06:10
 Hemoglobina............: 10,2 g/dL      12,0 a 16,0
@@ -28,8 +30,41 @@ export function Exames() {
   const [setas, setSetas] = useState(true)
   const [copiado, setCopiado] = useState('')
   const navegar = useNavigate()
+  const previas = useRef<string[]>([])
+  const soltar = () => { previas.current.forEach((u) => URL.revokeObjectURL(u)); previas.current = [] }
+  useEffect(() => soltar, [])
 
-  const leitura = useMemo(() => lerExames(texto), [texto])
+  async function escolher(e: React.ChangeEvent<HTMLInputElement>) {
+    const arquivos = [...(e.target.files ?? [])]
+    e.target.value = ''
+    if (!arquivos.length || lendo) return
+    setErro('')
+    setLendo('Abrindo o arquivo…')
+    try {
+      const r = await lerArquivos(arquivos, setLendo)
+      soltar()
+      previas.current = r.previas
+      setLido(r)
+      setConferido(!r.deImagem)
+      setTexto(r.deImagem ? limparOcr(r.texto) : r.texto)
+    } catch (x) {
+      setErro(x instanceof ErroLeitura ? x.message : 'Não consegui ler o arquivo.')
+    }
+    setLendo('')
+  }
+  function limpar() { soltar(); setLido(null); setConferido(false); setErro(''); setTexto('') }
+
+  // Arquivo: tudo em memória; as imagens somem ao limpar ou sair.
+  const [lendo, setLendo] = useState('')
+  const [erro, setErro] = useState('')
+  const [lido, setLido] = useState<Lido | null>(null)
+  const [conferido, setConferido] = useState(false)
+  const deImagem = Boolean(lido?.deImagem)
+  const travado = deImagem && !conferido
+  // Linha com número embolado sai da leitura e vai para a lista de conferir.
+  const separado = useMemo(() => (deImagem ? separarIlegiveis(texto) : { texto, ilegiveis: [] }), [texto, deImagem])
+  const leitura = useMemo(() => lerExames(separado.texto), [separado])
+  const conferencia = useMemo(() => (deImagem ? conferirFoto(separado.texto, leitura, lido?.duvidas ?? [], separado.ilegiveis) : null), [deImagem, separado, leitura, lido])
   const op = { setas, sexo: sexo || undefined }
   const saida = textoPadronizado(leitura, op)
   const linhasEvolucao = useMemo(() => (leitura.coletas.length > 1 ? evolucao(leitura) : []), [leitura])
@@ -51,19 +86,49 @@ export function Exames() {
     <>
       <div className="topo">
         <Link to="/" className="voltar" aria-label="Voltar"><IconeVoltar /></Link>
-        <h1>Colar exames</h1>
+        <h1>Ler exames</h1>
       </div>
       <main className="conteudo">
-        <div className="aviso aviso-verde"><IconeAlerta cor="var(--verde)" /><div>Cole o laudo ou a evolução, em qualquer formato. O app lê aqui mesmo, no aparelho: nada é salvo nem enviado, e o nome do paciente não entra no texto pronto.</div></div>
+        <div className="aviso aviso-verde"><IconeAlerta cor="var(--verde)" /><div>Escolha o PDF, tire uma foto do laudo ou cole o texto. O app lê aqui mesmo, no aparelho: nada é salvo nem enviado, e o nome do paciente não entra no texto pronto.</div></div>
 
         <div className="duas-colunas">
           <div className="coluna">
+            <div className="exames-arquivo">
+              <label className="botao botao-primario" aria-disabled={Boolean(lendo)}>
+                PDF ou foto
+                <input type="file" accept="application/pdf,image/*" multiple disabled={Boolean(lendo)} onChange={escolher} />
+              </label>
+              <label className="botao botao-secundario so-celular" aria-disabled={Boolean(lendo)}>
+                Tirar foto
+                <input type="file" accept="image/*" capture="environment" disabled={Boolean(lendo)} onChange={escolher} />
+              </label>
+            </div>
+            {lendo ? <div className="aviso aviso-verde" role="status"><span className="girando" aria-hidden="true" /><div>{lendo}</div></div> : null}
+            {erro ? <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>{erro}</div></div> : null}
+            {lido?.deImagem ? (
+              <section className="cartao" style={{ gap: 10 }} aria-label="Conferir com a imagem">
+                <b>Confira com a imagem</b>
+                <span style={{ fontSize: 'var(--fs-sm)' }}>A leitura de foto pode trocar número ou perder a vírgula. Compare cada valor antes de usar e corrija no texto abaixo.</span>
+                {conferencia && (conferencia.valores.length || conferencia.contas.length || conferencia.ilegiveis.length) ? (
+                  <div className="aviso aviso-pequi">
+                    <IconeAlerta cor="var(--alerta-icone)" />
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      {conferencia.valores.length ? <span><b>Olhe primeiro:</b> {conferencia.valores.join(' · ')}</span> : null}
+                      {conferencia.contas.length ? <span><b>Contas que não fecham:</b> {conferencia.contas.join('; ')}.</span> : null}
+                      {conferencia.ilegiveis.length ? <span><b>Não consegui ler, corrija no texto:</b> {conferencia.ilegiveis.join(' · ')}</span> : null}
+                    </div>
+                  </div>
+                ) : null}
+                <div className="exames-previas">{lido.previas.map((u, i) => <a key={u} href={u} target="_blank" rel="noreferrer"><img src={u} alt={`Imagem ${i + 1} do laudo; toque para ampliar`} /></a>)}</div>
+                <label className="entrar-aceite"><input type="checkbox" checked={conferido} onChange={(e) => setConferido(e.target.checked)} /><span>Conferi os números com a imagem</span></label>
+              </section>
+            ) : null}
             <label className="cartao" style={{ gap: 8 }}>
               <b>Texto dos exames</b>
-              <textarea className="campo exames-texto" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Cole aqui…" aria-label="Texto dos exames" spellCheck={false} />
+              <textarea className="campo exames-texto" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Ou cole aqui…" aria-label="Texto dos exames" spellCheck={false} />
             </label>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              {texto ? <button className="botao botao-discreto" onClick={() => setTexto('')}>Limpar</button> : <button className="botao botao-secundario" onClick={() => setTexto(EXEMPLO)}>Ver um exemplo</button>}
+              {texto ? <button className="botao botao-discreto" onClick={limpar}>Limpar</button> : <button className="botao botao-secundario" onClick={() => setTexto(EXEMPLO)}>Ver um exemplo</button>}
             </div>
             <div className="cartao" style={{ gap: 10 }}>
               <b>Sexo e idade (opcional)</b>
@@ -88,6 +153,7 @@ export function Exames() {
               </div>
             ) : (
               <>
+                {travado ? <div className="aviso aviso-pequi"><IconeAlerta cor="var(--alerta-icone)" /><div>Veio de imagem. Marque “Conferi os números com a imagem” para liberar o botão de copiar.</div></div> : null}
                 {leitura.coletas.map((c, i) => {
                   const linha = linhaDaColeta(c, leitura.coletas, op)
                   const extras = contas(c)
@@ -95,11 +161,11 @@ export function Exames() {
                     <div key={`${c.data}${c.hora}${i}`} className="cartao exames-linha" style={{ gap: 8 }}>
                       <p>{linha.split(' | ').map((t, j) => <span key={j}>{j ? ' | ' : ''}<span className={t.length <= 24 ? 'junto' : undefined}>{t}</span></span>)}</p>
                       {extras.length ? <small className="texto-2">{extras.map((x) => `${x.nome}: ${x.texto}`).join(' · ')}</small> : null}
-                      {leitura.coletas.length > 1 ? <button className="botao-link" style={{ alignSelf: 'flex-start' }} onClick={() => copiar(linha, String(i))}>{copiado === String(i) ? 'Copiado!' : 'Copiar só esta'}</button> : null}
+                      {leitura.coletas.length > 1 ? <button className="botao-link" style={{ alignSelf: 'flex-start' }} disabled={travado} onClick={() => copiar(linha, String(i))}>{copiado === String(i) ? 'Copiado!' : 'Copiar só esta'}</button> : null}
                     </div>
                   )
                 })}
-                <button className="botao botao-primario" onClick={() => copiar(saida, 'tudo')} aria-live="polite">{copiado === 'tudo' ? 'Copiado!' : leitura.coletas.length > 1 ? 'Copiar tudo' : 'Copiar'}</button>
+                <button className="botao botao-primario" disabled={travado} onClick={() => copiar(saida, 'tudo')} aria-live="polite">{copiado === 'tudo' ? 'Copiado!' : leitura.coletas.length > 1 ? 'Copiar tudo' : 'Copiar'}</button>
               </>
             )}
 
@@ -148,7 +214,7 @@ export function Exames() {
                   Creatinina {cr.valor.texto} ({rotuloColeta(cr.coleta, leitura.coletas)}).{' '}
                   {Number.isFinite(tfg) ? <>TFG <b>{Math.round(tfg)}</b> mL/min/1,73 m² (CKD-EPI 2021): {categoriaTfg(tfg)}.</> : 'Informe sexo e idade (adulto) para calcular a TFG.'}
                 </span>
-                <button className="botao botao-secundario" onClick={() => { levarRim({ creatinina: cr.valor.texto.replace(/[<>]/, ''), idade, sexo, dataExame: rotuloColeta(cr.coleta, leitura.coletas) }); navegar('/prescricao') }}>Ajustar a receita por esta creatinina</button>
+                <button className="botao botao-secundario" disabled={travado} onClick={() => { levarRim({ creatinina: cr.valor.texto.replace(/[<>]/, ''), idade, sexo, dataExame: rotuloColeta(cr.coleta, leitura.coletas) }); navegar('/prescricao') }}>Ajustar a receita por esta creatinina</button>
                 <Fonte id="sbn-tfg-2024" />
               </div>
             ) : null}

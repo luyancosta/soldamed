@@ -3,6 +3,8 @@ import { blocosDaResposta, mensagemDeErro } from './ia'
 import base from '../../public/base-ia.json'
 import refs from '../data/referencias.json'
 import { condicoes } from '../data/condicoes'
+import { ehFim, fluxos } from '../data/fluxos'
+import { procedimentos } from '../data/procedimentos'
 
 describe('busca com IA', () => {
   it('separa parágrafos e listas', () => {
@@ -22,6 +24,8 @@ describe('busca com IA', () => {
     const porId = new Map(docs.map((d) => [d.id, d.x]))
     for (const r of refs as { id: string; observacao: string }[]) expect(porId.get(`r:${r.id}`), r.id).toBe(r.observacao)
     for (const c of condicoes) expect(porId.has(`d:${c.id}`), c.id).toBe(true)
-    expect(docs.length).toBe((refs as unknown[]).length + condicoes.length)
+    for (const p of procedimentos) for (const passo of p.passos) expect(porId.get(`p:${p.id}`), p.id).toContain(passo)
+    for (const f of fluxos) for (const n of Object.values(f.nos)) if (ehFim(n)) expect(porId.get(`f:${f.id}`), f.id).toContain(n.titulo)
+    expect(docs.length).toBe((refs as unknown[]).length + condicoes.length + procedimentos.length + fluxos.length)
   })
 })

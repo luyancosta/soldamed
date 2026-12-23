@@ -33,7 +33,7 @@ const SECOES: SecaoLegal[] = [
     titulo: 'Dados de pacientes',
     itens: [
       'Dados de saúde são dados pessoais sensíveis (LGPD, art. 5º, II). Por isso é proibido registrar no app qualquer dado que identifique um paciente: nome, iniciais, data de nascimento, prontuário, leito, CPF, telefone ou endereço.',
-      'O app procura esses padrões antes de salvar o logbook e antes de enviar uma pergunta à IA, e bloqueia quando encontra. Receitas, documentos e a anamnese guiada são montados só na tela: não são salvos nem enviados. Os exames colados em "Colar exames" são lidos no próprio aparelho, também sem salvar nem enviar, e somem ao sair da tela.',
+      'O app procura esses padrões antes de salvar o logbook e antes de enviar uma pergunta à IA, e bloqueia quando encontra. Receitas, documentos e a anamnese guiada são montados só na tela: não são salvos nem enviados. Os pedidos de exame, atestados, relatórios e termos também. Os exames em "Ler exames", colados, em PDF ou em foto, são lidos no próprio aparelho: o arquivo não sai dele, não é salvo e some ao sair da tela.',
     ],
   },
   {

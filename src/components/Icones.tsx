@@ -45,6 +45,9 @@ export const IconePessoa = ({ cor = 'currentColor', tamanho = 26 }: P) => (
 export const IconeAlerta = ({ cor = 'currentColor', tamanho = 22 }: P) => (
   <svg {...base(cor, tamanho)} style={{ flexShrink: 0 }}><path d="M12 3l9 16H3z" /><path d="M12 10v4M12 17h0" /></svg>
 )
+export const IconeFluxo = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg {...base(cor, tamanho)}><rect x="8" y="3" width="8" height="5" rx="1.5" /><rect x="2.5" y="16" width="8" height="5" rx="1.5" /><rect x="13.5" y="16" width="8" height="5" rx="1.5" /><path d="M12 8v4M6.5 16v-2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2" /></svg>
+)
 export const IconeCheck = ({ cor = 'currentColor', tamanho = 22 }: P) => (
   <svg {...base(cor, tamanho, 2.2)} style={{ flexShrink: 0 }}><path d="M5 12l5 5 9-10" /></svg>
 )

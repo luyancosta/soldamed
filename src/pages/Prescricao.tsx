@@ -274,7 +274,7 @@ function PainelRim({ creatinina, peso, idade, sexo, rim, itens, origem, onMudar 
             </select>
           </label>
         </div>
-        {origem ? <small className="texto-2">Creatinina trazida de "Colar exames" ({origem}).</small> : null}
+        {origem ? <small className="texto-2">Creatinina trazida de "Ler exames" ({origem}).</small> : null}
         {idade.trim() && menor ? <div className="aviso aviso-pequi">Só para adulto. Em criança a conta é outra.</div> : null}
         {rim ? (
           <span style={{ fontSize: 'var(--fs-sm)' }} aria-live="polite">

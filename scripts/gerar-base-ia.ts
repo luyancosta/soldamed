@@ -3,6 +3,8 @@
 // Uso: npm run base-ia  → grava public/base-ia.json (publicado junto com o site; a função perguntar lê de lá)
 import { readFileSync, writeFileSync } from 'node:fs'
 import { condicoes } from '../src/data/condicoes.ts'
+import { ehFim, fluxos } from '../src/data/fluxos.ts'
+import { procedimentos } from '../src/data/procedimentos.ts'
 
 type Ref = { id: string; titulo: string; orgao: string; ano: number; observacao: string; url: string }
 type Onde = { n: string; r: string }
@@ -48,16 +50,32 @@ for (const c of condicoes)
 const mais = (id: string, o: Onde) => onde.set(id, [...(onde.get(id) ?? []), o])
 for (const m of readFileSync('src/lib/rim.ts', 'utf8').matchAll(/refs: \[([^\]]+)\]/g))
   for (const r of m[1].matchAll(/'([^']+)'/g)) if (!onde.get(r[1])?.some((o) => o.r === '/prescricao')) mais(r[1], { n: 'Ajuste de dose pelo rim', r: '/prescricao' })
-for (const id of ['pns-hemograma-2023', 'hu-ufjf-referencia-2022', 'gasometria-valores']) mais(id, { n: 'Colar exames', r: '/exames' })
+for (const id of ['pns-hemograma-2023', 'hu-ufjf-referencia-2022', 'gasometria-valores']) mais(id, { n: 'Ler exames', r: '/exames' })
+
+for (const p of procedimentos) for (const id of p.referencias) mais(id, { n: p.nome, r: `/procedimentos/${p.id}` })
 
 const docs: Doc[] = []
 for (const c of condicoes) {
   const secoes = c.secoes.map((s) => `${s.titulo}: ${s.itens.join(' ')}`).join('\n')
   docs.push({ id: `d:${c.id}`, t: `${c.nome} (resumo do app)`, x: `${c.resumo}\n${secoes}`, r: `/doencas/${c.id}`, o: c.ferramenta ? [{ n: c.ferramenta.nome, r: c.ferramenta.rota }] : undefined })
 }
+for (const p of procedimentos)
+  docs.push({
+    id: `p:${p.id}`,
+    t: `${p.nome} (procedimento do app)`,
+    x: `Quando: ${p.quando.join(' ')}\nNão fazer: ${p.nao.join(' ')}\nMaterial: ${p.material.join(' ')}\nPassos: ${p.passos.map((x, i) => `${i + 1}. ${x}`).join(' ')}\nDepois: ${p.depois.join(' ')}\nCuidado: ${p.cuidado.join(' ')}`,
+    r: `/procedimentos/${p.id}`,
+  })
+for (const f of fluxos)
+  docs.push({
+    id: `f:${f.id}`,
+    t: `${f.nome} (fluxograma do app)`,
+    x: `Em todos: ${f.antes.join(' ')}\n${Object.values(f.nos).filter(ehFim).map((n) => `${n.titulo}: ${n.itens.join(' ')}`).join('\n')}`,
+    r: `/fluxos/${f.id}`,
+  })
 for (const r of refs) {
   const o = onde.get(r.id)
   docs.push({ id: `r:${r.id}`, t: `${r.titulo} (${r.orgao}${r.ano ? `, ${r.ano}` : ''})`, x: r.observacao, u: r.url, o: o?.slice(0, 4) })
 }
 writeFileSync('public/base-ia.json', JSON.stringify(docs) + '\n')
-console.log(`${docs.length} trechos (${condicoes.length} doenças, ${refs.length} referências)`)
+console.log(`${docs.length} trechos (${condicoes.length} doenças, ${procedimentos.length} procedimentos, ${fluxos.length} fluxos, ${refs.length} referências)`)
