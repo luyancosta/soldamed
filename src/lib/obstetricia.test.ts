@@ -3,7 +3,7 @@ import referencias from '../data/referencias.json'
 import { medicamentos, SISTEMAS } from '../data/medicamentos'
 import { condicoes } from '../data/condicoes'
 import { medidas, medidasDaDoenca, ordenarMedidas, textoMedida } from '../data/medidas'
-import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, ocitocinaMui, partograma, REACOES, velocidadeTaco } from './obstetricia'
+import { choqueObstetrico, classificarCtg, classificarIpss, condutaPrematuro, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, metotrexatoEctopica, ocitocinaMui, partograma, quedaBeta, elegibilidadeEstrogenio, ESTROGENIO_EVITAR, ESTROGENIO_NAO, IPSS_ITENS, REACOES, velocidadeTaco } from './obstetricia'
 
 describe('hemorragia pós-parto', () => {
   it('grau do choque: vale o pior entre índice, pulso e pressão', () => {
@@ -67,6 +67,64 @@ describe('partograma', () => {
     expect(ocitocinaMui(120, 10)).toEqual({ mui: 40, acimaDoTeto: false })
     expect(ocitocinaMui(6, 10)?.mui).toBe(2)
     expect(ocitocinaMui(252, 5)?.acimaDoTeto).toBe(true)
+  })
+})
+
+describe('parto prematuro', () => {
+  const nada = { iminente: false, infeccao: false, contraTocolise: false, culturaNegativa: false, cicloPrevio: false }
+  it('30 semanas em trabalho inicial: corticoide e tocólise, sem magnésio', () => {
+    expect(condutaPrematuro(30, 0, nada)).toEqual({ corticoide: 'sim', tocolise: 'sim', magnesio: 'nao', estreptococo: 'sim' })
+  })
+  it('30 semanas nascendo: magnésio, sem tocólise', () => {
+    expect(condutaPrematuro(30, 0, { ...nada, iminente: true })).toMatchObject({ corticoide: 'sim', tocolise: 'nao', magnesio: 'sim' })
+  })
+  it('limites: magnésio até 31s6d; corticoide e tocólise até 33s6d', () => {
+    expect(condutaPrematuro(31, 6, { ...nada, iminente: true })?.magnesio).toBe('sim')
+    expect(condutaPrematuro(32, 0, { ...nada, iminente: true })?.magnesio).toBe('nao')
+    expect(condutaPrematuro(33, 6, nada)).toMatchObject({ corticoide: 'sim', tocolise: 'sim' })
+    expect(condutaPrematuro(34, 0, nada)).toMatchObject({ corticoide: 'individualizar', tocolise: 'nao' })
+    expect(condutaPrematuro(35, 0, { ...nada, cicloPrevio: true })?.corticoide).toBe('nao')
+  })
+  it('infecção nunca segura o parto; fora de 22 a 36s6d não responde', () => {
+    expect(condutaPrematuro(28, 0, { ...nada, infeccao: true })).toMatchObject({ corticoide: 'nao', tocolise: 'nao' })
+    expect(condutaPrematuro(28, 0, { ...nada, contraTocolise: true })).toMatchObject({ corticoide: 'sim', tocolise: 'nao' })
+    expect(condutaPrematuro(21, 6, nada)).toBeNull()
+    expect(condutaPrematuro(37, 0, nada)).toBeNull()
+    expect(condutaPrematuro(30, 7, nada)).toBeNull()
+  })
+})
+
+describe('gravidez ectópica', () => {
+  it('queda de 15% entre os dias 4 e 7', () => {
+    expect(quedaBeta(2000, 1700)).toEqual({ queda: 15, adequada: true })
+    expect(quedaBeta(2000, 1720)).toEqual({ queda: 14, adequada: false })
+    expect(quedaBeta(2000, 2400)).toEqual({ queda: -20, adequada: false })
+    expect(quedaBeta(0, 10)).toBeNull()
+  })
+  it('metotrexato 50 mg/m²', () => {
+    expect(metotrexatoEctopica(60, 160)).toEqual({ m2: 1.63, mg: 82 })
+    expect(metotrexatoEctopica(60, 1.6)).toBeNull()
+  })
+})
+
+describe('anticoncepção e IPSS', () => {
+  it('categoria 4 vence a 3', () => {
+    expect(elegibilidadeEstrogenio(0, 0)).toBe('pode')
+    expect(elegibilidadeEstrogenio(0, 2)).toBe('evitar')
+    expect(elegibilidadeEstrogenio(1, 0)).toBe('nao')
+    // A tela usa estas posições para câncer de mama, fígado, pressão, infarto e indutores.
+    expect(ESTROGENIO_NAO[7]).toMatch(/Câncer de mama/)
+    expect(ESTROGENIO_NAO[8]).toMatch(/Hepatite/)
+    expect(ESTROGENIO_NAO[1]).toMatch(/Trombose/)
+    expect(ESTROGENIO_NAO[5]).toMatch(/Amamentando/)
+    expect(ESTROGENIO_NAO[2]).toMatch(/Infarto/)
+    expect(ESTROGENIO_NAO[3]).toMatch(/160\/100/)
+    expect(ESTROGENIO_EVITAR[4]).toMatch(/Câncer de mama/)
+    expect(ESTROGENIO_EVITAR[6]).toMatch(/rifampicina/)
+  })
+  it('faixas do IPSS', () => {
+    expect(IPSS_ITENS).toHaveLength(6)
+    expect([7, 8, 19, 20].map((t) => classificarIpss(t).nivel)).toEqual(['baixo', 'intermediario', 'intermediario', 'alto'])
   })
 })
 

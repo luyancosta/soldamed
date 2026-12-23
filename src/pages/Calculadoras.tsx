@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { MenuTemas } from '../components/MenuTemas'
 import { Link, useParams } from 'react-router-dom'
-import { Campo, Opcoes, Sexo, fmt, num } from '../components/Formulario'
+import { Campo, Opcoes, Sexo, fmt, num, numMilhar } from '../components/Formulario'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeVoltar } from '../components/Icones'
 import { avaliarPeso, categoriaTfg, ckdEpi2021, cockcroftGault, GLASGOW, gravidadeGlasgow } from '../lib/escores'
 import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
 import { useModo } from '../lib/modo'
 import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
+import { classificarIpss, IPSS_ITENS, IPSS_OPCOES } from '../lib/obstetricia'
 import { hidratacaoDengue } from '../lib/dengue'
 import { ANTIBIOTICOS_PED, calcularAntibiotico } from '../lib/antibioticosPed'
 import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao, classificarPhq9, formatarDataBR, formatarIG, hojeUTC, hollidaySegar, parseData } from '../lib/rodizios'
@@ -24,6 +25,7 @@ const ABAS = [
   { id: 'dengue', nome: 'Dengue (hidratação)' },
   { id: 'phq9', nome: 'PHQ-9' },
   { id: 'gad7', nome: 'GAD-7' },
+  { id: 'ipss', nome: 'IPSS (próstata)' },
 ]
 
 function Peso() {
@@ -130,7 +132,7 @@ function Diluicao() {
   const [ml, setMl] = useState('')
   const [peso, setPeso] = useState('')
   const [dose, setDose] = useState('')
-  const e = { massaMg: num(mg) ?? NaN, volumeMl: num(ml) ?? NaN, pesoKg: num(peso) ?? NaN }
+  const e = { massaMg: numMilhar(mg) ?? NaN, volumeMl: numMilhar(ml) ?? NaN, pesoKg: num(peso) ?? NaN }
   return (
     <>
       <h2 className="titulo-secao">Infusão contínua (mcg/kg/min → mL/h)</h2>
@@ -268,6 +270,36 @@ function Phq9() {
   )
 }
 
+
+function Ipss() {
+  const [r, setR] = useState<(number | null)[]>(Array(7).fill(null))
+  const completos = r.filter((x) => x !== null).length
+  const total = r.reduce<number>((s, x) => s + (x ?? 0), 0)
+  const c = classificarIpss(total)
+  const mudar = (i: number, j: number | null) => { const n = [...r]; n[i] = j; setR(n) }
+  return (
+    <>
+      <h2 className="titulo-secao">IPSS (sintomas da próstata)</h2>
+      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>No último mês, com que frequência:</div>
+      {IPSS_ITENS.map((t, i) => (
+        <Opcoes key={t} titulo={`${i + 1}. ${t}`} opcoes={IPSS_OPCOES.map((o, j) => `${o} (${j})`)} valor={r[i]} onChange={(j) => mudar(i, j)} />
+      ))}
+      <Opcoes titulo="7. Quantas vezes levantou à noite para urinar" opcoes={['Nenhuma (0)', '1 vez (1)', '2 vezes (2)', '3 vezes (3)', '4 vezes (4)', '5 ou mais (5)']} valor={r[6]} onChange={(j) => mudar(6, j)} />
+      <div className={`resultado r-${completos === 7 ? c.nivel : 'baixo'}`} aria-live="polite">
+        <div className="num">{completos === 7 ? total : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{completos === 7 ? c.faixa : `Responda os 7 itens (${completos}/7)`}</div>
+          {completos === 7 ? <div style={{ fontSize: 14, fontWeight: 600 }}>{c.conduta}</div> : null}
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <div>Mede o incômodo, não o câncer. Perguntar também quanto isso atrapalha a vida.</div>
+        <Link to="/doencas/hpb" className="botao-link">Resumo da próstata aumentada →</Link>
+        <Fonte id="jundiai-urologia-2023" />
+      </div>
+    </>
+  )
+}
 
 function Antitermicos() {
   const [peso, setPeso] = useState('')
@@ -452,7 +484,7 @@ export function Calculadoras() {
         </div>
         <MenuTemas itens={ABAS} atual={aba} base="/calculadoras" rotulo="Calculadora" extras={[{ nome: 'CURB-65', para: '/plantao/curb65' }, { nome: 'HEART', para: '/plantao/dor-toracica' }]} />
       </header>
-      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
+      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'ipss' ? <Ipss /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
     </>
   )
 }

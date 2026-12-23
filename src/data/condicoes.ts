@@ -3797,6 +3797,472 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['msd-cefaleia-salvas', 'bula-sumatriptano-sc', 'bula-verapamil'],
   },
+  {
+    id: 'dermatite-atopica',
+    nome: 'Dermatite atópica (eczema)',
+    sistema: 'pele',
+    catalogo: 'Dermatite atópica',
+    resumo: 'Hidratar muito, todos os dias, é metade do tratamento. Na crise, corticoide tópico: hidrocortisona no rosto e dobras, dexametasona ou mometasona no corpo. Tacrolimo para manter e para o rosto.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Coceira há 12 meses, pele seca, que vai e volta, em dobras (no bebê, rosto e face externa dos membros), com asma ou rinite na pessoa ou na família.',
+          'Leve: coceira 0 a 3 de 10. Moderada: 4 a 6. Grave: 7 a 10, com sono e rotina prejudicados.',
+        ],
+      },
+      {
+        titulo: 'Base, sempre',
+        itens: [
+          'Banho de 5 a 10 minutos, água morna para fria (27 a 30 °C), pouco sabonete suave.',
+          'Hidratante 2 vezes ao dia ou mais e logo depois do banho. Por semana: 100 g no bebê, 150 a 200 g na criança, 250 g no adulto.',
+          'Roupa de algodão, sem lã; ambiente fresco; sem amaciante.',
+        ],
+      },
+      {
+        titulo: 'Crise: corticoide tópico',
+        itens: [
+          'Rosto, dobras e bebê: hidrocortisona 1%, 2 a 3 vezes ao dia; ao melhorar, 1 vez. Abaixo de 4 anos, no máximo 3 semanas.',
+          'Corpo: dexametasona 0,1%, 1 a 3 vezes ao dia por menos de 30 dias, ou mometasona 0,1%, 1 vez ao dia, a partir de 2 anos.',
+          'Passar até a pele ficar lisa, não parar no primeiro dia de melhora.',
+        ],
+      },
+      {
+        titulo: 'Tacrolimo e manutenção',
+        itens: [
+          '0,03% de 2 a 15 anos; 0,1% a partir de 16. 2 vezes ao dia até sumir. Não usar abaixo de 2 anos. Pode arder nos primeiros dias.',
+          '4 crises ou mais por ano: tacrolimo ou dexametasona 2 vezes por semana nas áreas de sempre.',
+        ],
+      },
+      {
+        titulo: 'Infecção',
+        itens: [
+          'Crosta amarela, pus, dor ou piora rápida: tratar com antibiótico e suspender o corticoide no local até controlar.',
+          'Bolhinhas iguais, com furinho no centro e febre: eczema herpético. Aciclovir e hospital.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Dúvida no diagnóstico, moderada a grave sem resposta, uso contínuo de corticoide, suspeita de alergia alimentar ou de contato.',
+          'Na falha: metotrexato ou ciclosporina; depois, upadacitinibe (12 a 17 anos) ou dupilumabe (6 meses a 11 anos), no SUS.',
+          'Corticoide por via oral ou injetável não é tratamento: a doença volta pior.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-dermatite-atopica-2025'],
+  },
+  {
+    id: 'acne',
+    nome: 'Acne',
+    sistema: 'pele',
+    catalogo: 'Acne',
+    resumo: 'Adapaleno com peróxido de benzoíla à noite, por pelo menos 12 semanas. Inflamada moderada: somar doxiciclina por até 3 meses. Nodular ou com cicatriz: isotretinoína.',
+    secoes: [
+      {
+        titulo: 'Classificar',
+        itens: [
+          'Comedoniana: cravos. Papulopustulosa: bolinhas vermelhas e com pus. Nodular ou conglobata: caroços, abscessos, cicatriz.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Qualquer grau: adapaleno 0,1% com peróxido de benzoíla, 1 vez ao dia, à noite, no rosto todo. Leva 12 semanas; depois, manter.',
+          'Inflamada moderada a grave: somar doxiciclina 100 mg por dia (dose habitual), por no máximo 3 meses.',
+          'Nunca antibiótico sozinho, nem tópico nem oral: cria resistência. Tópico (clindamicina), no máximo 8 semanas.',
+          'Grave, com cicatriz ou sem resposta: isotretinoína, 120 a 150 mg/kg no total, com dermatologista.',
+        ],
+      },
+      {
+        titulo: 'Mulher',
+        itens: [
+          'Piora antes da menstruação, pelos, ciclo irregular: pensar em ovário policístico. Anticoncepcional combinado ajuda, se puder usar estrogênio.',
+          'Gestante: não usar adapaleno, tretinoína, doxiciclina nem isotretinoína. Peróxido de benzoíla ou ácido azelaico.',
+          'Isotretinoína: teste de gravidez e anticoncepção obrigatórios, por malformação grave.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Nodular, cicatriz, falha após 3 meses, sofrimento importante, ou acne súbita com febre e dor nas juntas (fulminante: urgência).',
+        ],
+      },
+    ],
+    referencias: ['bvs-acne-revisao', 'gpnotebook-acne', 'ms-isotretinoina-2015'],
+  },
+  {
+    id: 'bronquite-aguda',
+    nome: 'Bronquite aguda (tosse depois do resfriado)',
+    sistema: 'respiratorio',
+    resumo: 'Tosse que fica 2 a 3 semanas depois de um resfriado, com pulmão limpo e saturação normal. É viral: sem antibiótico. Raio-X só com sinal de pneumonia.',
+    secoes: [
+      {
+        titulo: 'Quadro',
+        itens: [
+          'Tosse, com ou sem catarro, depois de resfriado. Catarro amarelo não quer dizer bactéria.',
+          '80% melhoram em 2 semanas; o resto pode levar até 8.',
+        ],
+      },
+      {
+        titulo: 'Pedir raio-X se',
+        itens: [
+          'Febre alta, respiração rápida, saturação baixa, confusão ou ausculta alterada.',
+          'Idoso: pedir com mais facilidade, pode ter pneumonia sem febre.',
+          'Piorou depois de melhorar, ou tosse há mais de 8 semanas.',
+          'Tosse há 3 semanas ou mais: pesquisar tuberculose.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Líquidos, mel (acima de 1 ano), paracetamol.',
+          'Salbutamol por alguns dias só se houver chiado.',
+          'Antibiótico não é indicado. Exceção: coqueluche.',
+          'Xarope para tosse: só se não deixa dormir; o efeito é pequeno.',
+        ],
+      },
+      {
+        titulo: 'Pensar em outra coisa',
+        itens: [
+          'Coqueluche: tosse em crises, guincho ou vômito depois de tossir, há mais de 10 a 14 dias: azitromicina e notificar.',
+          'Asma ou DPOC: tratar como crise. IECA (enalapril, captopril), refluxo e sinusite também dão tosse que não passa.',
+        ],
+      },
+    ],
+    referencias: ['msd-bronquite-aguda'],
+  },
+  {
+    id: 'hpb',
+    nome: 'Próstata aumentada (HPB)',
+    sistema: 'urologia',
+    catalogo: 'Hiperplasia prostática (HPB)',
+    resumo: 'Jato fraco, levantar à noite e urgência. Medir pelo IPSS. Alfabloqueador alivia em dias; finasterida encolhe a próstata grande em meses. Retenção é urgência.',
+    secoes: [
+      {
+        titulo: 'Avaliar',
+        itens: [
+          'Sintomas: jato fraco ou que para, esforço, gotejamento, urgência, levantar à noite. IPSS na calculadora.',
+          'Toque retal, urina, creatinina. PSA conversado com o paciente, sem infecção urinária.',
+          'Ultrassom com resíduo: até 100 mL é normal.',
+          'Rever remédios que pioram: descongestionante, antialérgico, antidepressivo tricíclico, diurético à noite.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Leve (IPSS até 7): medidas e acompanhamento.',
+          'Moderado ou grave: tansulosina 0,4 mg depois do café, ou doxazosina 2 mg à noite (cuidado com a pressão ao levantar).',
+          'Próstata grande (acima de cerca de 40 g): somar finasterida 5 mg. Demora 6 meses e reduz o PSA pela metade: dobrar o valor ao interpretar.',
+          'Vai operar catarata: avisar o oftalmologista antes de usar alfabloqueador.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Retenção urinária: sonda e urgência.',
+          'Prioridade: PSA acima de 10, toque suspeito, hidronefrose, creatinina subindo, resíduo acima de 300 mL, IPSS de 20 ou mais.',
+          'Também: infecção de repetição, sangue na urina, cálculo na bexiga, falha do remédio.',
+        ],
+      },
+    ],
+    referencias: ['jundiai-urologia-2023', 'bula-tansulosina', 'bula-finasterida'],
+    ferramenta: { rota: '/calculadoras/ipss', nome: 'Calcular o IPSS' },
+  },
+  {
+    id: 'incontinencia-urinaria',
+    nome: 'Incontinência urinária e bexiga hiperativa',
+    sistema: 'urologia',
+    catalogo: 'Bexiga hiperativa e incontinência',
+    resumo: 'Perde ao tossir: esforço. Perde porque não segura: urgência. Exercício do assoalho pélvico e treino da bexiga vêm antes de qualquer remédio.',
+    secoes: [
+      {
+        titulo: 'Qual tipo',
+        itens: [
+          'Esforço: perde ao tossir, espirrar, pular. Urgência (bexiga hiperativa): vontade súbita, mais de 8 idas por dia, levanta à noite. Mista: as duas.',
+          'Pedir urina para afastar infecção, glicemia, resíduo no ultrassom (normal abaixo de 50 mL). Diário miccional por 3 dias.',
+          'Rever diurético, sedativo, IECA (tosse), prisão de ventre.',
+        ],
+      },
+      {
+        titulo: 'Tratar primeiro',
+        itens: [
+          'Exercícios do assoalho pélvico, de preferência com fisioterapeuta.',
+          'Treino da bexiga: horário fixo para urinar, aumentando o intervalo aos poucos.',
+          'Perder 5% do peso, reduzir café e álcool, tratar a prisão de ventre.',
+          'Mulher depois da menopausa: estrogênio vaginal pode ajudar.',
+        ],
+      },
+      {
+        titulo: 'Remédio na urgência',
+        itens: [
+          'Oxibutinina ou mirabegrona só depois das medidas. O PCDT do Ministério não recomenda e o SUS não fornece: reduzem menos de 1 episódio por dia.',
+          'Oxibutinina em idoso: risco de confusão, queda e retenção. Evitar.',
+        ],
+      },
+      {
+        titulo: 'Encaminhar',
+        itens: [
+          'Sem melhora em 3 meses, sangue na urina, dor, prolapso, infecção de repetição, cirurgia ou radioterapia prévia, sinal neurológico.',
+          'Perda súbita com fraqueza nas pernas ou dormência entre elas: emergência.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-incontinencia-2020', 'hcufmg-incontinencia', 'bula-oxibutinina'],
+  },
+  {
+    id: 'dor-neuropatica',
+    nome: 'Dor neuropática',
+    sistema: 'neuro',
+    catalogo: 'Dor neuropática',
+    resumo: 'Queimação, choque e formigamento, com alteração da sensibilidade. Analgésico comum não resolve. Amitriptilina à noite ou gabapentina, subindo devagar.',
+    secoes: [
+      {
+        titulo: 'Reconhecer',
+        itens: [
+          'Queimação, choque, agulhada, formigamento, frio doloroso; dor ao toque leve.',
+          'DN4 com 4 pontos ou mais de 10 sugere dor neuropática.',
+          'Causas: diabetes, herpes-zóster, hérnia de disco, hanseníase, HIV, álcool, falta de B12, quimioterapia, neuralgia do trigêmeo.',
+        ],
+      },
+      {
+        titulo: 'Tratamento (PCDT)',
+        itens: [
+          'Amitriptilina 25 mg à noite, subindo até 100 mg (máximo de 150). Idoso: 10 a 50 mg; preferir nortriptilina.',
+          'Gabapentina: começar com 300 mg e subir até 900 a 3.600 mg por dia, ajustando pelo rim.',
+          'Neuralgia do trigêmeo: carbamazepina 200 mg, começando com 1 a 2 comprimidos por dia, até 3 a 4 vezes ao dia (máximo de 1.200 mg).',
+          'Dar tempo: 2 a 4 semanas na dose certa. Melhorar 30% já é resposta.',
+          'Pregabalina e duloxetina funcionam, mas não estão no SUS para isso.',
+        ],
+      },
+      {
+        titulo: 'Cuidados',
+        itens: [
+          'Amitriptilina: ECG antes em cardiopata ou idoso; não usar com glaucoma de ângulo fechado, retenção urinária ou bloqueio cardíaco.',
+          'Gabapentina: sono e tontura; não somar com opioide ou benzodiazepínico.',
+          'Opioide só em último caso, por pouco tempo.',
+        ],
+      },
+      {
+        titulo: 'Junto',
+        itens: [
+          'Controlar a glicemia, repor B12, exercício, sono e cuidado com os pés.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-dor-cronica-2024', 'bula-gabapentina'],
+  },
+  {
+    id: 'queixas-gravidez',
+    nome: 'Queixas comuns da gravidez',
+    sistema: 'gestacao',
+    catalogo: 'Queixas da gravidez',
+    resumo: 'Enjoo, azia, prisão de ventre, câimbra e inchaço são comuns e melhoram com medidas simples. Inchaço com pressão alta e vômito com perda de peso não são normais.',
+    secoes: [
+      {
+        titulo: 'Enjoo e vômito',
+        itens: [
+          'Comer pouco a cada 2 a 3 horas, seco ao acordar, evitar fritura e cheiro forte. Gengibre 250 mg 4 vezes ao dia.',
+          'Dimenidrinato com piridoxina (Dramin B6) 50 mg a cada 4 a 6 horas, máximo de 400 mg por dia. Dá sono.',
+          'Se não bastar: metoclopramida 5 a 10 mg 3 vezes ao dia, por até 5 dias. Ondansetrona 4 a 8 mg se falhar, de preferência depois de 10 semanas.',
+          'Perde peso, não segura líquido ou tem cetona na urina: hiperêmese, internar. Tiamina antes da glicose.',
+        ],
+      },
+      {
+        titulo: 'Azia',
+        itens: [
+          'Comer menos por vez, não deitar depois de comer, elevar a cabeceira.',
+          'Antiácido de alumínio ou magnésio depois das refeições. Não usar bicarbonato. Se persistir, omeprazol.',
+        ],
+      },
+      {
+        titulo: 'Prisão de ventre e hemorroida',
+        itens: [
+          'Fibras, água, caminhada. Compressa ou banho de assento morno.',
+        ],
+      },
+      {
+        titulo: 'Câimbra, dor nas costas, inchaço',
+        itens: [
+          'Câimbra: massagem, calor e puxar o pé para cima.',
+          'Dor nas costas: postura, cinta, hidroginástica, paracetamol. Evitar anti-inflamatório, principalmente a partir de 20 semanas; no 3º trimestre é proibido.',
+          'Inchaço nas pernas: deitar de lado, elevar as pernas, meia elástica. Sem diurético e sem dieta sem sal.',
+        ],
+      },
+      {
+        titulo: 'Dor de cabeça e tontura',
+        itens: [
+          'Medir a pressão sempre. Paracetamol 500 a 750 mg.',
+          'Tontura: não ficar em jejum, levantar devagar, não deitar de costas no fim da gravidez.',
+        ],
+      },
+      {
+        titulo: 'Vir na hora',
+        itens: [
+          'Sangramento, perda de líquido, bebê mexendo menos, contrações regulares antes da hora.',
+          'Dor de cabeça forte, vista embaçada, dor na boca do estômago, pressão de 140/90 ou mais.',
+          'Febre, ardor ao urinar com dor nas costas, uma perna inchada e dolorida.',
+        ],
+      },
+    ],
+    referencias: ['ufrj-queixas-gestacao', 'bula-dimenidrinato', 'bula-metoclopramida'],
+  },
+  {
+    id: 'parto-prematuro',
+    nome: 'Trabalho de parto prematuro',
+    sistema: 'gestacao',
+    resumo: 'Contração regular com colo mudando entre 22 e 37 semanas. Abaixo de 34: corticoide, segurar 48 horas com nifedipino e penicilina. Abaixo de 32 e nascendo: sulfato de magnésio.',
+    secoes: [
+      {
+        titulo: 'Confirmar',
+        itens: [
+          'Contrações regulares com colo apagado mais de 80% ou dilatação de 2 cm ou mais. Contração sem mudança do colo é falso trabalho de parto.',
+          'Exame especular (bolsa rota?), cultura para estreptococo B, hemograma, urina e urocultura, ultrassom com medida do colo.',
+          'Procurar a causa: infecção urinária, vaginal, corioamnionite, descolamento de placenta.',
+        ],
+      },
+      {
+        titulo: 'O que fazer',
+        itens: [
+          'Doses e o que cabe em cada idade gestacional: tela no Plantão.',
+          'Transferir para onde há UTI neonatal, com o bebê ainda na barriga.',
+        ],
+      },
+      {
+        titulo: 'Prevenir',
+        itens: [
+          'Colo de 25 mm ou menos no 2º trimestre, ou parto prematuro antes: progesterona vaginal 100 a 200 mg por dia até 36 semanas.',
+          'Incompetência do colo: cerclagem entre 12 e 14 semanas.',
+          'Repouso na cama e hidratação não previnem.',
+        ],
+      },
+    ],
+    referencias: ['huab-parto-prematuro-2021', 'febrasgo-parto-prematuro'],
+    ferramenta: { rota: '/plantao/parto-prematuro', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'abortamento',
+    nome: 'Abortamento',
+    sistema: 'gestacao',
+    resumo: 'Sangramento antes de 20 semanas: ver estabilidade, colo e ultrassom. Colo fechado com batimento: ameaça. Febre com sangramento: infectado, antibiótico e esvaziar.',
+    secoes: [
+      {
+        titulo: 'Primeiro',
+        itens: [
+          'Pulso, pressão, exame especular, toque, tipo sanguíneo e Rh, beta-hCG, hemograma e ultrassom transvaginal.',
+          'Sem gravidez no útero no ultrassom: é ectópica até prova em contrário.',
+        ],
+      },
+      {
+        titulo: 'Formas e conduta',
+        itens: [
+          'Ameaça, inevitável, incompleto, completo, retido e infectado: conduta e doses na tela do Plantão.',
+        ],
+      },
+      {
+        titulo: 'Inviável no ultrassom',
+        itens: [
+          'Embrião de 7 mm ou mais sem batimento, ou saco acima de 25 mm sem embrião. Abaixo disso, repetir em 10 a 14 dias.',
+        ],
+      },
+      {
+        titulo: 'Sempre',
+        itens: [
+          'Rh negativo com Coombs indireto negativo: imunoglobulina anti-D 300 mcg IM, até 72 horas.',
+          'Acolher, sem julgar nem culpar. Oferecer anticoncepção antes da alta; o DIU pode ser colocado logo após o esvaziamento, se não houver infecção.',
+          'Material para anatomopatológico. Retorno se febre, dor forte ou sangramento aumentar.',
+        ],
+      },
+    ],
+    referencias: ['hcuftm-abortamento-2026'],
+    ferramenta: { rota: '/plantao/sangramento-gestacao', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'gravidez-ectopica',
+    nome: 'Gravidez ectópica',
+    sistema: 'gestacao',
+    resumo: 'Atraso, dor e sangramento com beta-hCG positivo e útero vazio. Instável ou rota: cirurgia já. Estável e pequena: metotrexato 50 mg/m².',
+    secoes: [
+      {
+        titulo: 'Suspeitar',
+        itens: [
+          'Atraso menstrual, dor de um lado e sangramento escuro. Menos da metade tem os três.',
+          'Risco: ectópica anterior, doença inflamatória pélvica, cirurgia na trompa, DIU, fertilização, fumo.',
+          'Desmaio, dor no ombro, barriga dura: rota.',
+        ],
+      },
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Beta-hCG acima de 1.500 e útero vazio no ultrassom transvaginal.',
+          'Beta-hCG que não dobra em cerca de 48 horas.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Rota, instável ou sem condição para remédio: cirurgia.',
+          'Metotrexato 50 mg/m² IM: estável, massa até 3,5 a 4 cm, sem batimento, beta-hCG abaixo de 5.000, hemograma, rim e fígado normais, e que possa voltar.',
+          'Expectante: beta-hCG abaixo de 1.000 e caindo, massa menor que 3 cm.',
+          'Dose, controle nos dias 4 e 7 e contraindicações: tela do Plantão.',
+        ],
+      },
+      {
+        titulo: 'Sempre',
+        itens: [
+          'Rh negativo: imunoglobulina anti-D.',
+        ],
+      },
+    ],
+    referencias: ['hcufmg-ectopica-2022'],
+    ferramenta: { rota: '/plantao/sangramento-gestacao', nome: 'Abrir no Plantão' },
+  },
+  {
+    id: 'contracepcao',
+    nome: 'Anticoncepção: escolher o método',
+    sistema: 'gestacao',
+    catalogo: 'Contracepção',
+    resumo: 'Perguntar o que ela quer e conferir se pode usar estrogênio. Enxaqueca com aura, trombose, pressão alta, fumo depois dos 35 e pós-parto: sem estrogênio.',
+    secoes: [
+      {
+        titulo: 'Eficácia no uso real',
+        itens: [
+          'DIU hormonal 99,8%; implante 99,5%; DIU de cobre 99,4%.',
+          'Injetável trimestral 97%; mensal 93%.',
+          'Pílula, adesivo e anel 91%. Preservativo 87%.',
+          'Só o preservativo protege de infecção sexualmente transmissível.',
+        ],
+      },
+      {
+        titulo: 'Pode usar estrogênio?',
+        itens: [
+          'Conferir na tela do Plantão. Medir a pressão antes de prescrever. Exame ginecológico e exames de sangue não são obrigatórios.',
+        ],
+      },
+      {
+        titulo: 'Esqueceu a pílula combinada',
+        itens: [
+          'Até 48 horas da última: tomar assim que lembrar e seguir.',
+          'Duas ou mais: tomar a última esquecida, seguir a cartela e usar preservativo por 7 dias. Se foi na 1ª semana e houve relação, contracepção de emergência. Se foi na 3ª, emendar a próxima cartela sem pausa.',
+        ],
+      },
+      {
+        titulo: 'Depois do parto',
+        itens: [
+          'Amamentando: DIU, implante, pílula só de progestagênio ou injetável trimestral (depois de 6 semanas). Sem estrogênio até 6 meses.',
+          'DIU: nas primeiras 48 horas ou depois de 4 semanas.',
+        ],
+      },
+      {
+        titulo: 'Emergência',
+        itens: [
+          'Levonorgestrel 1,5 mg em dose única ou DIU de cobre, em até 5 dias. Quanto antes, melhor.',
+        ],
+      },
+    ],
+    referencias: ['einstein-contracepcao-2024', 'medway-contracepcao', 'ms-nt-222-2025-contracepcao'],
+    ferramenta: { rota: '/plantao/contracepcao', nome: 'Pode usar estrogênio?' },
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

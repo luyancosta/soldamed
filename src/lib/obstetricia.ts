@@ -104,3 +104,74 @@ export function ocitocinaMui(mlH: number | undefined, uiEm500: 5 | 10) {
   const mui = Math.round(((mlH * uiEm500 * 1000) / 500 / 60) * 10) / 10
   return { mui, acimaDoTeto: mui > 40 }
 }
+
+export type Indicacao = 'sim' | 'individualizar' | 'nao'
+/** Trabalho de parto prematuro (HUAB-UFRN, PRT.DM.025): o que cabe em cada idade gestacional. */
+export function condutaPrematuro(semanas: number | undefined, dias: number | undefined, o: { iminente: boolean; infeccao: boolean; contraTocolise: boolean; culturaNegativa: boolean; cicloPrevio: boolean }) {
+  const d = dias ?? 0
+  if (semanas === undefined || !Number.isInteger(semanas) || !(d >= 0 && d <= 6)) return null
+  const ig = semanas * 7 + d
+  if (ig < 22 * 7 || ig >= 37 * 7) return null
+  const ind = (x: Indicacao) => x
+  return {
+    corticoide: ind(o.infeccao ? 'nao' : ig < 24 * 7 ? 'individualizar' : ig < 34 * 7 ? 'sim' : o.cicloPrevio ? 'nao' : 'individualizar'),
+    tocolise: ind(o.infeccao || o.contraTocolise || o.iminente || ig >= 34 * 7 ? 'nao' : ig < 24 * 7 ? 'individualizar' : 'sim'),
+    magnesio: ind(!o.iminente || ig >= 32 * 7 ? 'nao' : ig < 24 * 7 ? 'individualizar' : 'sim'),
+    estreptococo: ind(o.culturaNegativa ? 'nao' : 'sim'),
+  }
+}
+
+/** Queda do beta-hCG entre o dia 4 e o dia 7 do metotrexato (HC-UFMG, PR 319): espera-se 15% ou mais. */
+export function quedaBeta(dia4: number | undefined, dia7: number | undefined) {
+  if (!dia4 || dia7 === undefined || !(dia4 > 0) || !(dia7 >= 0) || dia4 > 1e6 || dia7 > 1e6) return null
+  const queda = Math.round(((dia4 - dia7) / dia4) * 1000) / 10
+  return { queda, adequada: queda >= 15 }
+}
+
+/** Metotrexato 50 mg/m² IM, com a superfície corporal de Mosteller. */
+export function metotrexatoEctopica(pesoKg: number | undefined, alturaCm: number | undefined) {
+  if (!pesoKg || !alturaCm || !(pesoKg >= 30 && pesoKg <= 250) || !(alturaCm >= 120 && alturaCm <= 220)) return null
+  const m2 = Math.sqrt((pesoKg * alturaCm) / 3600)
+  return { m2: Math.round(m2 * 100) / 100, mg: Math.round(m2 * 50) }
+}
+
+/** Critérios da OMS para métodos com estrogênio (Einstein, 2024; Medway). */
+export const ESTROGENIO_NAO = [
+  'Enxaqueca com aura, em qualquer idade',
+  'Trombose ou embolia, agora ou no passado, ou trombofilia conhecida',
+  'Infarto, AVC ou doença de válvula com complicação',
+  'Pressão de 160/100 ou mais',
+  '35 anos ou mais e fuma 15 cigarros ou mais por dia',
+  'Amamentando, com menos de 6 semanas do parto',
+  'Não amamenta, com menos de 21 dias do parto (até 42 se tem risco de trombose)',
+  'Câncer de mama, agora ou nos últimos 5 anos',
+  'Hepatite aguda, cirrose descompensada ou tumor no fígado',
+  'Cirurgia grande com imobilização prolongada',
+]
+export const ESTROGENIO_EVITAR = [
+  'Enxaqueca sem aura, com 35 anos ou mais',
+  '35 anos ou mais e fuma menos de 15 cigarros por dia',
+  'Pressão de 140 a 159 por 90 a 99, ou hipertensão controlada',
+  'Amamentando, de 6 semanas a 6 meses do parto',
+  'Câncer de mama há mais de 5 anos, sem doença',
+  'Vários fatores de risco cardiovascular (diabetes, colesterol, fumo, idade)',
+  'Usa rifampicina, carbamazepina, fenitoína, fenobarbital, topiramato ou oxcarbazepina',
+  'Doença da vesícula com sintomas',
+]
+export const elegibilidadeEstrogenio = (nao: number, evitar: number) => (nao > 0 ? ('nao' as const) : evitar > 0 ? ('evitar' as const) : ('pode' as const))
+
+/** Escore internacional de sintomas prostáticos (IPSS): 7 perguntas de 0 a 5. Texto das perguntas escrito para o app. */
+export const IPSS_ITENS = [
+  'Sentiu que a bexiga não esvaziou por completo',
+  'Precisou urinar de novo em menos de 2 horas',
+  'O jato parou e recomeçou várias vezes',
+  'Achou difícil segurar a urina',
+  'O jato estava fraco',
+  'Precisou fazer força para começar',
+]
+export const IPSS_OPCOES = ['Nunca', 'Menos de 1 vez em 5', 'Menos da metade das vezes', 'Metade das vezes', 'Mais da metade das vezes', 'Quase sempre']
+export function classificarIpss(total: number) {
+  if (total <= 7) return { nivel: 'baixo' as const, faixa: 'Leve (0–7)', conduta: 'Medidas de hábito e acompanhamento.' }
+  if (total <= 19) return { nivel: 'intermediario' as const, faixa: 'Moderado (8–19)', conduta: 'Medidas e alfabloqueador, se incomoda. Próstata grande: somar finasterida.' }
+  return { nivel: 'alto' as const, faixa: 'Grave (20–35)', conduta: 'Começar o alfabloqueador e encaminhar ao urologista com prioridade.' }
+}

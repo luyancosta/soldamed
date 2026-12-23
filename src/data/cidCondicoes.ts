@@ -269,6 +269,17 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'diverticulite': { cid10: ['K57.3', 'K57.8'], cid11: [{ codigo: 'DC80', titulo: 'Diverticulite do intestino grosso' }] },
   'sangramento-uterino': { cid10: ['N92.0', 'N93.8'], cid11: [{ codigo: 'GA20.50', titulo: 'Sangramento menstrual abundante' }] },
   'cefaleia-em-salvas': { cid10: ['G44.0'], cid11: [{ codigo: '8A82', titulo: 'Cefalalgias autonômicas trigeminais' }] },
+  'dermatite-atopica': { cid10: ['L20.9'], cid11: [{ codigo: 'EA80', titulo: 'Eczema atópico' }] },
+  'acne': { cid10: ['L70.0'], cid11: [{ codigo: 'ED80', titulo: 'Acne' }] },
+  'bronquite-aguda': { cid10: ['J20.9'], cid11: [{ codigo: 'CA42', titulo: 'Bronquite aguda' }] },
+  'hpb': { cid10: ['N40'], cid11: [{ codigo: 'GA90', titulo: 'Hiperplasia da próstata' }] },
+  'incontinencia-urinaria': { cid10: ['N32.8', 'N39.3', 'N39.4'], cid11: [{ codigo: 'GC50.0', titulo: 'Bexiga hiperativa' }, { codigo: 'MF50.20', titulo: 'Incontinência de tensão ("stress")' }] },
+  'dor-neuropatica': { cid10: ['G62.9', 'G63.2', 'B02.2', 'G50.0', 'M79.2'], cid11: [{ codigo: '8E43.0', titulo: 'Dor neuropática' }, { codigo: 'MG30.5', titulo: 'Dor neuropática crônica' }] },
+  'queixas-gravidez': { cid10: ['O21.9', 'O21.0', 'O26.9'], cid11: [{ codigo: 'JA60', titulo: 'Vômitos excessivos na gravidez' }] },
+  'parto-prematuro': { cid10: ['O60.0', 'O47.0'], cid11: [{ codigo: 'JB00.0', titulo: 'Trabalho de parto pré-termo sem parto' }] },
+  'abortamento': { cid10: ['O03.9', 'O20.0', 'O03.4', 'O02.1', 'O03.0'], cid11: [{ codigo: 'JA00.0', titulo: 'Aborto espontâneo' }, { codigo: 'JA40.0', titulo: 'Ameaça de aborto' }, { codigo: 'JA03', titulo: 'Aborto retido' }] },
+  'gravidez-ectopica': { cid10: ['O00.9', 'O00.1'], cid11: [{ codigo: 'JA01', titulo: 'Gravidez ectópica' }] },
+  'contracepcao': { cid10: ['Z30.0'], cid11: [{ codigo: 'QA21', titulo: 'Pessoa em contato com os serviços de saúde para manejo de contracepção' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

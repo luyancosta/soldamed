@@ -622,4 +622,12 @@ export const flashcards: Flashcard[] = [
   { id: 'catapora-aas', tema: 'Doenças simples', pergunta: 'Qual antitérmico é proibido na catapora e por quê?', resposta: 'AAS, pela síndrome de Reye.', referencia: 'ms-gvs-varicela' },
   { id: 'catapora-bloqueio', tema: 'Doenças simples', pergunta: 'Prazo da vacina de bloqueio e da imunoglobulina na catapora?', resposta: 'Vacina até 120 horas; imunoglobulina até 96 horas.', referencia: 'ms-gvs-varicela' },
   { id: 'dip-esquema', tema: 'Ginecologia', pergunta: 'Esquema ambulatorial da doença inflamatória pélvica?', resposta: 'Ceftriaxona 500 mg IM dose única + doxiciclina 100 mg 12/12h + metronidazol 500 mg 12/12h por 14 dias.', referencia: 'pcdt-ist-2022' },
+  { id: 'tpp-corticoide', tema: 'Parto prematuro', pergunta: 'Corticoide no parto prematuro: qual, quanto e quando?', resposta: 'Betametasona 12 mg IM, 2 doses com 24 horas, de 24 a 34 semanas.', referencia: 'huab-parto-prematuro-2021' },
+  { id: 'tpp-magnesio', tema: 'Parto prematuro', pergunta: 'Até quando usar sulfato de magnésio para neuroproteção?', resposta: 'De 24 semanas a 31 semanas e 6 dias, com parto nas próximas horas.', referencia: 'huab-parto-prematuro-2021' },
+  { id: 'tpp-tocolise', tema: 'Parto prematuro', pergunta: 'Para que serve a tocólise?', resposta: 'Ganhar 48 horas para o corticoide agir e transferir. Abaixo de 34 semanas; nifedipino é a 1ª escolha.', referencia: 'huab-parto-prematuro-2021' },
+  { id: 'ectopica-mtx', tema: 'Gravidez ectópica', pergunta: 'Metotrexato na ectópica: dose e controle?', resposta: '50 mg/m² IM; beta-hCG nos dias 4 e 7, com queda de 15% ou mais.', referencia: 'hcufmg-ectopica-2022' },
+  { id: 'aborto-inviavel', tema: 'Abortamento', pergunta: 'Quando o ultrassom fecha gestação inviável?', resposta: 'Embrião de 7 mm ou mais sem batimento, ou saco acima de 25 mm sem embrião.', referencia: 'hcuftm-abortamento-2026' },
+  { id: 'estrogenio-aura', tema: 'Anticoncepção', pergunta: 'Enxaqueca com aura pode usar pílula combinada?', resposta: 'Não, em nenhuma idade (categoria 4).', referencia: 'einstein-contracepcao-2024' },
+  { id: 'atopica-hidratante', tema: 'Dermatite atópica', pergunta: 'Quanto hidratante por semana na dermatite atópica?', resposta: 'Bebê 100 g, criança 150 a 200 g, adulto 250 g.', referencia: 'pcdt-dermatite-atopica-2025' },
+  { id: 'acne-antibiotico', tema: 'Acne', pergunta: 'Regra de ouro do antibiótico na acne?', resposta: 'Nunca sozinho, e por no máximo 3 meses por via oral.', referencia: 'bvs-acne-revisao' },
 ]

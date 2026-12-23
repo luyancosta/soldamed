@@ -6,11 +6,11 @@ import { CRITERIOS_CURB65, calcularCurb65, type CriterioCurb } from '../lib/curb
 import { CRITERIOS_SRIS, DISFUNCOES_ORGANICAS, PACOTE_1H, avaliarSepse } from '../lib/sepse'
 import { calcularCad } from '../lib/cad'
 import { HEART, classificarHeart, doseAlteplase } from '../lib/escores'
-import { Campo, Checklist, Opcoes, fmt, num, useConjunto } from '../components/Formulario'
+import { Campo, Checklist, Opcoes, fmt, num, numMilhar, useConjunto } from '../components/Formulario'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
-import { choqueObstetrico, classificarCtg, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, limiarTransfusaoMacica, limiteExpulsivo, ocitocinaMui, partograma, REACOES, velocidadeTaco } from '../lib/obstetricia'
+import { choqueObstetrico, classificarCtg, condutaPrematuro, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, elegibilidadeEstrogenio, ESTROGENIO_EVITAR, ESTROGENIO_NAO, limiarTransfusaoMacica, limiteExpulsivo, metotrexatoEctopica, ocitocinaMui, partograma, quedaBeta, REACOES, velocidadeTaco, type Indicacao } from '../lib/obstetricia'
 import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes, amoxicilinaOma, alternativasOma, clorpromazinaEnxaqueca, gravidadeCadPediatrica, planoCadPediatrica, potassioCadPediatrica, DEFICIT_CAD_PED } from '../lib/urgencias'
 
 const ABAS = [
@@ -88,6 +88,9 @@ const ABAS = [
   { id: 'hemorragia-pos-parto', nome: 'Hemorragia pós-parto' },
   { id: 'cardiotocografia', nome: 'Cardiotocografia' },
   { id: 'partograma', nome: 'Partograma' },
+  { id: 'parto-prematuro', nome: 'Parto prematuro' },
+  { id: 'sangramento-gestacao', nome: 'Sangramento na gestação' },
+  { id: 'contracepcao', nome: 'Anticoncepção' },
   { id: 'otite-media', nome: 'Otite média aguda' },
   { id: 'orquiepididimite', nome: 'Orquiepididimite' },
   { id: 'calazio-hordeolo', nome: 'Calázio e hordéolo' },
@@ -2724,7 +2727,7 @@ function PbeAscite() {
   const [pmn, setPmn] = useState('')
   const [peso, setPeso] = useState('')
   const [litros, setLitros] = useState('')
-  const n = num(pmn)
+  const n = numMilhar(pmn)
   const alb = albuminaPbe(num(peso))
   const par = albuminaParacentese(num(litros))
   return (
@@ -3417,7 +3420,7 @@ function CadPediatrica() {
   const [k, setK] = useState('')
   const [bolus, setBolus] = useState('')
   const g = gravidadeCadPediatrica(num(ph), num(hco3))
-  const pl = g ? planoCadPediatrica(num(peso), g, num(bolus)) : null
+  const pl = g ? planoCadPediatrica(num(peso), g, numMilhar(bolus)) : null
   const pk = potassioCadPediatrica(num(k))
   return (
     <>
@@ -3509,7 +3512,7 @@ function HemorragiaPosParto() {
   const [marc, alternar] = useConjunto()
   const c = choqueObstetrico(num(fc), num(pas))
   const anormal = (num(fc) ?? 0) > 100 || (c?.indice ?? 0) > 1 || (num(pas) ?? 999) < 100 || (num(pad) ?? 999) < 60
-  const criterio = criterioHpp(num(perda), anormal)
+  const criterio = criterioHpp(numMilhar(perda), anormal)
   return (
     <>
       <h2 className="titulo-secao">Hemorragia pós-parto</h2>
@@ -3902,6 +3905,174 @@ function Partograma() {
   )
 }
 
+const COR_IND = { sim: '#1F4D3A', individualizar: '#8A5A00', nao: '#5C564B' } as const
+const TXT_IND = { sim: 'Fazer', individualizar: 'Decidir caso a caso', nao: 'Não fazer agora' } as const
+
+function PartoPrematuro() {
+  const [sem, setSem] = useState('')
+  const [dia, setDia] = useState('')
+  const [m, alternar] = useConjunto()
+  const s = num(sem)
+  const r = condutaPrematuro(s, num(dia), { iminente: m.has(0), infeccao: m.has(1), contraTocolise: m.has(2), culturaNegativa: m.has(3), cicloPrevio: m.has(4) })
+  const linhas: [string, Indicacao, string][] = r
+    ? [
+        ['Corticoide', r.corticoide, 'Betametasona 12 mg IM, 2 doses com 24 horas de intervalo; ou dexametasona 6 mg IM de 12 em 12 horas, 4 doses. De 34 a 36 semanas e 6 dias: só se o parto deve vir em até 7 dias, sem ciclo antes, e vigiar hipoglicemia do bebê. Resgate: se o último ciclo tem mais de 14 dias.'],
+        ['Segurar o parto por 48 horas (tocólise)', r.tocolise, 'Nifedipino 10 mg VO, repetir a cada 30 minutos, até 4 doses, medindo a pressão. Depois de 4 horas: 20 mg de 6 em 6 horas por 24 horas e de 8 em 8 por mais 24. A Febrasgo começa com 20 a 30 mg. Não usar com pressão baixa, doença cardíaca ou do fígado. Alternativa: atosibano 0,9 mL IV em 1 minuto; depois 10 mL em 90 mL de soro a 24 mL/h por 3 horas e 8 mL/h, até 45 horas.'],
+        ['Sulfato de magnésio (protege o cérebro do bebê)', r.magnesio, 'Só com parto nas próximas horas. 4 g IV em 20 a 30 minutos, depois 1 g por hora até nascer (Febrasgo, até 24 horas). O HUAB usa 6 g e 2 g por hora, por até 12 horas.'],
+        ['Penicilina para estreptococo B', r.estreptococo, 'Penicilina cristalina 5 milhões UI IV e depois 2,5 milhões de 4 em 4 horas até nascer. Alternativa: ampicilina 2 g e depois 1 g de 4 em 4 horas. Alergia leve: cefazolina 2 g e depois 1 g de 8 em 8. Alergia grave: clindamicina 900 mg de 8 em 8.'],
+      ]
+    : []
+  return (
+    <>
+      <h2 className="titulo-secao">Trabalho de parto prematuro</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Só tratar se o colo muda: contrações regulares com colo apagado mais de 80% ou dilatação de 2 cm ou mais. Contração sem mudança do colo é falso trabalho de parto.</div></div>
+      <div className="grade-2">
+        <Campo rotulo="Idade gestacional" valor={sem} onChange={setSem} unidade="semanas" />
+        <Campo rotulo="Mais" valor={dia} onChange={setDia} unidade="dias" />
+      </div>
+      <Checklist itens={['Parto nas próximas horas (dilatação de 4 cm ou mais e progredindo)', 'Infecção dentro do útero (corioamnionite)', 'Bebê morto ou em sofrimento, ou sangramento intenso', 'Cultura para estreptococo B negativa há menos de 5 semanas', 'Já recebeu ciclo de corticoide']} marcados={m} alternar={alternar} />
+      {s !== undefined && !r ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Vale de 22 semanas a 36 semanas e 6 dias, com 0 a 6 dias.</div></div> : null}
+      {m.has(1) || m.has(2) ? <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Não segurar o parto. {m.has(1) ? 'Infecção: antibiótico de amplo espectro e resolver a gestação.' : 'Estabilizar e chamar o obstetra. O corticoide não pode atrasar o parto.'}</div></div> : null}
+      {r ? (
+        <div aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {linhas.map(([nome, ind, texto]) => (
+            <section key={nome} className="cartao" style={{ gap: 4 }}>
+              <b>{nome}: <span style={{ color: COR_IND[ind] }}>{TXT_IND[ind]}</span></b>
+              {ind === 'nao' ? null : <span style={{ fontSize: 14 }}>{texto}</span>}
+            </section>
+          ))}
+        </div>
+      ) : null}
+      <div className="rotulo">Junto</div>
+      <ul>
+        <li>Exame especular (a bolsa rompeu?), cultura vaginal e retal, hemograma, urina, urocultura e ultrassom. Cardiotocografia acima de 28 semanas.</li>
+        <li>Transferir para onde há UTI neonatal com o bebê ainda na barriga.</li>
+        <li>Sulfato de magnésio: suspender com respiração abaixo de 16, diurese abaixo de 30 mL/h ou perda do reflexo patelar. Antídoto: gluconato de cálcio 1 g IV. Não usar na miastenia.</li>
+        <li>Nunca somar sulfato de magnésio e nifedipino sem vigiar a pressão de perto.</li>
+        <li>Prematuro não é motivo de cesárea por si só. Manter a bolsa íntegra o maior tempo possível.</li>
+      </ul>
+      <div className="rotulo">Prevenção na próxima gestação</div>
+      <ul>
+        <li>Parto prematuro antes, ou colo de 25 mm ou menos no 2º trimestre: progesterona vaginal 100 a 200 mg por dia, de 18 a 36 semanas. (O protocolo do HUAB imprime "mcg", que é erro: a dose é em mg.)</li>
+      </ul>
+      <Fonte id="huab-parto-prematuro-2021" />
+      <Fonte id="febrasgo-parto-prematuro" />
+    </>
+  )
+}
+
+const FORMAS_SANGRAMENTO = [
+  { quadro: 'Pouco sangue, colo fechado, bebê com batimento', nome: 'Ameaça de abortamento', grave: false, itens: ['Em casa, sem repouso obrigatório: ficar de cama não muda o resultado. Analgésico se cólica.', 'Repetir o ultrassom. Voltar se o sangramento ou a dor aumentar.'] },
+  { quadro: 'Colo aberto, cólica forte, ainda não saiu nada', nome: 'Abortamento inevitável', grave: true, itens: ['Instável ou sangrando muito: dois acessos, soro, sangue e esvaziar logo. Até 12 semanas, AMIU ou curetagem; acima disso, com o obstetra no centro cirúrgico.', 'Estável: pode aguardar ou usar misoprostol vaginal. Até 13 semanas: 800 mcg, podendo repetir em 4 a 6 horas. De 13 a 26 semanas: 200 mcg a cada 4 a 6 horas, até 5 doses.'] },
+  { quadro: 'Saiu parte: colo aberto, restos no ultrassom (mais de 15 mm)', nome: 'Abortamento incompleto', grave: true, itens: ['Sangrando muito: AMIU ou curetagem.', 'Estável, com pouco sangue, até 13 semanas: aguardar ou misoprostol 800 mcg vaginal, dose única, podendo repetir em 4 a 6 horas.'] },
+  { quadro: 'Já passou: dor e sangue pararam, útero limpo', nome: 'Abortamento completo', grave: false, itens: ['Analgésico e alta com retorno.', 'Se nunca se viu gravidez no útero: acompanhar o beta-hCG até zerar, pode ser ectópica.'] },
+  { quadro: 'Sem batimento, colo fechado, pouco ou nenhum sangue', nome: 'Abortamento retido', grave: false, itens: ['Confirmar: embrião de 7 mm ou mais sem batimento, ou saco acima de 25 mm sem embrião. Na dúvida, repetir em 10 a 14 dias.', 'Aguardar ou misoprostol 800 mcg vaginal, 2 doses com 3 horas (até 13 semanas); ou AMIU, até 12 semanas. A escolha é da mulher.'] },
+  { quadro: 'Febre, secreção com mau cheiro, útero doloroso', nome: 'Abortamento infectado', grave: true, itens: ['Internar, soro, culturas e antibiótico já; esvaziar o útero logo depois da 1ª dose.', 'Ceftriaxona 1 g IV de 12 em 12 horas + clindamicina 600 mg de 6 em 6 + gentamicina 3 a 5 mg/kg 1 vez ao dia.', 'Ou ampicilina 2 g de 6 em 6 horas + gentamicina + metronidazol 500 mg de 8 em 8.', 'Manter na veia até 72 horas sem febre e completar 7 a 10 dias por boca.', 'Tratar como sepse. Tétano: ver a vacina.'] },
+  { quadro: 'Beta-hCG positivo e útero vazio no ultrassom, dor de um lado', nome: 'Gravidez ectópica', grave: true, itens: ['Desmaio, pressão baixa, dor no ombro ou barriga dura: rota. Dois acessos, sangue e cirurgia já.', 'Estável, massa até 3,5 a 4 cm, sem batimento e beta-hCG abaixo de 5.000: metotrexato (calcular abaixo).', 'Beta-hCG abaixo de 1.000 e caindo: pode só acompanhar, com exame em 24 e depois a cada 48 horas.'] },
+]
+
+function SangramentoGestacao() {
+  const [f, setF] = useState<number | null>(null)
+  const [peso, setPeso] = useState('')
+  const [alt, setAlt] = useState('')
+  const [d4, setD4] = useState('')
+  const [d7, setD7] = useState('')
+  const r = f === null ? null : FORMAS_SANGRAMENTO[f]
+  const mtx = metotrexatoEctopica(num(peso), num(alt))
+  const q = quedaBeta(numMilhar(d4), numMilhar(d7))
+  return (
+    <>
+      <h2 className="titulo-secao">Sangramento no início da gestação</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Antes de tudo: pulso e pressão. Gravidez com útero vazio no ultrassom é ectópica até prova em contrário. Pedir sempre tipo sanguíneo e Rh.</div></div>
+      <Opcoes titulo="O que encontrou" opcoes={FORMAS_SANGRAMENTO.map((x) => x.quadro)} valor={f} onChange={setF} />
+      {r ? (
+        <div className={`resultado ${r.grave ? 'r-alto' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{r.nome}</div>
+          <div style={ESTILO_LINHAS}>{r.itens.map((i) => <span key={i}>• {i}</span>)}</div>
+        </div>
+      ) : null}
+      {f === 6 ? (
+        <>
+          <div className="rotulo">Metotrexato <span style={{ textTransform: 'none' }}>50 mg/m² IM</span>, dose única</div>
+          <div className="grade-2">
+            <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+            <Campo rotulo="Altura" valor={alt} onChange={setAlt} unidade="cm" />
+          </div>
+          {mtx ? (
+            <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo" style={{ textTransform: 'none' }}>{mtx.mg} mg IM</div>
+              <div style={ESTILO_LINHAS}><span>Superfície corporal de {fmt(mtx.m2, 2)} m². Conferir com a farmácia: é quimioterápico. Beta-hCG de 3.000 a 5.000: o HC-UFMG faz 2 doses, nos dias 1 e 4.</span></div>
+            </div>
+          ) : null}
+          <ul>
+            <li>Antes: hemograma, creatinina, TGO e TGP normais. Não usar na instável, rota, amamentando, com doença do fígado, dos rins, do sangue ou úlcera ativa, imunodeprimida, ou que não possa voltar.</li>
+            <li>Até acabar: sem álcool, ácido fólico, anti-inflamatório, sol forte ou relação sexual. Dor leve entre o 3º e o 7º dia é comum; dor forte é emergência.</li>
+          </ul>
+          <div className="rotulo">Controle: beta-hCG nos dias 4 e 7</div>
+          <div className="grade-2">
+            <Campo rotulo="Beta-hCG no dia 4" valor={d4} onChange={setD4} unidade="mUI/mL" />
+            <Campo rotulo="Beta-hCG no dia 7" valor={d7} onChange={setD7} unidade="mUI/mL" />
+          </div>
+          {q ? (
+            <div className={`resultado ${q.adequada ? 'r-baixo' : 'r-alto'}`} aria-live="polite" style={ESTILO_RES}>
+              <div className="resultado-rotulo">{q.queda >= 0 ? `Caiu ${fmt(q.queda)}%` : `Subiu ${fmt(-q.queda)}%`}</div>
+              <div style={ESTILO_LINHAS}><span>{q.adequada ? 'Boa resposta (15% ou mais). Repetir toda semana até ficar abaixo de 15 mUI/mL.' : 'Resposta insuficiente (menos de 15%): nova dose ou cirurgia.'}</span></div>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+      <div className="rotulo">Em todos os casos</div>
+      <ul>
+        <li>Rh negativo com Coombs indireto negativo: imunoglobulina anti-D 300 mcg IM, até 72 horas.</li>
+        <li>Antes de AMIU ou curetagem: cefazolina 2 g IV. Colo fechado: misoprostol 400 mcg vaginal 3 horas antes.</li>
+        <li>Beta-hCG acima de 1.500 e útero vazio no ultrassom transvaginal: pensar em ectópica. Na gravidez normal, o valor dobra em cerca de 48 horas.</li>
+        <li>Útero grande demais, vômitos intensos e beta-hCG muito alto: pensar em mola.</li>
+        <li>Cesárea antes: cuidado com a dose do misoprostol acima de 13 semanas (no máximo 200 mcg de 6 em 6 horas).</li>
+        <li>Acolher sem julgar. Oferecer anticoncepção antes da alta.</li>
+      </ul>
+      <Fonte id="hcuftm-abortamento-2026" />
+      <Fonte id="hcufmg-ectopica-2022" />
+    </>
+  )
+}
+
+function Contracepcao() {
+  const [a, altA] = useConjunto()
+  const [b, altB] = useConjunto()
+  const r = elegibilidadeEstrogenio(a.size, b.size)
+  const cancer = a.has(7) || b.has(4)
+  const figado = a.has(8)
+  const indutor = b.has(6)
+  return (
+    <>
+      <h2 className="titulo-secao">Pode usar anticoncepcional com estrogênio?</h2>
+      <p style={{ fontSize: 'var(--fs-sm)' }}>Vale para pílula combinada, injetável mensal, adesivo e anel. Marque o que ela tem.</p>
+      <div className={`resultado ${r === 'nao' ? 'r-alto' : r === 'evitar' ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+        <div className="resultado-rotulo">{r === 'nao' ? 'Não usar estrogênio (categoria 4)' : r === 'evitar' ? 'Evitar estrogênio (categoria 3)' : 'Sem contraindicação marcada'}</div>
+        <div style={ESTILO_LINHAS}>
+          <span>{r === 'pode' ? 'Medir a pressão antes de prescrever. Qualquer método pode ser oferecido.' : cancer ? 'Com câncer de mama, nenhum método hormonal: DIU de cobre ou preservativo.' : figado ? 'Doença grave do fígado: DIU de cobre é a opção mais segura.' : 'Opções: DIU de cobre, DIU hormonal, implante, pílula só de progestagênio ou injetável trimestral.'}</span>
+          {r !== 'pode' && (a.has(3) || a.has(2)) && !cancer ? <span>Pressão muito alta, infarto ou AVC: evitar também o injetável trimestral.</span> : null}
+          {a.has(5) && !cancer ? <span>Amamentando com menos de 6 semanas: esperar as 6 semanas para o injetável trimestral. DIU: até 48 horas do parto ou depois de 4 semanas.</span> : null}
+          {a.has(1) && !cancer ? <span>Trombose acontecendo agora: DIU de cobre é a opção mais segura.</span> : null}
+          {indutor && !cancer ? <span>Remédio que acelera o fígado reduz o efeito da pílula e do implante: preferir DIU ou injetável trimestral.</span> : null}
+        </div>
+      </div>
+      <div className="rotulo">Não usar</div>
+      <Checklist itens={ESTROGENIO_NAO} marcados={a} alternar={altA} />
+      <div className="rotulo">Evitar: o risco costuma ser maior que o benefício</div>
+      <Checklist itens={ESTROGENIO_EVITAR} marcados={b} alternar={altB} />
+      <div className="rotulo">DIU: quando não colocar</div>
+      <ul>
+        <li>Gravidez, infecção pélvica ou cervicite ativa, sangramento sem diagnóstico, câncer do colo ou do endométrio, útero muito deformado, aborto infectado.</li>
+        <li>Nunca ter tido filho e ser adolescente não impedem.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/contracepcao" className="botao-link">Eficácia, esquecimento da pílula e pós-parto →</Link></div>
+      <Fonte id="einstein-contracepcao-2024" />
+      <Fonte id="medway-contracepcao" />
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -3916,7 +4087,7 @@ export function Plantao() {
         <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

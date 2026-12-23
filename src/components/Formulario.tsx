@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export const num = (s: string) => (s.trim() === '' ? undefined : Number(s.replace(',', '.')))
+export { num, numMilhar } from '../lib/numero'
 export const fmt = (n: number, casas = 1) =>
   Number.isFinite(n) ? n.toLocaleString('pt-BR', { maximumFractionDigits: casas }) : '—'
 
