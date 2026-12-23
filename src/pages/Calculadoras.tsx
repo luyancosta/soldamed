@@ -9,6 +9,7 @@ import { concentracaoMcgPorMl, vazaoMlH } from '../lib/diluicao'
 import { useModo } from '../lib/modo'
 import { ANTITERMICOS, calcularAntitermico } from '../lib/pediatria'
 import { classificarIpss, IPSS_ITENS, IPSS_OPCOES } from '../lib/obstetricia'
+import { AR_ITENS, LUPUS_GRUPOS, pontosAr, pontosLupus } from '../lib/reumato'
 import { hidratacaoDengue } from '../lib/dengue'
 import { ANTIBIOTICOS_PED, calcularAntibiotico } from '../lib/antibioticosPed'
 import { GAD7_ITENS, classificarGad7, PHQ9_ITENS, PHQ9_OPCOES, calcularGestacao, classificarPhq9, formatarDataBR, formatarIG, hojeUTC, hollidaySegar, parseData } from '../lib/rodizios'
@@ -26,6 +27,8 @@ const ABAS = [
   { id: 'phq9', nome: 'PHQ-9' },
   { id: 'gad7', nome: 'GAD-7' },
   { id: 'ipss', nome: 'IPSS (próstata)' },
+  { id: 'artrite-reumatoide', nome: 'Artrite reumatoide' },
+  { id: 'lupus', nome: 'Lúpus' },
 ]
 
 function Peso() {
@@ -471,6 +474,73 @@ function Gad7() {
   )
 }
 
+function ArtriteReumatoide() {
+  const [r, setR] = useState<(number | null)[]>(Array(4).fill(null))
+  const n = r.filter((x) => x !== null).length
+  const total = pontosAr(r)
+  return (
+    <>
+      <h2 className="titulo-secao">Artrite reumatoide (critérios de 2010)</h2>
+      <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Só para quem tem pelo menos 1 articulação inchada sem outra explicação.</div>
+      {AR_ITENS.map((it, i) => (
+        <Opcoes key={it.titulo} titulo={it.titulo} opcoes={it.opcoes.map(([o, p]) => `${o} (${p})`)} valor={r[i]} onChange={(j) => { const x = [...r]; x[i] = j; setR(x) }} />
+      ))}
+      <div className={`resultado r-${total >= 6 ? 'alto' : 'baixo'}`} aria-live="polite">
+        <div className="num">{n ? total : '–'}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="resultado-rotulo">{total >= 6 ? 'Artrite reumatoide (6 ou mais)' : n < 4 ? `Responda os 4 itens (${n}/4)` : 'Não fecha agora (menos de 6)'}</div>
+          {total >= 6 ? <div style={{ fontSize: 14, fontWeight: 600 }}>Encaminhar ao reumatologista e começar o tratamento cedo.</div> : n === 4 ? <div style={{ fontSize: 14, fontWeight: 600 }}>Repetir com o tempo. A suspeita clínica forte também encaminha.</div> : null}
+        </div>
+      </div>
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/artrite-reumatoide" className="botao-link">Tratamento da artrite reumatoide →</Link>
+        <Fonte id="pcdt-artrite-reumatoide-2026" />
+      </div>
+    </>
+  )
+}
+
+function Lupus() {
+  const [fan, setFan] = useState<number | null>(null)
+  const [m, setM] = useState<Set<string>>(new Set())
+  const r = pontosLupus(m)
+  const alternar = (k: string) => { const n = new Set(m); if (n.has(k)) n.delete(k); else n.add(k); setM(n) }
+  return (
+    <>
+      <h2 className="titulo-secao">Lúpus (critérios de 2019)</h2>
+      <Opcoes titulo="FAN de 1:80 ou mais, em algum momento" opcoes={['Sim', 'Não']} valor={fan} onChange={setFan} />
+      {fan === 1 ? <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Sem FAN positivo, não classifica como lúpus por estes critérios.</div></div> : null}
+      {fan === 0 ? (
+        <>
+          <div style={{ fontSize: 'var(--fs-sm)', color: '#3D3A33' }}>Marque só o que não tem explicação melhor. Em cada grupo conta o item de maior valor.</div>
+          {LUPUS_GRUPOS.map((g, i) => (
+            <fieldset key={g.titulo} style={{ border: 0, padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <legend className="rotulo" style={{ marginBottom: 6 }}>{g.titulo}</legend>
+              {g.itens.map(([t, p], j) => (
+                <button key={t} type="button" className="criterio" aria-pressed={m.has(`${i}-${j}`)} onClick={() => alternar(`${i}-${j}`)}>
+                  <span className="letra">{m.has(`${i}-${j}`) ? '✓' : p}</span>
+                  <span style={{ flex: 1, fontSize: 14 }}>{t}</span>
+                </button>
+              ))}
+            </fieldset>
+          ))}
+          <div className={`resultado r-${r.classifica ? 'alto' : 'baixo'}`} aria-live="polite">
+            <div className="num">{r.total}</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <div className="resultado-rotulo">{r.classifica ? 'Lúpus (10 ou mais)' : r.total >= 10 ? 'Falta um achado clínico' : 'Não fecha (menos de 10)'}</div>
+              {r.classifica ? <div style={{ fontSize: 14, fontWeight: 600 }}>Pedir urina com proteinúria e creatinina já, e encaminhar ao reumatologista.</div> : null}
+            </div>
+          </div>
+        </>
+      ) : null}
+      <div className="cartao" style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.45, gap: 8 }}>
+        <Link to="/doencas/lupus" className="botao-link">Tratamento do lúpus →</Link>
+        <Fonte id="pcdt-lupus-2022" />
+      </div>
+    </>
+  )
+}
+
 export function Calculadoras() {
   const { aba = 'renal' } = useParams()
   return (
@@ -484,7 +554,7 @@ export function Calculadoras() {
         </div>
         <MenuTemas itens={ABAS} atual={aba} base="/calculadoras" rotulo="Calculadora" extras={[{ nome: 'CURB-65', para: '/plantao/curb65' }, { nome: 'HEART', para: '/plantao/dor-toracica' }]} />
       </header>
-      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'ipss' ? <Ipss /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
+      <main className="conteudo">{aba === 'glasgow' ? <Glasgow /> : aba === 'peso' ? <Peso /> : aba === 'diluicao' ? <Diluicao /> : aba === 'gestacao' ? <Gestacao /> : aba === 'hidratacao' ? <Hidratacao /> : aba === 'phq9' ? <Phq9 /> : aba === 'gad7' ? <Gad7 /> : aba === 'ipss' ? <Ipss /> : aba === 'artrite-reumatoide' ? <ArtriteReumatoide /> : aba === 'lupus' ? <Lupus /> : aba === 'antitermicos' ? <Antitermicos /> : aba === 'dengue' ? <Dengue /> : aba === 'antibioticos' ? <Antibioticos /> : <Renal />}</main>
     </>
   )
 }

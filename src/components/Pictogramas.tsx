@@ -108,6 +108,7 @@ const UNIDADE = {
   'unidade de insulina': ['unidade', 'unidades', Seringa],
   ampola: ['ampola', 'ampolas', Seringa],
   'aplicação': ['aplicação', 'aplicações', Sache],
+  'dose': ['dose', 'doses', Sache],
   'medida de 30 mL': ['medida de 30 mL', 'medidas de 30 mL', Sache],
 } as const
 

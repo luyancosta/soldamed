@@ -10,6 +10,7 @@ import { Campo, Checklist, Opcoes, fmt, num, numMilhar, useConjunto } from '../c
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeCheck, IconeVoltar } from '../components/Icones'
 import { useModo } from '../lib/modo'
+import { anestesicoLocal, choqueTrauma, dosesHerniacao, FIOS, hidratacaoQueimado, OBSTRUCAO_GRAVE, QUEIMADO_CENTRO, REGRA_NOVE, TCE_1H, TCE_8H, TCE_CRIANCA, TCE_CRIANCA_SEMPRE, tomografiaAdulto, tomografiaCrianca, type Queimado } from '../lib/trauma'
 import { ALVO_SATURACAO_RN, altoFluxo, alvoSaturacaoRn, avaliarBronquiolite, avaliarIctericia, avaliarPneumonia, BVA_GRAVE, BVA_MODERADA, BVA_OUTROS, condutaItuCrianca, CRUPE_NIVEIS, DESIDRATACAO_GRAVES, DESIDRATACAO_SINAIS, dosesAsmaCrianca, dosesConvulsao, dosesCrupe, dosesFalciforme, dosesFebre, dosesItuCrianca, dosesPneumonia, FEBRE_FAIXAS, febreSemFoco, ITU_VENOSO, limiteTaquipneia, planoHidratacao, PNEUMONIA_PERIGO, reanimacaoRn, volumesHidratacao } from '../lib/pediatria'
 import { choqueObstetrico, classificarCtg, condutaBolsaRota, condutaPrematuro, CORIO_ITENS, corioamnionite, criterioHpp, CTG_BASE, CTG_DESACELERACAO, CTG_VARIABILIDADE, elegibilidadeEstrogenio, ESTROGENIO_EVITAR, ESTROGENIO_NAO, limiarTransfusaoMacica, limiteExpulsivo, metotrexatoEctopica, ocitocinaMui, partograma, quedaBeta, REACOES, velocidadeTaco, type Indicacao } from '../lib/obstetricia'
 import { calcularAbcd2, calcularWellsTep, WELLS_TEP, classificarCiwa, classificarHipercalemia, correcaoHiponatremia, doseAdrenalina, volumeAnafilaxia, ADENOSINA_MG, AMIODARONA_IV, totalAmiodaronaMg, VERAPAMIL_TETO_MG, BRADICARDIA, dosesAtropinaAteMaximo, faixaDopamina, EAP, furosemidaUsuario, CRISE_ADRENAL, rifampicinaHib, rifampicinaMeningococo, type FaixaContato, adjuvantesFibrinolise, alteplaseIam, doseTenecteplase, hipernatremia, KCL, planoKcl, ccpVarfarina, ccpXa, escoreIch, glasgowBlatchford, hidratacaoDengue, mascc, MASCC_ITENS, MORTALIDADE_ICH, terlipressina, vancomicinaNf, volumeAbc2, wfns, antibioticoFraturaExposta, cha2ds2va, criteriosHunter, dantroleno, dosesDoac, enoxaparinaScassst, esmolol, hnfScassst, riscoScassst, TEMPO_CATETERISMO, twist, TWIST_ITENS, profilaxiaRaiva, soroAntirrabico, type AnimalRaiva, type ExposicaoRaiva, type CondutaRaiva, profilaxiaTetano, IMUNIZACAO_PASSIVA_TETANO, type HistoriaTetano, ampolasOfidico, ANTIVENENO_OFIDICO, type TipoOfidico, type GravidadeVeneno, ANTIVENENO_ESCORPIAO, ESCORPIAO_MAX_AMPOLAS, doseParacetamolIngerida, linhaNomogramaParacetamol, acetilcisteinaIv, atropinaDobrando, atropinaManutencao, atropinaPediatrica, NALOXONA, naloxonaPediatrica, naloxonaInfusaoMlH, FLUMAZENIL, flumazenilPediatrico, glicoseIvHipoglicemia, doseGlucagon, glicoseOralHipoglicemia, pressaoArterialMedia, nitroprussiatoFaixa, esmololCrise, avaliarEhh, planoEhh, prednisolonaCriseAsmaCrianca, antibioticoDpoc, calcioCorrigido, manutencaoGluconato, gravidadeHipercalcemia, doseZoledronato, magnesioMaxDiaG, basalBolus, insulinaCorrecao, nphCorticoide, type PerfilCorrecao, BISAP_UREIA_MG_DL, bisap, hidratacaoPancreatite, grauTokyo, albuminaPbe, albuminaParacentese, oakland, ALVARADO_ITENS, alvarado, morfinaColica, amoxicilinaLeptoCrianca, grauPeDiabetico, prednisonaLoxosceles, ANTIVENENO_ARANHA, tamanhoPneumotorax, doseHemocomponentes, amoxicilinaOma, alternativasOma, clorpromazinaEnxaqueca, gravidadeCadPediatrica, planoCadPediatrica, potassioCadPediatrica, DEFICIT_CAD_PED } from '../lib/urgencias'
@@ -113,6 +114,11 @@ const ABAS = [
   { id: 'desidratacao', nome: 'Diarreia (planos A, B e C)' },
   { id: 'pneumonia-crianca', nome: 'Pneumonia na criança' },
   { id: 'ictericia', nome: 'Icterícia do recém-nascido' },
+  { id: 'trauma', nome: 'Trauma (xABCDE)' },
+  { id: 'trauma-cranio', nome: 'Trauma de crânio' },
+  { id: 'queimadura', nome: 'Queimadura' },
+  { id: 'sutura', nome: 'Sutura' },
+  { id: 'obstrucao-intestinal', nome: 'Obstrução intestinal' },
 ]
 const ITENS_MENU = itensAgrupados(ABAS)
 
@@ -1511,7 +1517,7 @@ function FraturaExposta() {
       <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Antibiótico o mais cedo possível, de preferência na 1ª hora, e profilaxia do tétano. Na dúvida se é exposta, começar o antibiótico.</div></div>
       <div className="rotulo">Na emergência</div>
       <ul>
-        <li>ATLS primeiro. Alinhar e imobilizar, sem reduzir. Curativo estéril.</li>
+        <li>Primeiro o <Link to="/plantao/trauma">xABCDE</Link>. Alinhar e imobilizar, sem reduzir. Curativo estéril.</li>
         <li>Remover só sujeira grosseira: irrigação e desbridamento são feitos no centro cirúrgico, não na sala de emergência.</li>
         <li>Checar pulsos: lesão arterial exige ortopedia e cirurgia vascular juntas.</li>
         <li>É cirurgia de urgência para desbridamento e fixação, assim que o paciente tiver condições.</li>
@@ -3274,6 +3280,7 @@ function QueimaduraSolar() {
         <li>Evitar o sol do meio do dia; roupas que cubram, chapéu, óculos escuros e protetor solar.</li>
         <li>A pele recém-descamada fica muito sensível ao sol por semanas.</li>
       </ul>
+      <div className="cartao" style={{ gap: 8 }}><Link to="/plantao/queimadura" className="botao-link">Queimadura por fogo, líquido quente, choque ou produto →</Link></div>
       <Fonte id="msd-queimadura-solar" />
     </>
   )
@@ -4784,6 +4791,353 @@ function Falciforme() {
   )
 }
 
+function Trauma() {
+  const [fc, setFc] = useState('')
+  const [pas, setPas] = useState('')
+  const [horas, setHoras] = useState('')
+  const [m, alt] = useConjunto()
+  const r = choqueTrauma(num(fc), num(pas), m.has(0), m.has(1))
+  const h = num(horas)
+  return (
+    <>
+      <h2 className="titulo-secao">Trauma: atendimento inicial (xABCDE)</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Achou um problema que mata, trate antes de passar para a letra seguinte. Piorou: volte para o x.</div></div>
+      <div className="grade-2">
+        <Campo rotulo="Pulso" valor={fc} onChange={setFc} unidade="bpm" />
+        <Campo rotulo="PA sistólica" valor={pas} onChange={setPas} unidade="mmHg" />
+        <Campo rotulo="Tempo desde o trauma" valor={horas} onChange={setHoras} unidade="horas" />
+      </div>
+      <Checklist itens={['FAST com líquido livre', 'Ferimento penetrante no tronco']} marcados={m} alternar={alt} />
+      {r ? (
+        <div className={`resultado ${r.macica ? 'r-alto' : r.choque ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{r.macica ? 'Ativar a transfusão maciça' : r.choque ? 'Provável choque' : 'Sem sinal de choque agora'}</div>
+          <div style={ESTILO_LINHAS}>
+            <span>• Índice de choque {fmt(r.indice, 2)} (0,8 ou mais sugere choque). Escore ABC {r.abc} de 4 (2 ou mais ativa o protocolo).</span>
+            {r.choque || r.macica ? <span>• Sangue cedo. Cristaloide só de 250 a 500 mL por vez, sem passar de 1 litro.</span> : <span>• Repetir a cada poucos minutos. Jovem, atleta, gestante e quem usa betabloqueador enganam.</span>}
+            {r.choque || r.macica ? (
+              h === undefined ? <span>• Ácido tranexâmico, se o trauma foi há menos de 3 horas.</span>
+              : h <= 3 ? <span>• Ácido tranexâmico já: 1 g IV em 10 minutos e mais 1 g em 8 horas. O ATLS novo aceita 2 g de uma vez.</span>
+              : <span>• Passou de 3 horas: não começar ácido tranexâmico, pode piorar.</span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">x: sangramento externo grave</div>
+      <ul><li>Apertar direto. Não parou no membro: torniquete 5 a 8 cm acima da ferida, sobre a pele, até sumir o pulso. Anotar a hora.</li></ul>
+      <div className="rotulo">A: via aérea e pescoço</div>
+      <ul>
+        <li>Oxigênio, aspirar, levantar a mandíbula sem esticar o pescoço.</li>
+        <li>Intubar: Glasgow 8 ou menos, obstrução, queimadura de via aérea. Está chocado: repor antes, porque o remédio da intubação derruba a pressão.</li>
+        <li>Não conseguiu: cricotireoidostomia.</li>
+        <li>Colar: usar se há dor no pescoço, déficit, rebaixamento ou outra dor que distrai. No baixo risco, não precisa.</li>
+      </ul>
+      <div className="rotulo">B: respiração</div>
+      <ul>
+        <li><b>Pneumotórax hipertensivo</b> (falta de ar, pressão baixa, um lado sem som): tratar sem esperar o raio-X. Agulha no 5º espaço, um pouco à frente da linha axilar média, e depois dreno.</li>
+        <li><b>Pneumotórax aberto:</b> curativo preso em 3 lados e dreno em outro lugar.</li>
+        <li><b>Hemotórax maciço:</b> dreno e sangue. Mais de 1.500 mL na saída, ou 200 mL por hora: cirurgia.</li>
+      </ul>
+      <div className="rotulo">C: circulação</div>
+      <ul>
+        <li>2 veias calibrosas (ou intraóssea), tipagem, lactato, gasometria, beta-hCG na mulher.</li>
+        <li>Procurar o sangue: tórax, abdome, pelve, coxa e chão. FAST e raio-X de tórax e pelve na sala.</li>
+        <li>Pelve instável ou dolorida no choque: cinta ou lençol na altura dos trocanteres. Não ficar balançando.</li>
+        <li>Choque com FAST positivo: centro cirúrgico, não tomografia.</li>
+        <li>Penetrante, sem trauma de crânio: aceitar pressão média de 50 a 60 até parar o sangramento. Com trauma de crânio: nunca.</li>
+        <li>Repor cálcio junto com o sangue.</li>
+      </ul>
+      <div className="rotulo">D: neurológico</div>
+      <ul><li>Glasgow, pupilas, mexe os 4 membros, glicemia. <Link to="/plantao/trauma-cranio">Trauma de crânio</Link>.</li></ul>
+      <div className="rotulo">E: expor e aquecer</div>
+      <ul><li>Tirar toda a roupa, virar em bloco, ver as costas. Cobrir, aquecer a sala e o soro.</li></ul>
+      <div className="rotulo">Depois</div>
+      <ul>
+        <li>Alergia, remédios, doenças, última refeição, o que aconteceu. Exame da cabeça aos pés.</li>
+        <li>Sem cirurgião ou sem sangue: pedir a transferência cedo, sem atrasar por tomografia.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/plantao/transfusao-macica" className="botao-link">Transfusão maciça →</Link>
+        <Link to="/plantao/fratura-exposta" className="botao-link">Fratura exposta →</Link>
+        <Link to="/plantao/tetano" className="botao-link">Tétano →</Link>
+      </div>
+      <Fonte id="medway-atls11" />
+      <Fonte id="afya-atls-2025" />
+    </>
+  )
+}
+
+function TraumaCranio() {
+  const [quem, setQuem] = useState<number | null>(null)
+  const [u, altU] = useConjunto()
+  const [o, altO] = useConjunto()
+  const [a2, altA2] = useConjunto()
+  const [m2, altM2] = useConjunto()
+  const [a3, altA3] = useConjunto()
+  const [m3, altM3] = useConjunto()
+  const [s, altS] = useConjunto()
+  const [peso, setPeso] = useState('')
+  const adulto = tomografiaAdulto(u.size, o)
+  const bebe = quem === 1
+  const c = bebe ? TCE_CRIANCA.menor2 : TCE_CRIANCA.maior2
+  const crianca = tomografiaCrianca((bebe ? a2 : a3).size, (bebe ? m2 : m3).size, s.size)
+  const d = dosesHerniacao(num(peso))
+  const nivel = quem === 0 ? (adulto === '1h' ? 'r-alto' : adulto === 'nao' ? 'r-baixo' : 'r-intermediario') : crianca === 'fazer' ? 'r-alto' : crianca === 'observar' ? 'r-intermediario' : 'r-baixo'
+  return (
+    <>
+      <h2 className="titulo-secao">Trauma de crânio</h2>
+      <Opcoes titulo="Paciente" opcoes={['16 anos ou mais', 'Menos de 2 anos', '2 a 15 anos']} valor={quem} onChange={setQuem} />
+      {quem === 0 ? (
+        <>
+          <div className="rotulo">Tomografia na hora</div>
+          <Checklist itens={TCE_1H} marcados={u} alternar={altU} />
+          <div className="rotulo">Outros riscos</div>
+          <Checklist itens={TCE_8H} marcados={o} alternar={altO} />
+        </>
+      ) : null}
+      {quem === 1 || quem === 2 ? (
+        <>
+          <div className="rotulo">Sinal de alto risco</div>
+          <Checklist key={`a${quem}`} itens={c.alto} marcados={bebe ? a2 : a3} alternar={bebe ? altA2 : altA3} />
+          <div className="rotulo">Risco médio</div>
+          <Checklist key={`m${quem}`} itens={c.medio} marcados={bebe ? m2 : m3} alternar={bebe ? altM2 : altM3} />
+          <div className="rotulo">Sempre pede tomografia</div>
+          <Checklist itens={TCE_CRIANCA_SEMPRE} marcados={s} alternar={altS} />
+        </>
+      ) : null}
+      {quem !== null ? (
+        <div className={`resultado ${nivel}`} aria-live="polite" style={ESTILO_RES}>
+          {quem === 0 ? (
+            <>
+              <div className="resultado-rotulo">{adulto === '1h' ? 'Tomografia em até 1 hora' : adulto === '8h' ? 'Tomografia em até 8 horas' : adulto === 'idoso' ? 'Idoso: na dúvida, fazer tomografia' : 'Não precisa de tomografia agora'}</div>
+              <div style={ESTILO_LINHAS}>
+                {adulto === '1h' ? <span>• Lesão na imagem, déficit ou fratura: neurocirurgia sem esperar o laudo. Imagem do pescoço junto, se houver dor, déficit ou rebaixamento.</span> : null}
+                {adulto === '8h' ? <span>• Observar com Glasgow repetido até o exame. Piorou: fazer na hora.</span> : null}
+                {o.has(0) && adulto !== 'nao' ? <span>• Anticoagulante com tomografia normal: não repetir de rotina. Sangramento tardio em cerca de 1,7%. Alta com alguém junto e orientação. Sangrou: reverter.</span> : null}
+                {adulto === 'idoso' ? <span>• Queda da própria altura sem desmaio engana no idoso. A regra canadense não foi feita para esse caso.</span> : null}
+                {adulto === 'nao' ? <span>• Alta com Glasgow 15, alguém junto e os sinais de alarme por escrito.{o.has(4) ? ' Mecanismo perigoso: observar algumas horas antes.' : ''}</span> : null}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="resultado-rotulo">{crianca === 'fazer' ? 'Fazer tomografia' : crianca === 'observar' ? 'Observar por 4 a 6 horas ou tomografia' : 'Não precisa de tomografia'}</div>
+              <div style={ESTILO_LINHAS}>
+                {crianca === 'observar' ? <span>• Preferir a tomografia se tem mais de um item, piorou na observação, tem menos de 3 meses ou os pais preferem.</span> : null}
+                {crianca === 'observar' ? <span>• Contar as 6 horas a partir da batida.</span> : null}
+                {crianca === 'nao' ? <span>• Alta com orientação e sinais de alarme por escrito. A regra acerta mais de 99,9%.</span> : null}
+                {s.has(1) ? <span>• Suspeita de violência: internar, raio-X do esqueleto se menor de 2 anos, fundo de olho, notificar e chamar o Conselho Tutelar.</span> : null}
+              </div>
+            </>
+          )}
+        </div>
+      ) : null}
+      <details className="cartao" style={{ gap: 8 }}>
+        <summary style={{ fontWeight: 700 }}>Grave (Glasgow 8 ou menos) ou piorando</summary>
+        <ul>
+          <li>Intubar, oxigênio, capnografia: PaCO₂ entre 35 e 40. Não hiperventilar, só por minutos na herniação.</li>
+          <li>Pressão sistólica: 110 ou mais dos 15 aos 49 anos e acima de 70; 100 ou mais dos 50 aos 69. Criança até 10 anos: acima de 70 + 2 × idade.</li>
+          <li>Cabeceira a 30 graus, pescoço reto, sem febre, glicemia normal.</li>
+          <li>Ácido tranexâmico 2 g IV, só nas primeiras 3 horas (ATLS novo).</li>
+          <li>Anticonvulsivante na fase inicial: fenitoína ou levetiracetam. Corticoide: não.</li>
+        </ul>
+        <div className="rotulo">Pupila dilatou ou Glasgow caiu 2 pontos: herniação</div>
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <ul>
+          <li>Manitol a 20%, 0,5 a 1 g/kg em 20 a 30 minutos{d ? <>: <b>{fmt(d.manitolMl[0], 0)} a {fmt(d.manitolMl[1], 0)} mL</b> ({fmt(d.manitolG[0])} a {fmt(d.manitolG[1])} g)</> : ''}. Não usar com pressão baixa.</li>
+          <li>Criança, ou pressão baixa: salina a 3%, 2 a 5 mL/kg em 10 a 20 minutos{d && (quem === 1 || quem === 2) ? <>: <b>{fmt(d.salina3Ml[0], 0)} a {fmt(d.salina3Ml[1], 0)} mL</b></> : ''}.</li>
+          <li>Neurocirurgia na linha enquanto faz.</li>
+        </ul>
+      </details>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/calculadoras/glasgow" className="botao-link">Glasgow →</Link>
+        <Link to="/doencas/batida-cabeca" className="botao-link">Concussão e orientações de alta →</Link>
+      </div>
+      <Fonte id="bjihs-tce-leve-2026" />
+      <Fonte id="hinsg-tce-2026" />
+      <Fonte id="fiocruz-tce-crianca-2026" />
+      <Fonte id="afya-atls-2025" />
+    </>
+  )
+}
+
+const QUEIMADO_QUEM: Queimado[] = ['adulto', 'maior50', 'crianca']
+
+function Queimadura() {
+  const [quem, setQuem] = useState<number | null>(0)
+  const [peso, setPeso] = useState('')
+  const [scq, setScq] = useState('')
+  const [horas, setHoras] = useState('')
+  const [g, altG] = useConjunto()
+  const p = QUEIMADO_QUEM[quem ?? 0]
+  const r = hidratacaoQueimado(num(peso), num(scq), num(horas), p, g.has(2))
+  const ml = (n: number) => `${fmt(n, 0)} mL`
+  const centro = g.size > 0 || !!r?.centro
+  return (
+    <>
+      <h2 className="titulo-secao">Queimadura</h2>
+      <div className="aviso aviso-vermelho" role="note"><IconeAlerta cor="#A3141B" /><div>Rouquidão, fuligem, rosto queimado ou fogo em lugar fechado: oxigênio a 100% e intubar cedo, antes de inchar.</div></div>
+      <Opcoes titulo="Paciente" opcoes={['Adulto até 50 anos', 'Mais de 50 anos', 'Criança']} valor={quem} onChange={setQuem} />
+      <div className="grade-2">
+        <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+        <Campo rotulo="Área queimada" valor={scq} onChange={setScq} unidade="%" />
+        <Campo rotulo="Tempo desde a queimadura" valor={horas} onChange={setHoras} unidade="horas" />
+      </div>
+      <details className="cartao" style={{ gap: 8 }}>
+        <summary style={{ fontWeight: 700 }}>Como calcular a área (sem contar o 1º grau)</summary>
+        <ul>
+          <li>A palma da mão do paciente, com os dedos, vale 1%.</li>
+          {REGRA_NOVE.map(([n, a, c]) => <li key={n}>{n}: {a}%{a !== c ? ` no adulto, ${c}% na criança pequena` : ''}</li>)}
+        </ul>
+      </details>
+      <div className="rotulo">Tem algum destes?</div>
+      <Checklist itens={QUEIMADO_CENTRO} marcados={g} alternar={altG} />
+      {r ? (
+        <div className={`resultado ${r.venoso ? 'r-alto' : centro ? 'r-intermediario' : 'r-baixo'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{r.venoso ? 'Soro na veia e centro de queimados' : centro ? 'Centro de queimados. Soro conforme a diurese' : 'Pequena: beber líquido basta'}</div>
+          {r.venoso ? (
+            <div style={ESTILO_LINHAS}>
+              <span>• Ringer lactato. <b>Começar com 2 mL/kg por %:</b> {ml(r.baixo.total)} em 24 horas. Metade ({ml(r.baixo.metade)}) até completar 8 horas da queimadura.</span>
+              {r.baixo.inicial !== null ? (
+                <span>• Ritmo agora: <b>{fmt(r.baixo.inicial, 0)} mL/h</b> até a 8ª hora, depois {fmt(r.baixo.depois, 0)} mL/h.</span>
+              ) : (
+                <span>• Já passou muito tempo: não correr o atraso. Tratar o choque se houver, começar perto de {fmt(r.baixo.partida, 0)} mL/h e subir pela diurese a cada hora.</span>
+              )}
+              <span>• Pela conta de 4 mL/kg (Parkland): {ml(r.alto.total)} em 24 horas{r.alto.inicial !== null ? `, ${fmt(r.alto.inicial, 0)} mL/h até a 8ª hora` : ''}.</span>
+              {r.atrasado && r.baixo.inicial !== null ? <span>• Chegou tarde: o ritmo da conta fica alto. Subir aos poucos, olhando pulmão e diurese.</span> : null}
+              <span>• <b>O que manda é a diurese:</b> {r.diurese[0] === r.diurese[1] ? `cerca de ${fmt(r.diurese[0], 0)}` : `${fmt(r.diurese[0], 0)} a ${fmt(r.diurese[1], 0)}`} mL por hora. Abaixo: subir o ritmo 10 a 20%. Acima: baixar 10%. Rever toda hora, com sonda.</span>
+              {p === 'crianca' ? <span>• Criança: vigiar a glicemia. Pequena (até 30 kg) precisa também do soro de manutenção com glicose. Em choque: 20 mL/kg em 20 minutos.</span> : null}
+              {g.has(2) ? <span>• Elétrica: a pele engana, o músculo por baixo queima mais. Quase sempre precisa de mais soro que a conta.</span> : null}
+              {p === 'maior50' ? <span>• Idoso, coração ou rim doente: não passar de 3 mL/kg por %.</span> : null}
+            </div>
+          ) : null}
+          <div style={ESTILO_LINHAS}>
+            <span>• Dor: dipirona {fmt(r.dipironaMg[0], 0)}{r.dipironaMg[0] !== r.dipironaMg[1] ? ` a ${fmt(r.dipironaMg[1], 0)}` : ''} mg IV. Forte: morfina {fmt(r.morfinaMg[0])} a {fmt(r.morfinaMg[1])} mg IV, repetir até aliviar, vigiando a respiração.</span>
+          </div>
+        </div>
+      ) : centro ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}><div className="resultado-rotulo">Encaminhar ao centro de queimados</div></div>
+      ) : null}
+      <div className="rotulo">Para todos</div>
+      <ul>
+        <li>Tirar roupa, anéis e relógio. Água corrente fria por cerca de 10 minutos. Na queimadura grande, não esfriar demais: cobrir e aquecer.</li>
+        <li>Conferir o <Link to="/plantao/tetano">tétano</Link>. Antibiótico para prevenir: não.</li>
+        <li>Limpar com água e clorexidina a 2%. Sulfadiazina de prata a 1% e curativo fechado; rosto e períneo sem cobrir.</li>
+      </ul>
+      <div className="rotulo">Situações especiais</div>
+      <ul>
+        <li><b>Fumaça:</b> oxigênio a 100% em máscara com reservatório por 4 a 6 horas. O oxímetro engana no monóxido de carbono: pedir gasometria com carboxi-hemoglobina.</li>
+        <li><b>Dá a volta no tórax ou no membro,</b> com dificuldade de ventilar ou sem pulso: escarotomia já.</li>
+        <li><b>Elétrica:</b> ECG, monitor por 24 a 48 horas, CPK. Urina escura: subir o soro até clarear. Membro tenso e com muita dor: fasciotomia.</li>
+        <li><b>Química:</b> proteger-se, escovar o pó, água corrente por 30 minutos ou mais. Olho: irrigar muito. Ácido fluorídrico: gel de gluconato de cálcio a 2,5%.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}><Link to="/doencas/queimadura" className="botao-link">Profundidade e cuidado em casa →</Link></div>
+      <Fonte id="ms-queimaduras-2012" />
+      <Fonte id="sbq-queimaduras-2026" />
+    </>
+  )
+}
+
+function Sutura() {
+  const [peso, setPeso] = useState('')
+  const d = anestesicoLocal(num(peso))
+  return (
+    <>
+      <h2 className="titulo-secao">Sutura</h2>
+      <div className="aviso aviso-pequi"><IconeAlerta cor="#8A5A00" /><div>Testar sensibilidade, tendão e pulso antes de anestesiar. Aspirar antes de injetar.</div></div>
+      <Campo rotulo="Peso" valor={peso} onChange={setPeso} unidade="kg" />
+      {d ? (
+        <div className="resultado r-intermediario" aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">Máximo de anestésico no total</div>
+          <div style={ESTILO_LINHAS}>
+            <span>• Lidocaína sem adrenalina: {fmt(d.lidoSem.mg, 0)} mg = <b>{fmt(d.lidoSem.ml1)} mL a 1%</b> ou <b>{fmt(d.lidoSem.ml2)} mL a 2%</b>.</span>
+            <span>• Lidocaína com adrenalina: {fmt(d.lidoCom.mg, 0)} mg = <b>{fmt(d.lidoCom.ml1)} mL a 1%</b> ou <b>{fmt(d.lidoCom.ml2)} mL a 2%</b>.</span>
+            <span>• Bupivacaína a 0,5% sem adrenalina: {fmt(d.bupi.mg, 0)} mg = <b>{fmt(d.bupi.ml05)} mL</b>.</span>
+            <span>• É um ou outro: misturar soma o risco. Ferida grande: diluir a lidocaína a 0,5% rende o dobro.</span>
+          </div>
+        </div>
+      ) : null}
+      <ul>
+        <li>Intoxicação: gosto de metal, boca dormente, zumbido, convulsão, arritmia. Parar, oxigênio, benzodiazepínico e emulsão lipídica a 20%.</li>
+      </ul>
+      <div className="rotulo">Pode fechar?</div>
+      <ul>
+        <li><b>Sim:</b> limpa, até 6 a 8 horas. Rosto e couro cabeludo: até 12 a 24 horas.</li>
+        <li><b>Não:</b> furo profundo, tiro de alta velocidade, mordida pequena em mão ou pé, infectada. Curativo úmido e rever em 3 a 5 dias.</li>
+        <li><b>Chamar alguém:</b> tendão, nervo, articulação, borda do lábio, pálpebra, orelha com cartilagem.</li>
+      </ul>
+      <div className="rotulo">Fio (náilon) e retirada</div>
+      <ul>{FIOS.map(([l, f, t]) => <li key={l}><b>{l}:</b> {f}, tirar em {t}.</li>)}</ul>
+      <div className="rotulo">Passo a passo</div>
+      <ul>
+        <li>Lavar com soro sob pressão, 100 a 300 mL ou mais (seringa de 20 mL e agulha grossa). Tirar o tecido morto.</li>
+        <li>Ferida funda: 1 ou 2 pontos por dentro, com fio absorvível 4-0 ou 5-0, para tirar a tensão.</li>
+        <li>Pontos separados, pegando a mesma distância dos dois lados, sem apertar demais.</li>
+        <li>Cola: só em corte pequeno, reto e sem tensão. Grampo: nunca no rosto.</li>
+        <li>Antibiótico: só em mordida de mão ou pé, mordida humana, osso, tendão ou articulação, ou muito suja.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/plantao/tetano" className="botao-link">Tétano: vacina e soro →</Link>
+        <Link to="/doencas/mordeduras" className="botao-link">Mordida →</Link>
+        <Link to="/doencas/corte" className="botao-link">Orientações para o paciente →</Link>
+      </div>
+      <Fonte id="msd-laceracoes" />
+      <Fonte id="wikem-suturas" />
+    </>
+  )
+}
+
+function ObstrucaoIntestinal() {
+  const [g, altG] = useConjunto()
+  const [onde, setOnde] = useState<number | null>(null)
+  return (
+    <>
+      <h2 className="titulo-secao">Obstrução intestinal</h2>
+      <div className="rotulo">Sinal de alça sofrendo ou furada?</div>
+      <Checklist itens={OBSTRUCAO_GRAVE} marcados={g} alternar={altG} />
+      <Opcoes titulo="O que a imagem mostra" opcoes={['Delgado, parcial, com cirurgia antes', 'Delgado, completa ou sem cirurgia antes', 'Volvo de sigmoide', 'Cólon: tumor ou outra causa', 'Alças largas sem ponto de parada (íleo)']} valor={onde} onChange={setOnde} />
+      {g.size || onde !== null ? (
+        <div className={`resultado ${g.size ? 'r-alto' : onde === 4 || onde === 0 ? 'r-baixo' : 'r-intermediario'}`} aria-live="polite" style={ESTILO_RES}>
+          <div className="resultado-rotulo">{g.size ? 'Cirurgia de urgência' : ['Tratar sem operar, por até 48 horas', 'Operar cedo', 'Descomprimir por endoscopia', 'Cirurgia, com o cirurgião decidindo o tipo', 'Tratar a causa, sem cirurgia'][onde!]}</div>
+          <div style={ESTILO_LINHAS}>
+            {g.size ? (
+              <span>• Repor volume e começar antibiótico para gram-negativo e anaeróbio enquanto prepara. A alça estrangulada pode morrer em 6 horas.</span>
+            ) : onde === 0 ? (
+              <>
+                <span>• Sonda, soro, eletrólitos e exame da barriga várias vezes ao dia. Cerca de 85% resolvem.</span>
+                <span>• Não abriu em 48 horas (3 dias no máximo) ou apareceu um sinal acima: operar.</span>
+              </>
+            ) : onde === 1 ? (
+              <>
+                <span>• Pode usar 2 a 3 horas para hidratar antes.</span>
+                <span>• Sem cirurgia antes: procurar hérnia, tumor, cálculo da vesícula no intestino.</span>
+              </>
+            ) : onde === 2 ? (
+              <span>• Só sem necrose. Depois, cirurgia na mesma internação, porque quase sempre volta. Volvo de ceco: operar direto.</span>
+            ) : onde === 3 ? (
+              <span>• Ceco muito largo ou dolorido: risco de furar. Fecaloma: toque, retirar com o dedo e enema.</span>
+            ) : (
+              <span>• Corrigir potássio e magnésio, reduzir opioide, procurar infecção, sentar e andar. Sonda se vomita.</span>
+            )}
+          </div>
+        </div>
+      ) : null}
+      <div className="rotulo">Para todos, na chegada</div>
+      <ul>
+        <li>Jejum, sonda nasogástrica aberta, 2 veias, Ringer ou soro fisiológico, sonda vesical para medir a urina.</li>
+        <li>Potássio, sódio, creatinina, hemograma, lactato, gasometria. Repor potássio depois que urinar.</li>
+        <li>Olhar todas as hérnias, sobretudo a femoral, e fazer toque retal.</li>
+        <li>Tomografia com contraste na veia. Sem tomografia: raio-X em pé e deitado. Gestante: ultrassom, depois ressonância.</li>
+        <li>Metoclopramida e bromoprida: não na obstrução mecânica.</li>
+      </ul>
+      <div className="cartao" style={{ gap: 8 }}>
+        <Link to="/doencas/hernia" className="botao-link">Hérnia →</Link>
+        <Link to="/plantao/isquemia-mesenterica" className="botao-link">Isquemia mesentérica →</Link>
+      </div>
+      <Fonte id="msd-obstrucao-intestinal" />
+      <Fonte id="ufu-abdome-obstrutivo-2026" />
+    </>
+  )
+}
+
 export function Plantao() {
   const { aba = 'curb65' } = useParams()
   return (
@@ -4798,7 +5152,7 @@ export function Plantao() {
         <MenuTemas itens={ITENS_MENU} atual={aba} base="/plantao" rotulo="Protocolo" />
       </header>
       <main className="conteudo">
-        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'bolsa-rota' ? <BolsaRota /> : aba === 'bronquiolite' ? <Bronquiolite /> : aba === 'crupe' ? <Crupe /> : aba === 'reanimacao-neonatal' ? <ReanimacaoNeonatal /> : aba === 'asma-crianca' ? <AsmaCrianca /> : aba === 'itu-crianca' ? <ItuCrianca /> : aba === 'falciforme' ? <Falciforme /> : aba === 'febre-sem-foco' ? <FebreSemFoco /> : aba === 'convulsao-febril' ? <ConvulsaoFebril /> : aba === 'desidratacao' ? <Desidratacao /> : aba === 'pneumonia-crianca' ? <PneumoniaCrianca /> : aba === 'ictericia' ? <Ictericia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
+        {aba === 'sepse' ? <Sepse /> : aba === 'cad' ? <Cad /> : aba === 'dor-toracica' ? <DorToracica /> : aba === 'avc' ? <Avc /> : aba === 'pre-eclampsia' ? <PreEclampsia /> : aba === 'anafilaxia' ? <Anafilaxia /> : aba === 'hipercalemia' ? <Hipercalemia /> : aba === 'hiponatremia' ? <Hiponatremia /> : aba === 'ait' ? <Ait /> : aba === 'tep' ? <Tep /> : aba === 'abstinencia' ? <Abstinencia /> : aba === 'arritmias' ? <Arritmias /> : aba === 'bradicardia' ? <Bradicardia /> : aba === 'eap' ? <EdemaPulmao /> : aba === 'crise-adrenal' ? <CriseAdrenal /> : aba === 'meningite' ? <Meningite /> : aba === 'iam-supra' ? <IamSupra /> : aba === 'disseccao-aorta' ? <DisseccaoAorta /> : aba === 'hipocalemia' ? <Hipocalemia /> : aba === 'hipernatremia' ? <Hipernatremia /> : aba === 'hda-varicosa' ? <HdaVaricosa /> : aba === 'hda-nao-varicosa' ? <HdaNaoVaricosa /> : aba === 'neutropenia-febril' ? <NeutropeniaFebril /> : aba === 'dengue-grave' ? <DengueGrave /> : aba === 'hemorragia-cerebral' ? <HemorragiaCerebral /> : aba === 'hsa' ? <Hsa /> : aba === 'iam-sem-supra' ? <IamSemSupra /> : aba === 'fibrilacao-atrial' ? <FibrilacaoAtrial /> : aba === 'pericardite' ? <Pericardite /> : aba === 'isquemia-mesenterica' ? <IsquemiaMesenterica /> : aba === 'fratura-exposta' ? <FraturaExposta /> : aba === 'snm' ? <Snm /> : aba === 'serotoninergica' ? <Serotoninergica /> : aba === 'torcao-testicular' ? <TorcaoTesticular /> : aba === 'raiva' ? <Raiva /> : aba === 'tetano' ? <Tetano /> : aba === 'ofidismo' ? <Ofidismo /> : aba === 'escorpionismo' ? <Escorpionismo /> : aba === 'paracetamol' ? <Paracetamol /> : aba === 'organofosforados' ? <Organofosforados /> : aba === 'opioides' ? <Opioides /> : aba === 'benzodiazepinicos' ? <Benzodiazepinicos /> : aba === 'cocaina' ? <Cocaina /> : aba === 'hipoglicemia' ? <Hipoglicemia /> : aba === 'crise-hipertensiva' ? <CriseHipertensiva /> : aba === 'ehh' ? <Ehh /> : aba === 'asma' ? <CriseAsma /> : aba === 'dpoc' ? <DpocExacerbada /> : aba === 'agitacao' ? <AgitacaoPsicomotora /> : aba === 'hipocalcemia' ? <Hipocalcemia /> : aba === 'hipercalcemia' ? <Hipercalcemia /> : aba === 'magnesio' ? <Magnesio /> : aba === 'intoxicacao-alcoolica' ? <IntoxicacaoAlcoolica /> : aba === 'insulina-hospitalar' ? <InsulinaHospitalar /> : aba === 'pancreatite' ? <Pancreatite /> : aba === 'colecistite-colangite' ? <ColecistiteColangite /> : aba === 'encefalopatia-hepatica' ? <EncefalopatiaHepatica /> : aba === 'pbe-ascite' ? <PbeAscite /> : aba === 'hdb' ? <Hdb /> : aba === 'apendicite' ? <Apendicite /> : aba === 'colica-nefretica' ? <ColicaNefretica /> : aba === 'leptospirose' ? <Leptospirose /> : aba === 'pe-diabetico' ? <PeDiabetico /> : aba === 'fasciite' ? <Fasciite /> : aba === 'araneismo' ? <Araneismo /> : aba === 'pneumotorax' ? <Pneumotorax /> : aba === 'epistaxe' ? <Epistaxe /> : aba === 'hemocomponentes' ? <Hemocomponentes /> : aba === 'reacao-transfusional' ? <ReacaoTransfusional /> : aba === 'transfusao-macica' ? <TransfusaoMacica /> : aba === 'hemorragia-pos-parto' ? <HemorragiaPosParto /> : aba === 'cardiotocografia' ? <Cardiotocografia /> : aba === 'partograma' ? <Partograma /> : aba === 'parto-prematuro' ? <PartoPrematuro /> : aba === 'sangramento-gestacao' ? <SangramentoGestacao /> : aba === 'contracepcao' ? <Contracepcao /> : aba === 'otite-media' ? <OtiteMediaAguda /> : aba === 'orquiepididimite' ? <Orquiepididimite /> : aba === 'calazio-hordeolo' ? <CalazioHordeolo /> : aba === 'queimadura-solar' ? <QueimaduraSolar /> : aba === 'enxaqueca' ? <EnxaquecaPs /> : aba === 'lombalgia' ? <Lombalgia /> : aba === 'crise-panico' ? <CrisePanico /> : aba === 'acatisia' ? <Acatisia /> : aba === 'cad-pediatrica' ? <CadPediatrica /> : aba === 'bolsa-rota' ? <BolsaRota /> : aba === 'bronquiolite' ? <Bronquiolite /> : aba === 'crupe' ? <Crupe /> : aba === 'reanimacao-neonatal' ? <ReanimacaoNeonatal /> : aba === 'asma-crianca' ? <AsmaCrianca /> : aba === 'itu-crianca' ? <ItuCrianca /> : aba === 'falciforme' ? <Falciforme /> : aba === 'trauma' ? <Trauma /> : aba === 'trauma-cranio' ? <TraumaCranio /> : aba === 'queimadura' ? <Queimadura /> : aba === 'sutura' ? <Sutura /> : aba === 'obstrucao-intestinal' ? <ObstrucaoIntestinal /> : aba === 'febre-sem-foco' ? <FebreSemFoco /> : aba === 'convulsao-febril' ? <ConvulsaoFebril /> : aba === 'desidratacao' ? <Desidratacao /> : aba === 'pneumonia-crianca' ? <PneumoniaCrianca /> : aba === 'ictericia' ? <Ictericia /> : aba === 'diluicao' ? <Navigate to="/calculadoras/diluicao" replace /> : <Curb65 />}
       </main>
     </>
   )

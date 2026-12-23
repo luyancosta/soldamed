@@ -305,6 +305,14 @@ export const CID_CONDICOES: Record<string, CidDaCondicao> = {
   'artrose': { cid10: ['M17.9', 'M16.9', 'M19.9'], cid11: [{ codigo: 'FA01', titulo: 'Osteoartrite do joelho' }, { codigo: 'FA00', titulo: 'Osteoartrite do quadril' }] },
   'fibromialgia': { cid10: ['M79.7'], cid11: [{ codigo: 'MG30.01', titulo: 'Dor difusa crônica' }] },
   'intestino-irritavel': { cid10: ['K58.9', 'K58.0'], cid11: [{ codigo: 'DD91.0', titulo: 'Síndrome do intestino irritável' }] },
+  'batida-cabeca': { cid10: ['S06.0', 'S09.9'], cid11: [{ codigo: 'NA07.0', titulo: 'Concussão' }, { codigo: 'NA07.Z', titulo: 'Lesão intracraniana, não especificada' }] },
+  'queimadura': { cid10: ['T30.0', 'T31', 'T29.0'], cid11: [{ codigo: 'NE11', titulo: 'Queimadura de região do corpo não especificada' }, { codigo: 'NE10', titulo: 'Queimaduras de múltiplas regiões do corpo' }] },
+  'corte': { cid10: ['T14.1', 'S61.9', 'S01.9'], cid11: [{ codigo: 'ND56.1', titulo: 'Ferimento aberto de região não especificada do corpo' }] },
+  'hernia': { cid10: ['K40.9', 'K41.9', 'K42.9', 'K40.3'], cid11: [{ codigo: 'DD51', titulo: 'Hérnia inguinal' }, { codigo: 'DD53', titulo: 'Hérnia umbilical' }] },
+  'obstrucao-intestinal': { cid10: ['K56.6', 'K56.5', 'K56.2'], cid11: [{ codigo: 'DA91.Z', titulo: 'Obstrução do intestino delgado, não especificada' }, { codigo: 'DB30.Z', titulo: 'Obstrução do intestino grosso, não especificada' }] },
+  'artrite-reumatoide': { cid10: ['M06.9', 'M05.9', 'M06.0'], cid11: [{ codigo: 'FA20.Z', titulo: 'Artrite reumatoide com sorologia não especificada' }, { codigo: 'FA20.0', titulo: 'Artrite reumatoide soropositiva' }] },
+  'lupus': { cid10: ['M32.9', 'M32.1'], cid11: [{ codigo: '4A40.0Z', titulo: 'Lúpus eritematoso sistêmico, não especificado' }] },
+  'anemia-crianca': { cid10: ['D50.9', 'D50.8'], cid11: [{ codigo: '3A00.Z', titulo: 'Anemia por deficiência de ferro, não especificada' }] },
 }
 
 /** CID-11 de uma doença do app a partir de um código CID-10 (para mostrar os dois juntos). */

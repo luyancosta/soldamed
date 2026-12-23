@@ -5328,6 +5328,411 @@ export const condicoes: Condicao[] = [
     ],
     referencias: ['intramed-sii'],
   },
+  {
+    id: 'batida-cabeca',
+    nome: 'Batida na cabeça e concussão',
+    sistema: 'urgencia',
+    resumo: 'A maioria vai para casa sem tomografia. A tela do Plantão diz quem precisa. Usa anticoagulante: tomografia mesmo estando bem.',
+    secoes: [
+      {
+        titulo: 'O que perguntar',
+        itens: [
+          'Hora e tipo de batida, altura da queda, desmaio, vômito, convulsão, dor de cabeça, memória.',
+          'Remédio: anticoagulante e clopidogrel mudam a conduta.',
+          'Glasgow na chegada e de novo depois de 2 horas.',
+        ],
+      },
+      {
+        titulo: 'Procurar no exame',
+        itens: [
+          'Fratura da base: olho de guaxinim, roxo atrás da orelha, sangue ou líquido claro no ouvido ou no nariz.',
+          'Afundamento, pupila, força, pescoço.',
+          'Bebê: palpar toda a cabeça e a moleira.',
+        ],
+      },
+      {
+        titulo: 'Concussão',
+        itens: [
+          'Tomografia normal, com dor de cabeça, tontura, lentidão ou esquecimento.',
+          'Repouso relativo por 1 a 2 dias, depois voltar aos poucos. Esporte só sem sintoma e liberado por médico.',
+          'Outra batida antes de sarar é perigosa.',
+        ],
+      },
+      {
+        titulo: 'Pode ir para casa',
+        itens: [
+          'Glasgow 15, sem critério de tomografia ou com tomografia normal, e alguém para observar.',
+          'Entregar por escrito os sinais de alarme.',
+        ],
+      },
+      {
+        titulo: 'Lembrar de violência',
+        itens: [
+          'Criança pequena com história que não combina, mudança de versão ou demora em trazer: tomografia mesmo no trauma leve, internar e notificar.',
+        ],
+      },
+    ],
+    referencias: ['bjihs-tce-leve-2026', 'einstein-tce-2024', 'fiocruz-tce-crianca-2026'],
+    ferramenta: { rota: '/plantao/trauma-cranio', nome: 'Precisa de tomografia?' },
+  },
+  {
+    id: 'queimadura',
+    nome: 'Queimadura',
+    sistema: 'urgencia',
+    catalogo: 'Queimadura',
+    resumo: 'Esfriar com água corrente, tirar anéis e cobrir com pano limpo. Pequena e superficial: limpar, curativo e analgesia. Acima de 20% do corpo no adulto ou 10% na criança: soro na veia e centro de queimados.',
+    secoes: [
+      {
+        titulo: 'Profundidade',
+        itens: [
+          '1º grau: vermelho, dói, sem bolha. Descama em 4 a 6 dias. Não entra na conta da área.',
+          '2º superficial: bolha com fundo rosa, úmido, dói muito. Fecha em 7 a 21 dias.',
+          '2º profundo: fundo branco, seco, dói menos. Pode precisar de enxerto.',
+          '3º grau: placa branca ou preta, dura, sem dor. Precisa de enxerto.',
+        ],
+      },
+      {
+        titulo: 'Área',
+        itens: [
+          'A palma da mão do paciente, com os dedos, vale 1%.',
+          'Regra dos nove no adulto: cabeça 9, cada braço 9, frente do tronco 18, costas 18, cada perna 18, genitais 1.',
+        ],
+      },
+      {
+        titulo: 'Tratar em casa',
+        itens: [
+          'Pequena, superficial, fora das áreas especiais.',
+          'Lavar com água e clorexidina a 2%, ou sabão neutro.',
+          'Sulfadiazina de prata a 1% e curativo fechado. No rosto e no períneo, sem cobrir.',
+          'Dipirona ou paracetamol. Conferir a vacina do tétano.',
+          'Antibiótico por boca para prevenir: não.',
+        ],
+      },
+      {
+        titulo: 'Centro de queimados',
+        itens: [
+          '2º grau acima de 20% no adulto, ou de 10% na criança e em maiores de 50 anos. 3º grau de qualquer tamanho.',
+          'Rosto, olhos, mãos, pés, períneo ou grande articulação.',
+          'Elétrica, química, por fumaça, ou que dá a volta no membro ou no tórax.',
+          'Outra doença, trauma junto, maus-tratos ou tentativa de suicídio.',
+        ],
+      },
+      {
+        titulo: 'Casos especiais',
+        itens: [
+          'Elétrica: monitor cardíaco por 24 a 48 horas, CPK, vigiar urina escura e síndrome compartimental. Internar.',
+          'Química: tirar a roupa, escovar o pó e lavar com água corrente por 30 minutos ou mais.',
+        ],
+      },
+    ],
+    referencias: ['ms-queimaduras-2012', 'sbq-queimaduras-2026'],
+    ferramenta: { rota: '/plantao/queimadura', nome: 'Calcular o soro do queimado' },
+  },
+  {
+    id: 'corte',
+    nome: 'Corte e ferida',
+    sistema: 'urgencia',
+    resumo: 'Testar nervo, tendão e vaso antes de anestesiar. Lavar bastante é o que mais evita infecção. Fechar em até 6 a 8 horas; no rosto e no couro cabeludo, em até 12 a 24.',
+    secoes: [
+      {
+        titulo: 'Antes de anestesiar',
+        itens: [
+          'Sensibilidade, força contra resistência, pulso e enchimento capilar depois do corte.',
+          'Vidro ou metal: raio-X. Perto de articulação: pode ter entrado.',
+        ],
+      },
+      {
+        titulo: 'Limpar',
+        itens: [
+          'Soro sob pressão: seringa de 20 mL com agulha grossa, 100 a 300 mL ou mais, até ficar limpo.',
+          'Tirar o que está morto ou sujo. Não esfregar com escova.',
+        ],
+      },
+      {
+        titulo: 'Não fechar de primeira',
+        itens: [
+          'Furo profundo, arma de fogo de alta velocidade, mordida pequena em mão ou pé, ferida infectada ou suja e velha.',
+          'Deixar aberta com curativo úmido e reavaliar em 3 a 5 dias para fechar.',
+        ],
+      },
+      {
+        titulo: 'Antibiótico',
+        itens: [
+          'Corte simples e limpo: não precisa.',
+          'Usar em mordida de mão ou pé, mordida humana, osso, tendão ou articulação à mostra e ferida muito suja.',
+          'Tétano sempre: ver a tela.',
+        ],
+      },
+      {
+        titulo: 'Chamar o especialista',
+        itens: [
+          'Tendão, nervo, articulação ou vaso grande.',
+          'Borda do lábio, pálpebra, cartilagem da orelha, perda de pele, corte profundo na mão.',
+        ],
+      },
+    ],
+    referencias: ['msd-laceracoes'],
+    ferramenta: { rota: '/plantao/sutura', nome: 'Sutura: anestésico, fio e pontos' },
+  },
+  {
+    id: 'hernia',
+    nome: 'Hérnia inguinal, femoral e umbilical',
+    sistema: 'gastro',
+    resumo: 'Diagnóstico pelo exame, em pé e tossindo. Homem com sintoma e toda mulher com hérnia na virilha: operar. Dura, dolorida e que não volta: urgência.',
+    secoes: [
+      {
+        titulo: 'Exame',
+        itens: [
+          'Em pé, tossir ou fazer força. Palpar a virilha, abaixo dela, o umbigo e as cicatrizes.',
+          'Dúvida: ultrassom. Continua a dúvida: ressonância.',
+          'Massa firme que não volta pode ser linfonodo. No escroto: hidrocele, varicocele ou tumor.',
+        ],
+      },
+      {
+        titulo: 'Quando operar',
+        itens: [
+          'Homem com sintoma: sim. Sem sintoma ou com muito risco cirúrgico: pode observar, mas cerca de 70% acabam operando.',
+          'Mulher: operar mesmo sem sintoma. A femoral é mais comum nelas e estrangula mais.',
+          'Gestante: observar. Caroço na virilha costuma ser variz do ligamento redondo: ultrassom com Doppler.',
+          'Tela é recomendada no adulto.',
+        ],
+      },
+      {
+        titulo: 'Encarcerada (não volta)',
+        itens: [
+          'Sem sinal grave: analgesia, cabeceira baixa e pressão leve e contínua.',
+          'Voltou ou não: avaliação do cirurgião no mesmo atendimento.',
+        ],
+      },
+      {
+        titulo: 'Estrangulada: cirurgia já',
+        itens: [
+          'Dor que só piora, vômito, barriga inchada, pele vermelha ou roxa, febre.',
+          'Não empurrar de volta: jejum, soro, antibiótico e centro cirúrgico.',
+        ],
+      },
+      {
+        titulo: 'Criança',
+        itens: [
+          'Umbilical: raramente complica e quase sempre fecha sozinha. Muito grande: operar depois dos 2 anos.',
+          'Inguinal: não fecha sozinha. Encaminhar logo, porque no bebê encarcera mais.',
+        ],
+      },
+    ],
+    referencias: ['sbh-hernia-2019', 'msd-hernias-parede'],
+    ferramenta: { rota: '/plantao/obstrucao-intestinal', nome: 'Vômito e barriga inchada: obstrução' },
+  },
+  {
+    id: 'obstrucao-intestinal',
+    nome: 'Obstrução intestinal',
+    sistema: 'gastro',
+    resumo: 'Cólica, vômito, barriga inchada e parada de gases e fezes. Cirurgia abdominal antes: pensar em aderência. Dor contínua e forte: estrangulamento, operar.',
+    secoes: [
+      {
+        titulo: 'Causas',
+        itens: [
+          'Intestino delgado: aderência, hérnia, tumor.',
+          'Intestino grosso: câncer, volvo, diverticulite, fecaloma.',
+          'Bebê: volvo, invaginação, atresia. Criança: bolo de áscaris.',
+        ],
+      },
+      {
+        titulo: 'Delgado ou grosso',
+        itens: [
+          'Delgado: vômito cedo, cólica em volta do umbigo. Pode ter diarreia se for parcial.',
+          'Grosso: barriga incha aos poucos, para de evacuar, vômito só tarde.',
+        ],
+      },
+      {
+        titulo: 'Exames',
+        itens: [
+          'Tomografia com contraste: mostra o lugar, a causa e o sofrimento da alça.',
+          'Raio-X em pé e deitado: alças largas e níveis. Grão de café: volvo.',
+          'Sódio, potássio, creatinina, hemograma, lactato. Exame normal não afasta isquemia.',
+        ],
+      },
+      {
+        titulo: 'Não esquecer',
+        itens: [
+          'Olhar todas as hérnias, principalmente a femoral, e fazer toque retal.',
+          'Sem ponto de obstrução: íleo por potássio baixo, opioide, infecção ou pós-operatório.',
+        ],
+      },
+      {
+        titulo: 'Tratamento',
+        itens: [
+          'Jejum, sonda nasogástrica aberta, soro, corrigir potássio, sonda vesical e cirurgião junto.',
+          'Parcial por aderência, sem sinal grave: tratar assim por até 48 horas (3 dias no máximo). Cerca de 85% das parciais do delgado resolvem.',
+          'Volvo de sigmoide sem necrose: descomprimir por endoscopia e operar depois, porque volta.',
+        ],
+      },
+    ],
+    referencias: ['msd-obstrucao-intestinal', 'ufu-abdome-obstrutivo-2026'],
+    ferramenta: { rota: '/plantao/obstrucao-intestinal', nome: 'Obstrução intestinal no plantão' },
+  },
+  {
+    id: 'artrite-reumatoide',
+    nome: 'Artrite reumatoide',
+    sistema: 'reumato',
+    catalogo: 'Artrite reumatoide',
+    resumo: 'Mãos e punhos inchados dos dois lados, com rigidez de manhã por mais de 30 minutos, há 6 semanas ou mais. Metotrexato cedo, 1 vez por SEMANA, com ácido fólico.',
+    secoes: [
+      {
+        titulo: 'Suspeitar e encaminhar',
+        itens: [
+          '3 ou mais articulações inchadas, rigidez de manhã por mais de 30 minutos, ou dor ao apertar os dedos da mão ou do pé.',
+          'Encaminhar logo ao reumatologista. A atenção primária pode começar o metotrexato enquanto espera, se os exames estão normais.',
+        ],
+      },
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Critérios de 2010: 6 pontos ou mais (calculadora).',
+          'Fator reumatoide, anti-CCP, VHS, PCR. Fator negativo não afasta.',
+          'Raio-X de mãos e pés.',
+          'Menos de 6 semanas: pensar em vírus (chikungunya, parvovírus, hepatite).',
+        ],
+      },
+      {
+        titulo: '1ª etapa',
+        itens: [
+          'Metotrexato 7,5 a 25 mg 1 vez por semana, por boca ou injeção.',
+          'Ácido fólico 5 mg 1 vez por semana, 36 horas depois do metotrexato.',
+          'Não pode ou não tolera: leflunomida 20 mg por dia, sulfassalazina 1 a 3 g por dia ou hidroxicloroquina.',
+          'Ponte: prednisona em dose baixa (até 10 mg por dia) por menos de 3 meses.',
+        ],
+      },
+      {
+        titulo: 'Meta',
+        itens: [
+          'Remissão ou atividade baixa. Rever a cada 1 a 3 meses no começo.',
+          '3 meses de dose cheia sem atingir a meta: mudar. Falhou com 2 esquemas: biológico ou inibidor de JAK.',
+          'Antes de biológico: raio-X de tórax e PPD ou IGRA. PPD de 5 mm ou mais: tratar a tuberculose latente e esperar 4 semanas.',
+        ],
+      },
+      {
+        titulo: 'Segurança do metotrexato',
+        itens: [
+          'Não usar: gestação, amamentação, clearance abaixo de 30, transaminase 3 vezes acima do normal ou mais.',
+          'Hemograma, creatinina e transaminases a cada 2 a 4 semanas por 3 meses, a cada 8 a 12 até 6 meses, depois a cada 12.',
+          'Tomar todo dia por engano pode matar: escrever o dia da semana na receita.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-artrite-reumatoide-2026'],
+    ferramenta: { rota: '/calculadoras/artrite-reumatoide', nome: 'Pontuar os critérios' },
+  },
+  {
+    id: 'lupus',
+    nome: 'Lúpus',
+    sistema: 'reumato',
+    catalogo: 'Lúpus',
+    resumo: 'Mulher jovem com mancha que piora no sol, dor articular, queda de cabelo, anemia ou proteína na urina. Hidroxicloroquina para todos, até 5 mg/kg por dia. Sempre olhar o rim.',
+    secoes: [
+      {
+        titulo: 'Diagnóstico',
+        itens: [
+          'Porta de entrada: FAN de 1:80 ou mais, em algum momento. FAN positivo sozinho não é lúpus.',
+          'Critérios de 2019: 10 pontos ou mais (calculadora).',
+          'Pedir hemograma, creatinina, urina com proteinúria, C3, C4, anti-DNA, anti-Sm, antifosfolípides, Coombs.',
+        ],
+      },
+      {
+        titulo: 'Base do tratamento',
+        itens: [
+          'Hidroxicloroquina até 5 mg/kg por dia do peso real. Exame de olho no começo e depois todo ano.',
+          'Prednisona na menor dose e pelo menor tempo. Manutenção abaixo de 7,5 mg por dia.',
+          'Para poupar corticoide: azatioprina, metotrexato ou micofenolato, com o reumatologista.',
+        ],
+      },
+      {
+        titulo: 'Rim',
+        itens: [
+          'Proteína na urina de 0,5 g por dia ou mais, sangue na urina ou creatinina subindo: biópsia sempre que possível.',
+          'IECA ou BRA para todos com proteinúria, pressão abaixo de 130/80.',
+          'Indução com corticoide e ciclofosfamida ou micofenolato.',
+        ],
+      },
+      {
+        titulo: 'Grave: internar',
+        itens: [
+          'Rim piorando rápido, convulsão ou psicose, sangramento com plaqueta baixa, anemia hemolítica, falta de ar ou sangue no pulmão, miocardite.',
+          'Metilprednisolona 250 a 1.000 mg IV por dia por 3 dias, com o especialista.',
+          'Febre: procurar infecção antes de chamar de atividade.',
+        ],
+      },
+      {
+        titulo: 'Gravidez e pílula',
+        itens: [
+          'Engravidar só com 6 meses ou mais de doença controlada. Manter a hidroxicloroquina.',
+          'Evitar estrogênio: usar DIU ou progestagênio.',
+          'Anti-Ro positivo: ecocardiograma fetal a partir de 16 semanas.',
+        ],
+      },
+      {
+        titulo: 'Lúpus por remédio',
+        itens: [
+          'Hidralazina, procainamida e anti-TNF. Melhora ao parar.',
+        ],
+      },
+    ],
+    referencias: ['pcdt-lupus-2022'],
+    ferramenta: { rota: '/calculadoras/lupus', nome: 'Pontuar os critérios' },
+  },
+  {
+    id: 'anemia-crianca',
+    nome: 'Anemia por falta de ferro na criança',
+    sistema: 'pediatria',
+    catalogo: 'Anemia na criança',
+    resumo: 'Ferro 3 a 6 mg/kg por dia por 3 a 6 meses. Hemograma em 30 a 45 dias: tem que subir 1 g/dL ou mais. Prevenção: 2 ciclos de 3 meses, aos 6 e aos 12 meses.',
+    secoes: [
+      {
+        titulo: 'É anemia se a hemoglobina está abaixo de',
+        itens: [
+          '6 meses a 5 anos: 11 g/dL.',
+          '5 a 11 anos: 11,5. 12 a 14 anos: 12.',
+        ],
+      },
+      {
+        titulo: 'Pensar nela',
+        itens: [
+          'Prematuro, baixo peso, muito leite de vaca, pouca carne, sem suplemento.',
+          'Palidez, cansaço, irritação, vontade de comer terra ou gelo.',
+          'Exames: hemograma com hemácia pequena e RDW alto, ferritina baixa. Ferritina sobe com infecção: pedir PCR junto.',
+        ],
+      },
+      {
+        titulo: 'Tratar',
+        itens: [
+          '3 a 6 mg/kg por dia de ferro elementar (até 60 mg por dia), por 3 a 6 meses.',
+          'Gotas de 25 mg/mL: criança de 10 kg toma de 1,2 a 2,4 mL por dia. Conferir a concentração no rótulo, muda entre marcas.',
+          'Longe do leite, com fruta ácida. Dente pode manchar: escovar depois.',
+        ],
+      },
+      {
+        titulo: 'Não subiu',
+        itens: [
+          'Conferir se está tomando e a dose.',
+          'Pensar em talassemia (hemácia muito pequena com RDW normal), infecção, doença celíaca, verminose e sangramento.',
+        ],
+      },
+      {
+        titulo: 'Prevenir',
+        itens: [
+          'A termo e com peso bom: 10 a 12,5 mg por dia por 3 meses, aos 6 e aos 12 meses de idade, com 3 meses de pausa entre eles.',
+          'Prematuro: a partir de 1 mês, 2 a 4 mg/kg por dia conforme o peso ao nascer. Dos 12 aos 24 meses, 1 mg/kg por dia.',
+          'Criança saudável que come e cresce bem: a SBP deixou de pedir exame de rotina em 2026.',
+        ],
+      },
+      {
+        titulo: 'Hospital',
+        itens: [
+          'Muito pálida, com falta de ar, coração acelerado, sonolenta ou sem mamar.',
+        ],
+      },
+    ],
+    referencias: ['sbp-ferro-2026', 'pcdt-anemia-ferro-2014'],
+  },
 ]
 
 export const getCondicao = (id: string) => condicoes.find((c) => c.id === id)

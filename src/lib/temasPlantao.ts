@@ -1,18 +1,19 @@
 // Agrupa os protocolos do Modo plantão por área, para o menu recolhível.
 export const GRUPOS_PLANTAO: [string, string[]][] = [
   ['Emergências gerais', ['sepse', 'anafilaxia', 'crise-adrenal', 'falciforme']],
+  ['Trauma e queimadura', ['trauma', 'trauma-cranio', 'queimadura', 'sutura', 'fratura-exposta']],
   ['Hemotransfusão', ['hemocomponentes', 'reacao-transfusional', 'transfusao-macica']],
   ['Cardiovascular', ['dor-toracica', 'iam-supra', 'iam-sem-supra', 'arritmias', 'bradicardia', 'fibrilacao-atrial', 'eap', 'pericardite', 'disseccao-aorta', 'crise-hipertensiva', 'tep']],
   ['Neurologia', ['avc', 'ait', 'hemorragia-cerebral', 'hsa', 'enxaqueca']],
   ['Infecções', ['curb65', 'meningite', 'neutropenia-febril', 'dengue-grave', 'leptospirose', 'pe-diabetico', 'fasciite', 'raiva', 'tetano']],
   ['Endócrino e eletrólitos', ['cad', 'ehh', 'hipoglicemia', 'insulina-hospitalar', 'hipercalemia', 'hipocalemia', 'hiponatremia', 'hipernatremia', 'hipocalcemia', 'hipercalcemia', 'magnesio']],
   ['Respiratório', ['asma', 'dpoc', 'pneumotorax']],
-  ['Abdome e urologia', ['hda-varicosa', 'hda-nao-varicosa', 'hdb', 'pancreatite', 'colecistite-colangite', 'encefalopatia-hepatica', 'pbe-ascite', 'apendicite', 'isquemia-mesenterica', 'colica-nefretica', 'torcao-testicular', 'orquiepididimite']],
+  ['Abdome e urologia', ['hda-varicosa', 'hda-nao-varicosa', 'hdb', 'pancreatite', 'colecistite-colangite', 'encefalopatia-hepatica', 'pbe-ascite', 'apendicite', 'obstrucao-intestinal', 'isquemia-mesenterica', 'colica-nefretica', 'torcao-testicular', 'orquiepididimite']],
   ['Intoxicações e animais peçonhentos', ['paracetamol', 'organofosforados', 'opioides', 'benzodiazepinicos', 'cocaina', 'intoxicacao-alcoolica', 'abstinencia', 'snm', 'serotoninergica', 'ofidismo', 'escorpionismo', 'araneismo']],
   ['Psiquiatria', ['agitacao', 'crise-panico', 'acatisia']],
   ['Ginecologia e obstetrícia', ['partograma', 'cardiotocografia', 'parto-prematuro', 'bolsa-rota', 'hemorragia-pos-parto', 'pre-eclampsia', 'sangramento-gestacao', 'contracepcao']],
   ['Pediatria', ['reanimacao-neonatal', 'asma-crianca', 'itu-crianca', 'febre-sem-foco', 'convulsao-febril', 'desidratacao', 'pneumonia-crianca', 'bronquiolite', 'crupe', 'ictericia', 'cad-pediatrica', 'otite-media']],
-  ['Consultório e trauma', ['lombalgia', 'epistaxe', 'fratura-exposta', 'calazio-hordeolo', 'queimadura-solar']],
+  ['Consultório', ['lombalgia', 'epistaxe', 'calazio-hordeolo', 'queimadura-solar']],
 ]
 
 /** Itens do menu na ordem dos grupos; protocolo sem grupo vai para "Outros", no fim. */

@@ -37,3 +37,16 @@ describe('verificador: retenção de receita', () => {
     expect(verificarPrescricao([med('amoxicilina-500')]).some((x) => /Receita com retenção em 2 vias: Amoxicilina 500 mg/.test(x.texto))).toBe(true)
   })
 })
+
+describe('verificador: metotrexato', () => {
+  it('avisa que é semanal, pede ácido fólico e barra sulfametoxazol', () => {
+    const a = verificarPrescricao([med('metotrexato-2-5'), med('sulfametoxazol-trimetoprima-800')])
+    expect(a.some((x) => /1 vez por SEMANA/.test(x.texto))).toBe(true)
+    expect(a.some((x) => /sem ácido fólico/.test(x.texto))).toBe(true)
+    expect(a.some((x) => x.nivel === 'grave' && /medula/.test(x.texto))).toBe(true)
+    const b = verificarPrescricao([med('metotrexato-2-5'), med('acido-folico-5-mtx')])
+    expect(b.some((x) => /sem ácido fólico|medula/.test(x.texto))).toBe(false)
+    expect(b.some((x) => /Preencher a lacuna/.test(x.texto))).toBe(true)
+    expect(verificarPrescricao([med('losartana-50')]).some((x) => /lacuna/.test(x.texto))).toBe(false)
+  })
+})

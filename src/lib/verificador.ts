@@ -50,6 +50,15 @@ export function verificarPrescricao(itens: Medicamento[]): Alerta[] {
     alertas.push({ nivel: 'grave', texto: 'Rifampicina + dolutegravir: o dolutegravir deve ser 50 mg de 12/12h durante a TB e até 15 dias após.' })
   if (ids.has('pqt-u-adulto'))
     alertas.push({ nivel: 'atencao', texto: 'PQT-U tem rifampicina: reduz o efeito do anticoncepcional hormonal; orientar método alternativo.' })
+  const comLacuna = itens.filter((m) => m.posologia.includes('____'))
+  if (comLacuna.length)
+    alertas.push({ nivel: 'atencao', texto: `Preencher a lacuna (____) antes de imprimir: ${comLacuna.map((m) => m.nome).join(', ')}.` })
+  if (ids.has('metotrexato-2-5')) {
+    alertas.push({ nivel: 'atencao', texto: 'Metotrexato é 1 vez por SEMANA: escrever o dia na receita. Proibido na gestação e na amamentação: confirmar anticoncepção.' })
+    if (!ids.has('acido-folico-5-mtx')) alertas.push({ nivel: 'atencao', texto: 'Metotrexato sem ácido fólico na receita: somar 5 mg por semana, 36 horas depois.' })
+    if (itens.some((m) => /^sulfametoxazol/i.test(m.nome)))
+      alertas.push({ nivel: 'grave', texto: 'Metotrexato + sulfametoxazol com trimetoprima: risco de falência da medula. Escolher outro antibiótico.' })
+  }
   if (ids.has('ciprofloxacino-500'))
     alertas.push({ nivel: 'atencao', texto: 'Ciprofloxacino: não usar na gestação; separar de leite, antiácidos, cálcio e ferro.' })
   if (ids.has('rhze-150-75-400-275'))
