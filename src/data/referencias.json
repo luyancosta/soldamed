@@ -7838,5 +7838,65 @@
     "verificadoEm": "2026-12-23",
     "area": "Pediatria",
     "observacao": "Potássio alto na criança: gluconato de cálcio a 10%, 0,5 a 1 mL/kg em 5 a 30 minutos; bicarbonato 1 mEq/kg; insulina 0,1 a 0,5 UI/kg com 3 g de glicose por UI; salbutamol 1 gota/kg; diálise se acima de 7. O app usa a menor dose de insulina com 5 g de glicose por UI, por segurança. Guia antigo e de fora do Brasil: não achei protocolo brasileiro para fora do período neonatal."
+  },
+  {
+    "id": "hcuftm-sepse-adulto-2026",
+    "titulo": "Manejo da sepse e do choque séptico no adulto (PRT.HC-UFTM-UVS.004, versão 4)",
+    "orgao": "HC-UFTM/HU Brasil",
+    "ano": 2026,
+    "citacao": "HC-UFTM/HU BRASIL. PRT.HC-UFTM-UVS.004: manejo clínico gerenciado da sepse e do choque séptico no paciente adulto. Versão 4, 2026.",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/documentos/protocolos-assistenciais/prt-hc-uftm-uvs-004-manejo-clinico-gerenciado-da-sepse-e-do-choque-septico-no-paciente-adulto-versao-4.pdf",
+    "verificadoEm": "2026-12-23",
+    "area": "Infectologia",
+    "observacao": "Antibiótico empírico por foco e doses com rim normal: ceftriaxona 2 g/dia, cefepima 2 g 8/8 h, piperacilina-tazobactam 4,5 g 6/6 h, oxacilina 2 g 4/4 h, clindamicina 600 mg 6/6 h, metronidazol 500 mg 8/8 h, meropeném 1 g 8/8 h, vancomicina com ataque de 20 a 30 mg/kg. Até 7 dias com o foco resolvido. Não traz opção para alérgico."
+  },
+  {
+    "id": "hujb-antimicrobianos-2023",
+    "titulo": "Uso racional de antimicrobianos (PRT.STGQ.001, versão 4)",
+    "orgao": "HUJB-UFCG/Ebserh",
+    "ano": 2023,
+    "citacao": "HUJB-UFCG/EBSERH. PRT.STGQ.001: uso racional de antimicrobianos. Versão 4, 28 set. 2023.",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/hujb-ufcg/acesso-a-informacao/gestao-documental/comites-comissoes-e-nucleos/copy_of_PRT.STGQ.001USORACIONALDEANTIMICROBIANOS.pdf",
+    "verificadoEm": "2026-12-23",
+    "area": "Infectologia",
+    "observacao": "Esquemas por foco no adulto e na criança. Usado para aspiração, artrite séptica, abdome com ciprofloxacino e metronidazol, PBE com ciprofloxacino, pielonefrite com levofloxacino 750 mg por 5 dias e vancomicina 60 mg/kg/dia na meningite da criança. A revisão do protocolo venceu em setembro de 2025."
+  },
+  {
+    "id": "einstein-alergia-betalactamico",
+    "titulo": "Alergia aos antibióticos beta-lactâmicos (revisão)",
+    "orgao": "einstein (São Paulo)",
+    "ano": 2021,
+    "citacao": "Alergia aos beta-lactâmicos. einstein (São Paulo), 2021.",
+    "doi": "",
+    "url": "https://www.scielo.br/j/eins/a/DqckCyJcVWVxNXVSrDjFqfz/?lang=en",
+    "verificadoEm": "2026-12-23",
+    "area": "Infectologia",
+    "observacao": "Reação imediata (urticária, inchaço, anafilaxia) aparece nas primeiras horas; a tardia é quase sempre mancha na pele. A maioria dos que se dizem alérgicos tolera o remédio. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "msd-cefalosporinas",
+    "titulo": "Cefalosporinas – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 0,
+    "citacao": "MANUAL MSD. Cefalosporinas.",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-infecciosas/bact%C3%A9rias-e-medicamentos-antibacterianos/cefalosporinas",
+    "verificadoEm": "2026-12-23",
+    "area": "Infectologia",
+    "observacao": "Cerca de 2% dos alérgicos à penicilina reagem também às cefalosporinas. O app evita cefalosporina só na alergia grave. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "bula-levofloxacino",
+    "titulo": "Levofloxacino – bula",
+    "orgao": "Consulta Remédios (texto da bula)",
+    "ano": 0,
+    "citacao": "LEVOFLOXACINO. Bula.",
+    "doi": "",
+    "url": "https://consultaremedios.com.br/levofloxacino/bula",
+    "verificadoEm": "2026-12-23",
+    "area": "Infectologia",
+    "observacao": "Dose de 750 mg: depuração de 20 a 49, 750 mg a cada 48 horas; de 10 a 19 ou diálise, 750 mg e depois 500 mg a cada 48 horas. Lido no trecho indexado pela busca."
   }
 ]

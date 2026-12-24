@@ -28,9 +28,10 @@ import { Procedimentos } from './pages/Procedimentos'
 import { Injetaveis } from './pages/Injetaveis'
 import { Escores } from './pages/Escores'
 import { Crianca } from './pages/Crianca'
+import { Antibioticos } from './pages/Antibioticos'
 import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
-import { IconeCalculadora, IconeCartoes, IconeCasa, IconeCheck, IconeDocumento, IconeFluxo, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeSeringa, IconeTexto } from './components/Icones'
+import { IconeCalculadora, IconeCapsula, IconeCartoes, IconeCasa, IconeCheck, IconeDocumento, IconeFluxo, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeSeringa, IconeTexto } from './components/Icones'
 import { Marca } from './components/Logo'
 import { Portao } from './components/Portao'
 import { Entrar } from './pages/Entrar'
@@ -47,6 +48,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/crianca', nome: 'Criança pelo peso', icone: <IconePessoa tamanho={20} /> },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/escores', nome: 'Escores e calculadoras', icone: <IconeCalculadora tamanho={20} /> },
+      { rota: '/antibioticos', nome: 'Antibióticos', icone: <IconeCapsula tamanho={20} /> },
       { rota: '/injetaveis', nome: 'Injetáveis', icone: <IconeSeringa tamanho={20} /> },
       { rota: '/fluxos', nome: 'Fluxogramas', icone: <IconeFluxo tamanho={20} /> },
       { rota: '/procedimentos', nome: 'Procedimentos', icone: <IconeCheck tamanho={20} /> },
@@ -249,6 +251,8 @@ export default function App() {
             <Route path="/procedimentos/:id" element={<Procedimentos />} />
             <Route path="/injetaveis" element={<Injetaveis />} />
             <Route path="/injetaveis/:id" element={<Injetaveis />} />
+            <Route path="/antibioticos" element={<Antibioticos />} />
+            <Route path="/antibioticos/:id" element={<Antibioticos />} />
             <Route path="/crianca" element={<Crianca />} />
             <Route path="/escores" element={<Escores />} />
             <Route path="/escores/:id" element={<Escores />} />

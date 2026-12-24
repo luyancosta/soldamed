@@ -6,6 +6,7 @@ import { condicoes } from '../src/data/condicoes.ts'
 import { ehFim, fluxos } from '../src/data/fluxos.ts'
 import { procedimentos } from '../src/data/procedimentos.ts'
 import { injetaveis, REFS_INJETAVEIS } from '../src/data/injetaveis.ts'
+import { DROGAS, infeccoes } from '../src/data/antibioticos.ts'
 import { escoresCentral } from '../src/data/escoresCentral.ts'
 
 type Ref = { id: string; titulo: string; orgao: string; ano: number; observacao: string; url: string }
@@ -57,6 +58,7 @@ for (const id of ['pns-hemograma-2023', 'hu-ufjf-referencia-2022', 'gasometria-v
 for (const p of procedimentos) for (const id of p.referencias) mais(id, { n: p.nome, r: `/procedimentos/${p.id}` })
 for (const id of [...REFS_INJETAVEIS, 'hcuftm-injetaveis-2024']) mais(id, { n: 'Injetáveis: preparo', r: '/injetaveis' })
 mais('univasf-y-2019', { n: 'Pode correr junto?', r: '/injetaveis/junto' })
+for (const f of infeccoes) for (const id of f.refs) mais(id, { n: `Antibiótico: ${f.nome}`, r: `/antibioticos/${f.id}` })
 for (const e of escoresCentral) for (const id of e.refs) mais(id, { n: e.nome, r: `/escores/${e.id}` })
 
 const docs: Doc[] = []
@@ -85,6 +87,16 @@ for (const i of injetaveis)
     x: [`Apresentação: ${i.apresentacao}`, i.reconstituir && `Reconstituir: ${i.reconstituir}`, `Direto na veia: ${i.direto}`, `Infusão: ${i.infusao}`, `Músculo: ${i.im}`, i.sc && `Subcutâneo: ${i.sc}`, `Validade depois de pronto: ${i.validade}`, `Cuidado: ${i.cuidado.join(' ')}`].filter(Boolean).join('\n'),
     r: `/injetaveis/${i.id}`,
   })
+for (const f of infeccoes) {
+  const adulto = (l: typeof f.adulto) => l.map((x) => `${x.quando}: ${x.itens.map((y) => `${DROGAS[y.d].nome} ${y.dose}`).join(' + ')}${x.dias ? ` (${x.dias})` : ''}`).join('. ')
+  const crianca = (l: NonNullable<typeof f.crianca>) => l.map((x) => `${x.quando}: ${x.itens.map((y) => `${DROGAS[y.d].nome} ${y.dia[0] === y.dia[1] ? y.dia[0] : y.dia.join(' a ')} mg/kg por dia ${y.via}, em ${y.vezes} dose(s), máximo de ${y.maxDose} mg por dose`).join(' + ')}${x.dias ? ` (${x.dias})` : ''}`).join('. ')
+  docs.push({
+    id: `a:${f.id}`,
+    t: `Antibiótico: ${f.nome} (app)`,
+    x: [f.antes?.join(' '), `Adulto: ${adulto(f.adulto)}`, `Adulto com alergia grave à penicilina: ${adulto(f.adultoAlergia)}`, f.crianca && `Criança: ${crianca(f.crianca)}`, f.criancaAlergia && `Criança com alergia grave: ${crianca(f.criancaAlergia)}`, f.criancaNota, f.notas?.join(' ')].filter(Boolean).join('\n'),
+    r: `/antibioticos/${f.id}`,
+  })
+}
 for (const e of escoresCentral)
   docs.push({
     id: `e:${e.id}`,

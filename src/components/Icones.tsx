@@ -64,6 +64,9 @@ export const IconeMarcador = ({ cor = 'currentColor', tamanho = 22 }: P) => (
 export const IconeRaio = ({ cor = 'currentColor', tamanho = 22 }: P) => (
   <svg {...base(cor, tamanho)}><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg>
 )
+export const IconeCapsula = ({ cor = 'currentColor', tamanho = 22 }: P) => (
+  <svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" /><path d="m8.5 8.5 7 7" /></svg>
+)
 export const IconeSeringa = ({ cor = 'currentColor', tamanho = 22 }: P) => (
   <svg {...base(cor, tamanho)}><path d="M18 2l4 4M17 7l2.5-2.5M14 5l5 5-9.5 9.5H4.5v-5zM10 9l2 2M7.5 11.5l2 2M4.5 19.5L2 22" /></svg>
 )

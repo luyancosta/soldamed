@@ -21,7 +21,7 @@ export default defineConfig({
             { name: 'leitor-foto', test: /node_modules[\\/](tesseract|wasm-feature-detect|@tesseract)/, priority: 5 },
             { name: 'bibliotecas', test: /node_modules/, priority: 3 },
             { name: 'referencias', test: /src[\\/]data[\\/]referencias\.json/, priority: 2 },
-            { name: 'atendimento', test: /src[\\/]data[\\/](fluxos|procedimentos|pedidos|documentos|consentimentos|textos|anamnese|folhetos|guias|injetaveis|compatY|escoresCentral)\.ts/, priority: 2 },
+            { name: 'atendimento', test: /src[\\/]data[\\/](fluxos|procedimentos|pedidos|documentos|consentimentos|textos|anamnese|folhetos|guias|injetaveis|antibioticos|compatY|escoresCentral)\.ts/, priority: 2 },
             { name: 'conteudo', test: /src[\\/]data[\\/]/, priority: 1 },
           ],
         },

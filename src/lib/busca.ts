@@ -9,6 +9,7 @@ import { fluxos } from '../data/fluxos'
 import { pedidos } from '../data/pedidos'
 import { procedimentos } from '../data/procedimentos'
 import { injetaveis } from '../data/injetaveis'
+import { infeccoes } from '../data/antibioticos'
 import { escoresCentral } from '../data/escoresCentral'
 import { CID_CONDICOES } from '../data/cidCondicoes'
 import { referencias } from './referencias'
@@ -23,6 +24,7 @@ const normalizar = (s: string) =>
 
 const ITENS_FIXOS: ResultadoBusca[] = [
   { titulo: 'Emergência da criança pelo peso', tipo: 'Plantão · Emergência', rota: '/crianca', termos: 'pediatria pediatrica bebe lactente dose peso kg parada convulsao intubacao choque sepse anafilaxia adenosina taquicardia bradicardia atropina hipoglicemia crupe potassio broselow sinais vitais idade' },
+  { titulo: 'Antibiótico por infecção', tipo: 'Consulta', rota: '/antibioticos', termos: 'antibiotico antimicrobiano empirico alergia penicilina escolha infeccao' },
   { titulo: 'Escores e calculadoras', tipo: 'Consulta', rota: '/escores', termos: 'escores escalas pontuacao calculadora todos' },
   { titulo: 'Injetáveis: preparo e diluição', tipo: 'Consulta', rota: '/injetaveis', termos: 'injetavel diluir reconstituir ampola soro medicacao endovenosa' },
   { titulo: 'Pode correr junto? (compatibilidade em Y)', tipo: 'Consulta', rota: '/injetaveis/junto', termos: 'compatibilidade y incompativel misturar mesma linha acesso' },
@@ -192,6 +194,7 @@ export const INDICE: ResultadoBusca[] = [
   ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: `${d.descricao} ${d.apelidos ?? ''}` })),
   ...fluxos.map((f) => ({ titulo: f.nome, tipo: 'Fluxograma', rota: `/fluxos/${f.id}`, termos: `${f.apelidos} fluxograma fluxo decisao` })),
   ...procedimentos.map((p) => ({ titulo: p.nome, tipo: 'Procedimento', rota: `/procedimentos/${p.id}`, termos: `${p.apelidos} procedimento como fazer passo a passo` })),
+  ...infeccoes.map((i) => ({ titulo: `Antibiótico: ${i.nome}`, tipo: 'Antibiótico', rota: `/antibioticos/${i.id}`, termos: `${i.apelidos} antibiotico infeccao alergia penicilina` })),
   ...injetaveis.map((i) => ({ titulo: `${i.nome}: como preparar`, tipo: 'Injetável', rota: `/injetaveis/${i.id}`, termos: `${i.apelidos} diluir diluicao preparo injetavel soro infusao ampola` })),
   ...escoresCentral.map((e) => ({ titulo: e.nome, tipo: 'Escore', rota: `/escores/${e.id}`, termos: `${e.apelidos} escore calculadora pontos` })),
   ...pedidos.map((p) => ({ titulo: `Pedido de exames: ${p.nome}`, tipo: 'Pedido de exame', rota: `/pedidos/${p.id}`, termos: `${p.apelidos} exames pedir solicitacao` })),
