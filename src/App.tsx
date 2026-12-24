@@ -36,42 +36,48 @@ import { Marca } from './components/Logo'
 import { Portao } from './components/Portao'
 import { Entrar } from './pages/Entrar'
 import { useModo } from './lib/modo'
+import { anotarRecente } from './lib/recentes'
 import type { ReactNode } from 'react'
 
 type ItemMenu = { rota: string; nome: string; icone: ReactNode; fim?: boolean; classe?: string }
 const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
   {
-    titulo: 'Atendimento',
+    titulo: 'Emergência',
     itens: [
       { rota: '/', nome: 'Início', icone: <IconeCasa tamanho={20} />, fim: true },
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
       { rota: '/crianca', nome: 'Criança pelo peso', icone: <IconePessoa tamanho={20} /> },
-      { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
-      { rota: '/escores', nome: 'Escores e calculadoras', icone: <IconeCalculadora tamanho={20} /> },
-      { rota: '/antibioticos', nome: 'Antibióticos', icone: <IconeCapsula tamanho={20} /> },
-      { rota: '/injetaveis', nome: 'Injetáveis', icone: <IconeSeringa tamanho={20} /> },
       { rota: '/fluxos', nome: 'Fluxogramas', icone: <IconeFluxo tamanho={20} /> },
       { rota: '/procedimentos', nome: 'Procedimentos', icone: <IconeCheck tamanho={20} /> },
+      { rota: '/injetaveis', nome: 'Injetáveis', icone: <IconeSeringa tamanho={20} /> },
+    ],
+  },
+  {
+    titulo: 'Atender',
+    itens: [
+      { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/pedidos', nome: 'Pedidos de exame', icone: <IconeDocumento tamanho={20} /> },
       { rota: '/exames', nome: 'Ler exames', icone: <IconeTexto tamanho={20} /> },
       { rota: '/texto', nome: 'Escrever prontuário', icone: <IconeTexto tamanho={20} /> },
-      { rota: '/anamnese', nome: 'Anamnese guiada', icone: <IconeTexto tamanho={20} /> },
-      { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeTexto tamanho={20} /> },
+      { rota: '/anamnese', nome: 'Anamnese guiada', icone: <IconeEstetoscopio tamanho={20} /> },
+      { rota: '/documentos', nome: 'Modelos e documentos', icone: <IconeDocumento tamanho={20} /> },
+      { rota: '/paciente', nome: 'Orientar o paciente', icone: <IconePessoa tamanho={20} /> },
     ],
   },
   {
-    titulo: 'Consulta',
+    titulo: 'Consultar',
     itens: [
+      { rota: '/escores', nome: 'Escores e calculadoras', icone: <IconeCalculadora tamanho={20} /> },
+      { rota: '/antibioticos', nome: 'Antibióticos', icone: <IconeCapsula tamanho={20} /> },
       { rota: '/doencas', nome: 'Doenças', icone: <IconeEstetoscopio tamanho={20} /> },
-      { rota: '/perguntar', nome: 'Pergunte à IA', icone: <IconeBusca tamanho={20} /> },
       { rota: '/cid', nome: 'CID-10 e CID-11', icone: <IconeBusca tamanho={20} /> },
+      { rota: '/guias', nome: 'Vacinas e pré-natal', icone: <IconeRaio tamanho={20} /> },
       { rota: '/diretrizes', nome: 'Diretrizes', icone: <IconeMarcador tamanho={20} /> },
-      { rota: '/guias', nome: 'Consulta rápida', icone: <IconeRaio tamanho={20} /> },
-      { rota: '/paciente', nome: 'Paciente', icone: <IconePessoa tamanho={20} /> },
+      { rota: '/perguntar', nome: 'Pergunte à IA', icone: <IconeBusca tamanho={20} /> },
     ],
   },
   {
-    titulo: 'Estudo',
+    titulo: 'Estudo e conta',
     itens: [
       { rota: '/estudo', nome: 'Estudo', icone: <IconeCartoes tamanho={20} /> },
       { rota: '/conta', nome: 'Conta e dados', icone: <IconeEngrenagem tamanho={20} /> },
@@ -92,8 +98,8 @@ function Navegacao() {
         <div className="nav-interno">
           <NavLink to="/" end><IconeCasa />Início</NavLink>
           <NavLink to="/plantao"><IconePulso />Plantão</NavLink>
+          <Link to="/" state={{ buscar: true }} className="nav-buscar"><IconeBusca tamanho={24} />Buscar</Link>
           <NavLink to="/prescricao"><IconeReceita />Prescrição</NavLink>
-          <NavLink to="/estudo"><IconeCartoes />Estudo</NavLink>
           <button ref={botao} type="button" className="nav-menu" aria-haspopup="dialog" aria-expanded={aberto} onClick={() => setAberto(true)}><IconeMenu />Menu</button>
         </div>
       </nav>
@@ -205,6 +211,7 @@ function AbrirNoTopo() {
   const tipo = useNavigationType()
   useEffect(() => {
     if (tipo !== 'POP') window.scrollTo(0, 0)
+    anotarRecente(pathname)
   }, [pathname, tipo])
   return null
 }

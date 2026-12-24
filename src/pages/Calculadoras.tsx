@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MenuTemas } from '../components/MenuTemas'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { Campo, Opcoes, Sexo, fmt, num, numMilhar } from '../components/Formulario'
 import { Fonte } from '../components/Fonte'
 import { IconeAlerta, IconeVoltar } from '../components/Icones'
@@ -586,12 +586,14 @@ function Lupus() {
 }
 
 export function Calculadoras() {
-  const { aba = 'renal' } = useParams()
+  const { aba } = useParams()
+  // A lista de todas fica na tela única de escores.
+  if (!aba) return <Navigate to="/escores" replace />
   return (
     <>
       <header className="hero">
         <div className="hero-titulo">
-          <Link to="/" className="voltar" aria-label="Voltar" style={{ background: 'rgba(255,255,255,0.15)', border: 0 }}>
+          <Link to="/escores" className="voltar" aria-label="Voltar" style={{ background: 'rgba(255,255,255,0.15)', border: 0 }}>
             <IconeVoltar cor="#FAF6EE" />
           </Link>
           <h1 style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 26 }}>Calculadoras</h1>

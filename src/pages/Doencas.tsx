@@ -1,34 +1,30 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { condicoes, getCondicao } from '../data/condicoes'
 import { daCondicao, medicamentos, SISTEMAS } from '../data/medicamentos'
 import { medidasDaDoenca } from '../data/medidas'
 import { CidDaDoenca } from './Cid'
 import { Fonte } from '../components/Fonte'
-import { IconeVoltar } from '../components/Icones'
+import { IconeSeta, IconeVoltar } from '../components/Icones'
 
+const simples = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 function Lista() {
+  const [q, setQ] = useState('')
+  const f = simples(q.trim())
+  const achados = condicoes.filter((c) => !f || simples(`${c.nome} ${c.resumo}`).includes(f))
   return (
     <>
-      <p className="leitura" style={{ margin: 0, fontSize: 'var(--fs-sm)', lineHeight: 1.5, color: 'var(--texto-corpo)' }}>
-        Resumos de manejo baseados nas diretrizes brasileiras mais recentes, com os remédios de cada doença no catálogo da prescrição.
-      </p>
-      <div className="grade-cartoes alvenaria">
+      <input className="campo" type="search" placeholder="Buscar doença" aria-label="Buscar doença" value={q} onChange={(e) => setQ(e.target.value)} />
       {SISTEMAS.map((s) => {
-        const doSistema = condicoes.filter((c) => c.sistema === s.id)
-        if (!doSistema.length) return null
-        return (
-          <section key={s.id} className="cartao" style={{ padding: '10px 16px', gap: 0 }}>
-            <h2 className="secao-titulo">{s.nome}</h2>
-            {doSistema.map((c) => (
-              <Link key={c.id} to={`/doencas/${c.id}`} className="lista-linha" style={{ flexDirection: 'column', gap: 2 }}>
-                <span style={{ fontWeight: 700, fontSize: 15 }}>{c.nome}</span>
-                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>{c.resumo}</span>
-              </Link>
-            ))}
-          </section>
-        )
+        const itens = achados.filter((c) => c.sistema === s.id)
+        return itens.length ? (
+          <details key={s.id + (f ? 'x' : '')} className="grupo-recolhe" open={f ? true : undefined}>
+            <summary>{s.nome} <span className="texto-2">({itens.length})</span></summary>
+            <div className="lista-compacta">{itens.map((c) => <Link key={c.id} to={`/doencas/${c.id}`}><span><b>{c.nome}</b></span><IconeSeta cor="var(--texto-2)" /></Link>)}</div>
+          </details>
+        ) : null
       })}
-      </div>
+      {!achados.length ? <p className="texto-2">Nada com esse nome.</p> : null}
     </>
   )
 }

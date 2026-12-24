@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Marca } from '../components/Logo'
 import { IconeBusca, IconeCalculadora, IconeCapsula, IconeCartoes, IconeCheck, IconeDocumento, IconeEstetoscopio, IconeFluxo, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeringa, IconeSeta, IconeTexto } from '../components/Icones'
-import { useModo } from '../lib/modo'
+import { GRUPOS_PLANTAO } from '../lib/temasPlantao'
+import { lerRecentes, limparRecentes } from '../lib/recentes'
 import { buscar } from '../lib/busca'
 import { buscarKits } from '../lib/receitaDoenca'
 import { useBaralho } from './Estudo'
@@ -65,8 +66,26 @@ function lerRodizio() {
   }
 }
 
+const V = 'var(--verde)'
+const ATENDER: [string, string, ReactNode][] = [
+  ['/prescricao', 'Prescrição', <IconeReceita cor={V} tamanho={24} />], ['/pedidos', 'Pedir exames', <IconeDocumento cor={V} />], ['/exames', 'Ler exames', <IconeTexto cor={V} tamanho={24} />],
+  ['/texto', 'Prontuário', <IconeTexto cor={V} tamanho={24} />], ['/anamnese', 'Anamnese', <IconeEstetoscopio cor={V} tamanho={24} />], ['/documentos', 'Documentos', <IconeDocumento cor={V} />],
+]
+const CONSULTAR: [string, string, ReactNode][] = [
+  ['/escores', 'Escores e cálculos', <IconeCalculadora cor={V} />], ['/antibioticos', 'Antibióticos', <IconeCapsula cor={V} tamanho={24} />], ['/injetaveis', 'Injetáveis', <IconeSeringa cor={V} tamanho={24} />],
+  ['/fluxos', 'Fluxogramas', <IconeFluxo cor={V} tamanho={24} />], ['/procedimentos', 'Procedimentos', <IconeCheck cor={V} tamanho={24} />], ['/doencas', 'Doenças', <IconeEstetoscopio cor={V} tamanho={24} />],
+  ['/cid', 'CID', <IconeBusca cor={V} tamanho={24} />], ['/guias', 'Vacinas e pré-natal', <IconeRaio cor={V} tamanho={24} />], ['/diretrizes', 'Diretrizes', <IconeMarcador cor={V} tamanho={24} />],
+  ['/paciente', 'Orientar paciente', <IconePessoa cor={V} />], ['/estudo', 'Estudo', <IconeCartoes cor={V} />], ['/referencias', 'Fontes do app', <IconeMarcador cor={V} tamanho={24} />],
+]
+const Bloco = ({ titulo, itens }: { titulo: string; itens: [string, string, ReactNode][] }) => (
+  <section className="bloco-inicio">
+    <h2 className="rotulo">{titulo}</h2>
+    <div className="grade-3">{itens.map(([rota, nome, icone]) => <Link key={rota} to={rota} className="atalho-curto">{icone}<b>{nome}</b></Link>)}</div>
+  </section>
+)
+const PROTOCOLOS = GRUPOS_PLANTAO.reduce((n, [, l]) => n + l.length, 0)
+
 export function Inicio() {
-  const { modo, setModo } = useModo()
   const [rodizio, setRodizioEstado] = useState(lerRodizio)
   const setRodizio = (r: string) => {
     setRodizioEstado(r)
@@ -77,8 +96,15 @@ export function Inicio() {
     }
   }
   const [consulta, setConsulta] = useState('')
+  const [todos, setTodos] = useState(false)
+  const [recentes, setRecentes] = useState(lerRecentes)
   const resultados = buscar(consulta)
   const ir = useNavigate()
+  const local = useLocation()
+  const campo = useRef<HTMLInputElement>(null)
+  // Botão "Buscar" da barra: abre o início já com o teclado no campo.
+  useEffect(() => { if ((local.state as { buscar?: boolean } | null)?.buscar) { window.scrollTo(0, 0); campo.current?.focus() } }, [local.key, local.state])
+  const q = consulta.trim()
   const kits = buscarKits(consulta, 3)
   const { fila } = useBaralho()
   return (
@@ -86,122 +112,73 @@ export function Inicio() {
       <header className="hero">
         <div className="hero-linha">
           <span className="so-celular"><Marca /></span><h1 className="so-computador" style={{ fontFamily: 'var(--display)', fontSize: 28, fontWeight: 800 }}>O que você procura?</h1>
-          <div className="alternador so-celular" role="group" aria-label="Modo de uso">
-            <button aria-pressed={modo === 'didatico'} onClick={() => setModo('didatico')}>Didático</button>
-            <button aria-pressed={modo === 'rapido'} onClick={() => setModo('rapido')}>Rápido</button>
-          </div>
         </div>
         <label className="busca">
           <IconeBusca cor="var(--texto-3)" />
-          <input type="search" placeholder="Doença, remédio, marca, escore…" aria-label="Buscar" value={consulta} onChange={(e) => setConsulta(e.target.value)} />
+          <input ref={campo} type="search" placeholder="Doença, remédio, marca, escore…" aria-label="Buscar" value={consulta} onChange={(e) => { setConsulta(e.target.value); setTodos(false) }} />
         </label>
-        <div className="nota-modo">
-          {modo === 'didatico'
-            ? 'Modo didático: cada conduta explica o porquê e cita a fonte.'
-            : 'Modo rápido: direto ao ponto, só alertas importantes.'}
-        </div>
       </header>
 
       <main className="conteudo">
-        {consulta.trim() ? (
-          <section aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="rotulo">{resultados.length ? `${resultados.length} resultado(s)` : 'Nada encontrado no app'}</div>
-            {kits.map((k) => (
-              <Link key={k.nome} to={`/prescricao?doenca=${encodeURIComponent(k.nome)}`} className="cartao" style={{ padding: '10px 16px', gap: 2, borderColor: 'var(--verde)' }}>
-                <b style={{ fontSize: 15 }}>Montar receita: {k.nome}</b>
-                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Remédios, orientações e sinais de alarme</span>
-              </Link>
-            ))}
-            <button type="button" className="cartao botao-cartao" style={{ padding: '10px 16px', gap: 2 }} onClick={() => ir('/perguntar', { state: { pergunta: consulta.trim() } })}>
-              <b style={{ fontSize: 15 }}>Perguntar à IA: “{consulta.trim()}”</b>
-              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Resposta com o conteúdo do app e as fontes</span>
-            </button>
-            <Link to={`/cid?q=${encodeURIComponent(consulta.trim())}`} className="cartao" style={{ padding: '10px 16px', gap: 2 }}>
-              <b style={{ fontSize: 15 }}>Procurar “{consulta.trim()}” na CID-10</b>
-              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>Código ou nome da doença</span>
-            </Link>
-            {resultados.map((r) => (
-              <Link key={r.tipo + r.titulo} to={r.rota} className="cartao" style={{ padding: '12px 16px', gap: 2 }}>
-                <b style={{ fontSize: 15 }}>{r.titulo}</b>
-                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--texto-2)' }}>{r.tipo}</span>
-              </Link>
-            ))}
+        {q ? (
+          <section aria-live="polite" className="bloco-inicio">
+            {resultados.length ? (
+              <div className="lista-compacta">
+                {(todos ? resultados : resultados.slice(0, 6)).map((r) => <Link key={r.tipo + r.titulo} to={r.rota}><span><b>{r.titulo}</b><small className="texto-2">{r.tipo}</small></span><IconeSeta cor="var(--texto-2)" /></Link>)}
+              </div>
+            ) : <p className="texto-2">Nada com esse nome no app.</p>}
+            {!todos && resultados.length > 6 ? <button type="button" className="botao botao-secundario" onClick={() => setTodos(true)}>Ver mais {resultados.length - 6}</button> : null}
+            <div className="rotulo">Ou então</div>
+            <div className="lista-compacta">
+              {kits.map((k) => <Link key={k.nome} to={`/prescricao?doenca=${encodeURIComponent(k.nome)}`}><span><b>Montar receita: {k.nome}</b></span><IconeSeta cor="var(--texto-2)" /></Link>)}
+              <button type="button" onClick={() => ir('/perguntar', { state: { pergunta: q } })}><span><b>Perguntar à IA: “{q}”</b></span><IconeSeta cor="var(--texto-2)" /></button>
+              <Link to={`/cid?q=${encodeURIComponent(q)}`}><span><b>Procurar “{q}” no CID</b></span><IconeSeta cor="var(--texto-2)" /></Link>
+            </div>
           </section>
-        ) : <CampoIa />}
-        <Link to="/plantao" className="faixa faixa-vermelha">
-          <IconePulso cor="#fff" tamanho={26} />
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <div className="faixa-titulo">Modo plantão</div>
-            <div style={{ fontSize: 'var(--fs-sm)' }}>117 protocolos: sepse, AVC, dor torácica, trauma</div>
-          </div>
-          <IconeSeta cor="#fff" />
-        </Link>
-        <nav className="grade-2" aria-label="Emergência agora">
-          <Link to="/plantao/parada" className="atalho-emergencia">Parada cardíaca</Link>
-          <Link to="/plantao/intubacao" className="atalho-emergencia">Intubação</Link>
-          <Link to="/crianca" className="atalho-emergencia">Criança pelo peso</Link>
-          <Link to="/plantao/drogas-bomba" className="atalho-emergencia">Drogas em bomba</Link>
-        </nav>
-
-        <MeusFavoritos />
-        <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="rotulo">Seu rodízio</div>
-          <div className="chips">
-            {RODIZIOS.map((r) => (
-              <button key={r} className="chip" aria-pressed={rodizio === r} onClick={() => setRodizio(r)}>
-                {r}
-              </button>
-            ))}
-          </div>
-          <div className="chips" style={{ marginTop: 2 }}>
-            {ATALHOS[rodizio].map((a) => (
-              <Link key={a.rota} to={a.rota} className="atalho-rodizio">{a.nome} →</Link>
-            ))}
-          </div>
-        </section>
-
-        <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h2 className="rotulo">Atender</h2>
-          <div className="grade-2">
-            <Link to="/prescricao" className="atalho"><IconeReceita cor="var(--verde)" tamanho={26} /><b>Prescrição</b><small>Por doença, remédio ou marca, e de enfermaria</small></Link>
-            <Link to="/pedidos" className="atalho"><IconeDocumento cor="var(--verde)" /><b>Pedidos de exame</b><small>Prontos por situação, para imprimir</small></Link>
-            <Link to="/exames" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Ler exames</b><small>PDF, foto ou texto, já padronizado</small></Link>
-            <Link to="/documentos" className="atalho"><IconeDocumento cor="var(--verde)" /><b>Modelos e documentos</b><small>Atestado, relatório, termo, evolução</small></Link>
-            <Link to="/texto" className="atalho"><IconeTexto cor="var(--verde)" tamanho={26} /><b>Escrever prontuário</b><small>Escreva solto e receba em termos médicos</small></Link>
-            <Link to="/anamnese" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Anamnese guiada</b><small>Perguntas por queixa e texto pronto</small></Link>
-          </div>
-        </section>
-
-        <section style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <h2 className="rotulo">Decidir e consultar</h2>
-          <div className="grade-2">
-            <Link to="/fluxos" className="atalho"><IconeFluxo cor="var(--verde)" tamanho={26} /><b>Fluxogramas</b><small>Uma pergunta por vez, até a conduta</small></Link>
-            <Link to="/procedimentos" className="atalho"><IconeCheck cor="var(--verde)" tamanho={26} /><b>Procedimentos</b><small>Material, passos e cuidados</small></Link>
-            <Link to="/escores" className="atalho"><IconeCalculadora cor="var(--verde)" /><b>Escores e calculadoras</b><small>Todos numa tela: NIHSS, Wells, rim, gasometria</small></Link>
-            <Link to="/antibioticos" className="atalho"><IconeCapsula cor="var(--verde)" tamanho={26} /><b>Antibióticos</b><small>Por infecção, com alergia, rim e criança</small></Link>
-            <Link to="/injetaveis" className="atalho"><IconeSeringa cor="var(--verde)" tamanho={26} /><b>Injetáveis</b><small>Como diluir, em quanto tempo, o que não junta</small></Link>
-            <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
-            <Link to="/cid" className="atalho"><IconeBusca cor="var(--verde)" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
-            <Link to="/diretrizes" className="atalho"><IconeMarcador cor="var(--verde)" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
-            <Link to="/paciente" className="atalho"><IconePessoa cor="var(--verde)" /><b>Paciente</b><small>Orientações ilustradas e folheto de alta</small></Link>
-          </div>
-        </section>
-
-        <Link to="/guias" className="faixa" style={{ background: 'var(--verde-claro)', color: 'var(--verde)', padding: '14px 16px', borderRadius: 18 }}>
-          <IconeRaio cor="var(--verde)" tamanho={24} />
-          <div style={{ flex: 1, fontSize: 14 }}><b>Consulta rápida:</b> vacinas e exames do pré-natal</div>
-          <IconeSeta cor="var(--verde)" />
-        </Link>
-
-        <Link to="/estudo/revisao" className="faixa faixa-pequi" style={{ padding: '14px 16px', borderRadius: 18 }}>
-          <IconeCartoes cor="#1A1A17" />
-          <div style={{ flex: 1, fontSize: 14 }}><b>{fila.length} cartões</b> para revisar hoje</div>
-          <b style={{ fontSize: 14 }}>Revisar</b>
-        </Link>
-
-        <Link to="/referencias" className="link-toque" style={{ fontSize: 'var(--fs-sm)', color: 'var(--texto-2)', alignSelf: 'center' }}>
-          Referências usadas no app
-        </Link>
+        ) : (
+          <>
+            <section className="bloco-inicio" aria-label="Emergência">
+              <Link to="/plantao" className="faixa faixa-vermelha">
+                <IconePulso cor="#fff" tamanho={26} />
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                  <div className="faixa-titulo">Plantão</div>
+                  <div style={{ fontSize: 'var(--fs-sm)' }}>Todos os {PROTOCOLOS} protocolos</div>
+                </div>
+                <IconeSeta cor="#fff" />
+              </Link>
+              <nav className="grade-2" aria-label="Emergência agora">
+                <Link to="/plantao/parada" className="atalho-emergencia">Parada cardíaca</Link>
+                <Link to="/plantao/intubacao" className="atalho-emergencia">Intubação</Link>
+                <Link to="/crianca" className="atalho-emergencia">Criança pelo peso</Link>
+                <Link to="/plantao/drogas-bomba" className="atalho-emergencia">Drogas em bomba</Link>
+              </nav>
+            </section>
+            <MeusFavoritos />
+            {recentes.length ? (
+              <section className="bloco-inicio">
+                <div className="rotulo-linha"><h2 className="rotulo">Abertos por último</h2><button type="button" onClick={() => { limparRecentes(); setRecentes([]) }}>Limpar</button></div>
+                <div className="chips">{recentes.map((r) => <Link key={r.rota} to={r.rota} className="atalho-rodizio">{r.nome.replace(/: como preparar$/, '')}</Link>)}</div>
+              </section>
+            ) : null}
+            <Bloco titulo="Atender" itens={ATENDER} />
+            <Bloco titulo="Consultar" itens={CONSULTAR} />
+            <CampoIa />
+            {fila.length ? (
+              <Link to="/estudo/revisao" className="faixa faixa-pequi" style={{ padding: '14px 16px', borderRadius: 18 }}>
+                <IconeCartoes cor="#1A1A17" />
+                <div style={{ flex: 1, fontSize: 14 }}><b>{fila.length} cartões</b> para revisar hoje</div>
+                <b style={{ fontSize: 14 }}>Revisar</b>
+              </Link>
+            ) : null}
+            <details className="grupo-recolhe">
+              <summary>Atalhos do rodízio: {rodizio}</summary>
+              <div className="bloco-inicio">
+                <div className="chips">{RODIZIOS.map((r) => <button key={r} className="chip" aria-pressed={rodizio === r} onClick={() => setRodizio(r)}>{r}</button>)}</div>
+                <div className="chips">{ATALHOS[rodizio].map((a) => <Link key={a.rota} to={a.rota} className="atalho-rodizio">{a.nome} →</Link>)}</div>
+              </div>
+            </details>
+          </>
+        )}
       </main>
     </>
   )

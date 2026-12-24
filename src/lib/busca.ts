@@ -202,6 +202,7 @@ export const INDICE: ResultadoBusca[] = [
   ...flashcards.map((f) => ({ titulo: f.pergunta, tipo: `Cartão · ${f.tema}`, rota: '/estudo', termos: f.tema })),
 ]
 
+const fundo = (r: ResultadoBusca) => r.tipo.startsWith('Diretriz') || r.tipo.startsWith('Cartão')
 export function buscar(consulta: string, limite = 12): ResultadoBusca[] {
   const palavras = normalizar(consulta).split(/\s+/).filter(Boolean)
   if (!palavras.length) return []
@@ -217,7 +218,8 @@ export function buscar(consulta: string, limite = 12): ResultadoBusca[] {
     return { r, pontos }
   })
     .filter((x): x is { r: ResultadoBusca; pontos: number } => x !== null)
-    .sort((a, b) => b.pontos - a.pontos)
+    // Telas do app primeiro; diretriz e cartão de estudo depois.
+    .sort((a, b) => Number(fundo(a.r)) - Number(fundo(b.r)) || b.pontos - a.pontos)
     .slice(0, limite)
     .map((x) => x.r)
 }

@@ -4,8 +4,6 @@ import { LIMITE_PERGUNTA } from '../lib/ia'
 import { detectarIdentificadores } from '../lib/privacidade'
 import { IconeAlerta } from './Icones'
 
-const EXEMPLOS = ['Dose de amoxicilina na otite da criança?', 'Quando internar por pneumonia?', 'O que fazer na hipercalemia?']
-
 /** Pergunta à IA na página inicial. A pergunta segue pela memória da tela, não pelo endereço. */
 export function CampoIa() {
   const [texto, setTexto] = useState('')
@@ -26,9 +24,7 @@ export function CampoIa() {
       </div>
       {achados.length ? (
         <div className="aviso aviso-vermelho" role="alert"><IconeAlerta cor="var(--vermelho-escuro)" /><div>Parece haver dado que identifica alguém ({achados.map((a) => a.tipo).join(', ')}). Apague para perguntar.</div></div>
-      ) : texto ? null : (
-        <div className="campo-ia-exemplos">{EXEMPLOS.map((x) => <button key={x} type="button" onClick={() => setTexto(x)}>{x}</button>)}</div>
-      )}
+      ) : null}
       <small>Responde com o conteúdo do app e mostra as fontes. Não escreva dados de paciente.</small>
     </form>
   )
