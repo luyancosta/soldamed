@@ -7,7 +7,7 @@ const LIMITE = 24
 /** Telas com nome próprio (o índice tem mais de uma entrada para elas). */
 const NOMES: Record<string, string> = {
   '/prescricao': 'Prescrição', '/plantao': 'Modo plantão', '/calculadoras': 'Calculadoras', '/doencas': 'Doenças', '/estudo': 'Estudo', '/paciente': 'Paciente',
-  '/documentos': 'Modelos e documentos', '/anamnese': 'Anamnese guiada', '/exames': 'Ler exames', '/pedidos': 'Pedidos de exame', '/fluxos': 'Fluxogramas', '/procedimentos': 'Procedimentos', '/injetaveis': 'Injetáveis', '/injetaveis/junto': 'Pode correr junto?', '/escores': 'Escores e calculadoras', '/texto': 'Escrever prontuário', '/perguntar': 'Pergunte à IA', '/guias': 'Consulta rápida', '/diretrizes': 'Diretrizes', '/cid': 'CID-10 e CID-11',
+  '/documentos': 'Modelos e documentos', '/anamnese': 'Anamnese guiada', '/exames': 'Ler exames', '/pedidos': 'Pedidos de exame', '/fluxos': 'Fluxogramas', '/procedimentos': 'Procedimentos', '/crianca': 'Criança pelo peso', '/injetaveis': 'Injetáveis', '/injetaveis/junto': 'Pode correr junto?', '/escores': 'Escores e calculadoras', '/texto': 'Escrever prontuário', '/perguntar': 'Pergunte à IA', '/guias': 'Consulta rápida', '/diretrizes': 'Diretrizes', '/cid': 'CID-10 e CID-11',
 }
 /** Telas que não faz sentido fixar. */
 export const SEM_FAVORITO = ['/', '/conta', '/entrar', '/termos', '/privacidade']

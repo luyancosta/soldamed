@@ -136,9 +136,10 @@ export function Inicio() {
           </div>
           <IconeSeta cor="#fff" />
         </Link>
-        <nav className="grade-3" aria-label="Emergência agora">
+        <nav className="grade-2" aria-label="Emergência agora">
           <Link to="/plantao/parada" className="atalho-emergencia">Parada cardíaca</Link>
           <Link to="/plantao/intubacao" className="atalho-emergencia">Intubação</Link>
+          <Link to="/crianca" className="atalho-emergencia">Criança pelo peso</Link>
           <Link to="/plantao/drogas-bomba" className="atalho-emergencia">Drogas em bomba</Link>
         </nav>
 

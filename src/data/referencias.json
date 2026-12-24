@@ -7766,5 +7766,77 @@
     "verificadoEm": "2026-12-23",
     "area": "Cirurgia",
     "observacao": "Tirar o colar sem imagem: alerta, sem dor na linha média, sem déficit, sem lesão que distrai, sem intoxicação e com movimento preservado. Nos outros, tomografia: o raio-X achou 53% das lesões."
+  },
+  {
+    "id": "msd-rcp-crianca",
+    "titulo": "Reanimação cardiopulmonar (RCP) em lactentes e crianças – Manual MSD (versão para profissionais)",
+    "orgao": "Manual MSD",
+    "ano": 2025,
+    "citacao": "MANUAL MSD. Reanimação cardiopulmonar em lactentes e crianças. Atualização de jul. 2025.",
+    "doi": "",
+    "url": "https://www.msdmanuals.com/pt/profissional/medicina-de-cuidados-cr%C3%ADticos/parada-card%C3%ADaca-e-rcp/reanima%C3%A7%C3%A3o-cardiopulmonar-rcp-em-lactentes-e-crian%C3%A7as",
+    "verificadoEm": "2026-12-23",
+    "area": "Pediatria",
+    "observacao": "Peso típico por idade, limite de pressão por idade, 2 J/kg e depois 4 J/kg, adrenalina 0,01 mg/kg, amiodarona 5 mg/kg (repetir até 2 vezes) e lidocaína 1 mg/kg. O peso deve ser medido sempre que possível."
+  },
+  {
+    "id": "hcufmg-sepse-pediatria-2025",
+    "titulo": "Sepse em pediatria (PRT.UCA.034, versão 2)",
+    "orgao": "HC-UFMG/Ebserh",
+    "ano": 2025,
+    "citacao": "HC-UFMG/EBSERH. PRT.UCA.034: sepse em pediatria. Versão 2, 28 jul. 2025.",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/PRT_UCA_034_Sepse_pediatria_V02.pdf",
+    "verificadoEm": "2026-12-23",
+    "area": "Pediatria",
+    "observacao": "Bolus de 10 mL/kg (máximo de 500 mL) em 10 minutos com pressão baixa ou 20 com pressão normal, até 40 mL/kg na 1ª hora (30 no adolescente); 5 mL/kg se coração ou rim doente. Adrenalina a 16 mcg/mL e noradrenalina a 8 mcg/mL em veia periférica, começando com 0,05 a 0,1 mcg/kg/min. Hidrocortisona 1 a 2 mg/kg (máximo de 100 mg) no choque refratário. Glicose a 25%, 1 a 2 mL/kg, abaixo de 70 mg/dL."
+  },
+  {
+    "id": "ufgd-sepse-pediatria-2024",
+    "titulo": "Sepse no paciente pediátrico: condutas médicas (PRT.UTIP.001)",
+    "orgao": "HU-UFGD/Ebserh",
+    "ano": 2024,
+    "citacao": "HU-UFGD/EBSERH. PRT.UTIP.001: sepse no paciente pediátrico. 26 set. 2024.",
+    "doi": "",
+    "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-centro-oeste/hu-ufgd/acesso-a-informacao/pops-protocolos-e-processos/gad/prt-utip-001-sepse-no-paciente-pediatrico-condutas-medicas-v-1-1.pdf",
+    "verificadoEm": "2026-12-23",
+    "area": "Pediatria",
+    "observacao": "Quadro de frequência cardíaca, respiratória e pressão por idade, adaptado do PALS. Ceftriaxona na meningite e sem foco definido (com vancomicina). O protocolo não traz a dose dos antibióticos."
+  },
+  {
+    "id": "afya-taquicardia-ped-2025",
+    "titulo": "Manejo de taquicardia com pulso em pediatria (SAVP 2025)",
+    "orgao": "Portal Afya",
+    "ano": 2025,
+    "citacao": "PORTAL AFYA. Manejo de taquicardia com pulso em pediatria. 26 nov. 2025.",
+    "doi": "",
+    "url": "https://portal.afya.com.br/pediatria/manejo-de-taquicardia-com-pulso-em-pediatria",
+    "verificadoEm": "2026-12-23",
+    "area": "Pediatria",
+    "observacao": "Resumo da diretriz da AHA de 2025. Adenosina 0,1 mg/kg (máximo de 6 mg) e depois 0,2 mg/kg (máximo de 12 mg); cardioversão de 0,5 a 1 J/kg e depois 2 J/kg; amiodarona 5 mg/kg em 1 hora (máximo de 300 mg). Supraventricular provável: 220 ou mais no bebê, 180 ou mais na criança."
+  },
+  {
+    "id": "aha-pals-bradicardia-2025",
+    "titulo": "Algoritmo de bradicardia com pulso em pediatria (PALS 2025, em inglês)",
+    "orgao": "American Heart Association",
+    "ano": 2025,
+    "citacao": "AMERICAN HEART ASSOCIATION; AMERICAN ACADEMY OF PEDIATRICS. Pediatric bradycardia with a pulse algorithm. 2025.",
+    "doi": "",
+    "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf?sc_lang=en",
+    "verificadoEm": "2026-12-23",
+    "area": "Pediatria",
+    "observacao": "Adrenalina 0,01 mg/kg (máximo de 1 mg). Atropina 0,02 mg/kg, mínimo de 0,1 mg e máximo de 0,5 mg por dose, repetir 1 vez. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "garrahan-ira-2012",
+    "titulo": "Guía de atención: injuria renal aguda (em espanhol)",
+    "orgao": "Hospital Garrahan (Argentina)",
+    "ano": 2012,
+    "citacao": "HOSPITAL DE PEDIATRÍA GARRAHAN. Guía de atención pediátrica: injuria renal aguda. 2012.",
+    "doi": "",
+    "url": "https://www.garrahan.gov.ar/images/intranet/guias_atencion/gap_historico/GAP-2012-IRA.pdf",
+    "verificadoEm": "2026-12-23",
+    "area": "Pediatria",
+    "observacao": "Potássio alto na criança: gluconato de cálcio a 10%, 0,5 a 1 mL/kg em 5 a 30 minutos; bicarbonato 1 mEq/kg; insulina 0,1 a 0,5 UI/kg com 3 g de glicose por UI; salbutamol 1 gota/kg; diálise se acima de 7. O app usa a menor dose de insulina com 5 g de glicose por UI, por segurança. Guia antigo e de fora do Brasil: não achei protocolo brasileiro para fora do período neonatal."
   }
 ]

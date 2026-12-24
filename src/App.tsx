@@ -27,6 +27,7 @@ import { Pedidos } from './pages/Pedidos'
 import { Procedimentos } from './pages/Procedimentos'
 import { Injetaveis } from './pages/Injetaveis'
 import { Escores } from './pages/Escores'
+import { Crianca } from './pages/Crianca'
 import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
 import { IconeCalculadora, IconeCartoes, IconeCasa, IconeCheck, IconeDocumento, IconeFluxo, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeSeringa, IconeTexto } from './components/Icones'
@@ -43,6 +44,7 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
     itens: [
       { rota: '/', nome: 'Início', icone: <IconeCasa tamanho={20} />, fim: true },
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
+      { rota: '/crianca', nome: 'Criança pelo peso', icone: <IconePessoa tamanho={20} /> },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
       { rota: '/escores', nome: 'Escores e calculadoras', icone: <IconeCalculadora tamanho={20} /> },
       { rota: '/injetaveis', nome: 'Injetáveis', icone: <IconeSeringa tamanho={20} /> },
@@ -247,6 +249,7 @@ export default function App() {
             <Route path="/procedimentos/:id" element={<Procedimentos />} />
             <Route path="/injetaveis" element={<Injetaveis />} />
             <Route path="/injetaveis/:id" element={<Injetaveis />} />
+            <Route path="/crianca" element={<Crianca />} />
             <Route path="/escores" element={<Escores />} />
             <Route path="/escores/:id" element={<Escores />} />
             <Route path="/texto" element={<Texto />} />

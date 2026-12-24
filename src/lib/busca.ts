@@ -22,6 +22,7 @@ const normalizar = (s: string) =>
     .toLowerCase()
 
 const ITENS_FIXOS: ResultadoBusca[] = [
+  { titulo: 'Emergência da criança pelo peso', tipo: 'Plantão · Emergência', rota: '/crianca', termos: 'pediatria pediatrica bebe lactente dose peso kg parada convulsao intubacao choque sepse anafilaxia adenosina taquicardia bradicardia atropina hipoglicemia crupe potassio broselow sinais vitais idade' },
   { titulo: 'Escores e calculadoras', tipo: 'Consulta', rota: '/escores', termos: 'escores escalas pontuacao calculadora todos' },
   { titulo: 'Injetáveis: preparo e diluição', tipo: 'Consulta', rota: '/injetaveis', termos: 'injetavel diluir reconstituir ampola soro medicacao endovenosa' },
   { titulo: 'Pode correr junto? (compatibilidade em Y)', tipo: 'Consulta', rota: '/injetaveis/junto', termos: 'compatibilidade y incompativel misturar mesma linha acesso' },

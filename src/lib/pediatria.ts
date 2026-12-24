@@ -153,7 +153,7 @@ export function dosesConvulsao(pesoKg: number | undefined) {
     diazepamIv: mgMl(Math.min(0.2 * pesoKg, 10)),
     diazepamRetal: [mgMl(Math.min(0.3 * pesoKg, 20)), mgMl(Math.min(0.5 * pesoKg, 20))] as const,
     fenitoinaMg: Math.round(Math.min(20 * pesoKg, 1500)),
-    fenobarbitalMg: Math.round(20 * pesoKg),
+    fenobarbitalMg: Math.round(Math.min(20 * pesoKg, 1000)),
   }
 }
 

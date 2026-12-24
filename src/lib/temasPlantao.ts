@@ -1,6 +1,6 @@
 // Agrupa os protocolos do Modo plantão por área, para o menu recolhível.
 export const GRUPOS_PLANTAO: [string, string[]][] = [
-  ['Emergências gerais', ['parada', 'intubacao', 'drogas-bomba', 'engasgo', 'sepse', 'anafilaxia', 'reacao-grave-remedio', 'crise-adrenal', 'falciforme']],
+  ['Emergências gerais', ['parada', 'intubacao', 'drogas-bomba', 'crianca-peso', 'engasgo', 'sepse', 'anafilaxia', 'reacao-grave-remedio', 'crise-adrenal', 'falciforme']],
   ['Trauma e ortopedia', ['trauma', 'trauma-cranio', 'queimadura', 'sutura', 'fraturas', 'fratura-exposta', 'luxacao', 'entorse']],
   ['Hemotransfusão', ['hemocomponentes', 'reacao-transfusional', 'transfusao-macica']],
   ['Cardiovascular', ['dor-toracica', 'iam-supra', 'iam-sem-supra', 'arritmias', 'bradicardia', 'fibrilacao-atrial', 'eap', 'pericardite', 'disseccao-aorta', 'crise-hipertensiva', 'tep']],
