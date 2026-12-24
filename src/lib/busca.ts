@@ -8,6 +8,8 @@ import { textos } from '../data/textos'
 import { fluxos } from '../data/fluxos'
 import { pedidos } from '../data/pedidos'
 import { procedimentos } from '../data/procedimentos'
+import { injetaveis } from '../data/injetaveis'
+import { escoresCentral } from '../data/escoresCentral'
 import { CID_CONDICOES } from '../data/cidCondicoes'
 import { referencias } from './referencias'
 
@@ -20,6 +22,9 @@ const normalizar = (s: string) =>
     .toLowerCase()
 
 const ITENS_FIXOS: ResultadoBusca[] = [
+  { titulo: 'Escores e calculadoras', tipo: 'Consulta', rota: '/escores', termos: 'escores escalas pontuacao calculadora todos' },
+  { titulo: 'Injetáveis: preparo e diluição', tipo: 'Consulta', rota: '/injetaveis', termos: 'injetavel diluir reconstituir ampola soro medicacao endovenosa' },
+  { titulo: 'Pode correr junto? (compatibilidade em Y)', tipo: 'Consulta', rota: '/injetaveis/junto', termos: 'compatibilidade y incompativel misturar mesma linha acesso' },
   { titulo: 'CURB-65', tipo: 'Plantão', rota: '/plantao/curb65', termos: 'pneumonia pac escore gravidade internar' },
   { titulo: 'Sepse: triagem e pacote de 1 hora', tipo: 'Plantão', rota: '/plantao/sepse', termos: 'sepse choque septico sris disfuncao organica lactato ilas antibiotico' },
   { titulo: 'Cetoacidose diabética', tipo: 'Plantão', rota: '/plantao/cad', termos: 'cad cetoacidose diabetes insulina potassio hidratacao glicemia' },
@@ -186,6 +191,8 @@ export const INDICE: ResultadoBusca[] = [
   ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: `${d.descricao} ${d.apelidos ?? ''}` })),
   ...fluxos.map((f) => ({ titulo: f.nome, tipo: 'Fluxograma', rota: `/fluxos/${f.id}`, termos: `${f.apelidos} fluxograma fluxo decisao` })),
   ...procedimentos.map((p) => ({ titulo: p.nome, tipo: 'Procedimento', rota: `/procedimentos/${p.id}`, termos: `${p.apelidos} procedimento como fazer passo a passo` })),
+  ...injetaveis.map((i) => ({ titulo: `${i.nome}: como preparar`, tipo: 'Injetável', rota: `/injetaveis/${i.id}`, termos: `${i.apelidos} diluir diluicao preparo injetavel soro infusao ampola` })),
+  ...escoresCentral.map((e) => ({ titulo: e.nome, tipo: 'Escore', rota: `/escores/${e.id}`, termos: `${e.apelidos} escore calculadora pontos` })),
   ...pedidos.map((p) => ({ titulo: `Pedido de exames: ${p.nome}`, tipo: 'Pedido de exame', rota: `/pedidos/${p.id}`, termos: `${p.apelidos} exames pedir solicitacao` })),
   ...folhetos.map((f) => ({ titulo: f.titulo, tipo: 'Paciente', rota: `/paciente/${f.id}`, termos: f.subtitulo + ' orientacao paciente folheto' })),
   ...flashcards.map((f) => ({ titulo: f.pergunta, tipo: `Cartão · ${f.tema}`, rota: '/estudo', termos: f.tema })),
@@ -200,7 +207,9 @@ export function buscar(consulta: string, limite = 12): ResultadoBusca[] {
     if (!palavras.every((p) => alvo.includes(p))) return null
     // Título de referência pesa menos: a ferramenta do app vem antes da fonte que a embasa.
     const pesoTitulo = r.tipo.startsWith('Diretriz ·') ? 1 : 2
-    const pontos = palavras.reduce((s, p) => s + (titulo.includes(p) ? pesoTitulo : 1), 0)
+    // Escore só passa na frente da conduta quando o próprio nome dele foi buscado ("timi", não "infarto").
+    const soEscore = r.tipo === 'Escore' && !normalizar(r.titulo.split('(')[0]).includes(palavras[0])
+    const pontos = palavras.reduce((s, p) => s + (titulo.includes(p) && !soEscore ? pesoTitulo : 1), 0)
     return { r, pontos }
   })
     .filter((x): x is { r: ResultadoBusca; pontos: number } => x !== null)

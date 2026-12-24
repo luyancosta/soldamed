@@ -25,9 +25,11 @@ import { Exames } from './pages/Exames'
 import { Fluxos } from './pages/Fluxos'
 import { Pedidos } from './pages/Pedidos'
 import { Procedimentos } from './pages/Procedimentos'
+import { Injetaveis } from './pages/Injetaveis'
+import { Escores } from './pages/Escores'
 import { Perguntar } from './pages/Perguntar'
 import { LEGAL } from './data/legal'
-import { IconeCalculadora, IconeCartoes, IconeCasa, IconeCheck, IconeDocumento, IconeFluxo, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeTexto } from './components/Icones'
+import { IconeCalculadora, IconeCartoes, IconeCasa, IconeCheck, IconeDocumento, IconeFluxo, IconeEngrenagem, IconeEstetoscopio, IconeFechar, IconeMarcador, IconeMenu, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeBusca, IconeRecolher, IconeSeringa, IconeTexto } from './components/Icones'
 import { Marca } from './components/Logo'
 import { Portao } from './components/Portao'
 import { Entrar } from './pages/Entrar'
@@ -42,7 +44,8 @@ const GRUPOS: { titulo: string; itens: ItemMenu[] }[] = [
       { rota: '/', nome: 'Início', icone: <IconeCasa tamanho={20} />, fim: true },
       { rota: '/plantao', nome: 'Plantão', icone: <IconePulso tamanho={20} />, classe: 'plantao' },
       { rota: '/prescricao', nome: 'Prescrição', icone: <IconeReceita tamanho={20} /> },
-      { rota: '/calculadoras', nome: 'Calculadoras', icone: <IconeCalculadora tamanho={20} /> },
+      { rota: '/escores', nome: 'Escores e calculadoras', icone: <IconeCalculadora tamanho={20} /> },
+      { rota: '/injetaveis', nome: 'Injetáveis', icone: <IconeSeringa tamanho={20} /> },
       { rota: '/fluxos', nome: 'Fluxogramas', icone: <IconeFluxo tamanho={20} /> },
       { rota: '/procedimentos', nome: 'Procedimentos', icone: <IconeCheck tamanho={20} /> },
       { rota: '/pedidos', nome: 'Pedidos de exame', icone: <IconeDocumento tamanho={20} /> },
@@ -242,6 +245,10 @@ export default function App() {
             <Route path="/pedidos/:id" element={<Pedidos />} />
             <Route path="/procedimentos" element={<Procedimentos />} />
             <Route path="/procedimentos/:id" element={<Procedimentos />} />
+            <Route path="/injetaveis" element={<Injetaveis />} />
+            <Route path="/injetaveis/:id" element={<Injetaveis />} />
+            <Route path="/escores" element={<Escores />} />
+            <Route path="/escores/:id" element={<Escores />} />
             <Route path="/texto" element={<Texto />} />
             <Route path="/perguntar" element={<Perguntar />} />
             <Route path="/guias/:aba" element={<Guias />} />

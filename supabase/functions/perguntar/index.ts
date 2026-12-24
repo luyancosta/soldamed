@@ -20,8 +20,8 @@ const raiz = (p: string) => (p.length > 5 ? p.slice(0, p.length - 2) : p)
 const palavras = (s: string) => [...new Set(normalizar(s).split(/[^a-z0-9]+/).filter((p) => p.length >= 3 && !PARADAS.has(p)).map(raiz))]
 
 type DocN = Doc & { nt: string; nx: string }
-// Dois endereços: o atual e o que passa a valer se o repositório for renomeado. Usa o primeiro que responder.
-const URLS_BASE = [Deno.env.get('BASE_IA_URL'), 'https://luyancosta.github.io/soldamed/base-ia.json', 'https://luyancosta.github.io/plantao-facil/base-ia.json'].filter((u): u is string => Boolean(u))
+// O endereço novo vem primeiro; o antigo segue como reserva até o repositório ser renomeado. Usa o primeiro que responder.
+const URLS_BASE = [Deno.env.get('BASE_IA_URL'), 'https://luyancosta.github.io/plantaomaisfacil/base-ia.json', 'https://luyancosta.github.io/soldamed/base-ia.json'].filter((u): u is string => Boolean(u))
 let base: { docs: DocN[]; df: Map<string, number>; em: number } | null = null
 
 /** Lê a base do site e guarda por 1 hora; se o site falhar, segue com a última cópia. */

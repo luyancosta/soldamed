@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { condicoes } from '../src/data/condicoes.ts'
 import { ehFim, fluxos } from '../src/data/fluxos.ts'
 import { procedimentos } from '../src/data/procedimentos.ts'
+import { injetaveis, REFS_INJETAVEIS } from '../src/data/injetaveis.ts'
+import { escoresCentral } from '../src/data/escoresCentral.ts'
 
 type Ref = { id: string; titulo: string; orgao: string; ano: number; observacao: string; url: string }
 type Onde = { n: string; r: string }
@@ -53,6 +55,9 @@ for (const m of readFileSync('src/lib/rim.ts', 'utf8').matchAll(/refs: \[([^\]]+
 for (const id of ['pns-hemograma-2023', 'hu-ufjf-referencia-2022', 'gasometria-valores']) mais(id, { n: 'Ler exames', r: '/exames' })
 
 for (const p of procedimentos) for (const id of p.referencias) mais(id, { n: p.nome, r: `/procedimentos/${p.id}` })
+for (const id of [...REFS_INJETAVEIS, 'hcuftm-injetaveis-2024']) mais(id, { n: 'Injetáveis: preparo', r: '/injetaveis' })
+mais('univasf-y-2019', { n: 'Pode correr junto?', r: '/injetaveis/junto' })
+for (const e of escoresCentral) for (const id of e.refs) mais(id, { n: e.nome, r: `/escores/${e.id}` })
 
 const docs: Doc[] = []
 for (const c of condicoes) {
@@ -73,9 +78,31 @@ for (const f of fluxos)
     x: `Em todos: ${f.antes.join(' ')}\n${Object.values(f.nos).filter(ehFim).map((n) => `${n.titulo}: ${n.itens.join(' ')}`).join('\n')}`,
     r: `/fluxos/${f.id}`,
   })
+for (const i of injetaveis)
+  docs.push({
+    id: `i:${i.id}`,
+    t: `${i.nome}: preparo do injetável (app)`,
+    x: [`Apresentação: ${i.apresentacao}`, i.reconstituir && `Reconstituir: ${i.reconstituir}`, `Direto na veia: ${i.direto}`, `Infusão: ${i.infusao}`, `Músculo: ${i.im}`, i.sc && `Subcutâneo: ${i.sc}`, `Validade depois de pronto: ${i.validade}`, `Cuidado: ${i.cuidado.join(' ')}`].filter(Boolean).join('\n'),
+    r: `/injetaveis/${i.id}`,
+  })
+for (const e of escoresCentral)
+  docs.push({
+    id: `e:${e.id}`,
+    t: `${e.nome} (escore do app)`,
+    x: [
+      e.paraQue,
+      ...(e.grupos ?? []).map((g) => `${g.titulo}: ${g.opcoes.map(([t, p]) => `${t} = ${p}`).join('; ')}`),
+      e.itens && `Itens: ${e.itens.map((k) => `${k.texto} (${k.pontos})`).join('; ')}`,
+      e.numeros && `Precisa de: ${e.numeros.map((n) => n.nome).join(', ')}`,
+      e.classes && e.classes.map(([c, t]) => `${c}: ${t}`).join('; '),
+      e.faixas && `Resultado: ${e.faixas.map((f) => `até ${f.ate}: ${f.texto}`).join(' ')}`,
+      ...(e.notas ?? []),
+    ].filter(Boolean).join('\n'),
+    r: `/escores/${e.id}`,
+  })
 for (const r of refs) {
   const o = onde.get(r.id)
   docs.push({ id: `r:${r.id}`, t: `${r.titulo} (${r.orgao}${r.ano ? `, ${r.ano}` : ''})`, x: r.observacao, u: r.url, o: o?.slice(0, 4) })
 }
 writeFileSync('public/base-ia.json', JSON.stringify(docs) + '\n')
-console.log(`${docs.length} trechos (${condicoes.length} doenças, ${procedimentos.length} procedimentos, ${fluxos.length} fluxos, ${refs.length} referências)`)
+console.log(`${docs.length} trechos (${condicoes.length} doenças, ${procedimentos.length} procedimentos, ${fluxos.length} fluxos, ${injetaveis.length} injetáveis, ${escoresCentral.length} escores, ${refs.length} referências)`)

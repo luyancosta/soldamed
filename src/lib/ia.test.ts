@@ -5,6 +5,8 @@ import refs from '../data/referencias.json'
 import { condicoes } from '../data/condicoes'
 import { ehFim, fluxos } from '../data/fluxos'
 import { procedimentos } from '../data/procedimentos'
+import { injetaveis } from '../data/injetaveis'
+import { escoresCentral } from '../data/escoresCentral'
 
 describe('busca com IA', () => {
   it('separa parágrafos e listas', () => {
@@ -26,6 +28,8 @@ describe('busca com IA', () => {
     for (const c of condicoes) expect(porId.has(`d:${c.id}`), c.id).toBe(true)
     for (const p of procedimentos) for (const passo of p.passos) expect(porId.get(`p:${p.id}`), p.id).toContain(passo)
     for (const f of fluxos) for (const n of Object.values(f.nos)) if (ehFim(n)) expect(porId.get(`f:${f.id}`), f.id).toContain(n.titulo)
-    expect(docs.length).toBe((refs as unknown[]).length + condicoes.length + procedimentos.length + fluxos.length)
+    expect(docs.length).toBe((refs as unknown[]).length + condicoes.length + procedimentos.length + fluxos.length + injetaveis.length + escoresCentral.length)
+    for (const i of injetaveis) expect(porId.get(`i:${i.id}`), i.id).toContain(i.infusao)
+    for (const e of escoresCentral) expect(porId.get(`e:${e.id}`), e.id).toContain(e.paraQue)
   })
 })

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Marca } from '../components/Logo'
-import { IconeBusca, IconeCalculadora, IconeCartoes, IconeCheck, IconeDocumento, IconeEstetoscopio, IconeFluxo, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeta, IconeTexto } from '../components/Icones'
+import { IconeBusca, IconeCalculadora, IconeCartoes, IconeCheck, IconeDocumento, IconeEstetoscopio, IconeFluxo, IconeMarcador, IconePessoa, IconePulso, IconeRaio, IconeReceita, IconeSeringa, IconeSeta, IconeTexto } from '../components/Icones'
 import { useModo } from '../lib/modo'
 import { buscar } from '../lib/busca'
 import { buscarKits } from '../lib/receitaDoenca'
@@ -176,7 +176,8 @@ export function Inicio() {
           <div className="grade-2">
             <Link to="/fluxos" className="atalho"><IconeFluxo cor="var(--verde)" tamanho={26} /><b>Fluxogramas</b><small>Uma pergunta por vez, até a conduta</small></Link>
             <Link to="/procedimentos" className="atalho"><IconeCheck cor="var(--verde)" tamanho={26} /><b>Procedimentos</b><small>Material, passos e cuidados</small></Link>
-            <Link to="/calculadoras" className="atalho"><IconeCalculadora cor="var(--verde)" /><b>Calculadoras</b><small>Função renal, gasometria, infusão em mL/h</small></Link>
+            <Link to="/escores" className="atalho"><IconeCalculadora cor="var(--verde)" /><b>Escores e calculadoras</b><small>Todos numa tela: NIHSS, Wells, rim, gasometria</small></Link>
+            <Link to="/injetaveis" className="atalho"><IconeSeringa cor="var(--verde)" tamanho={26} /><b>Injetáveis</b><small>Como diluir, em quanto tempo, o que não junta</small></Link>
             <Link to="/doencas" className="atalho"><IconeEstetoscopio cor="var(--verde)" tamanho={26} /><b>Doenças</b><small>Resumo de manejo por sistema</small></Link>
             <Link to="/cid" className="atalho"><IconeBusca cor="var(--verde)" tamanho={24} /><b>CID-10 e CID-11</b><small>Busca por código ou palavra</small></Link>
             <Link to="/diretrizes" className="atalho"><IconeMarcador cor="var(--verde)" tamanho={26} /><b>Diretrizes</b><small>PDFs oficiais brasileiros, por área</small></Link>
