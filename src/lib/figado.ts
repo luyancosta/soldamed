@@ -29,11 +29,18 @@ const SEM_DADO_C = a('A bula não tem dados na insuficiência hepática grave: u
 
 export const REGRAS_FIGADO: Regra[] = [
   // Dor e febre
-  { ids: ['paracetamol-750', 'paracetamol-500'], refs: ['rim-paracetamol'], todas: a('Fígado doente intoxica com dose menor, mais ainda com álcool. Usar pouco e por pouco tempo.'), C: g('Pela bula, não usar na doença grave do fígado.') },
-  { ids: ['dipirona-500', 'dipirona-1g'], refs: ['rim-dipirona'], todas: a('Evitar doses altas: demora mais a sair do corpo.') },
-  { ids: ['ibuprofeno-600'], refs: ['rim-ibuprofeno'], todas: a('Evitar anti-inflamatório: a bula contraindica na forma grave.'), C: g('Contraindicado na insuficiência hepática grave.') },
+  { ids: ['paracetamol-750', 'paracetamol-500', 'paracetamol-cafeina', 'paracetamol-fenilefrina-clorfeniramina'], refs: ['rim-paracetamol'], todas: a('Fígado doente intoxica com dose menor, mais ainda com álcool. Usar pouco e por pouco tempo.'), C: g('Pela bula, não usar na doença grave do fígado.') },
+  { ids: ['dipirona-500', 'dipirona-1g', 'dipirona-orfenadrina-cafeina', 'dipirona-isometepteno-cafeina'], refs: ['rim-dipirona'], todas: a('Evitar doses altas: demora mais a sair do corpo.') },
+  { ids: ['ibuprofeno-600', 'ibuprofeno-400'], refs: ['rim-ibuprofeno'], todas: a('Evitar anti-inflamatório: a bula contraindica na forma grave.'), C: g('Contraindicado na insuficiência hepática grave.') },
   { ids: ['diclofenaco-50'], refs: ['rim-diclofenaco-sodico'], todas: g('Contraindicado na insuficiência hepática.') },
-  { ids: ['naproxeno-500'], refs: ['rim-naproxeno'], todas: a('Pode ser preciso reduzir a dose na forma grave. Preferir outro analgésico.') },
+  { ids: ['naproxeno-500', 'naproxeno-sodico-550'], refs: ['rim-naproxeno'], todas: a('Pode ser preciso reduzir a dose na forma grave. Preferir outro analgésico.') },
+  { ids: ['nimesulida-100'], refs: ['bula-nimesulida'], todas: g('Contraindicada em doença do fígado: há casos graves de lesão hepática.') },
+  { ids: ['acido-mefenamico-500'], refs: ['bula-acido-mefenamico'], todas: g('Pela bula, contraindicado com a função do fígado alterada.') },
+  { ids: ['cetoprofeno-50', 'cetoprofeno-200'], refs: ['bula-cetoprofeno'], todas: a('Evitar anti-inflamatório: a bula contraindica na forma grave.'), C: g('Contraindicado na insuficiência hepática grave.') },
+  { ids: ['meloxicam-15'], refs: ['bula-meloxicam'], todas: a('Evitar anti-inflamatório: a bula contraindica na forma grave.'), C: g('Contraindicado na insuficiência hepática grave.') },
+  { ids: ['piroxicam-20'], refs: ['bula-piroxicam'], todas: a('Evitar anti-inflamatório: a bula contraindica na forma grave.'), C: g('Contraindicado na insuficiência hepática grave.') },
+  { ids: ['etoricoxibe-90'], refs: ['bula-etoricoxibe'], A: a('No máximo 60 mg por dia: este comprimido de 90 mg passa disso.'), B: g('No máximo 60 mg em dias alternados: não usar o comprimido de 90 mg.'), C: g('Não usar na insuficiência hepática grave.') },
+  { ids: ['fexofenadina-180'], refs: ['bula-fexofenadina'], todas: ok('Mesma dose: a bula não pede ajuste.') },
   { ids: ['tramadol-50'], refs: ['rim-cloridrato-de-tramadol'], todas: a('Aumentar o intervalo entre as doses: demora mais a sair.'), C: a('Aumentar o intervalo entre as doses. Não usar a forma de liberação prolongada.') },
   { ids: ['ciclobenzaprina-10', 'ciclobenzaprina-5-noite'], refs: ['rim-cloridrato-de-ciclobenzaprina'], todas: g('Não recomendada na disfunção hepática, nem na leve.') },
   { ids: ['sumatriptano-50', 'sumatriptano-6-sc'], refs: ['rim-succinato-de-sumatriptana'], todas: a('Usar com cautela: a bula contraindica na forma grave.'), C: g('Contraindicado na insuficiência hepática grave.') },

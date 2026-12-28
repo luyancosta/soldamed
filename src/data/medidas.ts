@@ -1986,6 +1986,62 @@ export const medidas: Medida[] = [
     alerta: 'Procure atendimento se tiver muita sede, vômitos, fraqueza, confusão ou dor de pedra no rim.',
     referencias: ['ms-micronutrientes-2022', 'cochrane-vitamina-c-2013'],
   },
+  {
+    id: 'nariz-entupido',
+    nome: 'Nariz entupido',
+    categorias: ['Nariz entupido'],
+    doencas: [],
+    itens: [
+      'Lave o nariz com soro várias vezes ao dia: é o que mais ajuda e não vicia.',
+      'Descongestionante em gota ou spray: no máximo 3 dias, porque depois o nariz entope mais.',
+      'Não divida o frasco com outra pessoa.',
+      'Tem pressão alta, doença do coração, glaucoma ou próstata aumentada? Fique só com o soro até falar com o médico.',
+    ],
+    alerta: 'Procure atendimento se tiver falta de ar, dor forte no rosto com febre, inchaço em volta do olho, sangramento que não para ou nariz entupido por mais de 10 dias.',
+    referencias: ['bula-oximetazolina', 'bula-nafazolina', 'cff-algoritmos'],
+  },
+  {
+    id: 'tosse',
+    nome: 'Tosse',
+    categorias: ['Tosse'],
+    doencas: [],
+    itens: [
+      'Beba bastante água: afina o catarro.',
+      'Mel pode aliviar a tosse. Nunca dê mel a menores de 1 ano.',
+      'Tosse com catarro: não use xarope que corta a tosse.',
+      'Xarope para tosse: no máximo 7 dias. Fique longe de cigarro e fumaça.',
+    ],
+    alerta: 'Procure atendimento se tiver falta de ar, chiado, sangue no catarro, febre por mais de 3 dias ou emagrecimento. Tosse por 3 semanas ou mais: é preciso investigar tuberculose.',
+    referencias: ['cff-algoritmos', 'msd-resfriado', 'ms-tb-2019'],
+  },
+  {
+    id: 'garganta-irritada',
+    nome: 'Garganta irritada',
+    categorias: ['Garganta irritada (alívio)'],
+    doencas: [],
+    itens: [
+      'Beba líquidos e prefira comida macia.',
+      'Gargareje com água morna e uma pitada de sal.',
+      'Pastilha alivia a dor, mas não trata infecção.',
+      'Antibiótico não ajuda na maioria das dores de garganta, que são por vírus.',
+    ],
+    alerta: 'Procure atendimento se tiver febre alta, placa de pus, dificuldade para abrir a boca, para engolir a saliva ou para respirar, ou dor por mais de 1 semana.',
+    referencias: ['cff-algoritmos', 'bula-benzidamina'],
+  },
+  {
+    id: 'gases-ma-digestao',
+    nome: 'Gases e má digestão',
+    categorias: ['Gases e má digestão'],
+    doencas: ['dispepsia'],
+    itens: [
+      'Coma devagar, em porções menores, e evite deitar logo depois.',
+      'Perceba o que piora: refrigerante, feijão, leite, fritura, álcool e café são os mais comuns.',
+      'Caminhar ajuda o gás a sair.',
+      'Antiácido: no máximo 14 dias por conta própria.',
+    ],
+    alerta: 'Procure atendimento se tiver dor forte, barriga dura, vômito com sangue, fezes pretas, emagrecimento, dificuldade para engolir ou dor no peito que vai para o braço ou o queixo.',
+    referencias: ['cff-algoritmos', 'msd-dispepsia'],
+  },
 ]
 
 /** Texto que entra nas orientações da receita. */

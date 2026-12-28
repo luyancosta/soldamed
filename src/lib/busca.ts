@@ -189,7 +189,7 @@ export const INDICE: ResultadoBusca[] = [
   ...condicoes.map((c) => ({ titulo: c.nome, tipo: 'Doença · resumo de manejo', rota: `/doencas/${c.id}`, termos: `${c.resumo} ${c.secoes.map((x) => x.titulo).join(' ')} ${(CID_CONDICOES[c.id]?.cid10 ?? []).join(' ')} ${(CID_CONDICOES[c.id]?.cid11 ?? []).map((x) => x.codigo).join(' ')}` })),
   { titulo: 'Busca de CID-10 e CID-11', tipo: 'Consulta', rota: '/cid', termos: 'cid cid10 cid-10 cid11 cid-11 codigo doenca classificacao internacional datasus diagnostico' },
   ...referencias.filter((r) => r.area).map((r) => ({ titulo: r.titulo, tipo: `Diretriz · ${r.area}`, rota: '/diretrizes', termos: `${r.orgao} ${r.ano} diretriz` })),
-  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: '/prescricao', termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe} ${marcasDe(m.id).join(' ')}` })),
+  ...medicamentos.map((m) => ({ titulo: m.nome, tipo: 'Medicamento', rota: `/prescricao?remedio=${m.id}`, termos: `${m.categoria} ${(m.outras ?? []).join(' ')} ${m.porque.classe} ${marcasDe(m.id).join(' ')}${m.semReceita ? ' sem receita venda livre mip isento de prescricao' : ''}` })),
   ...textos.map((t) => ({ titulo: t.nome, tipo: `Modelo · ${t.area}`, rota: `/documentos/texto/${t.id}`, termos: `${t.descricao} modelo evolucao anamnese texto prontuario` })),
   ...modelos.map((d) => ({ titulo: d.nome, tipo: 'Documento', rota: `/documentos/${d.id}`, termos: `${d.descricao} ${d.apelidos ?? ''}` })),
   ...fluxos.map((f) => ({ titulo: f.nome, tipo: 'Fluxograma', rota: `/fluxos/${f.id}`, termos: `${f.apelidos} fluxograma fluxo decisao` })),

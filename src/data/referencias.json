@@ -3875,9 +3875,9 @@
     "citacao": "Anvisa. Instrução Normativa nº 285, de 7 de março de 2024, alterada pelas IN 388 e 404 de 2025",
     "doi": "",
     "url": "https://www.gov.br/anvisa/pt-br/setorregulado/regularizacao/medicamentos/medicamentos-isentos-de-prescricao/lista-de-medicamentos-isentos-de-prescricao-lmip",
-    "verificadoEm": "2026-12-22",
+    "verificadoEm": "2026-12-28",
     "area": "Urgência",
-    "observacao": "Define o que pode ser vendido sem receita, por fármaco, forma e dose. A IN 388/2025 incluiu a dipirona de 1 g em comprimido; a IN 404/2025 incluiu o omeprazol de 20 mg. Conferidos no texto da IN 388/2025: loratadina 10 mg, butilbrometo de escopolamina 10 mg, dexclorfeniramina 2 mg, miconazol creme 2%, clotrimazol creme 1%, terbinafina creme 1%, bisacodil 5 mg, dipirona 1 g e ibuprofeno 400 mg (o comprimido comum de 600 mg não está na lista). O fim do Anexo I não abriu na leitura."
+    "observacao": "Define o que pode ser vendido sem receita, por fármaco, forma e dose. A IN 388/2025 incluiu a dipirona de 1 g em comprimido; a IN 404/2025 incluiu o omeprazol de 20 mg. Conferidos no texto da IN 388/2025: loratadina 10 mg, butilbrometo de escopolamina 10 mg, dexclorfeniramina 2 mg, miconazol creme 2%, clotrimazol creme 1%, terbinafina creme 1%, bisacodil 5 mg, dipirona 1 g e ibuprofeno 400 mg (o comprimido comum de 600 mg não está na lista). O fim do Anexo I não abriu na leitura. Conferidos em 28/12/2026 no texto consolidado com a IN 404/2025: naproxeno 500 mg e naproxeno sódico 550 mg, AAS 500 mg, nimesulida só em gel, diclofenaco só em gel, dipirona + orfenadrina + cafeína, dipirona + isometepteno + cafeína, paracetamol + cafeína, paracetamol + fenilefrina + clorfeniramina, acetilcisteína 600 mg, ambroxol, bromexina, carbocisteína, dextrometorfano, benzidamina, flurbiprofeno, desloratadina 5 mg, fexofenadina 180 mg, picossulfato e cloreto de sódio nasal a 3%. Não estão na lista: nimesulida, cetoprofeno e meloxicam de tomar, oximetazolina e nafazolina nasais."
   },
   {
     "id": "ms-cab28-queixas-2013",
@@ -7898,5 +7898,192 @@
     "verificadoEm": "2026-12-23",
     "area": "Infectologia",
     "observacao": "Dose de 750 mg: depuração de 20 a 49, 750 mg a cada 48 horas; de 10 a 19 ou diálise, 750 mg e depois 500 mg a cada 48 horas. Lido no trecho indexado pela busca."
+  },
+  {
+    "id": "cff-algoritmos",
+    "titulo": "Algoritmos de prática clínica: transtornos autolimitados",
+    "orgao": "Conselho Federal de Farmácia",
+    "ano": 0,
+    "citacao": "Conselho Federal de Farmácia. Grupo de Trabalho de Educação Permanente. Algoritmos de prática clínica. Brasília: CFF",
+    "doi": "",
+    "url": "https://www.cff.org.br/userfiles/algoritmosdepraticaclinica.pdf",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Tabelas de dose de adulto dos remédios vendidos sem receita: nariz entupido, tosse, garganta, dor, cólica menstrual, azia, prisão de ventre e diarreia. Lido em duas partes. O ano da edição não apareceu na leitura; por isso não é mostrado."
+  },
+  {
+    "id": "bula-nimesulida",
+    "titulo": "Nimesulida: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2024,
+    "citacao": "Bula de Nimesulida. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://consultaremedios.com.br/nimesulida/bula",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Adulto e maior de 12 anos: 50 a 100 mg 2 vezes ao dia, depois de comer; até 200 mg 2 vezes ao dia só em caso excepcional; máximo de 4 comprimidos por dia. Contraindicada em menor de 12 anos, doença do fígado, úlcera ativa, coagulação ruim, insuficiência cardíaca grave, rim grave, alergia a AAS ou AINE e na amamentação. Clearance de 30 a 80: mesma dose. Gel: 2 vezes ao dia, 7 a 15 dias."
+  },
+  {
+    "id": "bula-cetoprofeno",
+    "titulo": "Cetoprofeno (Profenid): bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2025,
+    "citacao": "Bula de Cetoprofeno (Profenid). Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogasil.com.br/bulas/profenid",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Cápsula de 50 mg: 2 cápsulas 2 vezes ao dia ou 1 cápsula 3 vezes ao dia; máximo de 300 mg por dia. Liberação prolongada de 200 mg: 1 por dia, no máximo 1. Contraindicado em insuficiência grave de coração, fígado ou rim, úlcera ou sangramento por AINE, terceiro trimestre e criança. Venda sob prescrição. Lido em trechos de páginas de bula."
+  },
+  {
+    "id": "bula-meloxicam",
+    "titulo": "Meloxicam: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2014,
+    "citacao": "Bula de Meloxicam. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/meloxicam",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Bula da apresentação injetável, lida inteira: até 15 mg por dia, seguindo com comprimido; começar com 7,5 mg se há risco digestivo ou cardíaco; hemodiálise, no máximo 7,5 mg. Contraindicado em rim grave sem diálise, fígado grave, coração descompensado, úlcera, sangramento, uso de anticoagulante oral, gravidez, amamentação e menor de 18 anos. Venda sob prescrição."
+  },
+  {
+    "id": "bula-piroxicam",
+    "titulo": "Piroxicam: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2026,
+    "citacao": "Bula de Piroxicam. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/piroxicam",
+    "verificadoEm": "2026-12-28",
+    "observacao": "20 mg 1 vez ao dia; quadro agudo, no máximo 14 dias; dor muscular aguda e cólica menstrual, 40 mg nos 2 primeiros dias. Acima de 20 mg por dia aumenta o risco no estômago. Contraindicado em quem já teve úlcera ou sangramento, insuficiência grave de rim, fígado ou coração e menor de 12 anos. Venda sob prescrição."
+  },
+  {
+    "id": "bula-acido-mefenamico",
+    "titulo": "Ácido mefenâmico: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2021,
+    "citacao": "Bula de Ácido mefenâmico. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/acido-mefenamico",
+    "verificadoEm": "2026-12-28",
+    "observacao": "500 mg 3 vezes ao dia, com comida; na cólica e na menstruação intensa, começar no início da menstruação. Contraindicado em menor de 14 anos, inflamação do tubo digestivo, alteração do rim, do fígado ou do coração. Venda sob prescrição."
+  },
+  {
+    "id": "bula-cetorolaco",
+    "titulo": "Trometamol cetorolaco sublingual: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2026,
+    "citacao": "Bula de Trometamol cetorolaco sublingual. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogasil.com.br/bulas/trometamol-cetorolaco",
+    "verificadoEm": "2026-12-28",
+    "observacao": "10 a 20 mg em dose única ou 10 mg de 6 em 6 a 8 em 8 horas; máximo de 60 mg por dia. Mais de 65 anos, menos de 50 kg ou rim doente: máximo de 40 mg. No máximo 5 dias. Contraindicado em úlcera, sangramento, distúrbio de coagulação, uso de anticoagulante, asma sensível a AINE."
+  },
+  {
+    "id": "bula-celecoxibe",
+    "titulo": "Celecoxibe: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2024,
+    "citacao": "Bula de Celecoxibe. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://consultaremedios.com.br/celecoxibe/bula",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Dor aguda e cólica menstrual: 400 mg na primeira dose, 200 mg depois de 12 horas se precisar, e 200 mg 2 vezes ao dia nos dias seguintes. Artrose: 200 mg por dia. Contraindicado em alergia a sulfonamida, a AAS ou a AINE. Não estudado em menor de 18 anos. Produto da lista C1 (receita branca em 2 vias). Lido em trechos."
+  },
+  {
+    "id": "bula-etoricoxibe",
+    "titulo": "Etoricoxibe: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2025,
+    "citacao": "Bula de Etoricoxibe. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://consultaremedios.com.br/etoricoxibe-ems/bula",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Dor aguda: 90 mg 1 vez ao dia, no máximo 8 dias (3 dias após cirurgia dentária). Artrose e dor crônica: 60 mg por dia. Doença leve do fígado: máximo de 60 mg por dia; moderada: 60 mg em dias alternados. Contraindicado em insuficiência cardíaca, infarto, angina, AVC e doença arterial periférica; não usar a partir de 20 semanas de gravidez. Vendido como controlado. Lido em trechos."
+  },
+  {
+    "id": "bula-nafazolina",
+    "titulo": "Nafazolina nasal (Neosoro adulto): bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2026,
+    "citacao": "Bula de Nafazolina nasal (Neosoro adulto). Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/neosoro",
+    "verificadoEm": "2026-12-28",
+    "observacao": "1 a 2 gotas em cada narina, 4 a 6 vezes ao dia, com intervalo mínimo de 3 horas e máximo de 24 gotas por dia. A bula limita o uso a poucos dias (até 5); o app usa o limite mais curto, de 3 dias. Contraindicada em menor de 12 anos e glaucoma de ângulo estreito. Cuidado com pressão alta, coração, tireoide, diabetes e próstata; interage com IMAO e antidepressivo tricíclico. Venda sob prescrição médica."
+  },
+  {
+    "id": "bula-oximetazolina",
+    "titulo": "Oximetazolina nasal (Aturgyl e genérico): bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2026,
+    "citacao": "Bula de Oximetazolina nasal (Aturgyl e genérico). Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/aturgyl",
+    "verificadoEm": "2026-12-28",
+    "observacao": "0,5 mg/mL: 2 a 3 jatos em cada narina de 12 em 12 horas, a partir de 6 anos, no máximo 3 dias. Contraindicada, salvo orientação médica, em doença cardíaca, pressão alta, tireoide, diabetes e próstata aumentada; também com IMAO e glaucoma de ângulo fechado. Venda sob prescrição médica."
+  },
+  {
+    "id": "bula-dorflex",
+    "titulo": "Dipirona, orfenadrina e cafeína (Dorflex): bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2025,
+    "citacao": "Bula de Dipirona, orfenadrina e cafeína (Dorflex). Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/dorflex",
+    "verificadoEm": "2026-12-28",
+    "observacao": "300 + 35 + 50 mg: 1 a 2 comprimidos, 3 a 4 vezes ao dia, sem passar disso. Contraindicado em alergia a dipirona ou agranulocitose prévia, gravidez e amamentação. Não usar com álcool nem fenotiazínico."
+  },
+  {
+    "id": "bula-ambroxol",
+    "titulo": "Ambroxol xarope adulto: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2025,
+    "citacao": "Bula de Ambroxol xarope adulto. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/cloridrato-de-ambroxol-ems",
+    "verificadoEm": "2026-12-28",
+    "observacao": "30 mg/5 mL: 5 mL 3 vezes ao dia, a partir de 12 anos. Parar se aparecer lesão de pele. Lido em trecho."
+  },
+  {
+    "id": "bula-benzidamina",
+    "titulo": "Benzidamina (Flogoral): bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2021,
+    "citacao": "Bula de Benzidamina (Flogoral). Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://img.drogasil.com.br/raiadrogasil_bula/Flogoral-Ache.pdf",
+    "verificadoEm": "2026-12-28",
+    "observacao": "Pastilha de 3 mg: 1 pastilha 2 ou mais vezes ao dia, máximo de 10 por dia. Colutório de 1,5 mg/mL: 15 mL, 2 a 3 ou mais vezes ao dia, máximo de 10 bochechos; não engolir. A partir de 6 anos."
+  },
+  {
+    "id": "bula-simeticona",
+    "titulo": "Simeticona 125 mg: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2024,
+    "citacao": "Bula de Simeticona 125 mg. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://drconsulta.com/conteudo/simeticona-capsula-medley-bula/",
+    "verificadoEm": "2026-12-28",
+    "observacao": "1 cápsula 4 vezes ao dia, depois das refeições e ao deitar; máximo de 500 mg por dia. A levotiroxina pode ser menos absorvida."
+  },
+  {
+    "id": "bula-desloratadina",
+    "titulo": "Desloratadina: bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2018,
+    "citacao": "Bula de Desloratadina. Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/desloratadina",
+    "verificadoEm": "2026-12-28",
+    "observacao": "5 mg 1 vez ao dia a partir de 12 anos. Cuidado em quem tem convulsão. Não recomendada na amamentação. A bula de 2018 ainda traz venda sob prescrição; a lista da Anvisa passou a incluir a de 5 mg."
+  },
+  {
+    "id": "bula-fexofenadina",
+    "titulo": "Fexofenadina (Allegra): bula",
+    "orgao": "Fabricante (bula)",
+    "ano": 2023,
+    "citacao": "Bula de Fexofenadina (Allegra). Página conferida em dez. 2026",
+    "doi": "",
+    "url": "https://www.drogaraia.com.br/bulas/allegra",
+    "verificadoEm": "2026-12-28",
+    "observacao": "180 mg 1 vez ao dia para rinite e urticária, a partir de 12 anos. Não precisa de ajuste no rim nem no fígado. Esperar 2 horas entre ela e antiácido; evitar suco de fruta e comida gordurosa."
   }
 ]

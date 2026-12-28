@@ -20,14 +20,19 @@ import { categoriaTfg } from '../lib/escores'
 import { num } from '../lib/numero'
 import { foiEditado, grupoDe, textoProntuario, itemDoCatalogo, itemLivre, lerRascunho, medsDaReceita, moverNoGrupo, restaurar, salvarRascunho, separarPorReceita, textoReceita, validadeRetencao, type Grupo, type ItemReceita } from '../lib/receita'
 
+/** Atalho do catálogo: só o que a farmácia vende sem receita. */
+const LIVRES = 'so-sem-receita'
+
 /** Catálogo navegável: Sistema → condição → medicamentos (como no Cuidado Para Todos). */
 function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicionar: (m: Medicamento) => void }) {
   const [sistema, setSistema] = useState<string | null>(null)
-  const atual = SISTEMAS.find((s) => s.id === sistema)
+  const soLivres = sistema === LIVRES
+  const atual = soLivres ? { condicoes: SISTEMAS.flatMap((s) => s.condicoes).filter((c) => medicamentos.some((m) => m.semReceita && m.categoria === c)) } : SISTEMAS.find((s) => s.id === sistema)
   return (
     <section className="cartao nao-imprimir" aria-label="Catálogo por sistema">
       <b style={{ fontSize: 15 }}>Escolher por sistema ou doença</b>
       <div className="chips" role="group" aria-label="Sistemas">
+        <button className="chip" aria-pressed={sistema === LIVRES} onClick={() => setSistema(sistema === LIVRES ? null : LIVRES)}>Sem receita</button>
         {SISTEMAS.filter((s) => s.condicoes.length).map((s) => (
           <button key={s.id} className="chip" aria-pressed={sistema === s.id} onClick={() => setSistema(sistema === s.id ? null : s.id)}>
             {s.nome}
@@ -37,7 +42,7 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
       {atual
         ? atual.condicoes.map((c) => (
             <div key={c} style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '0 8px', marginTop: 6 }}>
                 <span className="secao-titulo">{c}</span>
                 {condicoes.filter((d) => d.catalogo === c).map((d) => (
                   <Link key={d.id} to={`/doencas/${d.id}`} className="botao-link" style={{ fontSize: 'var(--fs-xs)', textDecoration: 'underline', minHeight: 32 }}>
@@ -46,7 +51,7 @@ function Catalogo({ naReceita, onAdicionar }: { naReceita: Set<string>; onAdicio
                 ))}
               </div>
               {medicamentos
-                .filter((m) => daCondicao(m, c))
+                .filter((m) => (soLivres ? !!m.semReceita && m.categoria === c : daCondicao(m, c)))
                 .map((m) => {
                   const ja = naReceita.has(m.id)
                   return (
@@ -444,6 +449,8 @@ export function Prescricao() {
   useEffect(() => salvarRascunho(itens, orientacoes), [itens, orientacoes])
   const [busca, setBusca] = useState('')
   const [params, setParams] = useSearchParams()
+  const pedido = params.get('remedio')
+  useEffect(() => { const m = medicamentos.find((x) => x.id === pedido); if (m) setBusca(m.nome) }, [pedido])
   const kit = kitPorNome(params.get('doenca'))
   const abrirKit = (nome: string | null) => { setBusca(''); setParams(nome ? { doenca: nome } : {}, { replace: true }) }
   // Cabeçalho e dados do paciente ficam só na memória desta tela (não vão para o rascunho nem para a nuvem).

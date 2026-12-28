@@ -1,6 +1,7 @@
 // Nomes comerciais, só para a pessoa achar o remédio pelo nome que conhece.
 // A receita continua saindo pelo nome genérico (no SUS, é obrigatório: Lei 9.787/1999, art. 3º).
 // Cada marca foi conferida em página de bula do princípio ativo (dez. 2026). Citar não é indicar.
+// Os de farmácia incluídos em 28/12/2026 foram conferidos em parte na bula; os outros são nomes de uso corrente.
 // A chave é o começo do id do remédio; vale a mais longa que casar.
 export const MARCAS: Record<string, string[]> = {
   'losartana': ['Cozaar'], 'hctz': ['Clorana'], 'anlodipino': ['Norvasc'], 'enalapril': ['Renitec'], 'metformina': ['Glifage'], 'paracetamol': ['Tylenol'],
@@ -24,6 +25,12 @@ export const MARCAS: Record<string, string[]> = {
   'miconazol': ['Vodol', 'Daktarin'], 'nistatina': ['Micostatin'], 'mometasona-nasal': ['Nasonex'], 'mometasona-01': ['Topison'], 'triancinolona': ['Omcilon-A Orabase'], 'diosmina': ['Daflon'], 'hidrocortisona': ['Berlison'], 'tacrolimo': ['Protopic'],
   'adapaleno': ['Epiduo'], 'cetoconazol': ['Nizoral'], 'olopatadina': ['Patanol'], 'tobramicina': ['Tobrex'], 'clobetasol': ['Psorex'], 'calcipotriol': ['Daivonex'], 'minoxidil': ['Regaine', 'Pant'], 'timolol': ['Timoptol'], 'sulfadiazina-prata': ['Dermazine'],
   'acido-folico': ['Endofolin'], 'cianocobalamina': ['Citoneurin'], 'vitamina-c': ['Cewin', 'Redoxon'], 'metotrexato': ['Tecnomet'], 'hidroxicloroquina': ['Plaquinol', 'Reuquinol'], 'acetazolamida': ['Diamox'], 'lagrima-artificial': ['Lacrifilm'], 'acido-salicilico-lactico': ['Duofilm', 'Verrux'], 'ureia': ['Ureadin'],
+  'nimesulida': ['Nisulid', 'Scaflam'], 'cetoprofeno': ['Profenid'], 'meloxicam': ['Movatec'], 'piroxicam': ['Feldene'], 'acido-mefenamico': ['Ponstan'], 'cetorolaco': ['Toragesic', 'Deocil'], 'celecoxibe': ['Celebra', 'Coques'], 'etoricoxibe': ['Arcoxia'],
+  'naproxeno-sodico': ['Flanax'], 'dipirona-orfenadrina-cafeina': ['Dorflex', 'Doralflex'], 'dipirona-isometepteno-cafeina': ['Neosaldina'], 'paracetamol-cafeina': ['Tylenol DC'], 'paracetamol-fenilefrina-clorfeniramina': ['Resfenol', 'Cimegripe', 'Multigrip'],
+  'oximetazolina': ['Afrin', 'Aturgyl'], 'nafazolina': ['Neosoro', 'Sorine adulto'], 'desloratadina': ['Desalex'], 'fexofenadina': ['Allegra'], 'ambroxol': ['Mucosolvan', 'Expectuss'], 'acetilcisteina': ['Fluimucil'], 'bromexina': ['Bisolvon'], 'carbocisteina': ['Mucofan'],
+  'dropropizina': ['Vibral'], 'dextrometorfano': [], 'benzidamina': ['Flogoral', 'Ciflogex'], 'flurbiprofeno': ['Strepsils'], 'simeticona': ['Luftal', 'Flatex'], 'antiacido-aluminio-magnesio-simeticona': ['Mylanta Plus', 'Gastrogel', 'Simeco Plus'],
+  'carbonato-calcio-750': ['Tums'], 'salicilato-bismuto': ['Pepto-Bismol'], 'bisacodil': ['Dulcolax', 'Lacto-Purga'], 'picossulfato': ['Guttalax'], 'leite-de-magnesia': ['Leite de Magnésia de Phillips'], 'saccharomyces-boulardii': ['Floratil'],
+  'cloreto-sodio-3': [], 'glicerina': [],
   'propiltiouracila': [], 'sulfato-ferroso': [], 'ciprofloxacino-hidrocortisona': [], 'daclatasvir': [], 'sofosbuvir': [],
 }
 const CHAVES = Object.keys(MARCAS).sort((a, b) => b.length - a.length)

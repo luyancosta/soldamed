@@ -109,6 +109,11 @@ const UNIDADE = {
   ampola: ['ampola', 'ampolas', Seringa],
   'aplicação': ['aplicação', 'aplicações', Sache],
   'dose': ['dose', 'doses', Sache],
+  'medida de 5 mL': ['medida de 5 mL', 'medidas de 5 mL', Sache],
+  'medida de 10 mL': ['medida de 10 mL', 'medidas de 10 mL', Sache],
+  'medida de 15 mL': ['medida de 15 mL', 'medidas de 15 mL', Sache],
+  'pastilha': ['pastilha', 'pastilhas', Comprimido],
+  'supositório': ['supositório', 'supositórios', Capsula],
   'medida de 30 mL': ['medida de 30 mL', 'medidas de 30 mL', Sache],
 } as const
 

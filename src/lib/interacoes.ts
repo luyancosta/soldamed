@@ -7,7 +7,12 @@ export type Interacao = { a: string[]; b: string[]; nivel: 'grave' | 'atencao'; 
 // Os grupos usam o começo do id: pega também as variações ("amoxicilina-500-garganta").
 const VARFARINA = ['varfarina-5']
 const DOAC = ['apixabana-5', 'rivaroxabana']
-const AINE = ['ibuprofeno-600', 'naproxeno-500', 'diclofenaco-50']
+const AINE = ['ibuprofeno-600', 'ibuprofeno-400', 'naproxeno-500', 'naproxeno-sodico-550', 'diclofenaco-50', 'nimesulida-100', 'cetoprofeno', 'meloxicam-15', 'piroxicam-20', 'acido-mefenamico-500', 'cetorolaco-10-sl', 'celecoxibe-200', 'etoricoxibe-90', 'aas-500', 'flurbiprofeno-pastilha']
+const DESCONGESTIONANTE = ['oximetazolina-nasal', 'nafazolina-nasal', 'paracetamol-fenilefrina-clorfeniramina']
+const COM_PARACETAMOL = ['paracetamol']
+const COM_DIPIRONA = ['dipirona']
+const ANTIALERGICO = ['loratadina-10', 'desloratadina-5', 'fexofenadina-180', 'dexclorfeniramina-2', 'hidroxizina-25', 'prometazina-25', 'paracetamol-fenilefrina-clorfeniramina']
+const REMEDIO_PRESSAO = ['anlodipino', 'enalapril-10', 'losartana-50', 'hctz-25', 'clortalidona-25', 'atenolol-50', 'propranolol', 'carvedilol-3125', 'metoprolol-succinato-25', 'hidralazina', 'metildopa', 'nifedipino', 'sacubitril-valsartana-50']
 const ISRS = ['fluoxetina-20', 'sertralina-50', 'escitalopram-10']
 const TRICICLICO = ['amitriptilina']
 const TRIPTANO = ['sumatriptano']
@@ -16,7 +21,7 @@ const INDUTOR = [...RIFAMPICINA, 'carbamazepina-200', 'fenitoina-100', 'fenobarb
 const IECA_BRA = ['enalapril-10', 'losartana-50', 'sacubitril-valsartana-50']
 const SULFONILUREIA = ['gliclazida-mr-30', 'glibenclamida-5', 'glimepirida-1']
 const BETABLOQ = ['propranolol', 'metoprolol-succinato-25', 'carvedilol-3125', 'atenolol-50']
-const SEDATIVO = ['diazepam-10-saa', 'zolpidem-10', 'fenobarbital-100', 'prometazina-25', 'hidroxizina-25', 'dexclorfeniramina-2', 'dimenidrinato-50', 'ciclobenzaprina', 'amitriptilina', 'trazodona-50']
+const SEDATIVO = ['diazepam-10-saa', 'zolpidem-10', 'fenobarbital-100', 'prometazina-25', 'hidroxizina-25', 'dexclorfeniramina-2', 'dimenidrinato-50', 'ciclobenzaprina', 'amitriptilina', 'trazodona-50', 'dipirona-orfenadrina-cafeina', 'paracetamol-fenilefrina-clorfeniramina']
 const METAL = ['carbonato-calcio-500', 'sulfato-ferroso-40', 'ferro-prenatal-40']
 const HORMONAL = ['levonorgestrel', 'desogestrel-0075', 'noretisterona-035']
 const PREDNISONA = ['prednisona']
@@ -99,6 +104,13 @@ export const INTERACOES: Interacao[] = [
   at('Alopurinol + amoxicilina', ['alopurinol-100'], ['amoxicilina'], 'mais alergia de pele. Orientar a parar e avisar se tiver manchas.', 'amoxicilina'),
   at('Corticoide + rifampicina', PREDNISONA, RIFAMPICINA, 'o corticoide perde efeito. Pode ser preciso ajustar a dose.', 'prednisona'),
   g('Anticoncepcional hormonal + indutor (rifampicina, carbamazepina, fenitoína, barbitúrico)', HORMONAL, INDUTOR, 'o anticoncepcional pode falhar. Usar DIU ou outro método.', 'carbamazepina', 'levonorgestrel'),
+  // Remédios de farmácia que se somam sem a pessoa perceber
+  g('Dois remédios com paracetamol', COM_PARACETAMOL, COM_PARACETAMOL, 'antigripal e remédio de dor de cabeça já trazem paracetamol. Somar passa da dose e agride o fígado: deixar um só.', 'paracetamol'),
+  g('Dois remédios com dipirona', COM_DIPIRONA, COM_DIPIRONA, 'relaxante muscular e remédio de enxaqueca já trazem dipirona. Deixar um só.', 'dipirona'),
+  { nivel: 'atencao', nome: 'Dois antialérgicos', a: ANTIALERGICO, b: ANTIALERGICO, texto: 'não melhora o efeito e aumenta o sono e a boca seca. Deixar um só.', refs: ['bula-loratadina', 'bula-dexclorfeniramina'] },
+  { nivel: 'atencao', nome: 'Descongestionante + remédio de pressão', a: DESCONGESTIONANTE, b: REMEDIO_PRESSAO, texto: 'o descongestionante sobe a pressão, e a bula contraindica em hipertenso sem avaliação. Preferir soro nasal.', refs: ['bula-oximetazolina', 'bula-nafazolina'] },
+  { nivel: 'atencao', nome: 'Descongestionante + antidepressivo tricíclico', a: DESCONGESTIONANTE, b: TRICICLICO, texto: 'a pressão pode subir. Preferir soro nasal.', refs: ['bula-oximetazolina', 'bula-nafazolina'] },
+  { nivel: 'atencao', nome: 'Fexofenadina + antiácido', a: ['fexofenadina-180'], b: ['antiacido-aluminio-magnesio-simeticona', 'leite-de-magnesia'], texto: 'o antiácido atrapalha a absorção. Separar 2 horas.', refs: ['bula-fexofenadina'] },
   // Metotrexato
   g('Metotrexato + anti-inflamatório', MTX, AINE, 'há casos graves de intoxicação. Evitar, sobretudo com rim doente; se usar, hemograma e creatinina de perto.', 'metotrexato'),
   at('Metotrexato + omeprazol ou pantoprazol', MTX, ['omeprazol-20', 'pantoprazol-40'], 'o metotrexato pode acumular. Importa mais em dose alta.', 'metotrexato', 'omeprazol'),
@@ -134,9 +146,9 @@ export const ALERGIAS: Alergia[] = [
   { id: 'penicilina', nome: 'Penicilina', proibidos: ['amoxicilina', 'penicilina-benzatina'], cuidado: ['cefalexina', 'cefuroxima', 'ceftriaxona'], textoCuidado: 'pode haver reação cruzada. Não usar se a alergia à penicilina foi grave (anafilaxia, edema, bolhas)', troca: 'A troca está no resumo da doença; muitas vezes é azitromicina ou clindamicina.', refs: ['rim-amoxicilina', 'rim-axetilcefuroxima'] },
   { id: 'cefalosporina', nome: 'Cefalosporina', proibidos: ['cefalexina', 'cefuroxima', 'ceftriaxona'], cuidado: ['amoxicilina', 'penicilina-benzatina'], textoCuidado: 'a bula contraindica em alergia a betalactâmicos, que incluem as cefalosporinas', refs: ['rim-amoxicilina', 'rim-cefalexina'] },
   { id: 'dipirona', nome: 'Dipirona', proibidos: ['dipirona'], troca: 'Paracetamol costuma ser a troca.', refs: ['rim-dipirona'] },
-  { id: 'aine', nome: 'Anti-inflamatório ou AAS', proibidos: ['ibuprofeno', 'naproxeno', 'diclofenaco', 'aas-100'], cuidado: ['dipirona'], textoCuidado: 'quem teve broncoespasmo ou urticária com analgésico pode reagir de novo', troca: 'Para dor e febre, paracetamol costuma ser a troca.', refs: ['rim-ibuprofeno', 'rim-naproxeno', 'rim-diclofenaco-sodico'] },
+  { id: 'aine', nome: 'Anti-inflamatório ou AAS', proibidos: ['ibuprofeno', 'naproxeno', 'diclofenaco', 'aas-100', 'aas-500', 'nimesulida', 'cetoprofeno', 'meloxicam', 'piroxicam', 'acido-mefenamico', 'cetorolaco', 'celecoxibe', 'etoricoxibe', 'flurbiprofeno', 'salicilato-bismuto'], cuidado: ['dipirona'], textoCuidado: 'quem teve broncoespasmo ou urticária com analgésico pode reagir de novo', troca: 'Para dor e febre, paracetamol costuma ser a troca.', refs: ['rim-ibuprofeno', 'rim-naproxeno', 'rim-diclofenaco-sodico', 'bula-nimesulida', 'bula-cetoprofeno'] },
   { id: 'paracetamol', nome: 'Paracetamol', proibidos: ['paracetamol'], troca: 'Dipirona costuma ser a troca.', refs: ['rim-paracetamol'] },
-  { id: 'sulfa', nome: 'Sulfa', proibidos: ['sulfametoxazol', 'sulfadiazina-prata'], cuidado: ['furosemida', 'hctz', 'clortalidona', 'acetazolamida'], textoCuidado: 'também é uma sulfonamida e a bula avisa sobre reação', refs: ['rim-sulfametoxazol-trimetoprima', 'rim-furosemida', 'rim-acetazolamida'] },
+  { id: 'sulfa', nome: 'Sulfa', proibidos: ['sulfametoxazol', 'sulfadiazina-prata', 'celecoxibe'], cuidado: ['furosemida', 'hctz', 'clortalidona', 'acetazolamida'], textoCuidado: 'também é uma sulfonamida e a bula avisa sobre reação', refs: ['rim-sulfametoxazol-trimetoprima', 'rim-furosemida', 'rim-acetazolamida', 'bula-celecoxibe'] },
   { id: 'macrolideo', nome: 'Azitromicina ou eritromicina', proibidos: ['azitromicina'], refs: ['rim-azitromicina'] },
   { id: 'quinolona', nome: 'Ciprofloxacino ou levofloxacino', proibidos: ['ciprofloxacino'], refs: ['rim-ciprofloxacino'] },
   { id: 'imidazol', nome: 'Metronidazol', proibidos: ['metronidazol', 'secnidazol'], refs: ['rim-metronidazol'] },

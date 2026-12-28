@@ -12,6 +12,7 @@ export type Kit = { nome: string; sistema: string; cids: string[]; condicoes: Co
 const APELIDOS: Record<string, string> = {
   'Analgésicos e antitérmicos': 'dor febre analgesico antitermico mal estar cefaleia dor no corpo',
   'Gripe e resfriado': 'gripe resfriado virose respiratoria nariz escorrendo tosse ivas',
+  'Nariz entupido': 'descongestionante nasal congestao nariz tapado rinite resfriado sinusite', 'Tosse': 'xarope expectorante catarro mucolitico antitussigeno tosse seca', 'Garganta irritada (alívio)': 'pastilha gargarejo irritacao rouquidao', 'Gases e má digestão': 'azia antiacido gas estufamento empachamento dispepsia queimacao antigases',
   'Hipertensão': 'pressao alta has', 'Insuficiência cardíaca': 'icc ic coracao fraco', 'Fibrilação atrial': 'fa arritmia', 'Colesterol': 'dislipidemia triglicerides ldl', 'Doença coronariana': 'angina infarto antigo dac',
   'Diabetes': 'dm dm2 acucar no sangue glicose alta', 'Tireoide': 'hipotireoidismo hipertireoidismo tsh', 'Obesidade': 'emagrecer sobrepeso',
   'Asma': 'bronquite chiado bombinha falta de ar', 'DPOC': 'enfisema bronquite cronica', 'Pneumonia': 'pac infeccao no pulmao', 'Rinite e urticária': 'alergia rinite urticaria coceira espirro',
@@ -30,7 +31,7 @@ const PRIMEIRO: Record<string, string[]> = {
 }
 const DOR = ['dipirona-500', 'paracetamol-750']
 const APOIO: Record<string, string[]> = {
-  'Faringite e sinusite': [...DOR, 'soro-nasal'], 'Pneumonia': DOR, 'Influenza': [...DOR, 'soro-nasal'], 'Pielonefrite': [...DOR, 'ondansetrona-8'], 'Cistite não complicada (mulher)': DOR, 'Erisipela e celulite': DOR, 'Herpes-zóster': [...DOR, 'amitriptilina-25'], 'Mordeduras': DOR,
+  'Faringite e sinusite': [...DOR, 'soro-nasal', 'benzidamina-pastilha'], 'Pneumonia': DOR, 'Influenza': [...DOR, 'soro-nasal'], 'Pielonefrite': [...DOR, 'ondansetrona-8'], 'Cistite não complicada (mulher)': DOR, 'Erisipela e celulite': DOR, 'Herpes-zóster': [...DOR, 'amitriptilina-25'], 'Mordeduras': DOR,
   'Doença inflamatória pélvica': [...DOR, 'ondansetrona-8'], 'Diverticulite': ['paracetamol-750', 'ondansetrona-8'], 'Cólica abdominal': ['dipirona-500'], 'Diarreia aguda': ['ondansetrona-8', 'dipirona-500'], 'Náuseas e vômitos': ['sro-sache'], 'Enxaqueca': ['metoclopramida-10'],
   'Dor e inflamação': ['dipirona-1g', 'paracetamol-750', 'omeprazol-20'], 'Úlceras genitais': DOR, 'Mastite': ['dipirona-500'], 'Cólica menstrual': ['dipirona-500'], 'Afta': ['paracetamol-750'], 'Anemia falciforme': ['paracetamol-750'], 'Gota': ['dipirona-1g'],
 }
@@ -72,15 +73,20 @@ export function buscarKits(consulta: string, limite = 6): Kit[] {
   }).filter((x) => x.pontos).sort((x, y) => y.pontos - x.pontos).slice(0, limite).map((x) => x.k)
 }
 
+/** "anti-inflamatório", "antiinflamatorio" e "anti inflamatorio" são a mesma busca. */
+const junto = (s: string) => normal(s).replace(/[\s-]/g, '')
+const SEM_RECEITA = /^(remedios? )?(sem receita|venda livre|mips?|isentos?( de prescricao)?)( medica)?$/
+
 /** Remédios por nome genérico, marca, classe ou doença. */
-export function buscarRemedios(consulta: string, limite = 30): Medicamento[] {
+export function buscarRemedios(consulta: string, limite = 80): Medicamento[] {
   const q = normal(consulta).trim()
   if (!q) return []
+  if (SEM_RECEITA.test(q)) return medicamentos.filter((m) => m.semReceita).slice(0, limite)
   const nota = (m: Medicamento) => {
     if (normal(m.nome).startsWith(q)) return 4
     if (normal(m.nome).includes(q)) return 3
     if (marcasDe(m.id).some((x) => normal(x).startsWith(q))) return 3
-    if (q.length > 2 && [m.categoria, ...(m.outras ?? []), m.porque.classe].some((c) => normal(c).includes(q))) return 1
+    if (q.length > 2 && [m.categoria, ...(m.outras ?? []), m.porque.classe].some((c) => normal(c).includes(q) || (q.length > 5 && junto(c).includes(junto(q))))) return daCondicao(m, 'Dor e inflamação') ? 1.5 : 1
     return 0
   }
   return medicamentos.map((m) => ({ m, n: nota(m) })).filter((x) => x.n).sort((x, y) => y.n - x.n).slice(0, limite).map((x) => x.m)
@@ -92,6 +98,8 @@ export function buscarRemedios(consulta: string, limite = 30): Medicamento[] {
 export function viaDe(m: Medicamento): string {
   const t = normal(`${m.id} ${m.nome} ${m.quantidade}`), pos = normal(m.posologia)
   if (/sublingual|-sl\b/.test(t)) return 'SL'
+  if (/supositorio/.test(t)) return 'retal'
+  if (/pastilha|colutorio/.test(t)) return 'na boca (local)'
   if (/colirio/.test(t)) return 'ocular'
   if (/otologic/.test(t)) return 'no ouvido'
   if (/nasal/.test(t)) return 'nasal'
